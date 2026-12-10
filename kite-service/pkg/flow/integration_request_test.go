@@ -231,11 +231,11 @@ func TestCookieAPIBlocks(t *testing.T) {
 		},
 		{
 			nodeType:  "action_cookie_api_qr_code_create",
-			data:      FlowNodeData{Fields: map[string]any{"qr_code_data": "https://kite.onl", "qr_code_border": "2"}},
+			data:      FlowNodeData{Fields: map[string]any{"qr_code_data": "https://nuggetguild.com", "qr_code_border": "2"}},
 			response:  `{"success":true,"url":"https://images.cookie-api.com/qr-codes/1.png"}`,
 			method:    "POST",
 			url:       "https://api.cookie-api.com/api/images/qr-code",
-			body:      `{"data":"https://kite.onl","border":2}`,
+			body:      `{"data":"https://nuggetguild.com","border":2}`,
 			resultKey: "url",
 			want:      "https://images.cookie-api.com/qr-codes/1.png",
 		},

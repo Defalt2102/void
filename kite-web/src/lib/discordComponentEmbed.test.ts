@@ -25,8 +25,8 @@ describe("discord component embed", () => {
     title: "Free Discord Bot Maker, No Coding Required",
     description:
       "Make your own Discord bot for free with Voidlink. Build slash commands, buttons and events in a visual editor, no coding required. Hosted 24/7.",
-    url: "https://kite.onl/",
-    imageUrl: "https://kite.onl/og.png",
+    url: "https://nuggetguild.com/",
+    imageUrl: "https://nuggetguild.com/og.png",
   });
 
   it("stays within Discord's size limit", () => {
@@ -67,12 +67,12 @@ describe("discord component embed headline", () => {
     buildKiteComponentEmbed({
       title,
       description: "Templates *by* them",
-      url: "https://kite.onl/marketplace/creators/1",
-      imageUrl: "https://kite.onl/og.png",
+      url: "https://nuggetguild.com/marketplace/creators/1",
+      imageUrl: "https://nuggetguild.com/og.png",
       buttons: [
         {
           label: "View templates",
-          url: "https://kite.onl/marketplace/creators/1",
+          url: "https://nuggetguild.com/marketplace/creators/1",
         },
       ],
     }).component.components;
@@ -80,7 +80,7 @@ describe("discord component embed headline", () => {
   it("links plain titles to the page", () => {
     const components = headline("Discord bot templates by Jane");
     expect(components[1].content).toBe(
-      "## [Discord bot templates by Jane](https://kite.onl/marketplace/creators/1)\nTemplates \\*by\\* them"
+      "## [Discord bot templates by Jane](https://nuggetguild.com/marketplace/creators/1)\nTemplates \\*by\\* them"
     );
     expect(components[4].components).toEqual([]);
   });

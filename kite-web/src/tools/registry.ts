@@ -24,7 +24,7 @@ export interface Tool {
   external?: boolean;
 }
 
-// Tools that are part of kite.onl.
+// Tools that are part of nuggetguild.com.
 export const kiteTools: Tool[] = [
   {
     id: "permissions-calculator",

@@ -131,7 +131,7 @@ func (m memoryClients) Client(ctx context.Context, id string) (*Client, error) {
 const (
 	clientID    = "https://claude.ai/oauth/mcp-oauth-client-metadata"
 	redirectURI = "https://claude.ai/api/mcp/auth_callback"
-	resource    = "https://kite.onl/api/mcp"
+	resource    = "https://nuggetguild.com/api/mcp"
 	verifier    = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
 )
 
@@ -159,8 +159,8 @@ func newTestSetup() *testSetup {
 		tokens: tokens,
 		codes:  codes,
 		handler: NewOAuthHandler(OAuthHandlerConfig{
-			Issuer:                "https://api.kite.onl/",
-			AuthorizationEndpoint: "https://kite.onl/oauth/authorize",
+			Issuer:                "https://api.nuggetguild.com/",
+			AuthorizationEndpoint: "https://nuggetguild.com/oauth/authorize",
 			Resources:             []string{resource},
 			MaxAPITokensPerUser:   2,
 		}, clients, tokens, codes, &memoryAppStore{}),
@@ -262,9 +262,9 @@ func TestMetadata(t *testing.T) {
 	status, res := request(t, s.handler.HandleMetadata, httptest.NewRequest(http.MethodGet, "/.well-known/oauth-authorization-server", nil))
 	require.Equal(t, http.StatusOK, status)
 
-	assert.Equal(t, "https://api.kite.onl", res["issuer"])
-	assert.Equal(t, "https://kite.onl/oauth/authorize", res["authorization_endpoint"])
-	assert.Equal(t, "https://api.kite.onl/v1/oauth/token", res["token_endpoint"])
+	assert.Equal(t, "https://api.nuggetguild.com", res["issuer"])
+	assert.Equal(t, "https://nuggetguild.com/oauth/authorize", res["authorization_endpoint"])
+	assert.Equal(t, "https://api.nuggetguild.com/v1/oauth/token", res["token_endpoint"])
 	assert.Equal(t, true, res["client_id_metadata_document_supported"])
 	assert.Equal(t, []any{"none"}, res["token_endpoint_auth_methods_supported"])
 	assert.Equal(t, []any{"S256"}, res["code_challenge_methods_supported"])
@@ -332,7 +332,7 @@ func TestAuthorize(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, redirectURI, redirect.Scheme+"://"+redirect.Host+redirect.Path)
 	assert.Equal(t, "some-state", redirect.Query().Get("state"))
-	assert.Equal(t, "https://api.kite.onl", redirect.Query().Get("iss"))
+	assert.Equal(t, "https://api.nuggetguild.com", redirect.Query().Get("iss"))
 
 	code := s.codes.codes[util.HashKey(redirect.Query().Get("code"))]
 	require.NotNil(t, code)

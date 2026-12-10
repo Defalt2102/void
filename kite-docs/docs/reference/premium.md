@@ -32,13 +32,13 @@ Voidlink Plus raises the limits and includes the rotating status, the `Set statu
 
 Open the `Plans` page of your app and click `Get started` on a plan. You pay through our payment provider, Paddle. The plan applies right away.
 
-Older subscriptions are billed by Lemon Squeezy, which shuts down on March 31, 2027. To keep yours, click `Move to Paddle` under `Subscription history` before then. You pay nothing when you move. Your plan and the date of your next payment stay the same, and we cancel the Lemon Squeezy subscription for you. You can switch plans after that next payment. To switch sooner, write to contact@kite.onl.
+Older subscriptions are billed by Lemon Squeezy, which shuts down on March 31, 2027. To keep yours, click `Move to Paddle` under `Subscription history` before then. You pay nothing when you move. Your plan and the date of your next payment stay the same, and we cancel the Lemon Squeezy subscription for you. You can switch plans after that next payment. To switch sooner, write to contact@nuggetguild.com.
 
 To change to another plan, click `Switch plan`. You're charged or credited the difference for the rest of the billing period.
 
 To change your payment method, cancel, or see your invoices, click `Update billing` or `Manage` under `Subscription history`. Only the person who bought the subscription can do that. The subscription keeps working until the end of the period you paid for.
 
-You can get a full refund of the first payment of a subscription within 14 days of it, once per app. Write to contact@kite.onl. Renewals and changes to another plan aren't refunded. See the [refund policy](https://kite.onl/refund) for the details.
+You can get a full refund of the first payment of a subscription within 14 days of it, once per app. Write to contact@nuggetguild.com. Renewals and changes to another plan aren't refunded. See the [refund policy](https://nuggetguild.com/refund) for the details.
 
 ## Extra credits {#extra-credits}
 

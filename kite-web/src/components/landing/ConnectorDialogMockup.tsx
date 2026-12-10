@@ -11,7 +11,7 @@ export default function ConnectorDialogMockup({
 }) {
   const fields = [
     { label: "Name", value: "Voidlink" },
-    { label: "Remote MCP server URL", value: "https://kite.onl/api/mcp" },
+    { label: "Remote MCP server URL", value: "https://nuggetguild.com/api/mcp" },
   ];
 
   return (

@@ -2,7 +2,7 @@ const fs = require("fs/promises");
 const path = require("path");
 const { Resvg } = require("@resvg/resvg-js");
 
-// The fonts and logo of the link previews of kite.onl, see
+// The fonts and logo of the link previews of nuggetguild.com, see
 // kite-web/src/lib/og/frame.tsx, which this draws them like.
 const webOg = path.join(__dirname, "../../../kite-web/src/lib/og");
 const logoPath = path.join(__dirname, "../../static/img/logo.svg");
@@ -128,7 +128,7 @@ function image({ logo, label, title, description, url }) {
   );
 }
 
-// The Discord component embed of a page, like the ones of kite.onl, see
+// The Discord component embed of a page, like the ones of nuggetguild.com, see
 // kite-web/src/lib/discordComponentEmbed.ts for the rules Discord has for it.
 function componentEmbed({ title, description, url, imageUrl, appUrl }) {
   const buttons = [
@@ -165,7 +165,7 @@ function componentEmbed({ title, description, url, imageUrl, appUrl }) {
 }
 
 // Draws a link preview for every page at build time, in the style of the ones
-// of kite.onl, and links it instead of the default image of the site. Discord
+// of nuggetguild.com, and links it instead of the default image of the site. Discord
 // shows the component embed instead, with the same image.
 module.exports = function linkPreviewsPlugin() {
   return {

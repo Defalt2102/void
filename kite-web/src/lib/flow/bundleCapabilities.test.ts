@@ -146,7 +146,7 @@ describe("bundleCapabilities", () => {
         flows: [],
         messages: [
           {
-            content: "Invite the Bot kite.onl/invite/myserver",
+            content: "Invite the Bot nuggetguild.com/invite/myserver",
             embeds: [
               {
                 image: {

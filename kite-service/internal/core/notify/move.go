@@ -54,7 +54,7 @@ func (n SubscriptionMoveNotice) message() api.SendMessageData {
 	}
 }
 
-// host is the website of the link, like kite.onl.
+// host is the website of the link, like nuggetguild.com.
 func (n SubscriptionMoveNotice) host() string {
 	u, err := url.Parse(n.URL)
 	if err != nil {

@@ -19,7 +19,7 @@ export default function ImprintPage() {
         </p>
         <h2>Contact</h2>
         <p>
-          Email: <a href="mailto:contact@kite.onl">contact@kite.onl</a>
+          Email: <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>
           <br />
           Discord:{" "}
           <a

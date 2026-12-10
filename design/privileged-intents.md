@@ -33,7 +33,7 @@ Other templates need no privileged intent. Leveling, Sticky Message, AFK and Hon
 | Message text isn't stored or logged | Flow logs are errors without block inputs (`model.LogEntry`, `flow.ErrorDetails`). The AI log line in `engine/providers.go` only has token counts |
 | Removing a template deletes what it stored | `HandleBundleInstallDelete` deletes the install with its variables |
 | Server admins delete everything by deleting the app | App settings, `HandleAppDelete` |
-| Anyone can ask for deletion | contact@kite.onl, privacy policy section 7 and "Your rights" |
+| Anyone can ask for deletion | contact@nuggetguild.com, privacy policy section 7 and "Your rights" |
 | Not used to train models, and not kept by the AI provider | Privacy policy section 8. AI Automod's checks go through OpenRouter's decisions API to `typesafe/jev-1.14`. OpenRouter's account has zero data retention on and every training toggle off, and TypeSafe's endpoint is on its zero data retention list |
 | The AI provider is bound in writing, as section 12(a) of the Developer Terms asks | OpenRouter's terms (section 10.2) incorporate its data processing agreement, under which it processes only on our instructions (section 2.3). Its model providers are bound by their own no-retention, no-training policies, which OpenRouter checks for the list but doesn't guarantee |
 | Encrypted at rest, in Germany | Encrypted disks at Hetzner and netcup, privacy policy section 4 |
@@ -59,7 +59,7 @@ The videos were recorded on the Voidlink bot itself on 2026-12-07, after the tog
 
 Server Members:
 
-1. 0:00 Welcomer on kite.onl, with its channel and the welcome and goodbye messages the admin writes.
+1. 0:00 Welcomer on nuggetguild.com, with its channel and the welcome and goodbye messages the admin writes.
 2. 0:12 The second account joins with an invite.
 3. 0:17 The welcome message in #general.
 4. 0:28 The second account leaves.
@@ -82,8 +82,8 @@ Leaving the second account's friends list visible for a few seconds in the Serve
 | --- | --- | --- |
 | Application details | What does your application do? | The summary below |
 | | Public privacy policy? | Yes |
-| | Where is it available? | On the authorization screen when adding the bot, and in the footer of every page on kite.onl |
-| | Privacy policy link | https://kite.onl/privacy |
+| | Where is it available? | On the authorization screen when adding the bot, and in the footer of every page on nuggetguild.com |
+| | Privacy policy link | https://nuggetguild.com/privacy |
 | Intents | Which intents? | Server Members and Message Content. Not Presence. |
 | Server Members | Why do you need it? | The Server Members answer |
 | | Screenshots or videos | https://youtu.be/ckJE-oLl7NA |
@@ -105,9 +105,9 @@ Server Members "storing off-platform" is Yes because the bot stores data about m
 
 ### What does your application do?
 
-> Voidlink (https://kite.onl) is a no-code Discord bot builder. People build their own bots in a visual editor, with commands, event listeners and messages. Those bots run on a bot account they create themselves in the Developer Portal. Each of those bots is a separate application with its own token, and it applies for its own intents.
+> Voidlink (https://nuggetguild.com) is a no-code Discord bot builder. People build their own bots in a visual editor, with commands, event listeners and messages. Those bots run on a bot account they create themselves in the Developer Portal. Each of those bots is a separate application with its own token, and it applies for its own intents.
 >
-> This application is the Voidlink bot. People also use it to log in to kite.onl. Server admins who don't want to create their own bot can add the Voidlink bot to their server instead. They then turn on ready-made features in that server, like Leveling, Verification, Giveaways, Suggestions, Welcomer and AI Automod. The same features are available to bots built with Voidlink. Server admins set up each feature the way they want, like writing their own welcome messages, picking channels, or adding their own moderation rules. A server's setup only runs in that server. When an admin wants a bot with its own name and their own commands, they can move their setup to a bot of their own.
+> This application is the Voidlink bot. People also use it to log in to nuggetguild.com. Server admins who don't want to create their own bot can add the Voidlink bot to their server instead. They then turn on ready-made features in that server, like Leveling, Verification, Giveaways, Suggestions, Welcomer and AI Automod. The same features are available to bots built with Voidlink. Server admins set up each feature the way they want, like writing their own welcome messages, picking channels, or adding their own moderation rules. A server's setup only runs in that server. When an admin wants a bot with its own name and their own commands, they can move their setup to a bot of their own.
 >
 > Server Members is used for Welcomer. Message Content is used for AI Automod, Counting and Starboard. Both are explained below, with videos:
 > Server Members: https://youtu.be/ckJE-oLl7NA
@@ -120,11 +120,11 @@ Why do you need it:
 > The Welcomer feature posts a welcome message when a member joins a server and a goodbye message when they leave, in a channel the server's admins choose. Admins write these messages themselves, with text, embeds and the member's name. The feature needs the member join and leave events, which Discord only sends with this intent. The bot uses them for nothing else. It doesn't track or store member lists.
 >
 > Video: https://youtu.be/ckJE-oLl7NA
-> 0:00 setup on kite.onl, 0:12 a member joins, 0:17 the welcome message, 0:28 the member leaves, 0:31 the goodbye message.
+> 0:00 setup on nuggetguild.com, 0:12 a member joins, 0:17 the welcome message, 0:28 the member leaves, 0:31 the goodbye message.
 
 Deletion:
 
-> Email contact@kite.onl and we delete what the Voidlink bot stores about you. Server admins can also delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on kite.onl. Welcomer itself stores nothing about members. Other features keep only what they need, like XP in Leveling or entries in a giveaway. Logs are deleted after 30 days.
+> Email contact@nuggetguild.com and we delete what the Voidlink bot stores about you. Server admins can also delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on nuggetguild.com. Welcomer itself stores nothing about members. Other features keep only what they need, like XP in Leveling or entries in a giveaway. Logs are deleted after 30 days.
 
 ### Message Content
 
@@ -143,11 +143,11 @@ Why do you need it:
 > Members can't opt out of AI Automod, since that would let spammers skip moderation. Server admins decide which features run in their server.
 >
 > Video: https://youtu.be/kPqpZOOmARU
-> 0:00 setup on kite.onl, 0:15 AI Automod keeps normal messages and deletes a scam, 0:31 the log for moderators, 0:36 Counting, 0:56 Starboard.
+> 0:00 setup on nuggetguild.com, 0:15 AI Automod keeps normal messages and deletes a scam, 0:31 the log for moderators, 0:36 Counting, 0:56 Starboard.
 
 Deletion:
 
-> Email contact@kite.onl and we delete what the Voidlink bot stores about you. Server admins can delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on kite.onl. The only message content stored is the current number of a counting game, which is kept until the server removes the feature.
+> Email contact@nuggetguild.com and we delete what the Voidlink bot stores about you. Server admins can delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on nuggetguild.com. The only message content stored is the current number of a counting game, which is kept until the server removes the feature.
 
 ## While the review runs
 

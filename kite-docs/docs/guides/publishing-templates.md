@@ -45,7 +45,7 @@ Add your template to a test server, or ask someone to add it, and use every comm
 
 ## What Voidlink Approves
 
-Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://kite.onl/terms#moderation). They don't need to be polished. Voidlink rejects a template when:
+Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://nuggetguild.com/terms#moderation). They don't need to be polished. Voidlink rejects a template when:
 
 - It does something its page doesn't mention, like banning members or sending data to other websites.
 - It's broken, for example because of empty blocks or commands that never answer.

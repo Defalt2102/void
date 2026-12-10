@@ -3,7 +3,7 @@ import { installUrl } from "@/lib/api/client";
 import { useEffect, useState } from "react";
 
 // The short link for adding the Voidlink bot, like in links from Xenon. The query
-// is passed on, so kite.onl/add?guild_id=…&templates=verification picks the
+// is passed on, so nuggetguild.com/add?guild_id=…&templates=verification picks the
 // server and the templates.
 export default function AddPage() {
   // The query is only known in the browser.

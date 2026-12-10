@@ -74,7 +74,7 @@ func TestIsStreamURL(t *testing.T) {
 	assert.True(t, IsStreamURL("https://www.twitch.tv/kite"))
 	assert.True(t, IsStreamURL("https://youtube.com/watch?v=abc"))
 	assert.True(t, IsStreamURL("https://www.youtube.com/@kite/live"))
-	assert.False(t, IsStreamURL("https://kite.onl"))
+	assert.False(t, IsStreamURL("https://nuggetguild.com"))
 	assert.False(t, IsStreamURL("https://nottwitch.tv/kite"))
 	assert.False(t, IsStreamURL("twitch.tv/kite"))
 	assert.False(t, IsStreamURL(""))

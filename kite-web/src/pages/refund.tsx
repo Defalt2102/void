@@ -20,7 +20,7 @@ export default function RefundPolicyPage() {
         <p>
           You can get a full refund of the first payment of a subscription
           within 14 days of it, for any reason. This applies once per app. Email
-          us at <a href="mailto:contact@kite.onl">contact@kite.onl</a> with the
+          us at <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a> with the
           email address you paid with or the app the subscription is for. You
           don&apos;t have to tell us why, but it helps us improve Voidlink.
         </p>

@@ -1,14 +1,14 @@
 # Deploying
 
-Scripts to deploy kite.onl, docs.kite.onl and api.kite.onl from a local checkout to a single server. The web app runs as a Next.js server, the docs are static files, and Caddy routes API requests to the service cluster that runs the app. Deploying the web app or docs never restarts the bots.
+Scripts to deploy nuggetguild.com, docs.nuggetguild.com and api.nuggetguild.com from a local checkout to a single server. The web app runs as a Next.js server, the docs are static files, and Caddy routes API requests to the service cluster that runs the app. Deploying the web app or docs never restarts the bots.
 
 ```shell
 cp deploy/.env.example deploy/.env   # once, then set DEPLOY_HOST
 
-./deploy/web.sh                # kite.onl
+./deploy/web.sh                # nuggetguild.com
 ./deploy/web.sh --rollback     # restart with the previous build
-./deploy/docs.sh               # docs.kite.onl
-./deploy/service.sh            # api.kite.onl and the bots
+./deploy/docs.sh               # docs.nuggetguild.com
+./deploy/service.sh            # api.nuggetguild.com and the bots
 ./deploy/service.sh --rollback # restart with the previous binary
 ./deploy/support.sh            # support bot, also takes --rollback
 ./deploy/caddy.sh              # Caddy itself, also takes --rollback
@@ -41,7 +41,7 @@ To check that requests for apps go to the cluster that runs them, look at `X-Clu
 
 ```shell
 for id in 1234567890123456789 1300000000000000002 1300000000000000004 1300000000000000003; do
-  curl -s -o /dev/null -D - "https://api.kite.onl/v1/apps/$id/commands" | grep -i x-cluster-index
+  curl -s -o /dev/null -D - "https://api.nuggetguild.com/v1/apps/$id/commands" | grep -i x-cluster-index
 done
 ```
 

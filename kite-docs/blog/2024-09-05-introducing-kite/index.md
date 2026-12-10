@@ -38,4 +38,4 @@ While Voidlink is still in beta and may not have every feature you can imagine, 
 
 ## Join Us!
 
-Ready to start building? Check out our [website](https://kite.onl) and [documentation](/) to create your first bot, or join our [Discord community](https://discord.gg/rNd9jWHnXh) to get help and share your feedback!
+Ready to start building? Check out our [website](https://nuggetguild.com) and [documentation](/) to create your first bot, or join our [Discord community](https://discord.gg/rNd9jWHnXh) to get help and share your feedback!

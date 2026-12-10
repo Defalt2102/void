@@ -13,7 +13,7 @@ export interface LlmsTxtData {
   today: string;
 }
 
-const site = "https://kite.onl";
+const site = "https://nuggetguild.com";
 
 const number = (n: number) => n.toLocaleString("en-US");
 

@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
         <p>Last updated: {formatLegalDate(legalUpdatedAt)}</p>
         <p>
           Voidlink is a no-code Discord bot builder. This policy explains which
-          personal data we process when you use kite.onl and when Voidlink runs a
+          personal data we process when you use nuggetguild.com and when Voidlink runs a
           bot, why we process it, and how long we keep it.
         </p>
 
@@ -21,10 +21,10 @@ export default function PrivacyPolicyPage() {
           <br />
           Alte Str. 5, 04229 Leipzig, Germany
           <br />
-          <a href="mailto:contact@kite.onl">contact@kite.onl</a>
+          <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>
         </p>
         <p>
-          For the data of your Voidlink account and your use of kite.onl, we are the
+          For the data of your Voidlink account and your use of nuggetguild.com, we are the
           controller. For the data of people on Discord that a bot built with
           Voidlink processes, the owner of that bot is the controller, and we
           process the data on their behalf (see{" "}
@@ -33,9 +33,9 @@ export default function PrivacyPolicyPage() {
           <a href="#kite-bot">section 7</a>).
         </p>
 
-        <h2 id="website">2. Visiting kite.onl</h2>
+        <h2 id="website">2. Visiting nuggetguild.com</h2>
         <p>
-          When you open kite.onl, our server receives your IP address, the page
+          When you open nuggetguild.com, our server receives your IP address, the page
           you request, the time, your browser&apos;s user agent and the
           referring page. We need this to deliver the website and to protect it
           against attacks (Art. 6(1)(f) GDPR). Server logs are deleted after 14
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
           address.
         </p>
         <p>
-          We measure how kite.onl and the dashboard are used with OpenPanel,
+          We measure how nuggetguild.com and the dashboard are used with OpenPanel,
           which we run ourselves on a server in Germany. It records page views
           and actions like creating a command or using the flow AI, together
           with your browser, device type and the country derived from your IP
@@ -138,7 +138,7 @@ export default function PrivacyPolicyPage() {
           When you list a template in the marketplace, it is public and search
           engines can index it. Its page shows your Discord display name,
           username and avatar, and links to a creator page at
-          kite.onl/marketplace/creators/ followed by your Discord user ID, which
+          nuggetguild.com/marketplace/creators/ followed by your Discord user ID, which
           lists your templates in the marketplace. You choose to list a
           template, so the legal basis is Art. 6(1)(b) GDPR. When you remove
           your last template from the marketplace, your creator page goes away.
@@ -380,7 +380,7 @@ export default function PrivacyPolicyPage() {
           You can delete apps yourself in their settings, which deletes their
           data, including the bot token. For everything else, including deleting
           your account, email us at{" "}
-          <a href="mailto:contact@kite.onl">contact@kite.onl</a>. We answer
+          <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>. We answer
           within one month.
         </p>
 

@@ -81,7 +81,7 @@ func newTestBillingServer(t *testing.T, cfg BillingHandlerConfig) *testBillingSe
 	lsClient := lemonsqueezy.New(lemonsqueezy.WithBaseURL(api.URL), lemonsqueezy.WithAPIKey("key"))
 	subManager := corebilling.NewSubscriptionManager(s.subStore, entStore, planManager, lsClient, paddleClient)
 
-	cfg.AppPublicBaseURL = "https://kite.onl"
+	cfg.AppPublicBaseURL = "https://nuggetguild.com"
 	cfg.LemonSqueezyStoreID = "1"
 	h := NewBillingHandler(cfg, fakeUserStore{}, s.subStore, planManager, subManager, lsClient, paddleClient)
 
@@ -138,7 +138,7 @@ func TestPaddleCheckout(t *testing.T) {
 			PaddleClientToken:   "test_token",
 			PaddleSandbox:       true,
 			CustomerEmail:       "user@example.com",
-			SuccessURL:          "https://kite.onl/apps/app-1/premium",
+			SuccessURL:          "https://nuggetguild.com/apps/app-1/premium",
 		}, resp.Data)
 
 		require.Len(t, server.requests, 1)
@@ -470,7 +470,7 @@ func TestSubscriptionMoveLink(t *testing.T) {
 		code, resp := request[wire.SubscriptionMoveResponse](t, server, http.MethodPost, "/v1/billing/move-link", body(signer.Sign(link)))
 		require.Equal(t, http.StatusOK, code, resp.Error)
 		assert.Equal(t, "txn_1", resp.Data.PaddleTransactionID)
-		assert.Equal(t, "https://kite.onl/billing/move?moved=true", resp.Data.SuccessURL)
+		assert.Equal(t, "https://nuggetguild.com/billing/move?moved=true", resp.Data.SuccessURL)
 		assert.Empty(t, resp.Data.CustomerEmail)
 
 		require.Len(t, server.requests, 1)

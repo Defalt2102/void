@@ -22,7 +22,7 @@ Supabase edge-runtime, which the Tessera spike used, was rejected for the block.
 
 Scripts that fill every core make other goroutines 25 to 60 ms late. `pkg/js` caps scripts running at once to half the cores, which kept that under 5 ms in a test with 48 spinning scripts on 12 cores. It also caps the memory scripts hold at once.
 
-Compiling the module and setting up the snapshot takes 0.23 s on an M4 Pro and about 0.9 s on kite.onl's i7-6700, in each of its 4 processes. `js.Warm` does it a minute after the server starts, once the gateways have reconnected. A script that runs before then compiles it itself. On the i7-6700 a small script runs in 0.5 to 1.2 ms, and creating 2,000 small objects takes 10 ms.
+Compiling the module and setting up the snapshot takes 0.23 s on an M4 Pro and about 0.9 s on nuggetguild.com's i7-6700, in each of its 4 processes. `js.Warm` does it a minute after the server starts, once the gateways have reconnected. A script that runs before then compiles it itself. On the i7-6700 a small script runs in 0.5 to 1.2 ms, and creating 2,000 small objects takes 10 ms.
 
 Each run starts from a copy of the memory of an instance where QuickJS and the prelude are set up. That's valid because the module's only mutable global is the stack pointer, which is back at its start between calls. Starting from a copy takes about 0.15 ms, and a 2 KB string-processing script about 1.8 ms with the kill on, on an M4 Pro. Every run gets a fresh instance, so nothing a script changes carries over to the next.
 
@@ -70,7 +70,7 @@ The time limit then counts only the time inside `kite_run` and `kite_resolve`, w
 
 A module's top level only registers handlers, with `discord.command("level show", options, async (ctx) => ...)`, `discord.on("message_create", fn)` and `discord.component("claim", fn)`. The options of a command are Discord's. `js.LoadModule` runs the top level and returns the manifest. Calls fail while it runs, also the ones the code catches or doesn't wait for, so loading fails then. The prelude checks what the code registers, with the line of the mistake, and Go checks the manifest again, as the code can get around the prelude. The top level isn't async, so it can't use `await`.
 
-Loading keeps a snapshot of the instance, and every run of a handler starts from it through `__kiteDispatch` in the prelude. Parsing a module of 256 KB, the limit, takes 165 ms on kite.onl's i7-6700. A run from its 7 MB snapshot takes 3 ms, and one of a small module 0.5 ms. Loading gets 500 ms of CPU and 16 MB of memory, as every run copies what it left, and a run gets 100 ms and 32 MB. The snapshots are cached by the hash of the code, up to 512 MB in each process, and a module that isn't cached loads again on its next event. Modules are often bundled, so 256 KB counts bytes, and bundlers have to output a script without `import`, like esbuild's IIFE format.
+Loading keeps a snapshot of the instance, and every run of a handler starts from it through `__kiteDispatch` in the prelude. Parsing a module of 256 KB, the limit, takes 165 ms on nuggetguild.com's i7-6700. A run from its 7 MB snapshot takes 3 ms, and one of a small module 0.5 ms. Loading gets 500 ms of CPU and 16 MB of memory, as every run copies what it left, and a run gets 100 ms and 32 MB. The snapshots are cached by the hash of the code, up to 512 MB in each process, and a module that isn't cached loads again on its next event. Modules are often bundled, so 256 KB counts bytes, and bundlers have to output a script without `import`, like esbuild's IIFE format.
 
 Globals start with what the top level set and don't carry over from one run to the next. Modules can't rely on that, as events may share instances later. Durable state goes in storage.
 
@@ -137,7 +137,7 @@ Flows could be compiled to JavaScript and run like modules, so there's one way t
 - Every block calls Go anyway. Compiling would replace the graph interpreter, about 1,700 lines. The 5,700 lines of block handlers stay either way.
 - Error logs, field highlighting and test runs point at blocks.
 
-Speed isn't the reason. 967k runs a day at 0.5 ms each would be about 8 minutes of CPU a day on kite.onl's server.
+Speed isn't the reason. 967k runs a day at 0.5 ms each would be about 8 minutes of CPU a day on nuggetguild.com's server.
 
 What's shared is the operations. A request block is a preset of the operation in its `run.operation`, so a flow can be turned into a module by turning each block into a call of its operation and each button output into a handler. Custom blocks need that mapping written once each. The other way only works for code that is a list of operations, and isn't a goal.
 

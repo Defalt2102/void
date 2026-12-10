@@ -40,8 +40,8 @@ var presence = gateway.UpdatePresenceCommand{
 	Status: discord.OnlineStatus,
 	Activities: []discord.Activity{{
 		Type:  discord.CustomActivity,
-		Name:  "kite.onl",
-		State: "🪁 Make a bot at kite.onl",
+		Name:  "nuggetguild.com",
+		State: "🪁 Make a bot at nuggetguild.com",
 	}},
 }
 

@@ -413,7 +413,7 @@ func TestCompileDeeplyNestedCalls(t *testing.T) {
 	}
 }
 
-// The deepest nesting in flows on kite.onl.
+// The deepest nesting in flows on nuggetguild.com.
 func TestEvalAllowsNestedReplace(t *testing.T) {
 	expression := `replace(replace(replace(replace(replace(replace(replace(trim(lower("A b?")), "%", "%25"), " ", "%20"), "?", "%3F"), "&", "%26"), "#", "%23"), "/", "%2F"), "+", "%2B")`
 	res, err := Eval(context.Background(), expression, testContext())

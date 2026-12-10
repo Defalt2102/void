@@ -13,12 +13,12 @@ The client uses its own AI model, so this doesn't use [Flow AI](./flow-ai.md) pr
 
 ## Connect your client
 
-The server is at `https://kite.onl/api/mcp`. Most clients connect by signing in: you add the URL, the client opens Voidlink, and you pick what it can do. Clients that can't sign in, like Cursor, use an [API token](#api-tokens) instead.
+The server is at `https://nuggetguild.com/api/mcp`. Most clients connect by signing in: you add the URL, the client opens Voidlink, and you pick what it can do. Clients that can't sign in, like Cursor, use an [API token](#api-tokens) instead.
 
 <Tabs groupId="mcp-client" queryString>
 <TabItem value="claude" label="Claude">
 
-[Add Voidlink to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Voidlink&connectorUrl=https%3A%2F%2Fkite.onl%2Fapi%2Fmcp). This opens Claude's **Add custom connector** dialog with Voidlink filled in. You can also open **Customize**, then **Connectors** in claude.ai or the Claude app, click **+**, choose **Add custom connector** and paste the URL. Claude opens Voidlink so you can sign in.
+[Add Voidlink to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Voidlink&connectorUrl=https%3A%2F%2Fnuggetguild.com%2Fapi%2Fmcp). This opens Claude's **Add custom connector** dialog with Voidlink filled in. You can also open **Customize**, then **Connectors** in claude.ai or the Claude app, click **+**, choose **Add custom connector** and paste the URL. Claude opens Voidlink so you can sign in.
 
 Claude asks you before it uses each tool. You can allow a tool for good in the same prompt, or in the connector's settings.
 
@@ -35,7 +35,7 @@ Which plans can add their own MCP servers depends on OpenAI. If you can't find t
 Run this in a terminal, then run `/mcp` in Claude Code and pick `kite` to sign in.
 
 ```bash
-claude mcp add --transport http kite https://kite.onl/api/mcp
+claude mcp add --transport http kite https://nuggetguild.com/api/mcp
 ```
 
 </TabItem>
@@ -44,7 +44,7 @@ claude mcp add --transport http kite https://kite.onl/api/mcp
 Run this in a terminal. If Codex doesn't open Voidlink to sign in, run `codex mcp login kite`.
 
 ```bash
-codex mcp add kite --url https://kite.onl/api/mcp
+codex mcp add kite --url https://nuggetguild.com/api/mcp
 ```
 
 In the ChatGPT app, you can add the URL under **Settings**, **Plugins**, **MCPs** instead. It's used by Codex there, not in normal chats.
@@ -52,14 +52,14 @@ In the ChatGPT app, you can add the URL under **Settings**, **Plugins**, **MCPs*
 </TabItem>
 <TabItem value="vs-code" label="VS Code">
 
-[Install Voidlink in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=kite&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fkite.onl%2Fapi%2Fmcp%22%7D), or run `MCP: Open User Configuration` from the command palette and add this. VS Code asks you to sign in when it starts Voidlink, and GitHub Copilot's agent mode can then use it.
+[Install Voidlink in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=kite&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fnuggetguild.com%2Fapi%2Fmcp%22%7D), or run `MCP: Open User Configuration` from the command palette and add this. VS Code asks you to sign in when it starts Voidlink, and GitHub Copilot's agent mode can then use it.
 
 ```json
 {
   "servers": {
     "kite": {
       "type": "http",
-      "url": "https://kite.onl/api/mcp"
+      "url": "https://nuggetguild.com/api/mcp"
     }
   }
 }
@@ -74,7 +74,7 @@ Cursor can't sign in to Voidlink yet, so it needs an [API token](#api-tokens). A
 {
   "mcpServers": {
     "kite": {
-      "url": "https://kite.onl/api/mcp",
+      "url": "https://nuggetguild.com/api/mcp",
       "headers": { "Authorization": "Bearer kite_..." }
     }
   }
@@ -92,7 +92,7 @@ OpenCode needs an [API token](#api-tokens). Add this to `~/.config/opencode/open
   "mcp": {
     "kite": {
       "type": "remote",
-      "url": "https://kite.onl/api/mcp",
+      "url": "https://nuggetguild.com/api/mcp",
       "headers": { "Authorization": "Bearer kite_..." }
     }
   }
@@ -108,7 +108,7 @@ Gemini needs an [API token](#api-tokens). Google's Antigravity app and CLI share
 {
   "mcpServers": {
     "kite": {
-      "serverUrl": "https://kite.onl/api/mcp",
+      "serverUrl": "https://nuggetguild.com/api/mcp",
       "headers": { "Authorization": "Bearer kite_..." }
     }
   }
@@ -118,7 +118,7 @@ Gemini needs an [API token](#api-tokens). Google's Antigravity app and CLI share
 Gemini CLI takes a command instead.
 
 ```bash
-gemini mcp add --scope user --transport http --header "Authorization: Bearer kite_..." kite https://kite.onl/api/mcp
+gemini mcp add --scope user --transport http --header "Authorization: Bearer kite_..." kite https://nuggetguild.com/api/mcp
 ```
 
 </TabItem>
@@ -130,7 +130,7 @@ Devin Desktop, called Windsurf before, needs an [API token](#api-tokens). Add th
 {
   "mcpServers": {
     "kite": {
-      "serverUrl": "https://kite.onl/api/mcp",
+      "serverUrl": "https://nuggetguild.com/api/mcp",
       "headers": { "Authorization": "Bearer kite_..." }
     }
   }
@@ -156,11 +156,11 @@ Then you pick what it can do:
 
 Clients that sign in can't send requests to Discord as your bot. For that, connect with an [API token](#api-tokens) that has [Discord API](#discord-api) access instead.
 
-Connected clients are listed under [API tokens](https://kite.onl/apps?api-tokens), where you can disconnect them. A client stays connected as long as you use it. After 30 days without using it, it has to sign in again.
+Connected clients are listed under [API tokens](https://nuggetguild.com/apps?api-tokens), where you can disconnect them. A client stays connected as long as you use it. After 30 days without using it, it has to sign in again.
 
 ## API tokens
 
-Clients that can't sign in connect with an API token, and so do clients that need the [Discord API](#discord-api). Open [API tokens](https://kite.onl/apps?api-tokens) in the dashboard and pick what the token can do, like when [signing in](#signing-in), and whether it can send requests to Discord.
+Clients that can't sign in connect with an API token, and so do clients that need the [Discord API](#discord-api). Open [API tokens](https://nuggetguild.com/apps?api-tokens) in the dashboard and pick what the token can do, like when [signing in](#signing-in), and whether it can send requests to Discord.
 
 A token is a password to your bots. Anyone who has it can make them do anything your flows can, like ban members or delete messages. Never share it with anyone, not even Voidlink staff, and delete it in the same dialog if it leaks.
 
@@ -193,7 +193,7 @@ Blocks that call other services, like `Send API Request`, AI blocks and integrat
 
 ## Templates
 
-The client can search the [marketplace](https://kite.onl/marketplace) and add templates to your app, which is often quicker than building the same thing from scratch. It finds Voidlink's templates, the ones other users published, and your own. It picks channels and roles for the template's parameters and asks you for the rest. Messages the template posts, like the button of the verification template, are posted in the channel you chose.
+The client can search the [marketplace](https://nuggetguild.com/marketplace) and add templates to your app, which is often quicker than building the same thing from scratch. It finds Voidlink's templates, the ones other users published, and your own. It picks channels and roles for the template's parameters and asks you for the rest. Messages the template posts, like the button of the verification template, are posted in the channel you chose.
 
 Before adding a template made by another user, the client tells you who made it and asks you first. It can also update a template your app has to a new version. Commands and messages you changed are kept, unless you tell it to replace them.
 

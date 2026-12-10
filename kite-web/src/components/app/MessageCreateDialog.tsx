@@ -43,7 +43,7 @@ const createDefaultMessage = (name: string) => ({
         name: "About message templates",
       },
       thumbnail: {
-        url: "https://kite.onl/logo.png",
+        url: "https://nuggetguild.com/logo.png",
       },
       fields: [],
     },

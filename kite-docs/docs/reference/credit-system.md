@@ -8,7 +8,7 @@ Voidlink is free to use, and credits keep that sustainable. Most actions your ap
 
 On the free plan, your app has **10,000 credits per month**, which is enough for most apps. [Paid plans](./premium.md) include more: 30,000 with Voidlink Plus, 100,000 with Voidlink Premium, and 1,000,000 with Voidlink Ultimate. On Voidlink Ultimate, you can add [extra credits](./premium.md#extra-credits) on top.
 
-To see if that's enough before you build anything, use the calculator on the [pricing page](https://kite.onl/pricing). Pick the templates your bot would use and the size of your server, and it estimates the credits for a month.
+To see if that's enough before you build anything, use the calculator on the [pricing page](https://nuggetguild.com/pricing). Pick the templates your bot would use and the size of your server, and it estimates the credits for a month.
 
 You can track your credit usage on the dashboard in the Monthly Usage section. After three full days of use in a month, it also shows how many credits your app will have used by the end of the month at its rate of the last week, or the day it runs out of them if that comes first.
 ![Credit System](./img/example-usage.webp)

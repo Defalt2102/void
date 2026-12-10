@@ -1,6 +1,6 @@
 # kite-support
 
-Discord support bot for [Voidlink](https://kite.onl). It answers questions about Voidlink with the `/ask` slash command, using the Voidlink documentation, every block of the flow editor and the current plans.
+Discord support bot for [Voidlink](https://nuggetguild.com). It answers questions about Voidlink with the `/ask` slash command, using the Voidlink documentation, every block of the flow editor and the current plans.
 
 ## How it works
 

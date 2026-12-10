@@ -39,7 +39,7 @@ type Props = {
   templateIconSvgs: TemplateIconSvgs;
 };
 
-// On kite.onl the page of a creator is rendered on its first visit. The export
+// On nuggetguild.com the page of a creator is rendered on its first visit. The export
 // for self-hosting has no templates of users, so it has none.
 export const getStaticPaths: GetStaticPaths = () => ({
   paths: [],

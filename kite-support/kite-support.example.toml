@@ -12,8 +12,8 @@ max_output_tokens = 4000
 path = "./internal/embedded/assets/knowledge.md"
 docs_path = "../kite-docs/docs"
 catalog_path = "../kite-service/pkg/flow/catalog.json"
-docs_base_url = "https://docs.kite.onl"
-plans_url = "https://api.kite.onl/v1/billing/plans"
+docs_base_url = "https://docs.nuggetguild.com"
+plans_url = "https://api.nuggetguild.com/v1/billing/plans"
 
 [ratelimit]
 per_user_max = 2

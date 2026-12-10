@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { appPageParams, withoutIds } from "./analytics";
 
-const origin = "https://kite.onl";
+const origin = "https://nuggetguild.com";
 
 describe("withoutIds", () => {
   it("replaces IDs in app pages", () => {

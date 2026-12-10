@@ -1,8 +1,8 @@
-// urlSitemap is a sitemap of paths of kite.onl, like the static ones in
+// urlSitemap is a sitemap of paths of nuggetguild.com, like the static ones in
 // public/.
 export function urlSitemap(paths: string[]) {
   const urls = paths.map(
-    (path) => `  <url><loc>https://kite.onl${escapeXml(path)}</loc></url>`
+    (path) => `  <url><loc>https://nuggetguild.com${escapeXml(path)}</loc></url>`
   );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

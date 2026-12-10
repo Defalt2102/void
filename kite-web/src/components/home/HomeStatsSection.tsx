@@ -10,7 +10,7 @@ function formatCount(value: number) {
   return `${(Math.floor(value / 1000) * 1000).toLocaleString("en-US")}+`;
 }
 
-// The stats come with the page on kite.onl. The export for self-hosting, or a
+// The stats come with the page on nuggetguild.com. The export for self-hosting, or a
 // page built without the API, loads them in the browser.
 export default function HomeStatsSection({ initial }: { initial: Stats }) {
   const query = useStatsQuery(!initial);

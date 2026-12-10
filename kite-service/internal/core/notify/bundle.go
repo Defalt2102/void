@@ -9,7 +9,7 @@ import (
 
 // publishingGuideURL explains how to get a template approved, which
 // rejections link to.
-const publishingGuideURL = "https://docs.kite.onl/guides/publishing-templates"
+const publishingGuideURL = "https://docs.nuggetguild.com/guides/publishing-templates"
 
 // BundleSubmitted tells the admins that the page of the bundle was
 // submitted for the marketplace. The bundle is as it was before.

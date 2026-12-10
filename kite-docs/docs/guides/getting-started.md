@@ -29,7 +29,7 @@ Instead of creating a new application, you can also add any existing application
 
 After creating your app in Discord, it's now time to add it to Voidlink.
 
-Open the [Voidlink dashboard](https://kite.onl/apps) and sign-in with your Discord account. This is where you will add your app, manage commands, and more.
+Open the [Voidlink dashboard](https://nuggetguild.com/apps) and sign-in with your Discord account. This is where you will add your app, manage commands, and more.
 
 1. Click on `Create app`
 2. Fill in the bot token and click on `Create app`. Voidlink opens the dashboard of your new app.

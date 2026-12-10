@@ -145,7 +145,7 @@ jobs:
             exit 1
           fi
 
-  # The export is embedded in the service for self-hosting, kite.onl runs the
+  # The export is embedded in the service for self-hosting, nuggetguild.com runs the
   # server. Both builds also typecheck.
   web-build:
     name: Web build (${{ matrix.output }})

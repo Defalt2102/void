@@ -46,7 +46,7 @@ export function codeDeclarations() {
 
   const parts = [
     "// What the code of Voidlink's Run JavaScript block can use besides JavaScript",
-    "// itself. See https://docs.kite.onl/reference/blocks/actions/action_javascript_run",
+    "// itself. See https://docs.nuggetguild.com/reference/blocks/actions/action_javascript_run",
   ];
   for (const global of codeGlobals()) {
     parts.push("", `/** ${global.description} */`, global.declaration);

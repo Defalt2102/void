@@ -7,7 +7,7 @@ const pagesDir = join(__dirname, "../pages");
 const publicFile = (name: string) =>
   readFileSync(join(__dirname, "../../public", name), "utf8");
 const locs = (xml: string) =>
-  [...xml.matchAll(/<loc>https:\/\/kite\.onl([^<]*)<\/loc>/g)].map(
+  [...xml.matchAll(/<loc>https:\/\/nuggetguild\.com([^<]*)<\/loc>/g)].map(
     (m) => m[1] || "/"
   );
 

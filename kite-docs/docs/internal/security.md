@@ -2,7 +2,7 @@
 
 We care about security and try to implement strong security mechanisms while providing the best service to our users.
 
-Learning from data breaches of other Discord related service providers, we don't want to make the same mistakes and therefore take data protection and security seriously. If you have any further questions please reach out to us at contact@kite.onl
+Learning from data breaches of other Discord related service providers, we don't want to make the same mistakes and therefore take data protection and security seriously. If you have any further questions please reach out to us at contact@nuggetguild.com
 
 ## Preventing Data Misuse
 

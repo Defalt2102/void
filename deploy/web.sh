@@ -34,7 +34,7 @@ pnpm run build
 # are copied into it instead of public/ being copied into it as a folder.
 cp -R public/. .next/standalone/public
 # Proves to IndexNow that the site is ours. It's only added here, so self-hosted
-# instances don't serve kite.onl's key.
+# instances don't serve nuggetguild.com's key.
 printf '%s' "$INDEXNOW_KEY" >".next/standalone/public/$INDEXNOW_KEY.txt"
 
 # The server is built here, so a native module would be for this machine and

@@ -16,7 +16,7 @@ Build the cooldown from stored variables instead when you need:
 
 ## Step 1. Creating a variable
 
-- Create a variable named \"cooldown\" from your [Voidlink](https://kite.onl/) dashboard, on the **Stored variables** page.
+- Create a variable named \"cooldown\" from your [Voidlink](https://nuggetguild.com/) dashboard, on the **Stored variables** page.
 - Set the variable as scoped.
 
 :::info

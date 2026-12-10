@@ -12,7 +12,7 @@ export default function TermsOfServicePage() {
         <p>
           These terms are an agreement between you and Merlin Fuchs, Alte Str.
           5, 04229 Leipzig, Germany (&quot;Voidlink&quot;, &quot;we&quot;,
-          &quot;us&quot;). They cover kite.onl, the dashboard, the API and the
+          &quot;us&quot;). They cover nuggetguild.com, the dashboard, the API and the
           bots Voidlink runs for you (together, the &quot;Service&quot;). The{" "}
           <Link href="/privacy">Privacy Policy</Link> explains which data we
           process and why.
@@ -285,7 +285,7 @@ export default function TermsOfServicePage() {
           free, non-exclusive, worldwide and permanent license to add it to
           their apps, use and change it there, and keep what they added if you
           change or delete the template later. You also give us the right to
-          show and describe it in Voidlink and on kite.onl. Only share content you
+          show and describe it in Voidlink and on nuggetguild.com. Only share content you
           have the rights to, and never put secrets or other people&apos;s
           personal data in a template.
         </p>
@@ -329,7 +329,7 @@ export default function TermsOfServicePage() {
           You can report a template on its page when you are logged in. Anyone
           can also report a template, or other content on Voidlink they believe is
           illegal, by email to{" "}
-          <a href="mailto:contact@kite.onl">contact@kite.onl</a>, with the link
+          <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>, with the link
           and the reason. We look at every report by hand. If you report by
           email, we&apos;ll tell you what we decided.
         </p>
@@ -345,7 +345,7 @@ export default function TermsOfServicePage() {
         <p>
           Authorities, the European Commission and users can reach us about
           content on Voidlink at{" "}
-          <a href="mailto:contact@kite.onl">contact@kite.onl</a>, in English or
+          <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>, in English or
           German.
         </p>
 
@@ -388,7 +388,7 @@ export default function TermsOfServicePage() {
         <p>
           You can stop using Voidlink at any time. You can delete an app in its
           settings. To delete your account, email us at{" "}
-          <a href="mailto:contact@kite.onl">contact@kite.onl</a>.
+          <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>.
         </p>
         <p>
           We can end the agreement with two weeks&apos; notice. If you have a
@@ -428,7 +428,7 @@ export default function TermsOfServicePage() {
         <h2 id="contact">15. Contact</h2>
         <p>
           Questions about these terms? Email us at{" "}
-          <a href="mailto:contact@kite.onl">contact@kite.onl</a>. More details
+          <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>. More details
           are in the <Link href="/imprint">legal notice</Link>.
         </p>
       </div>

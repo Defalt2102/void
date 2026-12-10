@@ -9,7 +9,7 @@ const config: Config = {
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
-  url: "https://docs.kite.onl",
+  url: "https://docs.nuggetguild.com",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: "/",
@@ -64,7 +64,7 @@ const config: Config = {
   themeConfig: {
     // Replace with your project's social card
     image: "img/logo.png",
-    // The color of link previews on Discord, like kite.onl.
+    // The color of link previews on Discord, like nuggetguild.com.
     metadata: [{ name: "theme-color", content: "#f97316" }],
     navbar: {
       title: "Voidlink",
@@ -126,11 +126,11 @@ const config: Config = {
           items: [
             {
               label: "Terms of Service",
-              href: "https://kite.onl/terms",
+              href: "https://nuggetguild.com/terms",
             },
             {
               label: "Privacy Policy",
-              href: "https://kite.onl/privacy",
+              href: "https://nuggetguild.com/privacy",
             },
           ],
         },

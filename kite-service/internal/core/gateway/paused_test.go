@@ -12,12 +12,12 @@ import (
 
 func TestPausedMessage(t *testing.T) {
 	g := newTestGateway(t)
-	g.appBaseURL = "https://kite.onl"
+	g.appBaseURL = "https://nuggetguild.com"
 	now := time.Date(2026, 10, 29, 12, 0, 0, 0, time.UTC)
 	app := &model.App{ID: "app", CreditsPausedAt: null.TimeFrom(now.Add(-time.Hour))}
 
 	msg := pausedMessage(app, now, g.appBaseURL)
-	if !strings.Contains(msg, "November 1 (UTC)") || !strings.Contains(msg, "[Voidlink](<https://kite.onl>)") {
+	if !strings.Contains(msg, "November 1 (UTC)") || !strings.Contains(msg, "[Voidlink](<https://nuggetguild.com>)") {
 		t.Errorf("message = %q, want reset date and Voidlink link", msg)
 	}
 

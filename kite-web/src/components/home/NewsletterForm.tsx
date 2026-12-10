@@ -4,8 +4,8 @@ import env from "@/lib/env/client";
 import { cn } from "@/lib/utils";
 import { FormEvent, useId, useState } from "react";
 
-// On kite.onl, the newsletter runs on merlinfuchs.com, which sends the
-// confirmation email and allows requests from kite.onl.
+// On nuggetguild.com, the newsletter runs on merlinfuchs.com, which sends the
+// confirmation email and allows requests from nuggetguild.com.
 const subscribeUrl = env.NEXT_PUBLIC_NEWSLETTER_URL;
 
 export const newsletterEnabled = !!subscribeUrl;

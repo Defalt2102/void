@@ -11,7 +11,7 @@ import { Card } from "../ui/card";
 import GuildProfileDialog from "./GuildProfileDialog";
 
 // The Voidlink bot's status, the same in every server, see the sharedbot package.
-const kiteBotStatus = "🪁 Make a bot at kite.onl";
+const kiteBotStatus = "🪁 Make a bot at nuggetguild.com";
 
 // useKiteBotLook is the name and avatar the Voidlink bot has in the app's server.
 export function useKiteBotLook() {

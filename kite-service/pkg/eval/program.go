@@ -13,7 +13,7 @@ import (
 )
 
 // programs caches compiled expressions, which are most of the cost of
-// evaluating one: about 30 µs of 32 on kite.onl's server for a short one.
+// evaluating one: about 30 µs of 32 on nuggetguild.com's server for a short one.
 // A compiled program only depends on the expression, the patchers and the
 // types of the env's values, which decide how fields are read, see
 // fieldPatcher. The values are read when the program runs.

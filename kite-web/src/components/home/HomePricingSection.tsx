@@ -11,7 +11,7 @@ import Link from "next/link";
 import { ReactNode, useState } from "react";
 
 // usePublicPlans returns the plans that are shown. They come with the page on
-// kite.onl. The export for self-hosting, or a page built without the API,
+// nuggetguild.com. The export for self-hosting, or a page built without the API,
 // loads them in the browser. failed means there's nothing to show, as the API
 // can't be reached.
 export function usePublicPlans(initial: Plans) {

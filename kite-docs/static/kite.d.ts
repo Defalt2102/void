@@ -1,5 +1,5 @@
 // What the code of Voidlink's Run JavaScript block can use besides JavaScript
-// itself. See https://docs.kite.onl/reference/blocks/actions/action_javascript_run
+// itself. See https://docs.nuggetguild.com/reference/blocks/actions/action_javascript_run
 
 /** The values of the block's inputs, by name. */
 declare const input: Record<string, any>;

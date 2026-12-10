@@ -7,7 +7,7 @@ import env from "@/lib/env/client";
 import Link from "next/link";
 
 const connectorLink =
-  "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Voidlink&connectorUrl=https%3A%2F%2Fkite.onl%2Fapi%2Fmcp";
+  "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Voidlink&connectorUrl=https%3A%2F%2Fnuggetguild.com%2Fapi%2Fmcp";
 
 export default function MakeADiscordBotWithClaudePage() {
   return (
@@ -54,7 +54,7 @@ export default function MakeADiscordBotWithClaudePage() {
                   <strong>Connectors</strong> in claude.ai or the Claude app,
                   click <strong>+</strong>, choose{" "}
                   <strong>Add custom connector</strong>, and paste{" "}
-                  <code>https://kite.onl/api/mcp</code>.
+                  <code>https://nuggetguild.com/api/mcp</code>.
                 </p>
                 <p>
                   The free plan of Claude can add one custom connector, so Voidlink
@@ -198,7 +198,7 @@ export default function MakeADiscordBotWithClaudePage() {
             </p>
             <pre>
               <code>
-                claude mcp add --transport http kite https://kite.onl/api/mcp
+                claude mcp add --transport http kite https://nuggetguild.com/api/mcp
               </code>
             </pre>
             <h2>Why not have Claude write a discord.js bot?</h2>

@@ -96,10 +96,10 @@ export default function AppPricingList() {
                 {" "}
                 On a monthly plan? Switch to yearly, then email{" "}
                 <a
-                  href="mailto:contact@kite.onl"
+                  href="mailto:contact@nuggetguild.com"
                   className="text-foreground underline"
                 >
-                  contact@kite.onl
+                  contact@nuggetguild.com
                 </a>{" "}
                 and we&apos;ll refund {sale.percent}% of the yearly price.
               </>

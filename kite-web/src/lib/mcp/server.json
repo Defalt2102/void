@@ -4,7 +4,7 @@
   "title": "Voidlink Discord Bot Builder",
   "description": "Build and fix Discord bots from a chat. Voidlink hosts them 24/7, with no code to deploy.",
   "version": "1.1.1",
-  "websiteUrl": "https://kite.onl/discord-mcp-server",
+  "websiteUrl": "https://nuggetguild.com/discord-mcp-server",
   "repository": {
     "url": "https://github.com/merlinfuchs/kite",
     "source": "github",
@@ -13,7 +13,7 @@
   },
   "icons": [
     {
-      "src": "https://kite.onl/logo.png",
+      "src": "https://nuggetguild.com/logo.png",
       "mimeType": "image/png",
       "sizes": [
         "1024x1024"
@@ -23,11 +23,11 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://kite.onl/api/mcp",
+      "url": "https://nuggetguild.com/api/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Only for clients that can't sign in with OAuth, like Cursor: your Voidlink API token as a bearer token. Create one at https://kite.onl/apps?api-tokens.",
+          "description": "Only for clients that can't sign in with OAuth, like Cursor: your Voidlink API token as a bearer token. Create one at https://nuggetguild.com/apps?api-tokens.",
           "value": "Bearer {token}",
           "isRequired": false,
           "isSecret": true,

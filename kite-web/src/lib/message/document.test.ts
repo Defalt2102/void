@@ -134,7 +134,7 @@ test("inserting into the accessory slot replaces the old accessory", () => {
 
   const thumbnailId = state().insert(sectionId, "accessory", "end", {
     type: "thumbnail",
-    media: { url: "https://kite.onl/thumb.png" },
+    media: { url: "https://nuggetguild.com/thumb.png" },
   });
 
   expect((state().nodes[sectionId] as SectionNode).accessoryId).toBe(

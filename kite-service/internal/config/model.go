@@ -135,7 +135,7 @@ type SharedBotConfig struct {
 	Token string `toml:"token"`
 	// ClientSecret is the OAuth2 secret of the Voidlink bot's application, for
 	// logging in and adding the bot on one page. Without it, it's
-	// discord.client_secret, as on kite.onl users log in with the Voidlink bot's
+	// discord.client_secret, as on nuggetguild.com users log in with the Voidlink bot's
 	// application.
 	ClientSecret string `toml:"client_secret"`
 	// Intents are the privileged intents Discord granted the Voidlink bot, like

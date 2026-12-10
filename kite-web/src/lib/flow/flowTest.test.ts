@@ -24,7 +24,7 @@ describe("flowTestEffectMessage", () => {
               type: 1,
               components: [
                 { type: 2, style: 1, label: "Yes", custom_id: "abc" },
-                { type: 2, style: 5, label: "Docs", url: "https://kite.onl" },
+                { type: 2, style: 5, label: "Docs", url: "https://nuggetguild.com" },
                 // Discord leaves out the label and animated.
                 { type: 2, style: 2, emoji: { name: "👍" }, custom_id: "up" },
               ],

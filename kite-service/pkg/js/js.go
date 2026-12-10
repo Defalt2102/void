@@ -52,7 +52,7 @@ const (
 	MaxModuleWallTime = 15 * time.Second
 	// ModuleLoadTimeout replaces ModuleTimeout for loading a module, which
 	// happens once for each version of it. A module of MaxModuleLength takes
-	// about 170 ms to load on kite.onl's server.
+	// about 170 ms to load on nuggetguild.com's server.
 	ModuleLoadTimeout = 500 * time.Millisecond
 	// ModuleLoadMemoryLimit caps the memory of loading a module, which is
 	// what every run of it starts with.
@@ -102,7 +102,7 @@ func getEngine() (*engine, error) {
 }
 
 // Warm compiles QuickJS in the background after delay, which takes about a
-// second on kite.onl's server, so the first script doesn't wait for it. A
+// second on nuggetguild.com's server, so the first script doesn't wait for it. A
 // script that runs before then compiles it itself.
 func Warm(ctx context.Context, delay time.Duration) {
 	go func() {

@@ -21,13 +21,13 @@ const embedMessage = parse({
     {
       title: "First",
       description: "Description",
-      url: "https://kite.onl",
+      url: "https://nuggetguild.com",
       timestamp: "2026-01-01T00:00:00.000Z",
       color: 2326507,
-      author: { name: "Author", url: "https://kite.onl" },
+      author: { name: "Author", url: "https://nuggetguild.com" },
       footer: { text: "Footer" },
-      image: { url: "https://kite.onl/image.png" },
-      thumbnail: { url: "https://kite.onl/thumb.png" },
+      image: { url: "https://nuggetguild.com/image.png" },
+      thumbnail: { url: "https://nuggetguild.com/thumb.png" },
       fields: [
         { name: "A", value: "1", inline: true },
         { name: "B", value: "2" },
@@ -48,7 +48,7 @@ const actionRowMessage = parse({
       type: 1,
       components: [
         { type: 2, style: 1, label: "Click", flow_source_id: "flow-1" },
-        { type: 2, style: 5, label: "Link", url: "https://kite.onl" },
+        { type: 2, style: 5, label: "Link", url: "https://nuggetguild.com" },
       ],
     },
     {
@@ -83,7 +83,7 @@ const componentsV2Message = parse({
           components: [{ type: 10, content: "Section text" }],
           accessory: {
             type: 11,
-            media: { url: "https://kite.onl/thumb.png" },
+            media: { url: "https://nuggetguild.com/thumb.png" },
             description: "thumb",
           },
         },
@@ -91,11 +91,11 @@ const componentsV2Message = parse({
         {
           type: 12,
           items: [
-            { media: { url: "https://kite.onl/one.png" } },
-            { media: { url: "https://kite.onl/two.png" }, spoiler: true },
+            { media: { url: "https://nuggetguild.com/one.png" } },
+            { media: { url: "https://nuggetguild.com/two.png" }, spoiler: true },
           ],
         },
-        { type: 13, file: { url: "https://kite.onl/file.txt" } },
+        { type: 13, file: { url: "https://nuggetguild.com/file.txt" } },
         { type: 14, divider: false, spacing: 2 },
         {
           type: 1,

@@ -40,13 +40,13 @@ A transcript has up to the last 500 messages of the channel. Anyone with its lin
 
 Design the card in the [Card Builder](https://trolensdesign.github.io/CardBuilder-cookie-api/) and copy its JSON. Placeholders work inside it, so `"text": "Welcome {{ user.display_name }}"` greets each member by name and `"user_id": "{{ user.id }}"` shows their avatar in a Discord profile element.
 
-The [Welcomer template](https://kite.onl/marketplace/welcomer) is a good start. Open its welcome event listener, add a [Generate card](../reference/blocks/actions/action_cookie_api_card_create.md) block before the message and paste the JSON. Then set `{{ result('id').url }}` as the image of the message's embed.
+The [Welcomer template](https://nuggetguild.com/marketplace/welcomer) is a good start. Open its welcome event listener, add a [Generate card](../reference/blocks/actions/action_cookie_api_card_create.md) block before the message and paste the JSON. Then set `{{ result('id').url }}` as the image of the message's embed.
 
 Cookie API deletes cards after 7 days, which is fine for a welcome message but not for an image you want to keep.
 
 ## Captcha verification
 
-A captcha keeps bots out better than the plain button of the [Verification template](https://kite.onl/marketplace/verification):
+A captcha keeps bots out better than the plain button of the [Verification template](https://nuggetguild.com/marketplace/verification):
 
 1. When a member clicks the first button, a [Create captcha](../reference/blocks/actions/action_cookie_api_captcha_create.md) block makes the page, with Cloudflare Turnstile or Google reCAPTCHA. Reply with its link, `{{ result('id').url }}`, and save `{{ result('id').captcha_id }}` in a [stored variable](../reference/blocks/actions/action_variable_set.md) for that member.
 2. A second button runs [Check captcha](../reference/blocks/actions/action_cookie_api_captcha_get.md) with the saved ID. When `{{ result('id').solved }}` is `YES`, give the member the role.

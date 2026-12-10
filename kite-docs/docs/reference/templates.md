@@ -8,7 +8,7 @@ sidebar_position: 9
 
 Templates add ready-made commands and event listeners to your app. You can change them afterwards like anything you built yourself.
 
-Find them under `Marketplace` in the sidebar, or on [kite.onl/marketplace](https://kite.onl/marketplace). The marketplace has Voidlink's templates and [templates users made](#your-own-templates), which Voidlink reviews before listing them.
+Find them under `Marketplace` in the sidebar, or on [nuggetguild.com/marketplace](https://nuggetguild.com/marketplace). The marketplace has Voidlink's templates and [templates users made](#your-own-templates), which Voidlink reviews before listing them.
 
 Click on `Star` on a template's page to find it again later under `Starred` in the Marketplace. The marketplace can sort by `Most starred`, and shows how many users starred a template once it's 5 or more. You can't star your own templates.
 
@@ -109,7 +109,7 @@ Your name on the page of a listed template leads to your creator page. It shows 
 
 ### What Voidlink Approves
 
-Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://kite.onl/terms#moderation). [Publishing a template](../guides/publishing-templates.md#what-kite-approves) explains what gets rejected, and how to build a template that works in any server.
+Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://nuggetguild.com/terms#moderation). [Publishing a template](../guides/publishing-templates.md#what-kite-approves) explains what gets rejected, and how to build a template that works in any server.
 
 ### Templates made by others
 

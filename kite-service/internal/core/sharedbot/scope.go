@@ -136,7 +136,7 @@ const (
 	// a process are paused too once Discord refused this many of their
 	// requests. The limit is per IP and the processes count on their own, so
 	// together they stay below it: the Voidlink bot's process, which sends nearly
-	// all requests, and each of the 4 API clusters of kite.onl. More clusters
+	// all requests, and each of the 4 API clusters of nuggetguild.com. More clusters
 	// on one host need a lower maxAPIFailures.
 	maxGatewayFailures = 4_000
 	maxAPIFailures     = 1_000

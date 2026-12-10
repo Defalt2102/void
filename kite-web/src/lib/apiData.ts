@@ -13,11 +13,11 @@ export type Stats = StatsGetResponse | null;
 // them.
 export type Plans = BillingPlanListResponse | null;
 
-// The result of getStaticProps for pages with data from the API. On kite.onl
+// The result of getStaticProps for pages with data from the API. On nuggetguild.com
 // the page is rebuilt every hour by default, like the API caches the stats.
 // Plans rarely change.
 // The export for self-hosting has no server to rebuild it, and the data of
-// kite.onl doesn't belong there.
+// nuggetguild.com doesn't belong there.
 export function withApiData<P>(props: P, revalidate = 60 * 60) {
   return { props, ...(isExport ? {} : { revalidate }) };
 }

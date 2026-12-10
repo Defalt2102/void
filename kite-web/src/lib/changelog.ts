@@ -1,7 +1,7 @@
 import env from "@/lib/env/client";
 
 // The changes users notice, newest first, for the changelog page and
-// llms.txt. Add an entry when a change ships to kite.onl.
+// llms.txt. Add an entry when a change ships to nuggetguild.com.
 export interface ChangelogEntry {
   // YYYY-MM-DD, the day the change went live.
   date: string;

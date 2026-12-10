@@ -15,7 +15,7 @@ export const robloxOpenCloud: Integration = {
     name: "x-api-key",
     label: "API key",
     help_url:
-      "https://docs.kite.onl/guides/roblox-ranking#connecting-your-group",
+      "https://docs.nuggetguild.com/guides/roblox-ranking#connecting-your-group",
   },
   availability: "opt_in",
   data_shared:

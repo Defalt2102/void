@@ -34,7 +34,7 @@ type Props = {
   templateIconSvgs: TemplateIconSvgs;
 };
 
-// On kite.onl the page of a template is rendered on its first visit, and is
+// On nuggetguild.com the page of a template is rendered on its first visit, and is
 // checked again every minute. The export for self-hosting has no templates, so
 // it has none.
 export const getStaticPaths: GetStaticPaths = () => ({

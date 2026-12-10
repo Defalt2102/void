@@ -21,7 +21,7 @@ type Props = {
   templateIconSvgs?: TemplateIconSvgs;
 };
 
-// On kite.onl the page is rendered on the first visit and again 15 minutes
+// On nuggetguild.com the page is rendered on the first visit and again 15 minutes
 // later, so link previews show the bundle. The export for self-hosting has no
 // server for that, so it has one page for all bundles, which loads them in the
 // browser.

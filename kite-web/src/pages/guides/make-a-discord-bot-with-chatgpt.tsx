@@ -47,7 +47,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
                   </li>
                   <li>
                     Name it <code>Voidlink</code> and paste{" "}
-                    <code>https://kite.onl/api/mcp</code> as the URL.
+                    <code>https://nuggetguild.com/api/mcp</code> as the URL.
                   </li>
                   <li>
                     Choose OAuth to sign in, confirm the warning about custom
@@ -208,7 +208,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
               <code>codex mcp login kite</code>.
             </p>
             <pre>
-              <code>codex mcp add kite --url https://kite.onl/api/mcp</code>
+              <code>codex mcp add kite --url https://nuggetguild.com/api/mcp</code>
             </pre>
             <h2>Why not copy code from ChatGPT?</h2>
             <p>
