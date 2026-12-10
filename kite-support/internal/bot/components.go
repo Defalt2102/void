@@ -21,7 +21,7 @@ const (
 
 func menuEmbed() discord.Embed {
 	return discord.Embed{
-		Title:       "🪁 Voidlink support",
+		Title:       "🌀 Voidlink support",
 		Description: "Ask a question about Voidlink with the button below. Only you see the answer.\n\nThe bot answers from the [Voidlink documentation](<https://docs.nuggetguild.com>), so it works best for questions about features, setup, and how things work.",
 		Color:       0x5865F2,
 	}

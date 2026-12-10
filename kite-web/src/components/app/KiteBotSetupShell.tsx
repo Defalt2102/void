@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useAppStateGuilds } from "@/lib/hooks/api";
 import Link from "next/link";
 import { ReactElement, ReactNode } from "react";
-import logo from "@/assets/logo/orange@1024.png";
+import logo from "@/assets/logo/purple@1024.png";
 import LegalUpdateDialog from "../common/LegalUpdateDialog";
 import ThemeSwitch from "../common/ThemeSwitch";
 import AppDisabledPopup from "./AppDisabledPopup";

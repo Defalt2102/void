@@ -54,7 +54,7 @@ const faqs = [
 const videoJsonLd = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: "Free Discord Bot Creator (No Code) + AI | Voidlink.onl Crash Course",
+  name: "Free Discord Bot Creator (No Code) + AI | Voidlink Crash Course",
   description:
     "TroubleChute shows how to create a Discord bot with Voidlink, from the Developer Portal to your first commands.",
   thumbnailUrl: "https://i.ytimg.com/vi/2-y-6Tf7xDA/hqdefault.jpg",
@@ -232,7 +232,7 @@ export default function HowToMakeADiscordBotPage() {
         <div className="mt-8 aspect-video overflow-hidden rounded-lg border">
           <YouTubeEmbed
             videoId="2-y-6Tf7xDA"
-            title="Free Discord Bot Creator (No Code) + AI | Voidlink.onl Crash Course"
+            title="Free Discord Bot Creator (No Code) + AI | Voidlink Crash Course"
           />
         </div>
       </section>

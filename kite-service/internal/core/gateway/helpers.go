@@ -91,7 +91,7 @@ func presenceForStatusEntry(entry *model.AppDiscordStatusEntry) *gateway.UpdateP
 	activity := discord.Activity{
 		Type:  discord.CustomActivity,
 		Name:  "nuggetguild.com",
-		State: "🪁 Powered by Voidlink.onl",
+		State: "🌀 Powered by nuggetguild.com",
 	}
 
 	if entry != nil {

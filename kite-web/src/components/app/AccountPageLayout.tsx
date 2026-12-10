@@ -3,7 +3,7 @@ import { useUser } from "@/lib/hooks/api";
 import { ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
-import logo from "@/assets/logo/orange@1024.png";
+import logo from "@/assets/logo/purple@1024.png";
 import UserMenu, { UserAvatar } from "./UserMenu";
 
 // AccountPageLayout is the layout of pages outside of an app, like the app

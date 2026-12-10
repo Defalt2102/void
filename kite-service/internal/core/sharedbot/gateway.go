@@ -41,7 +41,7 @@ var presence = gateway.UpdatePresenceCommand{
 	Activities: []discord.Activity{{
 		Type:  discord.CustomActivity,
 		Name:  "nuggetguild.com",
-		State: "🪁 Make a bot at nuggetguild.com",
+		State: "🌀 Make a bot at nuggetguild.com",
 	}},
 }
 

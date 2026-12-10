@@ -1,4 +1,4 @@
-import logo from "@/assets/logo/orange@1024.png";
+import logo from "@/assets/logo/purple@1024.png";
 import { discordEventType, eventSourceName } from "@/lib/flow/eventTypes";
 import { Template } from "@/lib/flow/templates";
 import { cn } from "@/lib/utils";

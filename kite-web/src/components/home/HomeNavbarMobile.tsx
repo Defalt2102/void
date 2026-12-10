@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRightIcon, LogInIcon, MenuIcon, TagIcon } from "lucide-react";
-import logo from "@/assets/logo/orange@1024.png";
+import logo from "@/assets/logo/purple@1024.png";
 import env from "@/lib/env/client";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";

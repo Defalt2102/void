@@ -65,7 +65,7 @@ const config: Config = {
     // Replace with your project's social card
     image: "img/logo.png",
     // The color of link previews on Discord, like nuggetguild.com.
-    metadata: [{ name: "theme-color", content: "#f97316" }],
+    metadata: [{ name: "theme-color", content: "#8b5cf6" }],
     navbar: {
       title: "Voidlink",
       logo: {

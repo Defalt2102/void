@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   drawableText,
   fetchAvatar,
-  orange,
+  brand,
   Pill,
   plural,
   renderOgImage,
@@ -17,7 +17,7 @@ export async function renderTemplateImage(template: Template) {
   const Icon =
     icons[lucideName(template.icon) as keyof typeof icons] ?? PackageIcon;
   const icon = svgDataUrl(
-    renderToStaticMarkup(<Icon color={orange} size={72} strokeWidth={2} />)
+    renderToStaticMarkup(<Icon color={brand} size={72} strokeWidth={2} />)
   );
 
   const contents = [

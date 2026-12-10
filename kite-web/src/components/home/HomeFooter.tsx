@@ -1,4 +1,4 @@
-import logo from "@/assets/logo/orange@1024.png";
+import logo from "@/assets/logo/purple@1024.png";
 import Link from "next/link";
 import env from "@/lib/env/client";
 import { newsletterEnabled } from "./NewsletterForm";

@@ -488,7 +488,7 @@ export default function FeaturesPage({
           title: "Your own status",
           icon: CircleDotIcon,
           description:
-            'Replace the default "Powered by Voidlink.onl" status with your own on every plan.',
+            'Replace the default "Powered by nuggetguild.com" status with your own on every plan.',
         },
         {
           title: "More on paid plans",

@@ -1,4 +1,4 @@
-import orangeLogo from "@/assets/logo/orange@1024.png";
+import purpleLogo from "@/assets/logo/purple@1024.png";
 import { Button } from "@/components/ui/button";
 import env from "@/lib/env/client";
 import Link from "next/link";
@@ -10,7 +10,7 @@ export default function HomeCTASection({ light }: { light?: boolean }) {
     return (
       <section id="cta" className="container max-w-5xl pb-16">
         <div className="rounded-xl border bg-muted/30 p-6 flex flex-col md:flex-row md:items-center gap-5">
-          <img src={orangeLogo.src} alt="" className="w-10 h-10 flex-none" />
+          <img src={purpleLogo.src} alt="" className="w-10 h-10 flex-none" />
           <div className="flex-1">
             <h2 className="text-lg font-semibold">
               Make your own Discord bot with Voidlink
@@ -31,7 +31,7 @@ export default function HomeCTASection({ light }: { light?: boolean }) {
   return (
     <section id="cta" className="container pb-16 sm:pb-24">
       <div className="border-t pt-16 sm:pt-24 text-center">
-        <img src={orangeLogo.src} alt="" className="w-12 h-12 mx-auto" />
+        <img src={purpleLogo.src} alt="" className="w-12 h-12 mx-auto" />
         <h2 className="text-3xl md:text-4xl font-bold mt-6">
           Make your own Discord bot
         </h2>

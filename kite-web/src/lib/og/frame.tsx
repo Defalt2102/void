@@ -27,7 +27,7 @@ const logo = readFile(path.join(process.cwd(), "public/logo.svg"), "utf8").then(
   svgDataUrl
 );
 
-export const orange = "#f97316";
+export const brand = "#8b5cf6";
 export const muted = "#a8a29e";
 
 // The avatar as a data URL, or null if Discord's CDN doesn't answer quickly.

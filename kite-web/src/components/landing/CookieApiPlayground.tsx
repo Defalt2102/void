@@ -104,7 +104,7 @@ const demos: Demo[] = [
         !
         <WelcomeCard
           name="Sam"
-          color="#f97316"
+          color="#8b5cf6"
           className="mt-2 max-w-sm text-[11px]"
         />
       </>

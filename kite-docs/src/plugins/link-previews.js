@@ -7,7 +7,7 @@ const { Resvg } = require("@resvg/resvg-js");
 const webOg = path.join(__dirname, "../../../kite-web/src/lib/og");
 const logoPath = path.join(__dirname, "../../static/img/logo.svg");
 
-const orange = "#f97316";
+const brand = "#8b5cf6";
 const muted = "#a8a29e";
 const discordInvite = "https://discord.gg/rNd9jWHnXh";
 const kiteEmoji = "<:kite:1266749020676821053>";
@@ -122,7 +122,7 @@ function image({ logo, label, title, description, url }) {
     h(
       "div",
       { display: "flex", fontSize: 26, color: muted },
-      h("div", { color: orange }, url.host),
+      h("div", { color: brand }, url.host),
       url.pathname === "/" ? "" : url.pathname
     )
   );

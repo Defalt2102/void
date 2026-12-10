@@ -12,10 +12,10 @@ import env from "@/lib/env/client";
 //   id/type/url/style/label/emoji/disabled keys
 // - media URLs must be absolute http(s)
 
-// Voidlink orange (#F97316, same as --primary in globals.css)
-export const KITE_ACCENT_COLOR = 0xf97316;
+// Voidlink purple (#8B5CF6, same as --primary in globals.css)
+export const KITE_ACCENT_COLOR = 0x8b5cf6;
 
-const KITE_EMOJI = "<:kite:1266749020676821053>";
+const KITE_EMOJI = "🌀";
 
 function linkButton(label: string, url: string) {
   return { type: 2, style: 5, label, url };

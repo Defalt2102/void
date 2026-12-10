@@ -58,7 +58,7 @@ func cacheTestState(intents gateway.Intents) *state.State {
 		{ID: 1, Name: "@everyone", Permissions: discord.PermissionViewChannel},
 		{
 			ID: 3, Name: "Mod", Permissions: discord.PermissionBanMembers, Position: 1, Color: 255,
-			Hoist: true, Mentionable: true, Icon: "i1", UnicodeEmoji: "🪁",
+			Hoist: true, Mentionable: true, Icon: "i1", UnicodeEmoji: "🌀",
 			Tags:   discord.RoleTags{BotID: 4, PremiumSubscriber: true},
 			Colors: discord.RoleColors{Primary: 255, Secondary: 65280, Tertiary: discord.NullColor},
 			Flags:  discord.RoleInPrompt,

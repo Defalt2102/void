@@ -81,7 +81,7 @@ export function llmsTxt(data: LlmsTxtData) {
     "- No credit card and no time limit.",
     "- Online 24/7, whether the bot is used or not. Voidlink never turns a bot off for inactivity.",
     "- Up to 10 bots per account, each with its own plan and limits.",
-    '- Shows "Powered by Voidlink.onl" as its status until you set your own, which is free.'
+    '- Shows "Powered by nuggetguild.com" as its status until you set your own, which is free.'
   );
   if (free) lines.push(`- ${capitalize(planLimits(free))}.`);
 

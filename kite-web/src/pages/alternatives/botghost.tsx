@@ -59,7 +59,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Branding on your bot (free)",
-      kite: 'Default "Powered by Voidlink.onl" status, free to change',
+      kite: 'Default "Powered by nuggetguild.com" status, free to change',
       competitor: '"Made with BotGhost" status, removing it needs Premium',
     },
     {
@@ -95,7 +95,7 @@ const content: ComparisonPageContent = {
     {
       title: "Your own status for free",
       description:
-        'On BotGhost\'s free plan, your bot\'s status says "Made with BotGhost" and changing it needs Premium. Voidlink shows "Powered by Voidlink.onl" until you set your own status, and that\'s free.',
+        'On BotGhost\'s free plan, your bot\'s status says "Made with BotGhost" and changing it needs Premium. Voidlink shows "Powered by nuggetguild.com" until you set your own status, and that\'s free.',
     },
     {
       title: "Higher free limits",

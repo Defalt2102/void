@@ -46,7 +46,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Branding on your bot (free)",
-      kite: 'Default "Powered by Voidlink.onl" status, free to change',
+      kite: 'Default "Powered by nuggetguild.com" status, free to change',
       competitor: "invt.bot ad in the status, removing it needs Premium",
     },
     {

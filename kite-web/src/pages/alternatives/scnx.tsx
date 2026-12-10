@@ -46,7 +46,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Branding on your bot (free)",
-      kite: 'Default "Powered by Voidlink.onl" status, free to change',
+      kite: 'Default "Powered by nuggetguild.com" status, free to change',
       competitor: '"Powered by scnx.xyz" in embeds',
     },
     {
@@ -79,7 +79,7 @@ const content: ComparisonPageContent = {
     {
       title: "Remove branding for free",
       description:
-        'SCNX adds "Powered by scnx.xyz" to your bot\'s embeds, and removing all SCNX branding needs the Professional plan. Voidlink only shows "Powered by Voidlink.onl" as your bot\'s status until you set your own, which is free.',
+        'SCNX adds "Powered by scnx.xyz" to your bot\'s embeds, and removing all SCNX branding needs the Professional plan. Voidlink only shows "Powered by nuggetguild.com" as your bot\'s status until you set your own, which is free.',
     },
     aiBuilderPoint,
     openSourcePoint,

@@ -32,7 +32,7 @@ export const FAQList: FAQProps[] = [
   {
     question: "Can I customize the name and avatar of my Discord bot?",
     answer:
-      'Yes. Your bot is your own Discord application, so you choose its name and avatar. You can also set its status for free on every plan. Until you do, it shows "Powered by Voidlink.onl".',
+      'Yes. Your bot is your own Discord application, so you choose its name and avatar. You can also set its status for free on every plan. Until you do, it shows "Powered by nuggetguild.com".',
   },
   {
     question: "Does my bot need to be used to stay online?",

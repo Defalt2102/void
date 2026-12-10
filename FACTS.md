@@ -40,7 +40,7 @@ Features (feature | what it means for the user | free or paid):
 - Integrations: ER:LC, Roblox, Roblox Open Cloud, Bloxlink, and Cookie API | ready blocks for ER:LC private servers, Roblox users, ranking in Roblox groups, Bloxlink verification, and Cookie API | free, ER:LC needs your server key, Roblox Open Cloud and Bloxlink need your API key
 - Collaborators | others edit the same bot with you | free, 3 including you, more on paid plans
 - MCP server at https://nuggetguild.com/api/mcp | build and change the bot from Claude, ChatGPT, Codex, Cursor, or VS Code | free
-- Custom status | your own status instead of "Powered by Voidlink.onl" | free
+- Custom status | your own status instead of "Powered by nuggetguild.com" | free
 - Rotating status and the Set status block | up to 10 statuses that change every minute | Voidlink Plus and up
 - Animated avatar and banner | GIF or animated WebP profile | Voidlink Plus and up
 - Play audio in voice channels | upload a sound and the bot plays it | Voidlink Plus and up
@@ -56,7 +56,7 @@ Free plan (called Basic in the API and on the plan cards):
 - 3 collaborators including you, 10 secrets, 5 scheduled tasks every 5 minutes at most, and 5 webhooks.
 - 2 Flow AI prompts per month.
 - Online 24/7, whether the bot is used or not. Voidlink never turns a bot off for inactivity.
-- Shows "🪁 Powered by Voidlink.onl" as status until you set your own. Never say "no branding". Say the status can be replaced for free.
+- Shows "🌀 Powered by nuggetguild.com" as status until you set your own. Never say "no branding". Say the status can be replaced for free.
 - No time limit and no credit card.
 - Up to 10 apps per account, each with its own plan, credits, and limits. Set by max_apps_per_user in default.toml, which prod doesn't override.
 
@@ -160,7 +160,7 @@ Update these when the free plan, prices, or the description change. Listings tha
 | Uneed | https://www.uneed.best/tool/kite-discord-bot-maker, launches 2026-11-27 | Yes | Edit the product while logged in |
 | Startup Stash | Submitted 2026-11-13, waiting for approval | Yes | Email hello@startupstash.com |
 | StackShare | https://stackshare.io/kite-mwg7b97a | No | Edit the tool while logged in |
-| SourceForge | https://sourceforge.net/software/product/Voidlink.onl/ | No, but lists every plan price | Vendor dashboard while logged in |
+| SourceForge | https://sourceforge.net/software/product/Kite.onl/ | No, but lists every plan price | Vendor dashboard while logged in |
 | Official MCP Registry | `onl.kite/kite` | No | `kite-web/src/lib/mcp/server.json`, then `mcp-publisher publish` with a higher version |
 | Glama | `onl.kite/kite`, imported from the registry | No | Claimed through `kite-web/public/.well-known/glama.json` |
 | LobeHub | `merlinfuchs-kite` | No | `lhm` CLI |
