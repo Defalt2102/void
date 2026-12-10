@@ -126,3 +126,7 @@ If information is not required to understand, execute, or verify the current tas
 - Follow dependencies, not directory hierarchy.
 - Stop retrieving when context is sufficient.
 - Use the minimum context necessary, not the maximum context available.
+
+## 10. Branch hygiene
+
+Delete a branch, both on GitHub and locally, once it is fully merged or abandoned and won't be worked on anymore. Don't leave empty or stale branches behind.
