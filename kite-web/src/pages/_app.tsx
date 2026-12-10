@@ -45,7 +45,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
         }
       `}</style>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider attribute="class">
+        <ThemeProvider attribute="class" defaultTheme="dark">
           <TooltipProvider delayDuration={200}>
             {/* Pages with templates rendered on the server pass the SVGs of
             their icons, see templateIconSvgs. */}
