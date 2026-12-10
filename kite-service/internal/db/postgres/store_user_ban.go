@@ -43,7 +43,7 @@ func (c *Client) UserBan(ctx context.Context, userID string, feature model.UserB
 }
 
 // marketplaceBan returns the user's ban from the marketplace, or nil if they
-// aren't banned from it. Users banned from Kite can't publish versions at all.
+// aren't banned from it. Users banned from Voidlink can't publish versions at all.
 func marketplaceBan(ctx context.Context, q *pgmodel.Queries, userID string) (*model.UserBan, error) {
 	row, err := q.GetUserBan(ctx, pgmodel.GetUserBanParams{
 		UserID:  userID,
@@ -77,7 +77,7 @@ func (c *Client) BanUser(ctx context.Context, ban *model.UserBan) error {
 		return fmt.Errorf("failed to upsert user ban: %w", err)
 	}
 
-	// A ban from Kite includes the marketplace.
+	// A ban from Voidlink includes the marketplace.
 	if ban.Feature == model.UserBanFeatureMarketplace || ban.Feature == model.UserBanFeatureKite {
 		err := q.RejectPendingBundleReviewsByOwner(ctx, pgmodel.RejectPendingBundleReviewsByOwnerParams{
 			Reason:         ban.Reason,

@@ -20,7 +20,7 @@ export interface NavLink {
 export const productLinks: NavLink[] = [
   {
     title: "Features",
-    description: "Every block, template, and plan feature of Kite.",
+    description: "Every block, template, and plan feature of Voidlink.",
     href: "/features",
     icon: SparklesIcon,
   },
@@ -39,25 +39,25 @@ export const productLinks: NavLink[] = [
   {
     title: "Guides",
     description:
-      "Step by step guides to make your bot in Kite, Claude, or ChatGPT.",
+      "Step by step guides to make your bot in Voidlink, Claude, or ChatGPT.",
     href: "/guides",
     icon: BookOpenIcon,
   },
   {
     title: "Compare",
-    description: "How Kite stacks up against other bot makers.",
+    description: "How Voidlink stacks up against other bot makers.",
     href: "/alternatives",
     icon: ScaleIcon,
   },
   {
     title: "FAQ",
-    description: "Answers to common questions about Kite.",
+    description: "Answers to common questions about Voidlink.",
     href: "/#faq",
     icon: CircleHelpIcon,
   },
 ];
 
-// Kite's own tools and the message creator. All tools are listed on /tools.
+// Voidlink's own tools and the message creator. All tools are listed on /tools.
 export const navTools: Tool[] = [
   ...kiteTools,
   externalTools.find((t) => t.id === "message-creator")!,

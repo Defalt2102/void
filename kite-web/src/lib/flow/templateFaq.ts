@@ -10,7 +10,7 @@ export function communityTemplateFaq(template: Template): Template["faq"] {
   return [
     {
       question: `Who made ${template.name}?`,
-      answer: `It was made by ${maker}, a user of Kite, who is responsible for it. Kite reviewed it before listing it in the marketplace, and reviews each new version before apps get it.`,
+      answer: `It was made by ${maker}, a user of Voidlink, who is responsible for it. Voidlink reviewed it before listing it in the marketplace, and reviews each new version before apps get it.`,
     },
     {
       question: "Is it safe to add to my server?",
@@ -33,11 +33,11 @@ export function communityTemplateFaq(template: Template): Template["faq"] {
     },
     {
       question: `What happens when ${maker} updates it?`,
-      answer: `Kite reviews the new version first. Then your app offers the update and shows what changed. Updating keeps what you changed unless you choose to replace it. If ${maker} deletes the template, what it added stays in your app and keeps working, but gets no more updates.`,
+      answer: `Voidlink reviews the new version first. Then your app offers the update and shows what changed. Updating keeps what you changed unless you choose to replace it. If ${maker} deletes the template, what it added stays in your app and keeps working, but gets no more updates.`,
     },
     {
       question: "How do I report it?",
-      answer: `Click on Report next to who made it at the top of this page. Kite looks at every report, and ${maker} doesn't see who reported it.`,
+      answer: `Click on Report next to who made it at the top of this page. Voidlink looks at every report, and ${maker} doesn't see who reported it.`,
     },
   ];
 }

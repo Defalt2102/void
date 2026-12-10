@@ -16,7 +16,7 @@ export interface AIClientGuideContent {
   description: string;
   heading: string;
   intro: string;
-  // The steps after creating the bot and adding it to Kite.
+  // The steps after creating the bot and adding it to Voidlink.
   steps: { title: string; visual: ReactNode; body: ReactNode }[];
   prompts: string[];
   // Sections between the prompts and the FAQ, like using the client's coding
@@ -26,14 +26,14 @@ export interface AIClientGuideContent {
 }
 
 // Layout of the guides for building a bot from an AI client, like Claude or
-// ChatGPT, through Kite's MCP server.
+// ChatGPT, through Voidlink's MCP server.
 export default function AIClientGuide({
   content,
 }: {
   content: AIClientGuideContent;
 }) {
   const steps = [
-    "Create your bot in Kite",
+    "Create your bot in Voidlink",
     ...content.steps.map((step) => step.title),
   ];
 
@@ -80,8 +80,8 @@ export default function AIClientGuide({
       <div className="container max-w-5xl py-8">
         <GuideStep number={1} title={steps[0]} visual={<CreateAppMockup />}>
           <p>
-            {content.client} builds your bot in Kite, and Kite hosts it. So you
-            need a Discord application for the bot and a Kite app for it first.
+            {content.client} builds your bot in Voidlink, and Voidlink hosts it. So you
+            need a Discord application for the bot and a Voidlink app for it first.
           </p>
           <ol>
             <li>
@@ -97,7 +97,7 @@ export default function AIClientGuide({
               <strong>Bot</strong> page, and copy the token.
             </li>
             <li>
-              Open Kite, click <strong>Create app</strong>, and paste the token.
+              Open Voidlink, click <strong>Create app</strong>, and paste the token.
             </li>
             <li>
               Click <strong>Invite app</strong> and add the bot to your server.

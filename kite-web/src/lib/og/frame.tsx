@@ -100,7 +100,7 @@ export function Pill({ children }: { children: ReactNode }) {
   );
 }
 
-// renderOgImage draws a link preview like og.png, with the Kite logo and the
+// renderOgImage draws a link preview like og.png, with the Voidlink logo and the
 // label of what it shows at the top, the body in the middle and the footer at
 // the bottom. They're lists, since Satori lays out a fragment as one element.
 export async function renderOgImage({
@@ -130,7 +130,7 @@ export async function renderOgImage({
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <img src={await logo} width={48} height={48} alt="" />
-          <div style={{ fontSize: 36, fontWeight: 700 }}>Kite</div>
+          <div style={{ fontSize: 36, fontWeight: 700 }}>Voidlink</div>
           <div
             style={{
               marginLeft: "auto",

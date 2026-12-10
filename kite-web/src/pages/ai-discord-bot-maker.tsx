@@ -8,10 +8,10 @@ import env from "@/lib/env/client";
 const content: LandingPageContent = {
   title: "AI Discord bot maker: describe your bot and AI builds it",
   description:
-    "Make a Discord bot by describing it. Flow AI, the AI assistant in Kite's editor, builds the commands, or connect Claude or ChatGPT to build the whole bot. Free hosting, no code.",
+    "Make a Discord bot by describing it. Flow AI, the AI assistant in Voidlink's editor, builds the commands, or connect Claude or ChatGPT to build the whole bot. Free hosting, no code.",
   heading: "Describe your Discord bot and AI builds it",
   intro:
-    "Tell Flow AI, the AI assistant in Kite's editor, what a command should do and it adds the blocks for you. Claude and ChatGPT can build whole bots when you connect them to Kite. Whatever they build runs on Kite 24/7, and you can open every flow and change it yourself.",
+    "Tell Flow AI, the AI assistant in Voidlink's editor, what a command should do and it adds the blocks for you. Claude and ChatGPT can build whole bots when you connect them to Voidlink. Whatever they build runs on Voidlink 24/7, and you can open every flow and change it yourself.",
   secondaryAction: {
     label: "Read the AI guide",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/flow-ai`,
@@ -24,10 +24,10 @@ const content: LandingPageContent = {
   sections: [
     {
       heading: "Build with the AI you already use",
-      body: "Flow AI works in the editor without any setup. Claude, ChatGPT, and coding agents like Claude Code, Codex, and Cursor connect through Kite's MCP server and use their own model.",
+      body: "Flow AI works in the editor without any setup. Claude, ChatGPT, and coding agents like Claude Code, Codex, and Cursor connect through Voidlink's MCP server and use their own model.",
       points: [
         {
-          title: "Kite's Flow AI in the editor",
+          title: "Voidlink's Flow AI in the editor",
           description:
             "Open a command, click Ask AI, and describe what it should do. Flow AI adds and connects the blocks, and you check the changes before saving.",
           href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/flow-ai`,
@@ -35,30 +35,30 @@ const content: LandingPageContent = {
         {
           title: "Claude",
           description:
-            "Add Kite as a connector, even on Claude's free plan, and ask for commands, events, and messages in a chat.",
+            "Add Voidlink as a connector, even on Claude's free plan, and ask for commands, events, and messages in a chat.",
           href: "/guides/make-a-discord-bot-with-claude",
         },
         {
           title: "ChatGPT",
           description:
-            "Add Kite as a custom MCP server and describe your bot instead of copying code from the chat.",
+            "Add Voidlink as a custom MCP server and describe your bot instead of copying code from the chat.",
           href: "/guides/make-a-discord-bot-with-chatgpt",
         },
       ],
     },
     {
-      heading: "Kite runs what the AI builds",
-      body: "Many AI bot makers write code that you then have to host. Here the AI builds flows of blocks, and Kite runs them on its own servers.",
+      heading: "Voidlink runs what the AI builds",
+      body: "Many AI bot makers write code that you then have to host. Here the AI builds flows of blocks, and Voidlink runs them on its own servers.",
       points: [
         {
           title: "Hosted 24/7",
           description:
-            "Your bot runs on Kite's servers for free, with your own name and avatar. Nothing to deploy or keep online.",
+            "Your bot runs on Voidlink's servers for free, with your own name and avatar. Nothing to deploy or keep online.",
         },
         {
           title: "Checked before saving",
           description:
-            "Kite checks every flow the AI builds, like missing settings or blocks in the wrong place, before it goes live.",
+            "Voidlink checks every flow the AI builds, like missing settings or blocks in the wrong place, before it goes live.",
         },
         {
           title: "Change it yourself",
@@ -106,12 +106,12 @@ const content: LandingPageContent = {
     {
       question: "Can AI make a Discord bot for me?",
       answer:
-        "Yes. Describe what the bot should do and Flow AI builds the command in the editor. Claude and ChatGPT can build whole bots with several commands and events when you connect them to Kite.",
+        "Yes. Describe what the bot should do and Flow AI builds the command in the editor. Claude and ChatGPT can build whole bots with several commands and events when you connect them to Voidlink.",
     },
     {
       question: "Is the AI Discord bot maker free?",
       answer:
-        "Yes. Kite hosts your bot for free. The free plan includes 2 Flow AI prompts per bot each month, and connecting Claude or ChatGPT doesn't use them, because they use their own model.",
+        "Yes. Voidlink hosts your bot for free. The free plan includes 2 Flow AI prompts per bot each month, and connecting Claude or ChatGPT doesn't use them, because they use their own model.",
     },
     {
       question: "Do I need to know how to code?",
@@ -121,7 +121,7 @@ const content: LandingPageContent = {
     {
       question: "What's the difference between Flow AI and Claude or ChatGPT?",
       answer:
-        "Flow AI changes the flow you have open in the editor. Claude and ChatGPT connect through Kite's MCP server. They can create several commands, events, and messages in one go, look at your logs, and add templates.",
+        "Flow AI changes the flow you have open in the editor. Claude and ChatGPT connect through Voidlink's MCP server. They can create several commands, events, and messages in one go, look at your logs, and add templates.",
     },
     freeFaq,
   ],

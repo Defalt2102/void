@@ -1,5 +1,5 @@
 -- Own apps run on a bot of their own, with its token. Shared apps run on the
--- Kite bot in one server, see design/kite-lite.md, and have no token or
+-- Voidlink bot in one server, see design/kite-lite.md, and have no token or
 -- Discord application of their own.
 ALTER TABLE apps
     ADD COLUMN IF NOT EXISTS bot_type TEXT NOT NULL DEFAULT 'own',

@@ -60,7 +60,7 @@ function InstalledBundleEntry({ install }: { install: BundleInstall }) {
           {gone && (
             <div className="text-xs text-destructive mt-1">
               {install.removed
-                ? "Kite took this template down for breaking the rules. Check what it added."
+                ? "Voidlink took this template down for breaking the rules. Check what it added."
                 : "Its maker deleted it, so it doesn't get updates anymore."}
             </div>
           )}
@@ -75,7 +75,7 @@ function Maker({ install }: { install: BundleInstall }) {
     return (
       <span className="flex items-center gap-1">
         <BadgeCheckIcon className="h-3.5 w-3.5 text-primary" />
-        Made by Kite
+        Made by Voidlink
       </span>
     );
   }

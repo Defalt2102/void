@@ -15,7 +15,7 @@ type AccessManager struct {
 	pluginInstanceStore store.PluginInstanceStore
 	planManager         *plan.PlanManager
 	userStore           store.UserStore
-	// sharedMembers decide who can change apps on the Kite bot, nil without
+	// sharedMembers decide who can change apps on the Voidlink bot, nil without
 	// it.
 	sharedMembers *sharedbot.Members
 }

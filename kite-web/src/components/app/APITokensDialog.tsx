@@ -204,7 +204,7 @@ export default function APITokensDialog({
                   paste it into tools you run yourself.
                 </p>
                 <p>
-                  Never send it to anyone, not even Kite staff. Nobody needs
+                  Never send it to anyone, not even Voidlink staff. Nobody needs
                   your token to help you. If someone asks for it, they want to
                   take over your bots.
                 </p>

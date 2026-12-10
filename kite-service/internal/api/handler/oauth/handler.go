@@ -142,7 +142,7 @@ func (h *OAuthHandler) checkAuthorizeRequest(c *handler.Context) (*authorizeRequ
 
 	resource, ok := h.resource(c.Query("resource"))
 	if !ok {
-		return nil, handler.ErrBadRequest("invalid_target", "resource isn't a server of Kite")
+		return nil, handler.ErrBadRequest("invalid_target", "resource isn't a server of Voidlink")
 	}
 
 	return &authorizeRequest{
@@ -155,7 +155,7 @@ func (h *OAuthHandler) checkAuthorizeRequest(c *handler.Context) (*authorizeRequ
 	}, nil
 }
 
-// resource is the resource a token is for, if it's one of Kite's.
+// resource is the resource a token is for, if it's one of Voidlink's.
 func (h *OAuthHandler) resource(resource string) (string, bool) {
 	if resource == "" {
 		return h.config.Resources[0], true
@@ -170,7 +170,7 @@ func (h *OAuthHandler) resource(resource string) (string, bool) {
 
 // requestedScopes are the scopes a client asks for, which the user can grant.
 // Unknown ones are left out, and it's all scopes if it asks for none of
-// Kite's. Write includes read, so the user can grant read instead.
+// Voidlink's. Write includes read, so the user can grant read instead.
 func requestedScopes(scope string) []string {
 	requested := model.APIToken{Scopes: strings.Fields(scope)}
 	var scopes []string
@@ -269,7 +269,7 @@ func (h *OAuthHandler) HandleOAuthAuthorize(c *handler.Context, body wire.OAuthA
 }
 
 // redirectURL is the client's redirect URI with the response, and the state
-// and issuer, which tells clients the response is from Kite (RFC 9207).
+// and issuer, which tells clients the response is from Voidlink (RFC 9207).
 func (h *OAuthHandler) redirectURL(req *authorizeRequest, params url.Values) string {
 	// It was parsed when checked.
 	u, _ := url.Parse(req.redirectURI)

@@ -14,7 +14,7 @@ The `Command Cooldown` block limits how often your command can be used. While th
 If the flow fails, the cooldown it started is cleared again, so a failed run doesn't use it up.
 
 :::warning
-Cooldowns are kept in memory and **reset when Kite restarts**, so they're limited to 1 hour. For longer cooldowns, like daily rewards, use stored variables as shown in the [cooldowns example](/examples/cooldowns).
+Cooldowns are kept in memory and **reset when Voidlink restarts**, so they're limited to 1 hour. For longer cooldowns, like daily rewards, use stored variables as shown in the [cooldowns example](/examples/cooldowns).
 :::
 
 ### Options

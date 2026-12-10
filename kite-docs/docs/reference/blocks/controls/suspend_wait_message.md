@@ -37,7 +37,7 @@ To ask the whole channel, set **Wait for** to `Anyone`. The first message after 
 ## Good to know
 
 - Waiting ends the current run and continues the flow when the message arrives, so a flow can wait for longer than the usual 30 seconds and it survives restarts.
-- Discord only accepts responses to a command or button for 15 minutes. If the user may take longer, use `Create channel message` instead of response blocks after the wait. Kite acknowledges the interaction before waiting, so Discord doesn't show it as failed.
+- Discord only accepts responses to a command or button for 15 minutes. If the user may take longer, use `Create channel message` instead of response blocks after the wait. Voidlink acknowledges the interaction before waiting, so Discord doesn't show it as failed.
 - Reading what a message says needs the Message Content Intent of your bot in servers. Without it, the text is empty unless the message mentions the bot. Messages in DMs always have their text.
 - The block can't be used inside a [loop](./control_loop.md).
 - When a command or event listener waits more than once at the same time, like when the same user uses a command twice, a message continues only one of them. The one that's waited longest goes first.

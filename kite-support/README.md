@@ -1,11 +1,11 @@
 # kite-support
 
-Discord support bot for [Kite](https://kite.onl). It answers questions about Kite with the `/ask` slash command, using the Kite documentation, every block of the flow editor and the current plans.
+Discord support bot for [Voidlink](https://kite.onl). It answers questions about Voidlink with the `/ask` slash command, using the Voidlink documentation, every block of the flow editor and the current plans.
 
 ## How it works
 
 1. `kite-support index` reads `kite-docs/docs` and the block catalog (`kite-service/pkg/flow/catalog.json`) and writes them as one markdown file, `internal/embedded/assets/knowledge.md`. Block pages in the docs only embed a component that shows the block's settings, so the settings from the catalog take its place. The file isn't committed, `deploy/support.sh` rebuilds it on every deploy so the bot always answers from the current docs.
-2. `kite-support bot` connects to Discord and registers `/ask <question>`. Every question is sent to the model with all of the knowledge, about 30k tokens, which the provider caches. The plans are fetched from the Kite API every hour and added after it. Follow-ups asked from an answer include the questions and answers before them.
+2. `kite-support bot` connects to Discord and registers `/ask <question>`. Every question is sent to the model with all of the knowledge, about 30k tokens, which the provider caches. The plans are fetched from the Voidlink API every hour and added after it. Follow-ups asked from an answer include the questions and answers before them.
 
 ## Configuration
 

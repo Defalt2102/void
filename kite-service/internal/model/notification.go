@@ -7,7 +7,7 @@ import (
 	"gopkg.in/guregu/null.v4"
 )
 
-// Notification is something Kite told the owner of an app or a user, for the
+// Notification is something Voidlink told the owner of an app or a user, for the
 // dashboard. It's about the app if AppID is set, otherwise about the user.
 type Notification struct {
 	ID     string

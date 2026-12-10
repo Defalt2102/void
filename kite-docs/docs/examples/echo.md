@@ -11,7 +11,7 @@ A simple echo command that repeats your text to get new users started with the b
 ![Echo Demo](./img/echo-demo.gif)
 
 ## Creating your command 
-- Go to the commands section of your Kite dashboard and make a command with the name echo.
+- Go to the commands section of your Voidlink dashboard and make a command with the name echo.
 
 ## Adding arguments
 - Now that you've created your command, go to the `Options` section of your command builder and select the **Command Arguments** block.  
@@ -52,7 +52,7 @@ Discord requires interactions (slash commands, modals & buttons) to compulsorily
 ![Echo Command Flow](./img/echo-flow.webp)
 
 ## Saving your command
-- Click **Save changes** at the top of your page. Kite adds the command to Discord a few seconds later.
+- Click **Save changes** at the top of your page. Voidlink adds the command to Discord a few seconds later.
 - Voilà! You've created your first command.
 - Refresh your Discord client and run the command in your server.
 

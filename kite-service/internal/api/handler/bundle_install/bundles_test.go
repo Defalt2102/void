@@ -250,7 +250,7 @@ func TestBundleCreateLimits(t *testing.T) {
 	assert.Equal(t, "too_many_bundles", errorCode(res), code)
 }
 
-// Anyone with its link can install a user's bundle, until Kite takes it down.
+// Anyone with its link can install a user's bundle, until Voidlink takes it down.
 func TestCurrentBundleOfUser(t *testing.T) {
 	h, bundles := bundlesHandler(1)
 	create := handler.TypedWithBody(h.HandleBundleCreate)

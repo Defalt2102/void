@@ -109,7 +109,7 @@ export default function AppEventListenerPage() {
   return (
     <div className="flex min-h-[100dvh] w-full flex-col">
       <Head>
-        <title>{`Manage ${name.title} | Kite`}</title>
+        <title>{`Manage ${name.title} | Voidlink`}</title>
       </Head>
       {listener && (
         <FlowPage

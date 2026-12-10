@@ -52,7 +52,7 @@ type Added = { name: string; unposted: { name: string; error: string }[] };
 
 type Step = { kind: "look" } | { kind: "template"; template: Template };
 
-// The page apps on the Kite bot start on, after adding the bot. People first
+// The page apps on the Voidlink bot start on, after adding the bot. People first
 // pick templates, then fill in the settings of each one on its own. The query
 // can pick templates and their settings, like
 // ?templates=verification,giveaway&verification.role_id=123 from Xenon.
@@ -256,7 +256,7 @@ export default function AppSetupPage() {
 
   if (!router.isReady || !app || custom || !picked) {
     return (
-      <BaseLayout title="Set up the Kite bot" noindex>
+      <BaseLayout title="Set up the Voidlink bot" noindex>
         {null}
       </BaseLayout>
     );
@@ -268,7 +268,7 @@ export default function AppSetupPage() {
     const progress = { step: index + 1, total: queue.length, onSkip: next };
     if (step.kind === "look") {
       return (
-        <BaseLayout title="Make the Kite bot yours" noindex>
+        <BaseLayout title="Make the Voidlink bot yours" noindex>
           <SetupProgress {...progress} />
           <SetupLook
             guildId={app.discord_guild_id ?? ""}
@@ -300,7 +300,7 @@ export default function AppSetupPage() {
 
   if (queue) {
     return (
-      <BaseLayout title="The Kite bot is set up" noindex>
+      <BaseLayout title="The Voidlink bot is set up" noindex>
         <SetupDone added={added} onBack={() => setQueue(null)} />
       </BaseLayout>
     );
@@ -308,7 +308,7 @@ export default function AppSetupPage() {
 
   if (review && !changing) {
     return (
-      <BaseLayout title="Set up the Kite bot" noindex>
+      <BaseLayout title="Set up the Voidlink bot" noindex>
         <SetupReview
           templates={review}
           values={initialValues}
@@ -331,10 +331,10 @@ export default function AppSetupPage() {
   }
 
   return (
-    <BaseLayout title="Set up the Kite bot" noindex>
+    <BaseLayout title="Set up the Voidlink bot" noindex>
       <div className="mb-6">
         <h1 className="text-lg font-semibold md:text-2xl mb-1">
-          What should the Kite bot do?
+          What should the Voidlink bot do?
         </h1>
         <p className="text-muted-foreground text-sm">
           It&apos;s in {guild?.name ?? "your server"}. Pick the templates it
@@ -582,7 +582,7 @@ function SetupProgress({
   );
 }
 
-// SetupLook gives the Kite bot a name and avatar in the server, which it
+// SetupLook gives the Voidlink bot a name and avatar in the server, which it
 // shows right away.
 function SetupLook({
   guildId,
@@ -628,7 +628,7 @@ function SetupLook({
           Make it yours
         </h1>
         <p className="text-muted-foreground text-sm">
-          Give the Kite bot your own name and avatar in{" "}
+          Give the Voidlink bot your own name and avatar in{" "}
           {guildName ?? "your server"}. Members see them in the member list and
           on everything it posts there. You can change them on the dashboard any
           time.
@@ -735,7 +735,7 @@ function SetupDone({ added, onBack }: { added: Added[]; onBack: () => void }) {
     <div className="space-y-6">
       <div>
         <h1 className="text-lg font-semibold md:text-2xl mb-1">
-          {added.length ? "The Kite bot is set up" : "Nothing was added"}
+          {added.length ? "The Voidlink bot is set up" : "Nothing was added"}
         </h1>
         <p className="text-muted-foreground text-sm">
           {added.length

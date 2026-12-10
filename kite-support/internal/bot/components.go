@@ -21,8 +21,8 @@ const (
 
 func menuEmbed() discord.Embed {
 	return discord.Embed{
-		Title:       "🪁 Kite support",
-		Description: "Ask a question about Kite with the button below. Only you see the answer.\n\nThe bot answers from the [Kite documentation](<https://docs.kite.onl>), so it works best for questions about features, setup, and how things work.",
+		Title:       "🪁 Voidlink support",
+		Description: "Ask a question about Voidlink with the button below. Only you see the answer.\n\nThe bot answers from the [Voidlink documentation](<https://docs.kite.onl>), so it works best for questions about features, setup, and how things work.",
 		Color:       0x5865F2,
 	}
 }
@@ -32,7 +32,7 @@ func askModalResponse() api.InteractionResponse {
 		Type: api.ModalResponse,
 		Data: &api.InteractionResponseData{
 			CustomID: option.NewNullableString(customIDAskModal),
-			Title:    option.NewNullableString("Ask Kite support"),
+			Title:    option.NewNullableString("Ask Voidlink support"),
 			Components: &discord.TopLevelComponents{
 				&discord.ActionRowComponent{
 					&discord.TextInputComponent{

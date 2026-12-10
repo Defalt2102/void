@@ -54,7 +54,7 @@ export default function NewsletterForm({ className }: { className?: string }) {
   return (
     <div className={className}>
       <p className="text-muted-foreground mb-4">
-        Get updates from Merlin, the developer of Kite, about Kite and other new
+        Get updates from Merlin, the developer of Voidlink, about Voidlink and other new
         projects. Emails only go out when there&apos;s something worth sending.
       </p>
 

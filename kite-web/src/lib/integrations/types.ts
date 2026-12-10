@@ -29,10 +29,10 @@ export interface Integration {
   // the blocks only cover part of the API, like "/groups/". All of base_url
   // if unset.
   hint_paths?: string[];
-  // Where the owner of the credential authorizes Kite for what the
+  // Where the owner of the credential authorizes Voidlink for what the
   // credential alone can't do, like running ER:LC commands. {credential_id}
   // is the public part of the credential, for ER:LC's server keys the part
-  // after the last "-", and {app_id} Kite's ID at the service, from the
+  // after the last "-", and {app_id} Voidlink's ID at the service, from the
   // service's config.
   authorize_url?: string;
   // The service reports its rate limits in X-RateLimit headers and
@@ -57,7 +57,7 @@ export interface CredentialAuth {
   // What the credential is called, like "API key", and where to get it.
   label: string;
   help_url?: string;
-  // Header for Kite's own key for the service, from the service's config,
+  // Header for Voidlink's own key for the service, from the service's config,
   // sent next to the app's credential.
   kite_key_header?: string;
 }

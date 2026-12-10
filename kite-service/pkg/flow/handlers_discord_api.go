@@ -88,7 +88,7 @@ func executeActionDiscordAPIRequest(n *CompiledFlowNode, ctx *FlowContext) error
 	return n.ExecuteChildren(ctx)
 }
 
-// interactionPathParams are the path parameters Kite fills in for endpoints of
+// interactionPathParams are the path parameters Voidlink fills in for endpoints of
 // the interaction.
 func interactionPathParams(interaction *discord.InteractionEvent) map[string]string {
 	if interaction == nil {

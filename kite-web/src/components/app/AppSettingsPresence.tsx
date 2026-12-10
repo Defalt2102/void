@@ -223,7 +223,7 @@ export default function AppSettingsPresence() {
             ) : fields.length === 0 ? (
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm text-muted-foreground">
-                  Your app shows Kite&apos;s default status.
+                  Your app shows Voidlink&apos;s default status.
                 </p>
                 <Button
                   variant="outline"

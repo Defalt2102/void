@@ -97,7 +97,7 @@ export default function CreatorPage({ creatorId, listed }: Props) {
       title={`Discord bot templates by ${owner.display_name}`}
       description={`Free templates for Discord bots that ${
         owner.display_name
-      } made with Kite: ${templates.map((t) => t.name).join(", ")}.`}
+      } made with Voidlink: ${templates.map((t) => t.name).join(", ")}.`}
       image={ogImagePath(
         "creators",
         creatorId,
@@ -195,7 +195,7 @@ export default function CreatorPage({ creatorId, listed }: Props) {
             {more.length ? "Most added" : "Templates"}
           </h2>
           <p className="text-sm text-muted-foreground mt-1 mb-4">
-            Made by a user of Kite, who is responsible for them. Kite reviews
+            Made by a user of Voidlink, who is responsible for them. Voidlink reviews
             them before they&apos;re listed.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -145,7 +145,7 @@ func init() {
 
 	databaseCMD = cli.Command{
 		Name:  "database",
-		Usage: "Manage and migrate databases used by Kite.",
+		Usage: "Manage and migrate databases used by Voidlink.",
 		Subcommands: []*cli.Command{
 			{
 				Name:        "migrate",

@@ -20,7 +20,7 @@ import { toast } from "sonner";
 
 export default function AppSettingsControls() {
   const app = useApp();
-  // The Kite bot stays online in the server when the app is stopped.
+  // The Voidlink bot stays online in the server when the app is stopped.
   const sharedBot = useSharedBot();
 
   const appId = useAppId();
@@ -76,7 +76,7 @@ export default function AppSettingsControls() {
             <div className="font-bold pb-1">Start app</div>
             <div className="text-muted-foreground">
               {sharedBot
-                ? "The Kite bot runs your templates in your server again."
+                ? "The Voidlink bot runs your templates in your server again."
                 : "Starting your app will make it appear as online in Discord and allow users to interact with it."}
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function AppSettingsControls() {
             <div className="font-bold pb-1">Stop app</div>
             <div className="text-muted-foreground">
               {sharedBot
-                ? "The Kite bot stays in your server, but stops answering the commands and buttons of your templates."
+                ? "The Voidlink bot stays in your server, but stops answering the commands and buttons of your templates."
                 : "Stopping your app will make it appear as offline in Discord and prevent users from interacting with it."}
             </div>
           </div>
@@ -105,13 +105,13 @@ export default function AppSettingsControls() {
             Stop app
           </Button>
         </div>
-        {/* Kite keeps the Kite bot's commands in sync itself. */}
+        {/* Voidlink keeps the Voidlink bot's commands in sync itself. */}
         {!sharedBot && (
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="font-bold pb-1">Sync commands</div>
               <div className="text-muted-foreground">
-                Kite updates your commands in Discord after every change. If
+                Voidlink updates your commands in Discord after every change. If
                 they look out of date in Discord, send them again.
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function AppSettingsControls() {
             <div className="font-bold pb-1">Credit messages</div>
             <div className="text-muted-foreground">
               {sharedBot
-                ? "Kite sends the owner a direct message when the app has used 80% of its credits for the month, and when it has used all of them."
+                ? "Voidlink sends the owner a direct message when the app has used 80% of its credits for the month, and when it has used all of them."
                 : "Your bot sends its owner a direct message when it has used 80% of its credits for the month, and when it has used all of them."}
             </div>
           </div>

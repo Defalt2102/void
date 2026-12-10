@@ -18,7 +18,7 @@ const breadcrumbs = [
 ];
 
 export default function AppSettingsPage() {
-  // The Kite bot's name, avatar, status, and token aren't the app's, and who
+  // The Voidlink bot's name, avatar, status, and token aren't the app's, and who
   // can change the app follows Manage Server in the server.
   const sharedBot = useSharedBot();
   // Which settings there are is only known once the app is loaded.

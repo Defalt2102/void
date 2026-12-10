@@ -247,13 +247,13 @@ func (s *APIServer) RegisterRoutes(
 	// them, so a leaked token is about as bad as a leaked login.
 	appsGroup.AllowAPIToken().Get("/", handler.Typed(appHandler.HandleAppList))
 	// Creating an app checks the bot token with Discord, and Discord blocks
-	// Kite's IP for all bots after too many failed requests.
+	// Voidlink's IP for all bots after too many failed requests.
 	appsGroup.Post("/",
 		handler.TypedWithBody(appHandler.HandleAppCreate),
 		handler.RateLimitByUser(5, time.Minute),
 	)
 
-	// Apps on the Kite bot can only change things with the routes that allow
+	// Apps on the Voidlink bot can only change things with the routes that allow
 	// them, see AllowSharedApp. They only run the official templates they add.
 	appGroup := appsGroup.Group("/{appID}", accessManager.AppAccess, accessManager.CustomBotOnly)
 	sharedAppGroup := appGroup.AllowSharedApp()
@@ -279,7 +279,7 @@ func (s *APIServer) RegisterRoutes(
 	)
 	appGroup.AllowAPIToken().Get("/entities", handler.Typed(appHandler.HandleAppEntityList))
 	appGroup.Get("/collaborators", handler.Typed(appHandler.HandleAppCollaboratorsList))
-	// Who can change an app on the Kite bot follows Manage Server in its
+	// Who can change an app on the Voidlink bot follows Manage Server in its
 	// server, see the install, so they don't allow it.
 	appGroup.Post("/collaborators", handler.TypedWithBody(appHandler.HandleAppCollaboratorCreate))
 	appGroup.Delete("/collaborators/{userID}", handler.Typed(appHandler.HandleAppCollaboratorDelete))
@@ -340,7 +340,7 @@ func (s *APIServer) RegisterRoutes(
 	// Flow AI routes
 	flowAIHandler := flowaihandler.NewFlowAIHandler(assistantPromptStore, variableStore, appSecretStore, appIntegrationStore, bundleStore, bundleInstallStore, flowAssistant, s.config.AssistantMaxRepairs)
 
-	// Apps on the Kite bot only run templates, so they get none of the routes
+	// Apps on the Voidlink bot only run templates, so they get none of the routes
 	// for building their own, see CustomBotOnly.
 	flowAIGroup := appGroup.Group("/flow-ai")
 	flowAIGroup.Get("/usage", handler.Typed(flowAIHandler.HandleFlowAIUsageGet))
@@ -442,7 +442,7 @@ func (s *APIServer) RegisterRoutes(
 	// Stored values are data the bot collected, like balances. Tokens can't
 	// change them here, so a client doesn't do it by mistake, but a flow
 	// they edit can.
-	// Apps on the Kite bot can change the values the templates stored.
+	// Apps on the Voidlink bot can change the values the templates stored.
 	variableValuesGroup := variableGroup.Group("/values").AllowSharedApp()
 	variableValuesGroup.Get("/", handler.Typed(variablesHandler.HandleVariableValueList))
 	variableValuesGroup.DenyAPIToken().Put("/", handler.TypedWithBody(variablesHandler.HandleVariableValueSet))
@@ -468,7 +468,7 @@ func (s *APIServer) RegisterRoutes(
 	integrationGroup := integrationsGroup.Group("/{integrationID}")
 	integrationGroup.Patch("/", handler.TypedWithBody(integrationHandler.HandleAppIntegrationUpdate))
 	// Low as each one checks the credential at the service, which can block
-	// Kite for every app after too many invalid ones, like ER:LC.
+	// Voidlink for every app after too many invalid ones, like ER:LC.
 	integrationGroup.Put("/",
 		handler.TypedWithBody(integrationHandler.HandleAppIntegrationConnect),
 		handler.RateLimitByUser(5, time.Minute),
@@ -485,7 +485,7 @@ func (s *APIServer) RegisterRoutes(
 
 	messagesGroup := appGroup.Group("/messages").AllowAPIToken()
 	messagesGroup.Get("/", handler.Typed(messageHandler.HandleMessageList))
-	// Posting the messages of templates stays allowed for apps on the Kite bot.
+	// Posting the messages of templates stays allowed for apps on the Voidlink bot.
 	messagesGroup.Post("/", handler.TypedWithBody(messageHandler.HandleMessageCreate))
 	messagesGroup.Post("/import", handler.TypedWithBody(messageHandler.HandleMessagesImport))
 	messagesGroup.Put("/folder", handler.TypedWithBody(messageHandler.HandleMessagesUpdateFolder))
@@ -493,7 +493,7 @@ func (s *APIServer) RegisterRoutes(
 	messageGroup := messagesGroup.Group("/{messageID}", accessManager.MessageAccess)
 	messageGroup.Get("/", handler.Typed(messageHandler.HandleMessageGet))
 	messageGroup.Patch("/", handler.TypedWithBody(messageHandler.HandleMessageUpdate))
-	// Apps on the Kite bot can change what the messages they wrote when adding
+	// Apps on the Voidlink bot can change what the messages they wrote when adding
 	// a template say, not their flows.
 	messageGroup.AllowSharedApp().Put("/data", handler.TypedWithBody(messageHandler.HandleMessageDataUpdate))
 	messageGroup.Delete("/", handler.Typed(messageHandler.HandleMessageDelete))

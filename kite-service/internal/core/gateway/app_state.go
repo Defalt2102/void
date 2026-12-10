@@ -82,7 +82,7 @@ func (g *Gateway) AppGuildRoles(ctx context.Context, guildID string) ([]discord.
 
 // AppGuildBotPermissions returns the bot's server-wide permissions in the
 // guild. It only reads the state cache, because the guild list calls it for
-// every guild and a request per guild could get Kite's IP blocked.
+// every guild and a request per guild could get Voidlink's IP blocked.
 func (g *Gateway) AppGuildBotPermissions(ctx context.Context, guildID string) (discord.Permissions, error) {
 	gid, err := discord.ParseSnowflake(guildID)
 	if err != nil {
@@ -154,7 +154,7 @@ func (g *Gateway) AppGuildBotMember(ctx context.Context, guildID string) (*provi
 
 const (
 	// notInGuildTTL is how long a guild Discord said the bot isn't in isn't
-	// asked about again. Discord blocks Kite's IP for all bots after too many
+	// asked about again. Discord blocks Voidlink's IP for all bots after too many
 	// failed requests, which repeated lookups of such a guild would add to.
 	notInGuildTTL = 10 * time.Minute
 	// maxNotInGuild bounds how many such guilds are remembered.

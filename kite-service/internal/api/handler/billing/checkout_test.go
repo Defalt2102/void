@@ -167,29 +167,29 @@ func TestPaddleCheckout(t *testing.T) {
 			message string
 		}{
 			"active": {
-				model.Subscription{Status: model.SubscriptionStatusActive, DisplayName: "Kite Plus"},
-				"This app already has Kite Plus. Switch plans instead of buying a second one.",
+				model.Subscription{Status: model.SubscriptionStatusActive, DisplayName: "Voidlink Plus"},
+				"This app already has Voidlink Plus. Switch plans instead of buying a second one.",
 			},
 			"past due": {
-				model.Subscription{Status: model.SubscriptionStatusPastDue, DisplayName: "Kite Plus"},
-				"This app already has Kite Plus. Switch plans instead of buying a second one.",
+				model.Subscription{Status: model.SubscriptionStatusPastDue, DisplayName: "Voidlink Plus"},
+				"This app already has Voidlink Plus. Switch plans instead of buying a second one.",
 			},
 			"cancelled with time left": {
 				model.Subscription{
 					Status:      model.SubscriptionStatusCancelled,
-					DisplayName: "Kite Plus",
+					DisplayName: "Voidlink Plus",
 					EndsAt:      null.TimeFrom(time.Date(2099, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
-				"This app has Kite Plus until January 1, 2099. You can buy a plan again once it ends.",
+				"This app has Voidlink Plus until January 1, 2099. You can buy a plan again once it ends.",
 			},
 			"cancelled on Paddle with time left": {
 				model.Subscription{
 					Source:      model.SubscriptionSourcePaddle,
 					Status:      model.SubscriptionStatusCancelled,
-					DisplayName: "Kite Plus",
+					DisplayName: "Voidlink Plus",
 					EndsAt:      null.TimeFrom(time.Date(2099, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
-				"This app has Kite Plus until January 1, 2099. Click Resume plan to keep it and switch plans.",
+				"This app has Voidlink Plus until January 1, 2099. Click Resume plan to keep it and switch plans.",
 			},
 		} {
 			t.Run(name, func(t *testing.T) {

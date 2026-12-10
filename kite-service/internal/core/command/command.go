@@ -31,7 +31,7 @@ const (
 
 // QueueDeploy deploys the app's commands again in a few seconds. Changes to
 // commands and plugins do so by themselves. Forcing sends them even if they
-// look unchanged, in case they were changed outside of Kite.
+// look unchanged, in case they were changed outside of Voidlink.
 func (m *CommandManager) QueueDeploy(ctx context.Context, appID string, force bool) error {
 	return m.appStore.QueueAppCommandsDeploy(ctx, appID, force)
 }
@@ -106,7 +106,7 @@ func (m *CommandManager) deployCommands(ctx context.Context, appID string) error
 	case err != nil:
 		// The commands may well be fine, so try again later.
 		delayErr := m.appStore.DelayAppCommandsDeploy(ctx, appID, &DeployError{
-			Message: "Discord didn't respond. Kite tries again in a few minutes.",
+			Message: "Discord didn't respond. Voidlink tries again in a few minutes.",
 		})
 		if delayErr != nil {
 			return fmt.Errorf("failed to delay commands deploy: %w", delayErr)
@@ -133,7 +133,7 @@ func (m *CommandManager) sendCommands(ctx context.Context, app *model.App) (stri
 	cmdData := mergeCommands(commands)
 	hashKey := app.DiscordID
 	if app.IsShared() {
-		// They only run in the app's server, as commands of the Kite bot there,
+		// They only run in the app's server, as commands of the Voidlink bot there,
 		// so they get no contexts or install types of their own.
 		for i := range cmdData {
 			cmdData[i].Contexts = nil
@@ -176,7 +176,7 @@ func (m *CommandManager) overwriteOwnCommands(ctx context.Context, app *model.Ap
 
 	token, err := m.tokenCrypt.DecryptString(app.DiscordToken)
 	if err != nil {
-		return &DeployError{Message: "Kite couldn't read the bot token. Update it in the settings."}
+		return &DeployError{Message: "Voidlink couldn't read the bot token. Update it in the settings."}
 	}
 
 	client := api.NewClient("Bot " + token).WithContext(ctx)
@@ -186,7 +186,7 @@ func (m *CommandManager) overwriteOwnCommands(ctx context.Context, app *model.Ap
 // overwriteSharedCommands deploys a shared app's commands to its server.
 func (m *CommandManager) overwriteSharedCommands(ctx context.Context, app *model.App, cmdData []api.CreateCommandData) error {
 	if m.sharedBot == nil {
-		return &DeployError{Message: "This app runs on the Kite bot, which isn't set up."}
+		return &DeployError{Message: "This app runs on the Voidlink bot, which isn't set up."}
 	}
 
 	guildID, err := discord.ParseSnowflake(app.DiscordGuildID.String)
@@ -206,7 +206,7 @@ func (m *CommandManager) overwriteSharedCommands(ctx context.Context, app *model
 // Point command, which launches its Activity, from a bulk update.
 const errCodeEntryPointRemoved = 50240
 
-// overwriteCommands replaces the app's commands in Discord. Kite doesn't manage
+// overwriteCommands replaces the app's commands in Discord. Voidlink doesn't manage
 // Entry Point commands, so an app that has one keeps it.
 func overwriteCommands(client *api.Client, appID discord.AppID, cmdData []api.CreateCommandData) error {
 	_, err := client.BulkOverwriteCommands(appID, cmdData)

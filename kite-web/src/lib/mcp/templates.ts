@@ -61,7 +61,7 @@ export function registerTemplateTools(
     {
       title: "Search templates",
       description:
-        "Searches the templates of the marketplace, made by Kite or by users, and the user's own ones. A template adds commands, event listeners and messages to an app, which is quicker than building them. Without words it lists all of them.",
+        "Searches the templates of the marketplace, made by Voidlink or by users, and the user's own ones. A template adds commands, event listeners and messages to an app, which is quicker than building them. Without words it lists all of them.",
       inputSchema: {
         query: z
           .string()
@@ -196,7 +196,7 @@ export function registerTemplateTools(
     {
       title: "Add template",
       description:
-        "Adds a template to an app: its commands, event listeners, messages and stored variables, with the parameters filled in. Messages the template posts in a channel are posted right away. Templates not made by Kite are made by other users, so tell the user who made it and ask before adding one. Get the template with get_template and app_id first, and ask the user for the parameters you can't pick from list_channels and list_roles. When the app has a command with the same name, the template's command gets a number, like /giveaway-2, so tell the user the names the result has.",
+        "Adds a template to an app: its commands, event listeners, messages and stored variables, with the parameters filled in. Messages the template posts in a channel are posted right away. Templates not made by Voidlink are made by other users, so tell the user who made it and ask before adding one. Get the template with get_template and app_id first, and ask the user for the parameters you can't pick from list_channels and list_roles. When the app has a command with the same name, the template's command gets a number, like /giveaway-2, so tell the user the names the result has.",
       inputSchema: {
         app_id: appId,
         template_id: templateId,
@@ -312,7 +312,7 @@ export function registerTemplateTools(
       );
 
       // Messages are posted after they were created, like on the template's
-      // page. One that can't be posted can be posted from Kite.
+      // page. One that can't be posted can be posted from Voidlink.
       const unposted: { message: string; error: string; post_url: string }[] =
         [];
       for (const message of posted) {
@@ -368,7 +368,7 @@ export function registerTemplateTools(
             name: i.type === "command" ? commandNames?.get(i.id) : undefined,
           })),
         unposted: unposted.length ? unposted : undefined,
-        // Their blocks fail until the user enables them in Kite.
+        // Their blocks fail until the user enables them in Voidlink.
         missing_integrations: missingIntegrations.length
           ? missingIntegrations.map((i) => ({ id: i.id, name: i.name }))
           : undefined,
@@ -472,7 +472,7 @@ function templateInfo(template: Template) {
     description: template.description,
     made_by:
       template.author.kind === "kite"
-        ? "Kite"
+        ? "Voidlink"
         : template.author.kind === "you"
         ? "you"
         : `${template.author.name} (@${template.author.username})`,

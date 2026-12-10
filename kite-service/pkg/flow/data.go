@@ -863,7 +863,7 @@ const maxRandomItemsLength = 10000
 const maxRandomCount = 100
 
 // maxCooldownDuration is the longest cooldown a cooldown block can have.
-// Cooldowns are kept in memory and reset when Kite restarts, so they have to
+// Cooldowns are kept in memory and reset when Voidlink restarts, so they have to
 // stay short. Longer cooldowns, like daily rewards, should use stored
 // variables instead.
 const maxCooldownDuration = time.Hour
@@ -1691,7 +1691,7 @@ const (
 )
 
 // A block's credits cover one step of input and one of output. Every further
-// step costs the tier's Chat credits again, as it costs Kite about as much as
+// step costs the tier's Chat credits again, as it costs Voidlink about as much as
 // the first: 8,000 bytes are about 2,000 tokens, which cost about as much as
 // 500 output tokens.
 const (

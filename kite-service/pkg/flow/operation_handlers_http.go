@@ -44,7 +44,7 @@ func newHTTPRequest(c *FlowContext, method string, rawURL string, query url.Valu
 	return req, nil
 }
 
-// sendHTTP sends the request out of Kite and reads the response, whatever
+// sendHTTP sends the request out of Voidlink and reads the response, whatever
 // its status, with a body of up to maxBody bytes, see
 // thing.NewHTTPResponseValue. secrets are the secrets its values used,
 // which are removed from errors. Test runs don't call it.

@@ -200,7 +200,7 @@ func (m *SubscriptionManager) subscriptionFromPaddle(sub *paddle.Subscription, u
 }
 
 // SubscriptionFromPaddle adapts a subscription as returned by the Paddle API
-// to the statuses of Lemon Squeezy, which the rest of Kite knows. Its items
+// to the statuses of Lemon Squeezy, which the rest of Voidlink knows. Its items
 // are its plan and, of the product addonProductID, extra credits.
 //
 // A subscription that's cancelled or paused at the end of its period stays

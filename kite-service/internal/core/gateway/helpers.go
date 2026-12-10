@@ -85,13 +85,13 @@ func presenceForApp(app *model.App) *gateway.UpdatePresenceCommand {
 	return presenceForStatusEntry(entry)
 }
 
-// presenceForStatusEntry falls back to Kite's default presence when entry is nil.
+// presenceForStatusEntry falls back to Voidlink's default presence when entry is nil.
 func presenceForStatusEntry(entry *model.AppDiscordStatusEntry) *gateway.UpdatePresenceCommand {
 	status := discord.OnlineStatus
 	activity := discord.Activity{
 		Type:  discord.CustomActivity,
 		Name:  "kite.onl",
-		State: "🪁 Powered by Kite.onl",
+		State: "🪁 Powered by Voidlink.onl",
 	}
 
 	if entry != nil {

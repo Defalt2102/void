@@ -13,7 +13,7 @@ import (
 type Intents gateway.Intents
 
 // PrivilegedIntents need Discord's approval for bots that reach more than
-// 10,000 users, like the Kite bot.
+// 10,000 users, like the Voidlink bot.
 const PrivilegedIntents = Intents(gateway.IntentGuildMembers | gateway.IntentGuildPresences | gateway.IntentMessageContent)
 
 // intentNames are the intents templates can need, by name. Guilds is left

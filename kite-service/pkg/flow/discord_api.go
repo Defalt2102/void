@@ -21,7 +21,7 @@ var pathParamRe = regexp.MustCompile(`\{([a-z0-9_]+)\}`)
 
 // operationPath builds the path of a request to op, relative to the base URL
 // of its integration, from the evaluated path and query parameters, and the
-// path parameters Kite fills in itself.
+// path parameters Voidlink fills in itself.
 func operationPath(op operation, pathParams map[string]thing.Thing, query map[string]thing.Thing, filled map[string]string) (string, error) {
 	params := make(map[string]string, len(op.PathParams)+len(filled))
 	for _, p := range op.PathParams {

@@ -99,7 +99,7 @@ export default function AppCommandPage() {
   return (
     <div className="flex min-h-[100dvh] w-full flex-col">
       <Head>
-        <title>Manage command | Kite</title>
+        <title>Manage command | Voidlink</title>
       </Head>
       {cmd && (
         <FlowPage

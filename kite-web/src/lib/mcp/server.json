@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "onl.kite/kite",
-  "title": "Kite Discord Bot Builder",
-  "description": "Build and fix Discord bots from a chat. Kite hosts them 24/7, with no code to deploy.",
+  "title": "Voidlink Discord Bot Builder",
+  "description": "Build and fix Discord bots from a chat. Voidlink hosts them 24/7, with no code to deploy.",
   "version": "1.1.1",
   "websiteUrl": "https://kite.onl/discord-mcp-server",
   "repository": {
@@ -27,13 +27,13 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Only for clients that can't sign in with OAuth, like Cursor: your Kite API token as a bearer token. Create one at https://kite.onl/apps?api-tokens.",
+          "description": "Only for clients that can't sign in with OAuth, like Cursor: your Voidlink API token as a bearer token. Create one at https://kite.onl/apps?api-tokens.",
           "value": "Bearer {token}",
           "isRequired": false,
           "isSecret": true,
           "variables": {
             "token": {
-              "description": "Your Kite API token.",
+              "description": "Your Voidlink API token.",
               "placeholder": "kite_...",
               "isRequired": false,
               "isSecret": true

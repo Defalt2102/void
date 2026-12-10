@@ -45,7 +45,7 @@ export default function HomeUseCasesSection() {
   return (
     <section id="use-cases" className="container py-16 sm:py-24">
       <h2 className="text-3xl md:text-4xl font-bold">
-        Bots people build with Kite
+        Bots people build with Voidlink
       </h2>
       <p className="text-lg md:text-xl text-muted-foreground mt-4 max-w-2xl">
         Start from a template for the most common bots, or build something
@@ -85,7 +85,7 @@ export default function HomeUseCasesSection() {
         <div>
           <div className="font-semibold">Coming from another bot maker?</div>
           <div className="text-muted-foreground">
-            See how Kite compares to BotGhost, inventor.bot, BotWiz, and Bot
+            See how Voidlink compares to BotGhost, inventor.bot, BotWiz, and Bot
             Designer for Discord.
           </div>
         </div>

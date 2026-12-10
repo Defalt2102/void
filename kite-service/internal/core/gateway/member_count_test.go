@@ -26,7 +26,7 @@ func TestTrackMemberCounts(t *testing.T) {
 	dispatch := func(e any) { session.Session.Handler.Call(e) }
 
 	dispatch(&gateway.GuildCreateEvent{
-		Guild:       discord.Guild{ID: guildID, Name: "Kite HQ"},
+		Guild:       discord.Guild{ID: guildID, Name: "Voidlink HQ"},
 		MemberCount: 10,
 	})
 	if got := count(); got != 10 {

@@ -111,13 +111,13 @@ func (h *BundleHandler) HandleBundleGet(c *handler.Context) (*wire.BundleGetResp
 	}
 	if err == nil && b.RemovedAt.Valid && !b.OwnedBy(userID) {
 		// Apps that added it can say why it's gone.
-		return nil, handler.ErrNotFound("bundle_removed", "Kite took this template down for breaking the rules")
+		return nil, handler.ErrNotFound("bundle_removed", "Voidlink took this template down for breaking the rules")
 	}
 	if err != nil || !b.VisibleTo(userID) {
 		return nil, handler.ErrNotFound("unknown_bundle", "template not found")
 	}
 
-	// The owner can load the newest version, which apps don't get before Kite
+	// The owner can load the newest version, which apps don't get before Voidlink
 	// approves it.
 	if c.Query("version") == "latest" && b.OwnedBy(userID) {
 		if err := bundle.LoadLatest(c.Context(), h.bundleStore, b); err != nil {

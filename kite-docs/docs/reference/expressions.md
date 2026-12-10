@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # Expressions
 
-Kite supports performing calculations and transformations on data using expressions. Expressions are available in the `Calculate Value` block (**which also supports multi-line input**) and in every placeholder surrounded by `{{` and `}}`.
+Voidlink supports performing calculations and transformations on data using expressions. Expressions are available in the `Calculate Value` block (**which also supports multi-line input**) and in every placeholder surrounded by `{{` and `}}`.
 
 ## Expression syntax
 
@@ -12,7 +12,7 @@ Expressions are powered by the [Expr](https://expr-lang.org) language, you can l
 
 ## Available variables
 
-Kite provides the following variables in the expression environment:
+Voidlink provides the following variables in the expression environment:
 
 ```yaml
 user:

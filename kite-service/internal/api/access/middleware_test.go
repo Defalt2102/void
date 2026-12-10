@@ -9,7 +9,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/internal/model"
 )
 
-// Apps on the Kite bot can only change things with the routes that allow
+// Apps on the Voidlink bot can only change things with the routes that allow
 // them, and read with all.
 func TestCustomBotOnly(t *testing.T) {
 	m := &AccessManager{}
@@ -54,7 +54,7 @@ func TestCustomBotOnly(t *testing.T) {
 	}
 }
 
-// API tokens, and so MCP, can't use apps on the Kite bot, not even to read.
+// API tokens, and so MCP, can't use apps on the Voidlink bot, not even to read.
 func TestCustomBotOnlyRefusesAPITokens(t *testing.T) {
 	m := &AccessManager{}
 	ok := func(c *handler.Context) error {
@@ -88,7 +88,7 @@ func TestSharedAppAccess(t *testing.T) {
 		decided bool
 		refused bool
 	}{
-		{"not an app on the Kite bot", nil, false, false},
+		{"not an app on the Voidlink bot", nil, false, false},
 		{"bot removed from the server", &model.SharedAppMember{}, false, false},
 		{"Manage Server", &model.SharedAppMember{BotInServer: true, ManagesServer: true}, true, false},
 		{"lost Manage Server or left", &model.SharedAppMember{BotInServer: true}, true, true},

@@ -54,7 +54,7 @@ export default function AppLayout({ children, ...props }: Props) {
   );
 
   const title = useMemo(
-    () => props.title || app?.name || "Kite",
+    () => props.title || app?.name || "Voidlink",
     [app, props.title]
   );
 

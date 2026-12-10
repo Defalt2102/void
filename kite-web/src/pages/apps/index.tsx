@@ -8,11 +8,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { CircleAlertIcon } from "lucide-react";
 import { useRouter } from "next/router";
 
-// Why adding the Kite bot didn't give the server an app, from the service.
+// Why adding the Voidlink bot didn't give the server an app, from the service.
 const installErrors: Record<string, string> = {
   app_limit:
-    "You already have 10 apps, the most an account can have. Delete one, then add the Kite bot again.",
-  banned: "Kite banned your account, so you can't add apps.",
+    "You already have 10 apps, the most an account can have. Delete one, then add the Voidlink bot again.",
+  banned: "Voidlink banned your account, so you can't add apps.",
 };
 
 export default function AppListPage() {

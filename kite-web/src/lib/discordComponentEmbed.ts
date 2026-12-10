@@ -1,6 +1,6 @@
 import env from "@/lib/env/client";
 
-// Discord Component Embeds: when a Kite link is posted in Discord, the crawler
+// Discord Component Embeds: when a Voidlink link is posted in Discord, the crawler
 // reads this payload from the page <head> and renders it as a Components V2
 // container instead of the plain Open Graph preview.
 // Docs: https://docs.discord.com/developers/link-previews/component-embeds
@@ -12,7 +12,7 @@ import env from "@/lib/env/client";
 //   id/type/url/style/label/emoji/disabled keys
 // - media URLs must be absolute http(s)
 
-// Kite orange (#F97316, same as --primary in globals.css)
+// Voidlink orange (#F97316, same as --primary in globals.css)
 export const KITE_ACCENT_COLOR = 0xf97316;
 
 const KITE_EMOJI = "<:kite:1266749020676821053>";
@@ -63,7 +63,7 @@ export function buildKiteComponentEmbed({
       type: 17,
       accent_color: KITE_ACCENT_COLOR,
       components: [
-        { type: 10, content: `-# ${KITE_EMOJI}  Kite` },
+        { type: 10, content: `-# ${KITE_EMOJI}  Voidlink` },
         {
           type: 10,
           content: `## ${headline}\n${escapeMarkdown(description)}`,
@@ -73,7 +73,7 @@ export function buildKiteComponentEmbed({
           items: [
             {
               media: { url: imageUrl },
-              description: "Make Discord bots with Kite",
+              description: "Make Discord bots with Voidlink",
             },
           ],
         },

@@ -18,11 +18,11 @@ const botMakers: {
   lastChecked?: string;
 }[] = [
   {
-    name: "Kite",
+    name: "Voidlink",
     href: "/",
-    linkLabel: "See how Kite works",
+    linkLabel: "See how Voidlink works",
     summary:
-      "You build commands and event listeners by connecting blocks in a visual editor, or describe them to Flow AI, the AI assistant that builds your bot. You can also start from over 100 templates, like moderation, giveaways, and welcome messages, and change every block. Kite hosts the bot 24/7 and is open source.",
+      "You build commands and event listeners by connecting blocks in a visual editor, or describe them to Flow AI, the AI assistant that builds your bot. You can also start from over 100 templates, like moderation, giveaways, and welcome messages, and change every block. Voidlink hosts the bot 24/7 and is open source.",
     freePlan:
       "15 commands, 10 event listeners, and 10,000 credits a month per bot, on up to 100 servers. You can make up to 10 bots and set your own status for free. Bots stay online even when nobody uses them.",
     paidPlans: "From $2.99 a month per bot.",
@@ -32,7 +32,7 @@ const botMakers: {
   {
     name: "BotGhost",
     href: "/alternatives/botghost",
-    linkLabel: "Kite vs. BotGhost",
+    linkLabel: "Voidlink vs. BotGhost",
     summary:
       "A no-code bot maker with more than 35 ready-made modules and a marketplace, plus blocks for your own commands.",
     freePlan:
@@ -45,7 +45,7 @@ const botMakers: {
   {
     name: "MEE6 Bot Maker",
     href: "/alternatives/mee6-bot-maker",
-    linkLabel: "Kite vs. MEE6 Bot Maker",
+    linkLabel: "Voidlink vs. MEE6 Bot Maker",
     summary:
       "MEE6's AI bot maker, in beta. You describe a module, the AI writes its code, and the module runs on the MEE6 bot. It has 158 ready-made modules you can try in a simulated server.",
     freePlan:
@@ -58,7 +58,7 @@ const botMakers: {
   {
     name: "Bot Designer for Discord (BDFD)",
     href: "/alternatives/bdfd",
-    linkLabel: "Kite vs. BDFD",
+    linkLabel: "Voidlink vs. BDFD",
     summary:
       "A bot builder for the web, Android, and iOS. You write commands in BDScript, its own scripting language.",
     freePlan:
@@ -70,7 +70,7 @@ const botMakers: {
   {
     name: "inventor.bot",
     href: "/alternatives/inventor",
-    linkLabel: "Kite vs. inventor.bot",
+    linkLabel: "Voidlink vs. inventor.bot",
     summary:
       "A visual bot builder, formerly inventor.gg, that you can also edit with your own AI agent. It has plugins and a built-in database.",
     freePlan:
@@ -82,7 +82,7 @@ const botMakers: {
   {
     name: "SCNX",
     href: "/alternatives/scnx",
-    linkLabel: "Kite vs. SCNX",
+    linkLabel: "Voidlink vs. SCNX",
     summary:
       "A bot maker built around ready-made modules, like social media notifications, tickets, and modmail. Its visual editor for custom commands is in beta.",
     freePlan:
@@ -94,7 +94,7 @@ const botMakers: {
   {
     name: "FromFlow",
     href: "/alternatives/fromflow",
-    linkLabel: "Kite vs. FromFlow",
+    linkLabel: "Voidlink vs. FromFlow",
     summary:
       "A visual bot builder with an AI agent and ready-made apps for tickets, leveling, music, and more.",
     freePlan: "No free plan. The 3-day trial needs a $1 card check.",
@@ -105,7 +105,7 @@ const botMakers: {
   {
     name: "BotWiz",
     href: "/alternatives/botwiz",
-    linkLabel: "Kite vs. BotWiz",
+    linkLabel: "Voidlink vs. BotWiz",
     summary:
       "A block-based bot builder with an AI assistant. It can also host bots you wrote yourself in Node.js or Python.",
     freePlan: "No free plan. After a 7-day trial it needs a subscription.",
@@ -115,7 +115,7 @@ const botMakers: {
   {
     name: "VibeBot",
     href: "/alternatives/vibebot",
-    linkLabel: "Kite vs. VibeBot",
+    linkLabel: "Voidlink vs. VibeBot",
     summary:
       "An AI bot maker. You describe what the bot should do, and the AI writes the code.",
     freePlan:
@@ -145,7 +145,7 @@ export default function AlternativesPage() {
   return (
     <HomeLayout
       title="Best free Discord bot makers in 2026"
-      description="Nine Discord bot builders compared, including Kite, BotGhost, MEE6 Bot Maker, and BDFD. See which ones are free, what each free plan includes, and when each one is the better choice."
+      description="Nine Discord bot builders compared, including Voidlink, BotGhost, MEE6 Bot Maker, and BDFD. See which ones are free, what each free plan includes, and when each one is the better choice."
       jsonLd={jsonLd}
     >
       <section className="container py-16 md:py-24 text-center max-w-3xl">

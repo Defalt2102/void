@@ -147,7 +147,7 @@ type GetAPITokenByKeyHashRow struct {
 	KiteBanReason pgtype.Text
 }
 
-// With the reason if Kite banned the user, like GetSession.
+// With the reason if Voidlink banned the user, like GetSession.
 func (q *Queries) GetAPITokenByKeyHash(ctx context.Context, keyHash string) (GetAPITokenByKeyHashRow, error) {
 	row := q.db.QueryRow(ctx, getAPITokenByKeyHash, keyHash)
 	var i GetAPITokenByKeyHashRow

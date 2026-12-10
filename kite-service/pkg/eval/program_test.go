@@ -37,10 +37,10 @@ func TestCachedProgramUsesNewValues(t *testing.T) {
 func TestCachedProgramPerEnvTypes(t *testing.T) {
 	expression := `guild?.name ?? "none"`
 
-	env := Env{"guild": &GuildEnv{Name: "Kite"}}
+	env := Env{"guild": &GuildEnv{Name: "Voidlink"}}
 	res, err := Eval(context.Background(), expression, NewContext(env))
 	require.NoError(t, err)
-	assert.Equal(t, "Kite", res.String())
+	assert.Equal(t, "Voidlink", res.String())
 	requireCached(t, expression, env)
 
 	env = Env{"guild": map[string]any{"name": "Map"}}
@@ -125,7 +125,7 @@ func heapAlloc() uint64 {
 func benchEnv() Env {
 	return Env{
 		"user":  NewUserEnv(discord.User{ID: 123456789012345678, Username: "kite"}),
-		"guild": &GuildEnv{ID: "1", Name: "Kite"},
+		"guild": &GuildEnv{ID: "1", Name: "Voidlink"},
 		"xp":    12345,
 		"items": []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10},
 		"arg":   func(name string) (any, error) { return 3, nil },

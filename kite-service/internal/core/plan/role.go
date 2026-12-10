@@ -37,7 +37,7 @@ func (m *PlanManager) Run(ctx context.Context) {
 const creatorMinInstallers = 10
 
 // handOutRoles gives users the role of their plan, and creators of templates
-// in the marketplace that others installed the creator role, in the Kite
+// in the marketplace that others installed the creator role, in the Voidlink
 // server. Users who aren't in it get theirs once they join. Plan roles are
 // taken away again once the subscription ended, the creator role never is.
 func (m *PlanManager) handOutRoles(ctx context.Context) error {
@@ -116,7 +116,7 @@ func (m *PlanManager) syncPlanRoles(ctx context.Context, r roleGranter, now time
 			)
 			continue
 		}
-		r.sync(user.DiscordID, managed, roles, "Kite subscription")
+		r.sync(user.DiscordID, managed, roles, "Voidlink subscription")
 	}
 
 	return nil
@@ -166,7 +166,7 @@ func (m *PlanManager) handOutCreatorRoles(ctx context.Context, r roleGranter) er
 		return fmt.Errorf("failed to get creators: %w", err)
 	}
 	for _, discordID := range creators {
-		r.grant(discordID, discord.RoleID(roleID), "Kite template creator")
+		r.grant(discordID, discord.RoleID(roleID), "Voidlink template creator")
 	}
 
 	return nil

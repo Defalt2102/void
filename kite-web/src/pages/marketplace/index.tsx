@@ -47,7 +47,7 @@ const steps = [
   {
     title: "Create your bot",
     description:
-      "Sign in with Discord, add your bot's token to Kite, and invite the bot to your server.",
+      "Sign in with Discord, add your bot's token to Voidlink, and invite the bot to your server.",
   },
   {
     title: "Add a template",
@@ -65,7 +65,7 @@ const faqs: FAQProps[] = [
   {
     question: "What is a Discord bot template?",
     answer:
-      "A ready-made set of slash commands, event listeners and messages that you add to your bot in Kite. Once added, they're yours: every block can be changed in the editor like anything you built yourself.",
+      "A ready-made set of slash commands, event listeners and messages that you add to your bot in Voidlink. Once added, they're yours: every block can be changed in the editor like anything you built yourself.",
   },
   {
     question: "Are the templates free?",
@@ -81,7 +81,7 @@ const faqs: FAQProps[] = [
   {
     question: "Can I add more than one template to my bot?",
     answer:
-      "Yes. Add as many as you like to the same bot. When you add one again, Kite only adds the parts your bot doesn't have yet.",
+      "Yes. Add as many as you like to the same bot. When you add one again, Voidlink only adds the parts your bot doesn't have yet.",
   },
   {
     question: "What if there's no template for what I need?",
@@ -124,7 +124,7 @@ export default function MarketplacePage({ bundles, featuredDay }: Props) {
   return (
     <HomeLayout
       title="Discord bot templates"
-      description="Free templates for Discord bots made with Kite, from moderation commands to a verification button. Add one to your bot and change anything in the editor."
+      description="Free templates for Discord bots made with Voidlink, from moderation commands to a verification button. Add one to your bot and change anything in the editor."
       jsonLd={[faqJsonLd(faqs)]}
     >
       <MarketplaceBar category={null} search={false} />
@@ -140,7 +140,7 @@ export default function MarketplacePage({ bundles, featuredDay }: Props) {
               Discord bot templates
             </h1>
             <p className="text-lg text-muted-foreground mt-2">
-              {count} templates from Kite and the community. Add one to your bot
+              {count} templates from Voidlink and the community. Add one to your bot
               and change anything in the editor.
             </p>
           </div>

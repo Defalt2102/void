@@ -27,7 +27,7 @@ Values from the flow go in through inputs. Each input has a name and a value, an
 
 A value that is a single placeholder keeps its type, so `{{arg('dice')}}` stays a number and a list stays a list. Users, members, channels, roles and messages become objects with the same fields as their placeholders. An input `user` with the value `{{user}}` gives the code `input.user.display_name`, `input.user.mention` and `input.user.joined_at`.
 
-A few fields are left out, because Kite only works them out when a placeholder uses them. Those are `role_names`, `role_mentions`, `permissions`, `is_admin`, `is_owner`, `top_role` and `color` of a user, the category of a channel, and the counts and channels of a server. Pass them as inputs of their own, like `{{user.is_admin}}`. `{{guild}}` and `{{channel}}` are the ID of the server and channel the flow runs in, so pass the fields you need, like `{{guild.name}}`.
+A few fields are left out, because Voidlink only works them out when a placeholder uses them. Those are `role_names`, `role_mentions`, `permissions`, `is_admin`, `is_owner`, `top_role` and `color` of a user, the category of a channel, and the counts and channels of a server. Pass them as inputs of their own, like `{{user.is_admin}}`. `{{guild}}` and `{{channel}}` are the ID of the server and channel the flow runs in, so pass the fields you need, like `{{guild.name}}`.
 
 The response of a [Send API Request](./action_http_request.md) block has `status_code`, `body` with the text of the response and `data` with the response read as JSON.
 
@@ -122,7 +122,7 @@ return msg.id;
 
 The code can't reply to the command or button the flow runs with. Return what to say, and reply with a [Create response message](./action_response_create.md) block after this one.
 
-Reading from Discord is free. Members, roles and channels come from what Kite already knows about the server when it can, so reading them is fast. Each change in Discord and each call of another integration costs [1 credit](../../credit-system.md#cost-breakdown). The integration has to be enabled in the app. Test runs show the changes instead of making them.
+Reading from Discord is free. Members, roles and channels come from what Voidlink already knows about the server when it can, so reading them is fast. Each change in Discord and each call of another integration costs [1 credit](../../credit-system.md#cost-breakdown). The integration has to be enabled in the app. Test runs show the changes instead of making them.
 
 ## Stored variables
 

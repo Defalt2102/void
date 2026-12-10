@@ -60,7 +60,7 @@ export default function CategoryPage({ category, bundles }: Props) {
   return (
     <HomeLayout
       title={title}
-      description={`${description} Free templates for Discord bots made with Kite.`}
+      description={`${description} Free templates for Discord bots made with Voidlink.`}
     >
       <MarketplaceBar category={category} search={false} />
       <TemplateList

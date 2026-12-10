@@ -48,7 +48,7 @@ export default function ModalJSONDialog({
       onChange(modal);
       if (ignored.length) {
         toast.warning(
-          `Left out what Kite's modals don't support: ${ignored.join(", ")}`
+          `Left out what Voidlink's modals don't support: ${ignored.join(", ")}`
         );
       }
       setOpen(false);

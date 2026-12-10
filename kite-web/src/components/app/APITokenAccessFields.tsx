@@ -126,7 +126,7 @@ export default function APITokenAccessFields({
 }
 
 function AppPicker({ control }: { control: Control<AccessFields> }) {
-  // Apps on the Kite bot can't be used with tokens.
+  // Apps on the Voidlink bot can't be used with tokens.
   const apps = useResponseData(useAppsQuery())?.filter(
     (app) => app?.bot_type !== "shared"
   );

@@ -6,12 +6,12 @@ import { freeFaq, openSourcePoint } from "@/components/landing/copy";
 const content: ComparisonPageContent = {
   title: "Free BotWiz alternative",
   description:
-    "Looking for a BotWiz alternative? Kite is a free, open source Discord bot maker with a visual editor and 24/7 hosting. No trial and no credit card.",
+    "Looking for a BotWiz alternative? Voidlink is a free, open source Discord bot maker with a visual editor and 24/7 hosting. No trial and no credit card.",
   competitor: "BotWiz",
   lastChecked: "December 2026",
   heading: "A free BotWiz alternative",
   intro:
-    "BotWiz has a 7-day trial and then needs a subscription. Kite has a free plan that doesn't run out. Both let you build a Discord bot with blocks instead of code. Kite is also open source.",
+    "BotWiz has a 7-day trial and then needs a subscription. Voidlink has a free plan that doesn't run out. Both let you build a Discord bot with blocks instead of code. Voidlink is also open source.",
   chooseKite: [
     "You want a free plan with no time limit",
     "You want up to 10 bots without paying",
@@ -57,20 +57,20 @@ const content: ComparisonPageContent = {
     {
       title: "Free, not a trial",
       description:
-        "BotWiz gives your first bot 7 days for free. After that your bot goes offline until you pay. Kite's free plan keeps your bot online with no time limit.",
+        "BotWiz gives your first bot 7 days for free. After that your bot goes offline until you pay. Voidlink's free plan keeps your bot online with no time limit.",
     },
     {
       title: "Up to 10 free bots",
       description:
-        "You can make up to 10 bots on Kite without paying. Each one gets 24/7 hosting.",
+        "You can make up to 10 bots on Voidlink without paying. Each one gets 24/7 hosting.",
     },
     openSourcePoint,
   ],
   faqs: [
     freeFaq,
     {
-      question: "Can Kite host my discord.js or discord.py bot?",
-      answer: "No. Kite only runs bots built with its visual editor.",
+      question: "Can Voidlink host my discord.js or discord.py bot?",
+      answer: "No. Voidlink only runs bots built with its visual editor.",
     },
   ],
 };

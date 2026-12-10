@@ -31,10 +31,10 @@ export default function BaseLayout({
   const router = useRouter();
 
   const pageTitle = title ?? "Free Discord bot maker, no coding required";
-  const fullTitle = `${pageTitle} | Kite`;
+  const fullTitle = `${pageTitle} | Voidlink`;
   const fullDescription =
     description ||
-    "Make your own Discord bot for free with Kite. Build slash commands, buttons and events in a visual editor, no coding required. Hosted 24/7.";
+    "Make your own Discord bot for free with Voidlink. Build slash commands, buttons and events in a visual editor, no coding required. Hosted 24/7.";
   // A page exported from a dynamic route like /marketplace/[templateId] gets its
   // own URL. One exported as a single shell for every ID, like
   // /bundles/[bundleId], doesn't know its ID until it runs in the browser,
@@ -61,7 +61,7 @@ export default function BaseLayout({
             <link rel="canonical" key="canonical" href={canonicalUrl} />
           )
         )}
-        <meta property="og:site_name" key="og:site_name" content="Kite" />
+        <meta property="og:site_name" key="og:site_name" content="Voidlink" />
         <meta property="og:type" key="og:type" content="website" />
         <meta property="og:title" key="og:title" content={fullTitle} />
         <meta

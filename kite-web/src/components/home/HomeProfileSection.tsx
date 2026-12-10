@@ -8,8 +8,8 @@ import {
 
 const points = [
   "Set your own status and activity for free, like Watching #support.",
-  "Rotate through statuses and give your bot an animated avatar and banner with Kite Plus.",
-  "Give it a profile per server and send messages with another name and avatar, like the user who ran a command, with Kite Premium.",
+  "Rotate through statuses and give your bot an animated avatar and banner with Voidlink Plus.",
+  "Give it a profile per server and send messages with another name and avatar, like the user who ran a command, with Voidlink Premium.",
 ];
 
 export default function HomeProfileSection() {

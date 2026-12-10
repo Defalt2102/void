@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Long cooldowns with stored variables
 
-For most commands, use the [Command Cooldown](../reference/blocks/options/option_command_cooldown.md) block. It's kept in memory, so it's limited to 1 hour and resets when Kite restarts.
+For most commands, use the [Command Cooldown](../reference/blocks/options/option_command_cooldown.md) block. It's kept in memory, so it's limited to 1 hour and resets when Voidlink restarts.
 
 Build the cooldown from stored variables instead when you need:
 
@@ -16,7 +16,7 @@ Build the cooldown from stored variables instead when you need:
 
 ## Step 1. Creating a variable
 
-- Create a variable named \"cooldown\" from your [Kite](https://kite.onl/) dashboard, on the **Stored variables** page.
+- Create a variable named \"cooldown\" from your [Voidlink](https://kite.onl/) dashboard, on the **Stored variables** page.
 - Set the variable as scoped.
 
 :::info

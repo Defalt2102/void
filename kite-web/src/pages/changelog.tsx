@@ -99,18 +99,18 @@ export default function ChangelogPage() {
 
   return (
     <HomeLayout
-      title="Changelog: what's new in Kite"
-      description={`New blocks, templates, and plan changes in Kite, the free Discord bot maker. Last update on ${formatDate(
+      title="Changelog: what's new in Voidlink"
+      description={`New blocks, templates, and plan changes in Voidlink, the free Discord bot maker. Last update on ${formatDate(
         changelog[0].date,
         { month: "long", day: "numeric", year: "numeric" }
       )}.`}
     >
       <section className="container max-w-3xl py-16 md:py-24">
         <h1 className="text-4xl md:text-5xl font-bold">
-          What&apos;s new in Kite
+          What&apos;s new in Voidlink
         </h1>
         <p className="text-xl text-muted-foreground mt-6">
-          New blocks, templates, and plan changes, newest first. Kite opened to
+          New blocks, templates, and plan changes, newest first. Voidlink opened to
           everyone in September 2024.
         </p>
 

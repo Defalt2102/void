@@ -42,9 +42,9 @@ export default function AdminBansPage() {
 // banFeatures are what admins can ban a user from here, with what it does.
 const banFeatures = {
   kite: {
-    label: "Kite",
+    label: "Voidlink",
     description:
-      "They can't use Kite anymore and the apps they own are stopped until they're unbanned.",
+      "They can't use Voidlink anymore and the apps they own are stopped until they're unbanned.",
     confirm: "This logs them out everywhere and stops every app they own.",
   },
   marketplace: {
@@ -93,7 +93,7 @@ function BanForm() {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="kite">Kite</SelectItem>
+          <SelectItem value="kite">Voidlink</SelectItem>
           <SelectItem value="marketplace">Marketplace</SelectItem>
         </SelectContent>
       </Select>

@@ -564,7 +564,7 @@ export default function FlowNodeEditor({
                   target="_blank"
                   className="text-primary hover:underline"
                 >
-                  {premiumPlan ? `Kite ${premiumPlan.title}` : "a paid plan"}
+                  {premiumPlan ? `Voidlink ${premiumPlan.title}` : "a paid plan"}
                 </Link>{" "}
                 and fails without it.
               </div>
@@ -1033,7 +1033,7 @@ function CooldownDurationSecondsInput({
     <BaseInput
       field="cooldown_duration_seconds"
       title="Cooldown duration"
-      description="How many seconds the command is on cooldown for after it's used, up to 3600 (1 hour). Cooldowns reset when Kite restarts, so use stored variables for longer ones."
+      description="How many seconds the command is on cooldown for after it's used, up to 3600 (1 hour). Cooldowns reset when Voidlink restarts, so use stored variables for longer ones."
       value={data.cooldown_duration_seconds || ""}
       updateValue={(v) =>
         updateData({
@@ -2147,7 +2147,7 @@ function DiscordApiRequestDataInput({ data, updateData, errors }: InputProps) {
         <DialogHeader>
           <DialogTitle>Configure Discord API Request</DialogTitle>
           <DialogDescription>
-            Call an endpoint of the Discord API as your bot. Kite adds the
+            Call an endpoint of the Discord API as your bot. Voidlink adds the
             bot&apos;s token, so never paste it into a flow. See{" "}
             <Link
               href="https://discord.com/developers/docs/reference"
@@ -2187,7 +2187,7 @@ function DiscordApiRequestDataInput({ data, updateData, errors }: InputProps) {
             )}
             {op?.interaction && (
               <div className="text-muted-foreground text-sm mt-2">
-                Kite fills in the app&apos;s ID and the token of the interaction
+                Voidlink fills in the app&apos;s ID and the token of the interaction
                 that started the flow, like a command or button click.
               </div>
             )}

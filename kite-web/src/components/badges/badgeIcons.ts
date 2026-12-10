@@ -1,4 +1,4 @@
-// Kite's logo in a 40x40 viewBox, centered at 21.5, 20.
+// Voidlink's logo in a 40x40 viewBox, centered at 21.5, 20.
 const LOGO = `<path fill-rule="evenodd" d="M20 32C26.38 32 31.5971 27.0211 31.9778 20.7369L26.1342 21.9891C25.0184 22.7912 23.7999 23.5796 22.5 24.3301C18.4665 26.6588 14.5086 28.1269 11.5709 28.541C9.28319 28.8635 7.61411 28.5469 7.00964 27.5C6.40549 26.4535 6.96493 24.8509 8.38641 23.0322C8.72758 24.3426 9.28467 25.5658 10.0174 26.6616C10.5929 26.6593 11.3158 26.5828 12.1812 26.4057C14.7223 25.8857 18.0472 24.5915 21.5 22.598C22.4738 22.0358 23.3942 21.4547 24.2527 20.8664L27.4211 10.5692C25.379 8.96008 22.8016 8 20 8C13.4735 8 8.16384 13.2103 8.00375 19.6983C7.71232 19.9945 7.43613 20.2896 7.17616 20.5827C6.12515 21.768 5.24153 23.0305 4.73549 24.2983C4.24275 25.5329 3.95223 27.2044 4.84457 28.75C5.73692 30.2955 7.32977 30.8797 8.64525 31.0702C9.99624 31.2659 11.5315 31.132 13.0834 30.8144C13.4663 30.736 13.8589 30.6447 14.2599 30.5407C15.965 31.4712 17.9208 32 20 32Z"/><path d="M39.0626 17.1734L38.189 9.31109L30.1747 8.42061L26.6641 19.8302L39.0626 17.1734Z"/>`;
 // sparkle is a four-pointed star at x, y.
 const sparkle = (x: number, y: number, r: number, c = "#FDE68A") =>
@@ -29,7 +29,7 @@ export type StarTier = 5 | 20 | 50;
 // The SVGs of the badges, each the inside of a 24x24 viewBox. g is a prefix
 // that keeps the IDs of their gradients apart when several are on a page.
 export const badgeIcons = {
-  // Kite's logo on a shield: they're on the Kite team.
+  // Voidlink's logo on a shield: they're on the Voidlink team.
   staff: (g: string) => `<defs>${lg(g + "a", 5, 2, 19, 22, [
     [0, "#FDBA74"],
     [0.5, "#F97316"],
@@ -42,7 +42,7 @@ export const badgeIcons = {
     11.8 - 20 * 0.31
   }) scale(.31)">${LOGO}</g>
     ${sparkle(20.6, 2.8, 1.8)}`,
-  // A puzzle piece: they helped put Kite together.
+  // A puzzle piece: they helped put Voidlink together.
   contributor: (g: string) => `<defs>${lg(g + "a", 5, 4, 19, 21, [
     [0, "#7DD3FC"],
     [0.5, "#6366F1"],
@@ -54,7 +54,7 @@ export const badgeIcons = {
       <circle cx="7.4" cy="10.2" r="1.3" fill="#fff" fill-opacity=".55"/>
     </g>
     ${sparkle(20.2, 4.2, 2)}`,
-  // A heart with sparkles: they supported Kite early.
+  // A heart with sparkles: they supported Voidlink early.
   early_supporter: (g: string) => `<defs>${lg(g + "a", 4, 5, 19, 20, [
     [0, "#FDA4CF"],
     [0.45, "#F43F8E"],
@@ -64,7 +64,7 @@ export const badgeIcons = {
     <path d="M21.4 9.4c0 5.2-6 9.2-9.4 11.4-1.8-1.2-4.3-2.8-6.2-4.9 5.6 1.4 12.4-1.3 15.4-8.4.1.6.2 1.2.2 1.9z" fill="#831843" fill-opacity=".3"/>
     <ellipse cx="6.8" cy="8.6" rx="1.6" ry="1.1" transform="rotate(-35 6.8 8.6)" fill="#fff" fill-opacity=".6"/>
     ${sparkle(20.4, 3.2, 1.9)}${sparkle(3.2, 17.6, 1.3, "#fff")}`,
-  // A planet with a ring, like Kite's logo: they pay for a plan.
+  // A planet with a ring, like Voidlink's logo: they pay for a plan.
   subscriber: (g: string) => `<defs>${lg(g + "a", 7, 6, 17, 18, [
     [0, "#FDBA74"],
     [0.5, "#F97316"],

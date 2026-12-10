@@ -8,7 +8,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/pkg/guildevent"
 )
 
-// The Kite bot sends each event to the app of its server, so an event without
+// The Voidlink bot sends each event to the app of its server, so an event without
 // a guild ID never runs a flow there.
 func TestEventGuildIDOfDerivedEvents(t *testing.T) {
 	const guildID discord.GuildID = 1

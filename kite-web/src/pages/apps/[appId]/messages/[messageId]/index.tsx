@@ -228,7 +228,7 @@ function AppMessagePageInner() {
   return (
     <div className="flex min-h-[100dvh] w-full flex-col">
       <Head>
-        <title>Manage message | Kite</title>
+        <title>Manage message | Voidlink</title>
       </Head>
       <div className="h-[100dvh] w-full flex flex-col">
         <div className="flex-none">

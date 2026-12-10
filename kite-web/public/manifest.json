@@ -1,7 +1,7 @@
 {
-  "name": "Kite",
-  "short_name": "Kite",
-  "description": "A free Discord bot maker. Build commands and event listeners by connecting blocks, and Kite hosts the bot 24/7.",
+  "name": "Voidlink",
+  "short_name": "Voidlink",
+  "description": "A free Discord bot maker. Build commands and event listeners by connecting blocks, and Voidlink hosts the bot 24/7.",
   "id": "/apps",
   "start_url": "/apps",
   "scope": "/",

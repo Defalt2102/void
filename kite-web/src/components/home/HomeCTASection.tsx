@@ -13,7 +13,7 @@ export default function HomeCTASection({ light }: { light?: boolean }) {
           <img src={orangeLogo.src} alt="" className="w-10 h-10 flex-none" />
           <div className="flex-1">
             <h2 className="text-lg font-semibold">
-              Make your own Discord bot with Kite
+              Make your own Discord bot with Voidlink
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
               Add templates or build commands with blocks and AI. Free to start,

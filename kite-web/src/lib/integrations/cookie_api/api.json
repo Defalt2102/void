@@ -1,5 +1,5 @@
 {
-  "source": "Written by hand from https://docs.cookie-api.com, which has no spec. Only the endpoints Kite uses.",
+  "source": "Written by hand from https://docs.cookie-api.com, which has no spec. Only the endpoints Voidlink uses.",
   "operations": [
     {
       "id": "create_transcript",

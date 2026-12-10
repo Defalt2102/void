@@ -77,7 +77,7 @@ func (t *FlowTrigger) UnmarshalJSON(data []byte) error {
 
 	if aux.EventType != "" {
 		var event ws.Event
-		// Kite's own events, which arikawa doesn't know about.
+		// Voidlink's own events, which arikawa doesn't know about.
 		switch aux.EventType {
 		case schedule.EventType:
 			event = new(schedule.Event)

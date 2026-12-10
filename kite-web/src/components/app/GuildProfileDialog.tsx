@@ -68,7 +68,7 @@ export default function GuildProfileDialog({
 }) {
   const appId = useAppId();
   const withPlan = !!useAppFeature((f) => f.server_profiles);
-  // Apps on the Kite bot get a look of their own in their server for free,
+  // Apps on the Voidlink bot get a look of their own in their server for free,
   // name styles stay with the plan.
   const sharedBot = useSharedBot();
   const available = withPlan || sharedBot;
@@ -229,7 +229,7 @@ export default function GuildProfileDialog({
               href={`/apps/${appId}/premium`}
               className="text-primary hover:underline"
             >
-              {plan ? `Kite ${plan.title}` : "a paid plan"}
+              {plan ? `Voidlink ${plan.title}` : "a paid plan"}
             </Link>
             .
           </p>

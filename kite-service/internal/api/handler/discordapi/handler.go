@@ -57,7 +57,7 @@ func (h *DiscordAPIHandler) HandleDiscordAPIRequest(c *handler.Context, req wire
 
 	reason := req.Reason
 	if reason == "" {
-		reason = fmt.Sprintf("Kite API token %q", c.APIToken.Name)
+		reason = fmt.Sprintf("Voidlink API token %q", c.APIToken.Name)
 	}
 	apiReq.Reason = util.AuditLogReason(reason)
 

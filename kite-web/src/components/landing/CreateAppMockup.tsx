@@ -9,7 +9,7 @@ export default function CreateAppMockup() {
       <div>
         <div className="text-lg font-semibold">Create app</div>
         <div className="text-sm text-muted-foreground">
-          Kite runs your bot for you. You only need to create it in Discord
+          Voidlink runs your bot for you. You only need to create it in Discord
           first, which takes about a minute.
         </div>
       </div>

@@ -16,7 +16,7 @@ For example, you can use it in an event listener to leave servers the app should
 The block always leaves the server the flow is running in, so it can't be aimed at another server. It fails when the flow doesn't run in a server, like a command used in DMs, and isn't available in scheduled or webhook event listeners.
 
 :::warning
-Leaving a server can't be undone from inside Kite. Make sure the block only runs when you want the app to leave, for example by putting it behind a condition.
+Leaving a server can't be undone from inside Voidlink. Make sure the block only runs when you want the app to leave, for example by putting it behind a condition.
 :::
 
 <NodeInfoExplorer type="action_server_leave" />

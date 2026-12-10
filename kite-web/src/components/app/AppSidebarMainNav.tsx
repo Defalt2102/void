@@ -41,7 +41,7 @@ export interface NavItem {
   items?: { title: string; url: string; active: boolean }[];
 }
 
-// useMainNavItems are the app's pages in the "My app" group. Apps on the Kite
+// useMainNavItems are the app's pages in the "My app" group. Apps on the Voidlink
 // bot only add templates, so they only get a few pages.
 export function useMainNavItems(): NavItem[] {
   const router = useRouter();

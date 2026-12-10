@@ -4,7 +4,7 @@ import "testing"
 
 func TestImpersonatesDiscord(t *testing.T) {
 	for name, want := range map[string]bool{
-		"Kite":            false,
+		"Voidlink":        false,
 		"Server Helper":   false,
 		"Discord":         true,
 		"discord support": true,

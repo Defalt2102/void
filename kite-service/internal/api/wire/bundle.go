@@ -17,7 +17,7 @@ type Bundle struct {
 	Version     int    `json:"version"`
 	Name        string `json:"name"`
 	Description string `json:"description"`
-	// Listing is how it's shown: the listing Kite approved while it's listed,
+	// Listing is how it's shown: the listing Voidlink approved while it's listed,
 	// otherwise the page of a user's bundle. Name and Description are the same
 	// as its own.
 	Listing *BundleListing `json:"listing"`
@@ -25,7 +25,7 @@ type Bundle struct {
 	Listed bool `json:"listed"`
 	// Content is the version in the format of the templates of kite-web.
 	Content json.RawMessage `json:"content"`
-	// Official bundles are made by Kite, the others by users.
+	// Official bundles are made by Voidlink, the others by users.
 	Official bool `json:"official"`
 	// Yours is whether the current user made it.
 	Yours bool `json:"yours"`
@@ -39,7 +39,7 @@ type Bundle struct {
 	ActiveInstallCount int `json:"active_install_count"`
 	// StarCount is how many users starred it.
 	StarCount int `json:"star_count"`
-	// StaffPick is whether Kite picked it.
+	// StaffPick is whether Voidlink picked it.
 	StaffPick bool `json:"staff_pick"`
 	// Featurable is whether an AI check found it good enough for the Featured
 	// row of the marketplace.
@@ -152,12 +152,12 @@ type UserBundle struct {
 	// install also after it leaves the marketplace, null if none was.
 	ApprovedVersion null.Int `json:"approved_version"`
 	// Page is its listing as the user last wrote it. While it's listed, the
-	// marketplace shows the one Kite approved last.
+	// marketplace shows the one Voidlink approved last.
 	Page BundleListing `json:"page"`
 	// LatestReview is the newest review for the marketplace, null if it was
 	// never submitted.
 	LatestReview *BundleReview `json:"latest_review"`
-	// RemovedReason is why Kite took the bundle down, null if it didn't.
+	// RemovedReason is why Voidlink took the bundle down, null if it didn't.
 	RemovedReason null.String `json:"removed_reason"`
 }
 
@@ -258,7 +258,7 @@ func (req BundleRestoreRequest) Validate() error {
 type BundleRestoreResponse = BundleImportResponse
 
 // BundleUpdateRequest changes the page of a bundle that isn't in the
-// marketplace. Kite reviews changes to one that is, so they're submitted with
+// marketplace. Voidlink reviews changes to one that is, so they're submitted with
 // BundleListingSubmitRequest instead.
 type BundleUpdateRequest struct {
 	BundleListing `tstype:",extends"`

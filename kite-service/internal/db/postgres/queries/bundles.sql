@@ -180,7 +180,7 @@ INSERT INTO bundle_versions (
     $1, $2, $3, $4, $5
 );
 
--- A bundle Kite took down stays, with its reports.
+-- A bundle Voidlink took down stays, with its reports.
 -- name: DeleteBundle :execrows
 DELETE FROM bundles WHERE id = $1 AND removed_at IS NULL;
 
@@ -221,7 +221,7 @@ WHERE bundles.removed_at IS NULL
 ORDER BY bundles.created_at DESC, bundles.id;
 
 -- The bundles of the marketplace with only the ID, owner, source app and
--- the name, description and category of their listing: Kite's in their
+-- the name, description and category of their listing: Voidlink's in their
 -- order, then the users' ones the most apps added.
 -- name: GetMarketplaceTemplates :many
 SELECT
@@ -244,7 +244,7 @@ LIMIT $1;
 
 -- The Discord IDs of the users with a bundle listed in the marketplace that
 -- apps of at least min_installers other users installed, who get the creator
--- role in the Kite server. Users banned from the marketplace or Kite don't,
+-- role in the Voidlink server. Users banned from the marketplace or Voidlink don't,
 -- even while what they listed before is still listed.
 -- name: GetCreatorDiscordIDs :many
 SELECT DISTINCT users.discord_id

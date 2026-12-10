@@ -18,11 +18,11 @@ type Bundle struct {
 	// SourceAppID is the app a user's bundle is exported from, null for
 	// official bundles and ones whose app was deleted.
 	SourceAppID null.String
-	// RemovedAt is when Kite took a user's bundle down for breaking the
+	// RemovedAt is when Voidlink took a user's bundle down for breaking the
 	// rules, with the reason its owner sees. It's final.
 	RemovedAt     null.Time
 	RemovedReason string
-	// StaffPickedAt is when Kite picked a user's bundle, which the
+	// StaffPickedAt is when Voidlink picked a user's bundle, which the
 	// marketplace shows with a badge. It's null if it isn't picked.
 	StaffPickedAt null.Time
 	// Featurable is whether an AI check found the listed version of a user's
@@ -82,7 +82,7 @@ type Bundle struct {
 
 // InstallVersion is the version apps install: the approved one of a user's
 // bundle once a review approved one, also after it left the marketplace, so
-// apps only get versions Kite reviewed. Otherwise it's the newest.
+// apps only get versions Voidlink reviewed. Otherwise it's the newest.
 func (b *Bundle) InstallVersion() int {
 	if b.ApprovedVersion > 0 {
 		return b.ApprovedVersion
@@ -112,7 +112,7 @@ func (b *Bundle) OwnedBy(userID string) bool {
 }
 
 // VisibleTo is whether the user can see and install the bundle. Anyone with
-// its link can, unless Kite took it down, then only its owner.
+// its link can, unless Voidlink took it down, then only its owner.
 func (b *Bundle) VisibleTo(userID string) bool {
 	return !b.OwnerUserID.Valid || b.OwnedBy(userID) || !b.RemovedAt.Valid
 }

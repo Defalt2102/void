@@ -21,7 +21,7 @@ export interface CodeNames {
 }
 
 const word = /^[\w$]*$/;
-// Not after a dot or in a longer name, so config.discord isn't Kite's.
+// Not after a dot or in a longer name, so config.discord isn't Voidlink's.
 const start = "(?<![\\w$.])";
 const objectCallRe = new RegExp(
   `${start}([\\w$]+)\\.([\\w$]+)\\(\\s*\\{([^{}()]*)$`

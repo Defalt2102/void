@@ -1,4 +1,4 @@
-# Contributing to Kite
+# Contributing to Voidlink
 
 Thanks for helping out! To keep reviews fast, please follow these rules. PRs that don't will get closed or sent back without a detailed review.
 

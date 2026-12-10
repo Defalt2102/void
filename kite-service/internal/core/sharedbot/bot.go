@@ -1,4 +1,4 @@
-// Package sharedbot runs the shared apps on the Kite bot, one app per server.
+// Package sharedbot runs the shared apps on the Voidlink bot, one app per server.
 // See design/kite-lite.md.
 package sharedbot
 
@@ -11,7 +11,7 @@ import (
 	"github.com/diamondburned/arikawa/v3/discord"
 )
 
-// Permissions are what the Kite bot asks for when it's added to a server.
+// Permissions are what the Voidlink bot asks for when it's added to a server.
 // Administrator lets it past channel overwrites. The rest are what the
 // templates that can run on it need, which it keeps when Administrator is
 // unticked on the invite.
@@ -29,7 +29,7 @@ const Permissions = discord.PermissionAdministrator |
 	discord.PermissionBanMembers |
 	discord.PermissionModerateMembers
 
-// Bot is the Kite bot.
+// Bot is the Voidlink bot.
 type Bot struct {
 	token string
 	// base is the one client of the bot, so every request shares its rate
@@ -66,13 +66,13 @@ func (b *Bot) AppID(ctx context.Context) (discord.AppID, error) {
 
 	app, err := b.Client(ctx).CurrentApplication()
 	if err != nil {
-		return 0, fmt.Errorf("failed to get the Kite bot's application: %w", err)
+		return 0, fmt.Errorf("failed to get the Voidlink bot's application: %w", err)
 	}
 	b.appID = app.ID
 	return b.appID, nil
 }
 
-// Me is the bot's user. It's only fetched once, the Kite bot's name and avatar
+// Me is the bot's user. It's only fetched once, the Voidlink bot's name and avatar
 // hardly ever change.
 func (b *Bot) Me(ctx context.Context) (*discord.User, error) {
 	b.mu.Lock()
@@ -84,7 +84,7 @@ func (b *Bot) Me(ctx context.Context) (*discord.User, error) {
 
 	me, err := b.Client(ctx).Me()
 	if err != nil {
-		return nil, fmt.Errorf("failed to get the Kite bot's user: %w", err)
+		return nil, fmt.Errorf("failed to get the Voidlink bot's user: %w", err)
 	}
 	b.me = me
 	return b.me, nil

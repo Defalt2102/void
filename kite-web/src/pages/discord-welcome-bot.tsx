@@ -7,7 +7,7 @@ import { welcomeFlow } from "@/components/landing/flows";
 const content: LandingPageContent = {
   title: "Make a free Discord welcome bot",
   description:
-    "Make your own Discord welcome bot for free with Kite. Greet new members, give them a role and send them a direct message, without writing code.",
+    "Make your own Discord welcome bot for free with Voidlink. Greet new members, give them a role and send them a direct message, without writing code.",
   heading: "Make your own Discord welcome bot",
   intro:
     "Build a welcome bot for free, with your own name and avatar. Start with the welcome template, then change the message or add more steps. You don't need to write code.",
@@ -61,7 +61,7 @@ const content: LandingPageContent = {
         {
           title: "1. Create your bot",
           description:
-            "Create a Discord application, add its token to Kite, and invite the bot to your server.",
+            "Create a Discord application, add its token to Voidlink, and invite the bot to your server.",
         },
         {
           title: "2. Add the template",
@@ -80,7 +80,7 @@ const content: LandingPageContent = {
     {
       question: "Is the welcome bot free?",
       answer:
-        "Yes. You can build and host your welcome bot on Kite for free. Each welcome message costs 1 of your 10,000 free credits per month.",
+        "Yes. You can build and host your welcome bot on Voidlink for free. Each welcome message costs 1 of your 10,000 free credits per month.",
     },
     {
       question: "Why doesn't my bot see new members?",

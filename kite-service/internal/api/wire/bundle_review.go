@@ -18,7 +18,7 @@ var bundleCategories = []any{"moderation", "ai", "welcome", "community", "utilit
 var bundleIconPattern = regexp.MustCompile(`^[a-z0-9-]+$`)
 
 // BundleListingSubmitRequest submits the newest version of a bundle to
-// the marketplace with its page, which becomes the bundle's page. Kite reviews
+// the marketplace with its page, which becomes the bundle's page. Voidlink reviews
 // both before they're listed.
 type BundleListingSubmitRequest struct {
 	BundleListing `tstype:",extends"`
@@ -67,7 +67,7 @@ type PendingBundleReview struct {
 	// Bundle is the reviewed version with the submitted listing, as it would
 	// be shown once approved. Its content is null in the list of reviews.
 	Bundle *Bundle `json:"bundle"`
-	// OwnerUserID is the Kite user ID of who made the bundle, to ban them.
+	// OwnerUserID is the Voidlink user ID of who made the bundle, to ban them.
 	OwnerUserID string `json:"owner_user_id"`
 	// ListedVersion is the version listed in the marketplace, null if the
 	// bundle isn't listed.

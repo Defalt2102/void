@@ -229,7 +229,7 @@ type DisableAppsOfOwnerParams struct {
 	OwnerUserID    string
 }
 
-// Stops the apps of a user Kite banned. Apps stopped for other reasons are
+// Stops the apps of a user Voidlink banned. Apps stopped for other reasons are
 // left alone, so unbanning doesn't start them.
 func (q *Queries) DisableAppsOfOwner(ctx context.Context, arg DisableAppsOfOwnerParams) error {
 	_, err := q.db.Exec(ctx, disableAppsOfOwner, arg.DisabledReason, arg.UpdatedAt, arg.OwnerUserID)
@@ -277,7 +277,7 @@ type EnableSharedAppDisabledWithReasonParams struct {
 }
 
 // Starts the shared app of the server again if it was stopped for the reason,
-// like the Kite bot being removed from the server, so it can't undo the user
+// like the Voidlink bot being removed from the server, so it can't undo the user
 // stopping it.
 func (q *Queries) EnableSharedAppDisabledWithReason(ctx context.Context, arg EnableSharedAppDisabledWithReasonParams) (int64, error) {
 	result, err := q.db.Exec(ctx, enableSharedAppDisabledWithReason, arg.UpdatedAt, arg.DiscordGuildID, arg.DisabledReason)
@@ -1341,7 +1341,7 @@ type UpdateAppDiscordAvatarParams struct {
 }
 
 // Doesn't touch updated_at either, and only writes when the avatar changed.
-// Shared apps run on the Kite bot, whose avatar isn't theirs.
+// Shared apps run on the Voidlink bot, whose avatar isn't theirs.
 func (q *Queries) UpdateAppDiscordAvatar(ctx context.Context, arg UpdateAppDiscordAvatarParams) (int64, error) {
 	result, err := q.db.Exec(ctx, updateAppDiscordAvatar, arg.DiscordAvatar, arg.ID)
 	if err != nil {

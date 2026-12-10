@@ -59,11 +59,11 @@ type blockRequest struct {
 	Kind        string `json:"kind"`
 	Integration string `json:"integration"`
 	Operation   string `json:"operation"`
-	// Values Kite adds to the request, which aren't settings.
+	// Values Voidlink adds to the request, which aren't settings.
 	Inject []blockRequestInject `json:"inject"`
 }
 
-// blockRequestInject is a value Kite adds to a request. Value
+// blockRequestInject is a value Voidlink adds to a request. Value
 // "discord_bot_token" is the app's bot token, for services that call Discord
 // for the app.
 type blockRequestInject struct {
@@ -99,7 +99,7 @@ type Integration struct {
 	Availability string `json:"availability"`
 	// A GET endpoint, relative to BaseURL, that checks a credential.
 	TestPath string `json:"test_path"`
-	// Where the owner of a credential authorizes Kite for what the credential
+	// Where the owner of a credential authorizes Voidlink for what the credential
 	// alone can't do, see AuthorizeURLFor. Only ER:LC has one.
 	AuthorizeURL string `json:"authorize_url"`
 	// The service reports its rate limits in X-RateLimit headers and
@@ -107,7 +107,7 @@ type Integration struct {
 	// integrationLimits.
 	RateLimitHeaders bool `json:"rate_limit_headers"`
 
-	// Kite's own key and ID at the service, from the config.
+	// Voidlink's own key and ID at the service, from the config.
 	kiteKey   string
 	kiteAppID string
 }
@@ -120,7 +120,7 @@ type IntegrationAuth struct {
 	Name   string `json:"name"`
 	Prefix string `json:"prefix"`
 	Label  string `json:"label"`
-	// Header for Kite's own key, sent next to the app's credential.
+	// Header for Voidlink's own key, sent next to the app's credential.
 	KiteKeyHeader string `json:"kite_key_header"`
 }
 
@@ -187,14 +187,14 @@ func (i Integration) NewRequest(ctx context.Context, method string, path string,
 	return req, nil
 }
 
-// CanAuthorize reports whether apps can authorize Kite at the service: it
-// has an authorization link, and Kite an ID there.
+// CanAuthorize reports whether apps can authorize Voidlink at the service: it
+// has an authorization link, and Voidlink an ID there.
 func (i Integration) CanAuthorize() bool {
 	return i.AuthorizeURL != "" && i.kiteAppID != ""
 }
 
 // AuthorizeURLFor returns the link where the owner of the credential
-// authorizes Kite, or "" if there's none. Only the public part of the
+// authorizes Voidlink, or "" if there's none. Only the public part of the
 // credential is in the link, which for ER:LC's server keys is the part after
 // the last "-".
 func (i Integration) AuthorizeURLFor(credential string) string {
@@ -208,7 +208,7 @@ func (i Integration) AuthorizeURLFor(credential string) string {
 	).Replace(i.AuthorizeURL)
 }
 
-// ConfigureIntegration sets Kite's own key and ID at the service of an
+// ConfigureIntegration sets Voidlink's own key and ID at the service of an
 // integration. It's called once at startup, before any flow runs.
 func ConfigureIntegration(id string, kiteKey string, kiteAppID string) error {
 	integration, ok := integrations[id]
@@ -243,7 +243,7 @@ var blockDefinitions, integrations = func() (map[FlowNodeType]blockDefinition, m
 
 // AddIntegration adds an integration until the returned function is called.
 // It's for tests of other packages, which need an integration with a
-// credential while Kite has none.
+// credential while Voidlink has none.
 func AddIntegration(integration Integration) (remove func()) {
 	integrations[integration.ID] = integration
 	return func() { delete(integrations, integration.ID) }

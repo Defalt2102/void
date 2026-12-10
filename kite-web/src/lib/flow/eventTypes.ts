@@ -186,7 +186,7 @@ export const discordEventTypes: DiscordEventType[] = [
   },
 ];
 
-// discordEventType is the entry of an event type, if it's one Kite knows.
+// discordEventType is the entry of an event type, if it's one Voidlink knows.
 export function discordEventType(value?: string) {
   return discordEventTypes.find((t) => t.value === value);
 }

@@ -11,7 +11,7 @@ import NodeInfoExplorer from "../../../../src/components/NodeInfoExplorer";
 
 The `Update Bloxlink user` block asks the [Bloxlink](https://blox.link) bot to update a member, the same as if they ran `/verify` in your server. Bloxlink gives and takes roles and sets their nickname by the binds and settings of your server in the Bloxlink dashboard. Use it after a member is ranked in your Roblox group, so their Discord roles match their new rank right away.
 
-Bloxlink makes the changes right after the block runs and doesn't tell Kite what it changed, so the block has no result. Bloxlink's own log channel shows the roles it gave and took.
+Bloxlink makes the changes right after the block runs and doesn't tell Voidlink what it changed, so the block has no result. Bloxlink's own log channel shows the roles it gave and took.
 
 The Bloxlink bot has to be in your server with the `Manage Roles` and `Manage Nicknames` permissions. If Bloxlink can't find or update the member, the block fails. An [Error handler](../controls/control_error_handler.md) block can catch it.
 

@@ -61,7 +61,7 @@ type cache interface {
 	Role(discord.GuildID, discord.RoleID) (*discord.Role, error)
 }
 
-// deriveEvents returns the events Kite derives from a Discord event. c is the
+// deriveEvents returns the events Voidlink derives from a Discord event. c is the
 // cache from before the event updated it.
 func deriveEvents(c cache, edits *editTimes, e gateway.Event) []guildevent.Event {
 	switch e := e.(type) {
@@ -167,7 +167,7 @@ func newEditTimes() *editTimes {
 
 // changed records the time of the last edit of a message, and reports whether
 // it's different from the one recorded before. A message without one counts as
-// edited, as it may have been edited before Kite saw it.
+// edited, as it may have been edited before Voidlink saw it.
 func (t *editTimes) changed(id discord.MessageID, edited time.Time) bool {
 	t.mu.Lock()
 	defer t.mu.Unlock()

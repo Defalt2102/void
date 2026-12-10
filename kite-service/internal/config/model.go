@@ -26,16 +26,16 @@ type Config struct {
 	Encryption EncryptionConfig `toml:"encryption"`
 	HTTP       HTTPConfig       `toml:"http"`
 	Debug      DebugConfig      `toml:"debug"`
-	// Kite's own registration at the services of integrations, by
+	// Voidlink's own registration at the services of integrations, by
 	// integration ID, like [integrations.erlc].
 	Integrations map[string]IntegrationConfig `toml:"integrations"`
-	// SharedBot is the Kite bot, which shared apps run on. See
+	// SharedBot is the Voidlink bot, which shared apps run on. See
 	// design/kite-lite.md.
 	SharedBot SharedBotConfig `toml:"shared_bot"`
 
 	ClusterCount int `toml:"cluster_count"`
 	ClusterIndex int `toml:"cluster_index"`
-	// RunSharedBot is set in the process of the Kite bot, which runs the
+	// RunSharedBot is set in the process of the Voidlink bot, which runs the
 	// shared apps instead of a cluster's share of the others.
 	RunSharedBot bool `toml:"-"`
 }
@@ -120,7 +120,7 @@ type APIConfig struct {
 
 type AppConfig struct {
 	PublicBaseURL string `toml:"public_base_url" validate:"required"`
-	// AdminUserIDs are the Kite user IDs of who can review bundles for the
+	// AdminUserIDs are the Voidlink user IDs of who can review bundles for the
 	// marketplace.
 	AdminUserIDs []string `toml:"admin_user_ids"`
 }
@@ -130,15 +130,15 @@ type EncryptionConfig struct {
 }
 
 type SharedBotConfig struct {
-	// Token is the Kite bot's token, from the environment like other secrets.
+	// Token is the Voidlink bot's token, from the environment like other secrets.
 	// Without it, shared apps don't run.
 	Token string `toml:"token"`
-	// ClientSecret is the OAuth2 secret of the Kite bot's application, for
+	// ClientSecret is the OAuth2 secret of the Voidlink bot's application, for
 	// logging in and adding the bot on one page. Without it, it's
-	// discord.client_secret, as on kite.onl users log in with the Kite bot's
+	// discord.client_secret, as on kite.onl users log in with the Voidlink bot's
 	// application.
 	ClientSecret string `toml:"client_secret"`
-	// Intents are the privileged intents Discord granted the Kite bot, like
+	// Intents are the privileged intents Discord granted the Voidlink bot, like
 	// "message_content" and "guild_members". It asks for them, and templates
 	// that read them can be added to its apps. Identifying with an intent
 	// Discord didn't grant fails, so only list granted ones.
@@ -155,8 +155,8 @@ func (c SharedBotConfig) GrantedIntents() model.Intents {
 type DiscordConfig struct {
 	ClientID     string `toml:"client_id" validate:"required"`
 	ClientSecret string `toml:"client_secret" validate:"required"`
-	// BotToken is the bot of the Kite server, which hands out roles to users
-	// and sends Kite's notifications
+	// BotToken is the bot of the Voidlink server, which hands out roles to users
+	// and sends Voidlink's notifications
 	BotToken string `toml:"bot_token"`
 	// GuildID is the ID of the guild to hand out roles to users
 	GuildID string `toml:"guild_id"`
@@ -243,9 +243,9 @@ type UserLimitsConfig struct {
 }
 
 type IntegrationConfig struct {
-	// Kite's own key, sent next to the app's credential.
+	// Voidlink's own key, sent next to the app's credential.
 	APIKey string `toml:"api_key"`
-	// Kite's ID at the service, used in authorization links.
+	// Voidlink's ID at the service, used in authorization links.
 	AppID string `toml:"app_id"`
 }
 

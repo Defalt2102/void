@@ -21,7 +21,7 @@ export default async function handler(
   if (!token) {
     return unauthorized(
       res,
-      "Connect with OAuth, or send an API token as 'Authorization: Bearer <token>'. Create one in the Kite dashboard under API tokens."
+      "Connect with OAuth, or send an API token as 'Authorization: Bearer <token>'. Create one in the Voidlink dashboard under API tokens."
     );
   }
 

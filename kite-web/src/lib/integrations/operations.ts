@@ -10,7 +10,7 @@ import {
 // What the service checks when code calls an operation, besides its
 // credits. See "Operations for code" in design/integrations.md.
 export interface OperationPolicy {
-  // Code can call it: Kite's own operations and the requests of
+  // Code can call it: Voidlink's own operations and the requests of
   // integrations, except those of the interaction, which needs its token.
   // The service only lets code call these.
   code: boolean;

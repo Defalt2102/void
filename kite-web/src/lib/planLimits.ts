@@ -143,7 +143,7 @@ const highlights: {
   },
 ];
 
-// kiteBotHighlights are what apps on the Kite bot get of a plan, besides its
+// kiteBotHighlights are what apps on the Voidlink bot get of a plan, besides its
 // credits. They only run official templates, so the other limits don't apply.
 const kiteBotHighlights: typeof highlights = [
   {

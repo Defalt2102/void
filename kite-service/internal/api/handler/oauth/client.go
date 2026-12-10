@@ -30,7 +30,7 @@ const (
 )
 
 // Client is an OAuth client, described by the metadata document at the URL
-// that's its ID. Kite doesn't register clients, so anyone can be one, and the
+// that's its ID. Voidlink doesn't register clients, so anyone can be one, and the
 // domain of the URL is what says who it is.
 type Client struct {
 	ID           string
@@ -198,7 +198,7 @@ type clientMetadata struct {
 	ResponseTypes           []string `json:"response_types"`
 	TokenEndpointAuthMethod string   `json:"token_endpoint_auth_method"`
 	// Not in the spec, but ChatGPT lists the methods it can use here, and
-	// sets token_endpoint_auth_method to one Kite doesn't support.
+	// sets token_endpoint_auth_method to one Voidlink doesn't support.
 	TokenEndpointAuthMethodsSupported []string `json:"token_endpoint_auth_methods_supported"`
 }
 

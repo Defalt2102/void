@@ -135,14 +135,14 @@ export function templatePermissionFaq(
     return null;
   }
 
-  // Kite's invite link adds bots with Administrator, which covers all of them
+  // Voidlink's invite link adds bots with Administrator, which covers all of them
   // but not the role hierarchy.
   const parts: string[] = [];
   if (derived.permissions.length > 0) {
     parts.push(
       `${formatList(
         derived.permissions.map(permissionLabel)
-      )}. Kite's invite link gives the bot Administrator by default, which includes them. If you changed its permissions since, check it still has these.`
+      )}. Voidlink's invite link gives the bot Administrator by default, which includes them. If you changed its permissions since, check it still has these.`
     );
   }
   if (derived.needsRoleHierarchy) {

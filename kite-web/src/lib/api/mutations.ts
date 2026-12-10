@@ -201,7 +201,7 @@ export function useAppCreateMutation() {
   });
 }
 
-// useAppSwitchToCustomMutation moves an app on the Kite bot to the user's own
+// useAppSwitchToCustomMutation moves an app on the Voidlink bot to the user's own
 // bot.
 export function useAppSwitchToCustomMutation(appId: string) {
   const client = useQueryClient();
@@ -926,7 +926,7 @@ export function useUserBadgeGrantDeleteMutation() {
 }
 
 // useUserBanCreateMutation bans a user from a feature. A ban from the
-// marketplace or Kite rejects what they have in review, and one from Kite
+// marketplace or Voidlink rejects what they have in review, and one from Voidlink
 // stops their apps.
 export function useUserBanCreateMutation() {
   const client = useQueryClient();
@@ -1494,7 +1494,7 @@ export function useMessageUpdateMutation(appId: string, messageId: string) {
 }
 
 // useMessageDataUpdateMutation changes only what a message says, for apps on
-// the Kite bot.
+// the Voidlink bot.
 export function useMessageDataUpdateMutation(appId: string) {
   const client = useQueryClient();
 

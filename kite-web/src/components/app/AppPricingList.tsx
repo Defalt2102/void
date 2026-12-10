@@ -18,7 +18,7 @@ import { BillingInterval, plansHaveYearly, saleLastDay } from "@/lib/billing";
 
 export default function AppPricingList() {
   const subscriptions = useAppSubscriptions();
-  // Apps on the Kite bot only use the credits and look of a plan.
+  // Apps on the Voidlink bot only use the credits and look of a plan.
   const sharedBot = useSharedBot();
 
   const activeSubscriptions = useMemo(

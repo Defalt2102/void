@@ -12,7 +12,7 @@ type Session struct {
 	CreatedAt time.Time
 	ExpiresAt time.Time
 
-	// KiteBanReason is set when Kite banned the user, see UserBanFeatureKite.
+	// KiteBanReason is set when Voidlink banned the user, see UserBanFeatureKite.
 	// It's only loaded by the lookup of a request's session.
 	KiteBanReason null.String
 }

@@ -22,7 +22,7 @@ export interface HandlerOperationDefinition {
   destructive?: boolean;
 }
 
-// The operations of Kite's own features, by group. Code calls them like
+// The operations of Voidlink's own features, by group. Code calls them like
 // those of integrations, as http.request(arg).
 export const handlerOperations: Record<string, HandlerOperationDefinition[]> = {
   http: httpOperations,

@@ -15,12 +15,12 @@ export interface FAQProps {
 
 export const FAQList: FAQProps[] = [
   {
-    question: "What is Kite?",
+    question: "What is Voidlink?",
     answer:
-      "Kite is a free, open source Discord bot maker. You build commands and event listeners in a visual editor by connecting blocks, and Kite hosts your bot 24/7. You don't need to write any code.",
+      "Voidlink is a free, open source Discord bot maker. You build commands and event listeners in a visual editor by connecting blocks, and Voidlink hosts your bot 24/7. You don't need to write any code.",
   },
   {
-    question: "Is Kite free to use?",
+    question: "Is Voidlink free to use?",
     answer:
       "Yes. Every bot starts on the free plan, which includes 24/7 hosting, slash commands, event listeners, and custom status. Paid plans raise the limits, like the number of servers and commands, but you don't need them to run a bot.",
   },
@@ -32,17 +32,17 @@ export const FAQList: FAQProps[] = [
   {
     question: "Can I customize the name and avatar of my Discord bot?",
     answer:
-      'Yes. Your bot is your own Discord application, so you choose its name and avatar. You can also set its status for free on every plan. Until you do, it shows "Powered by Kite.onl".',
+      'Yes. Your bot is your own Discord application, so you choose its name and avatar. You can also set its status for free on every plan. Until you do, it shows "Powered by Voidlink.onl".',
   },
   {
     question: "Does my bot need to be used to stay online?",
     answer:
-      "No. Kite keeps your bot online whether it's used or not, on every plan. You don't need to run a command or watch an ad to keep it running.",
+      "No. Voidlink keeps your bot online whether it's used or not, on every plan. You don't need to run a command or watch an ad to keep it running.",
   },
   {
     question: "What can my bot do?",
     answer:
-      "Kite supports slash commands, buttons, select menus, modals and event listeners for things like new members, messages, reactions and server boosts. Your flows can manage members, roles, channels and messages, store data in variables, send requests to other APIs and use AI.",
+      "Voidlink supports slash commands, buttons, select menus, modals and event listeners for things like new members, messages, reactions and server boosts. Your flows can manage members, roles, channels and messages, store data in variables, send requests to other APIs and use AI.",
   },
   {
     question: "What are credits?",
@@ -56,7 +56,7 @@ export const FAQList: FAQProps[] = [
   },
   {
     question: "Can I create multiple bots?",
-    answer: "Yes. You can create up to 10 bots with Kite.",
+    answer: "Yes. You can create up to 10 bots with Voidlink.",
   },
 ];
 

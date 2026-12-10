@@ -44,7 +44,7 @@ func testRunState(t *testing.T) *state.State {
 	roles := []discord.Role{
 		{ID: discord.RoleID(testRunGuild), Name: "@everyone", Permissions: discord.PermissionViewChannel | discord.PermissionSendMessages},
 		{ID: testRunLowRole, Name: "Verified", Position: 1},
-		{ID: testRunBotRole, Name: "Kite", Position: 2, Permissions: discord.PermissionManageRoles},
+		{ID: testRunBotRole, Name: "Voidlink", Position: 2, Permissions: discord.PermissionManageRoles},
 		{ID: testRunHighRole, Name: "Admin", Position: 3},
 	}
 	members := []discord.Member{

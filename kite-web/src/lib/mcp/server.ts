@@ -57,7 +57,7 @@ export function createMcpServer(api: KiteAPI, scopes: string[]) {
   const canReadDiscord = hasAccess(scopes, "discord", "read");
   const canWriteDiscord = hasAccess(scopes, "discord", "write");
   const server = new McpServer(
-    { name: "kite", title: "Kite", version: serverInfo.version },
+    { name: "kite", title: "Voidlink", version: serverInfo.version },
     {
       instructions: mcpInstructions(canWrite, canReadDiscord, canWriteDiscord),
     }
@@ -346,7 +346,7 @@ export function createMcpServer(api: KiteAPI, scopes: string[]) {
     {
       title: "List plans",
       description:
-        "Lists Kite's plans with their prices in USD and limits, like credits per month, and the page where the user can change the plan of an app. Only bring plans up when the app is near a limit or the user asks, and first suggest ways to need less, like a smaller AI model tier.",
+        "Lists Voidlink's plans with their prices in USD and limits, like credits per month, and the page where the user can change the plan of an app. Only bring plans up when the app is near a limit or the user asks, and first suggest ways to need less, like a smaller AI model tier.",
       inputSchema: { app_id: appId },
       annotations: read,
     },
@@ -376,7 +376,7 @@ export function createMcpServer(api: KiteAPI, scopes: string[]) {
             max_collaborators: plan.feature_max_collaborators,
             max_ai_prompts_per_month: plan.feature_max_ai_prompts_per_month,
           })),
-        // Only the user can subscribe, logged in to Kite.
+        // Only the user can subscribe, logged in to Voidlink.
         change_plan_url: `${env.NEXT_PUBLIC_SITE_URL.replace(
           /\/$/,
           ""

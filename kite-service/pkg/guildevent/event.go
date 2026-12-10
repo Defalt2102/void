@@ -1,4 +1,4 @@
-// Package guildevent has the events Kite derives from Discord's server events,
+// Package guildevent has the events Voidlink derives from Discord's server events,
 // for things Discord's events leave out, like what a deleted message
 // contained. They're worked out from the cache from before Discord's event
 // updated it.

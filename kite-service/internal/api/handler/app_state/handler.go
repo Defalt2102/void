@@ -361,7 +361,7 @@ func (h *AppStateHandler) HandleStateGuildProfileUpdate(c *handler.Context, req 
 }
 
 // checkServerProfile returns an error if the app's plan doesn't allow the
-// changes. Apps on the Kite bot get a name, avatar, banner and About Me in
+// changes. Apps on the Voidlink bot get a name, avatar, banner and About Me in
 // their server for free, it's the only look of their own they can have. Name
 // styles stay with the plan.
 func checkServerProfile(c *handler.Context, req wire.StateGuildProfileUpdateRequest) error {
@@ -373,9 +373,9 @@ func checkServerProfile(c *handler.Context, req wire.StateGuildProfileUpdateRequ
 			return handler.ErrForbidden("feature_unavailable", "Your plan doesn't include name styles.")
 		}
 	}
-	// The Kite bot is verified, so it shouldn't pass for Discord's staff.
+	// The Voidlink bot is verified, so it shouldn't pass for Discord's staff.
 	if c.App.IsShared() && req.Nick != nil && impersonatesDiscord(*req.Nick) {
-		return handler.ErrBadRequest("invalid_nick", "The Kite bot's nickname can't contain Discord.")
+		return handler.ErrBadRequest("invalid_nick", "The Voidlink bot's nickname can't contain Discord.")
 	}
 	return nil
 }

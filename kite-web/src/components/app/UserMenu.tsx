@@ -105,7 +105,7 @@ export default function UserMenu({
               onClick={installApp}
             >
               <DownloadIcon className="size-4" />
-              Install Kite
+              Install Voidlink
             </DropdownMenuItem>
           )}
           <DropdownMenuItem

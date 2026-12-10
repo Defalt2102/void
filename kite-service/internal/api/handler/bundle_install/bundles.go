@@ -16,9 +16,9 @@ import (
 	"gopkg.in/guregu/null.v4"
 )
 
-// errBundleRemoved is for bundles Kite took down, which can't be listed again
+// errBundleRemoved is for bundles Voidlink took down, which can't be listed again
 // or deleted.
-var errBundleRemoved = handler.ErrBadRequest("bundle_removed", "Kite took this template down for breaking the rules")
+var errBundleRemoved = handler.ErrBadRequest("bundle_removed", "Voidlink took this template down for breaking the rules")
 
 const (
 	// maxBundleItems is the most commands, event listeners, messages and
@@ -196,7 +196,7 @@ func (h *BundleInstallHandler) HandleUserBundleList(c *handler.Context) (*wire.U
 }
 
 // HandleBundleDelete deletes a bundle of the user. Apps that installed it
-// keep what it added, but don't get updates anymore. A bundle Kite took down
+// keep what it added, but don't get updates anymore. A bundle Voidlink took down
 // stays, so apps that added it keep the warning and the reports stay.
 func (h *BundleInstallHandler) HandleBundleDelete(c *handler.Context) (*wire.BundleDeleteResponse, error) {
 	b, err := h.ownBundle(c)
@@ -243,7 +243,7 @@ func (h *BundleInstallHandler) HandleBundleListingSubmit(c *handler.Context, req
 	}
 	ban, err := h.userStore.UserBan(c.Context(), c.Session.UserID, model.UserBanFeatureMarketplace)
 	if err == nil {
-		return nil, handler.ErrForbidden("marketplace_banned", "Kite banned you from submitting templates to the Marketplace: "+ban.Reason)
+		return nil, handler.ErrForbidden("marketplace_banned", "Voidlink banned you from submitting templates to the Marketplace: "+ban.Reason)
 	}
 	if !errors.Is(err, store.ErrNotFound) {
 		return nil, fmt.Errorf("failed to get user ban: %w", err)
@@ -267,7 +267,7 @@ func (h *BundleInstallHandler) HandleBundleListingSubmit(c *handler.Context, req
 }
 
 // HandleBundleUpdate changes the page of the user's bundle, which its link
-// shows right away. Kite reviews changes to one in the marketplace, so they're
+// shows right away. Voidlink reviews changes to one in the marketplace, so they're
 // submitted instead.
 func (h *BundleInstallHandler) HandleBundleUpdate(c *handler.Context, req wire.BundleUpdateRequest) (*wire.BundleUpdateResponse, error) {
 	b, err := h.ownBundle(c)
@@ -278,7 +278,7 @@ func (h *BundleInstallHandler) HandleBundleUpdate(c *handler.Context, req wire.B
 		return nil, errBundleRemoved
 	}
 	if b.Listed || b.InReview {
-		return nil, handler.ErrBadRequest("bundle_in_marketplace", "Kite reviews changes to templates in the Marketplace, submit them for review")
+		return nil, handler.ErrBadRequest("bundle_in_marketplace", "Voidlink reviews changes to templates in the Marketplace, submit them for review")
 	}
 
 	if err := h.bundleStore.UpdateBundlePage(c.Context(), b.ID, wire.BundleListingFromWire(req.BundleListing)); err != nil {

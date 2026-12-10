@@ -17,7 +17,7 @@ type User struct {
 	UpdatedAt       time.Time
 }
 
-// UserBanFeature is a feature Kite can ban users from.
+// UserBanFeature is a feature Voidlink can ban users from.
 type UserBanFeature string
 
 const (
@@ -25,7 +25,7 @@ const (
 	// marketplace, and new versions of their bundles aren't reviewed. What
 	// they listed before stays listed.
 	UserBanFeatureMarketplace UserBanFeature = "marketplace"
-	// UserBanFeatureKite keeps the user from using Kite at all: every request
+	// UserBanFeatureKite keeps the user from using Voidlink at all: every request
 	// with their login or API tokens is refused, and their apps are stopped
 	// until they're unbanned. It includes the marketplace ban.
 	UserBanFeatureKite UserBanFeature = "kite"

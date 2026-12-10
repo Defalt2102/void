@@ -3,13 +3,13 @@ import { CSSProperties } from "react";
 
 export interface MCPSession {
   prompt: string;
-  // The Kite tools the client calls, with what they found or did.
+  // The Voidlink tools the client calls, with what they found or did.
   calls: { tool: string; result: string }[];
   answer: string;
 }
 
 // A simplified terminal of an AI client like Claude Code that builds a bot
-// with Kite's tools. It's dark in both themes, like most terminals.
+// with Voidlink's tools. It's dark in both themes, like most terminals.
 export default function MCPSessionMockup({
   session,
   title = "claude · my-bot",

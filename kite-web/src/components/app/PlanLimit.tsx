@@ -182,7 +182,7 @@ export function PlanLimitCount({
           from={`${from}_list`}
           className="ml-auto inline-flex items-center gap-1 whitespace-nowrap text-primary hover:underline"
         >
-          {nextLimitText(limit, noun)} with Kite {limit.nextPlan.title}
+          {nextLimitText(limit, noun)} with Voidlink {limit.nextPlan.title}
           <ArrowRightIcon className="size-3.5" />
         </PlansLink>
       )}
@@ -232,7 +232,7 @@ export function PlanLimitGate({
             </DialogTitle>
             <DialogDescription>
               {limit.nextPlan
-                ? `Upgrade to Kite ${
+                ? `Upgrade to Voidlink ${
                     limit.nextPlan.title
                   } to keep building, or ${makeRoom(
                     noun,
@@ -384,7 +384,7 @@ export function PlanLimitNotice({
             ? `your plan allows ${limit.limit} and your app has ${has}, so ${room} more fit.`
             : `your app already has ${has} of the ${limit.limit} your plan allows.`}{" "}
           {limit.nextPlan
-            ? `Get ${nextLimitText(limit, noun).toLowerCase()} with Kite ${
+            ? `Get ${nextLimitText(limit, noun).toLowerCase()} with Voidlink ${
                 limit.nextPlan.title
               }, or ${leaveOut}.`
             : `To add these, ${leaveOut}.`}
@@ -423,7 +423,7 @@ export function UpgradeButton({
   const subscriptions = useAppSubscriptions();
   const checkout = useCheckout();
 
-  const label = children ?? `Upgrade to Kite ${plan.title}`;
+  const label = children ?? `Upgrade to Voidlink ${plan.title}`;
 
   const subscribed = subscriptions?.some((s) => s!.active);
   if (subscriptions && !subscribed) {

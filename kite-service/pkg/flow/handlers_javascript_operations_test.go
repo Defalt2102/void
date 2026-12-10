@@ -58,7 +58,7 @@ func runJavaScriptOperations(t *testing.T, code string, p *operationsTestProvide
 func TestJavaScriptRunReadsDiscord(t *testing.T) {
 	p := &operationsTestProvider{responses: map[string]string{
 		"/channels/5":                  `{"id":"5","name":"general"}`,
-		"/guilds/7/members/8":          `{"nick":"Kite"}`,
+		"/guilds/7/members/8":          `{"nick":"Voidlink"}`,
 		"/channels/5/messages?limit=2": `[{"id":"1"},{"id":"2"}]`,
 	}}
 	c, err := runJavaScriptOperations(t, `
@@ -69,7 +69,7 @@ const [channel, member, messages] = await Promise.all([
 ])
 return [channel.name, member.nick, messages.length]`, p, 1000)
 	require.NoError(t, err)
-	assert.JSONEq(t, `["general","Kite",2]`, toJSON(t, c.GetNodeResult("js_1").JSONValue()))
+	assert.JSONEq(t, `["general","Voidlink",2]`, toJSON(t, c.GetNodeResult("js_1").JSONValue()))
 	assert.ElementsMatch(t, []string{"GET /channels/5", "GET /guilds/7/members/8", "GET /channels/5/messages?limit=2"}, p.paths)
 	// The block's credits, Discord reads are free.
 	assert.Equal(t, javaScriptCredits, c.CreditsUsed())

@@ -97,7 +97,7 @@ const deleteBundle = `-- name: DeleteBundle :execrows
 DELETE FROM bundles WHERE id = $1 AND removed_at IS NULL
 `
 
-// A bundle Kite took down stays, with its reports.
+// A bundle Voidlink took down stays, with its reports.
 func (q *Queries) DeleteBundle(ctx context.Context, id string) (int64, error) {
 	result, err := q.db.Exec(ctx, deleteBundle, id)
 	if err != nil {
@@ -420,7 +420,7 @@ WHERE bundles.removed_at IS NULL
 
 // The Discord IDs of the users with a bundle listed in the marketplace that
 // apps of at least min_installers other users installed, who get the creator
-// role in the Kite server. Users banned from the marketplace or Kite don't,
+// role in the Voidlink server. Users banned from the marketplace or Voidlink don't,
 // even while what they listed before is still listed.
 func (q *Queries) GetCreatorDiscordIDs(ctx context.Context, minInstallers int32) ([]string, error) {
 	rows, err := q.db.Query(ctx, getCreatorDiscordIDs, minInstallers)
@@ -627,7 +627,7 @@ type GetMarketplaceTemplatesRow struct {
 }
 
 // The bundles of the marketplace with only the ID, owner, source app and
-// the name, description and category of their listing: Kite's in their
+// the name, description and category of their listing: Voidlink's in their
 // order, then the users' ones the most apps added.
 func (q *Queries) GetMarketplaceTemplates(ctx context.Context, limit int32) ([]GetMarketplaceTemplatesRow, error) {
 	rows, err := q.db.Query(ctx, getMarketplaceTemplates, limit)

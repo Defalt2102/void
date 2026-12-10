@@ -22,7 +22,7 @@ SELECT * FROM api_tokens WHERE user_id = $1 ORDER BY created_at DESC;
 SELECT COUNT(*) FROM api_tokens
 WHERE user_id = @user_id AND (expires_at IS NULL OR expires_at > @now);
 
--- With the reason if Kite banned the user, like GetSession.
+-- With the reason if Voidlink banned the user, like GetSession.
 -- name: GetAPITokenByKeyHash :one
 SELECT sqlc.embed(api_tokens), user_bans.reason AS kite_ban_reason
 FROM api_tokens

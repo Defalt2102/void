@@ -47,7 +47,7 @@ export default function HomeNavbarMobile({
         <SheetHeader className="border-b px-5 py-4 text-left">
           <SheetTitle className="flex items-center gap-2">
             <img src={logo.src} className="h-6 w-6" alt="" />
-            Kite
+            Voidlink
           </SheetTitle>
           <SheetDescription className="sr-only">
             Site navigation

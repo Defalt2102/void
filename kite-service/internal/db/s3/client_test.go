@@ -7,7 +7,7 @@ import (
 )
 
 // New must not contact the S3 server. Requiring a reachable server here made
-// Kite refuse to start for self-hosted instances that don't use S3 at all.
+// Voidlink refuse to start for self-hosted instances that don't use S3 at all.
 func TestNewDoesNotRequireReachableServer(t *testing.T) {
 	client, err := New(config.S3Config{Endpoint: "localhost:9000"})
 	if err != nil {

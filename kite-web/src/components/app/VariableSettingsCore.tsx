@@ -108,7 +108,7 @@ export default function VariableSettingsCore() {
       <CardHeader>
         <CardTitle>Variable settings</CardTitle>
         <CardDescription>
-          Configure how your app appears to users in Discord and Kite.
+          Configure how your app appears to users in Discord and Voidlink.
         </CardDescription>
       </CardHeader>
       <Form {...form}>

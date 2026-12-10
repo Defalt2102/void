@@ -31,7 +31,7 @@ export default function FlowLogList({
         <div className="p-5 flex-none">
           <div className="text-xl font-bold text-foreground mb-2">Logs</div>
           <div className="text-muted-foreground">
-            View the logs for your app. Some logs are produced by Kite itself,
+            View the logs for your app. Some logs are produced by Voidlink itself,
             but you can also add your own logs to your flows.
           </div>
         </div>

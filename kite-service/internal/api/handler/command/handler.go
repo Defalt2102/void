@@ -252,7 +252,7 @@ func (h *CommandHandler) HandleCommandDelete(c *handler.Context) (*wire.CommandD
 }
 
 // HandleCommandsDeploy deploys the commands again, even if they look unchanged,
-// in case they were changed outside of Kite.
+// in case they were changed outside of Voidlink.
 func (h *CommandHandler) HandleCommandsDeploy(c *handler.Context) (*wire.CommandsDeployResponse, error) {
 	if err := h.commandManager.QueueDeploy(c.Context(), c.App.ID, true); err != nil {
 		return nil, fmt.Errorf("failed to queue commands deploy: %w", err)

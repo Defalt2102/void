@@ -214,7 +214,7 @@ const javaScriptMaxPaidCalls = 50
 
 // javaScriptHost has the operations the code of a Run JavaScript block can
 // call: those of the integrations the app can use whose policy allows code,
-// and the handler operations of Kite's own features. Each costs the credits
+// and the handler operations of Voidlink's own features. Each costs the credits
 // of its operation. The calls run at the same time, so they take turns with
 // ctx.
 type javaScriptHost struct {

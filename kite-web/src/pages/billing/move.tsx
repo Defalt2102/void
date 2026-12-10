@@ -56,7 +56,7 @@ function MoveForm({ token }: { token: string }) {
   return (
     <div className="space-y-5">
       <PageMessage title="Move your subscription to Paddle">
-        Lemon Squeezy, which bills your Kite subscription, shuts down on March
+        Lemon Squeezy, which bills your Voidlink subscription, shuts down on March
         31, 2027. Move it to Paddle to keep your plan after that. You pay
         nothing today, and your next payment stays on the same date. We cancel
         the Lemon Squeezy subscription for you.

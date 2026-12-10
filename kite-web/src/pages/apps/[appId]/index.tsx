@@ -12,7 +12,7 @@ import { useMemo } from "react";
 export default function AppPage() {
   const app = useApp();
 
-  // Apps on the Kite bot only add templates, so they have a dashboard of
+  // Apps on the Voidlink bot only add templates, so they have a dashboard of
   // their own. Which one is only known once the app is loaded.
   if (!app) return <AppLayout>{null}</AppLayout>;
   return app.bot_type === "shared" ? (

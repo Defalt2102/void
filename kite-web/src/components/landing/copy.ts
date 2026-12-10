@@ -4,7 +4,7 @@ import { FAQProps } from "@/components/home/HomeFAQSections";
 export const openSourcePoint = {
   title: "Open source",
   description:
-    "Kite's code is on GitHub. You can see how your bot runs, or host Kite yourself.",
+    "Voidlink's code is on GitHub. You can see how your bot runs, or host Voidlink yourself.",
 };
 
 export const aiBuilderPoint = {
@@ -14,7 +14,7 @@ export const aiBuilderPoint = {
 };
 
 export const freeFaq: FAQProps = {
-  question: "Is Kite really free?",
+  question: "Is Voidlink really free?",
   answer:
     "Yes. Your bot is hosted 24/7 for free, even with no activity. Paid plans give you higher limits, like more servers and commands, but you don't need one to run a bot.",
 };

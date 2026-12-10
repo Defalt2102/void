@@ -10,22 +10,22 @@ import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import GuildProfileDialog from "./GuildProfileDialog";
 
-// The Kite bot's status, the same in every server, see the sharedbot package.
+// The Voidlink bot's status, the same in every server, see the sharedbot package.
 const kiteBotStatus = "🪁 Make a bot at kite.onl";
 
-// useKiteBotLook is the name and avatar the Kite bot has in the app's server.
+// useKiteBotLook is the name and avatar the Voidlink bot has in the app's server.
 export function useKiteBotLook() {
   const appId = useAppId();
   const guildId = useApp()?.discord_guild_id ?? "";
   const user = useResponseData(useAppStateUserQuery(appId));
   const profile = useResponseData(useAppStateGuildProfileQuery(appId, guildId));
   return {
-    name: profile?.nick || user?.username || "Kite",
+    name: profile?.nick || user?.username || "Voidlink",
     avatarUrl: profile?.avatar_url || user?.avatar_url || undefined,
   };
 }
 
-// KiteBotMemberPreview shows the Kite bot like the member list of a server.
+// KiteBotMemberPreview shows the Voidlink bot like the member list of a server.
 export function KiteBotMemberPreview({
   name,
   avatarUrl,
@@ -59,7 +59,7 @@ export function KiteBotMemberPreview({
   );
 }
 
-// KiteBotLook is how the Kite bot looks in the app's server, with a button to
+// KiteBotLook is how the Voidlink bot looks in the app's server, with a button to
 // change it.
 export default function KiteBotLook() {
   const appId = useAppId();

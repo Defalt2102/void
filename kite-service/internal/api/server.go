@@ -32,7 +32,7 @@ type APIServerConfig struct {
 	APIPublicBaseURL    string
 	DiscordClientID     string
 	DiscordClientSecret string
-	// DiscordBotToken is the bot of the Kite server, which looks up users for
+	// DiscordBotToken is the bot of the Voidlink server, which looks up users for
 	// the user lookup tool.
 	DiscordBotToken     string
 	UserLimits          config.UserLimitsConfig
@@ -43,7 +43,7 @@ type APIServerConfig struct {
 	// HTTPClient is for requests to URLs anyone can give, like the metadata
 	// documents of OAuth clients, so it should use the egress proxy.
 	HTTPClient *http.Client
-	// SharedBot is the Kite bot, nil without one. SharedBotClientSecret is the
+	// SharedBot is the Voidlink bot, nil without one. SharedBotClientSecret is the
 	// OAuth2 secret of its application.
 	SharedBot             *sharedbot.Bot
 	SharedBotClientSecret string

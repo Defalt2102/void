@@ -8,7 +8,7 @@ import env from "@/lib/env/client";
 const content: LandingPageContent = {
   title: "Make a free Roblox ranking bot for Discord",
   description:
-    "Make your own Roblox ranking bot for Discord with Kite. Rank group members, show their rank, and accept join requests from Discord, without a cookie and without writing code.",
+    "Make your own Roblox ranking bot for Discord with Voidlink. Rank group members, show their rank, and accept join requests from Discord, without a cookie and without writing code.",
   heading: "Make your own Roblox ranking bot",
   intro:
     "Connect your Roblox group to a Discord bot with your own name and avatar. Staff rank members with a slash command, and members verified with Bloxlink let themselves into the group. You don't need to write code or give the bot your cookie.",
@@ -52,7 +52,7 @@ const content: LandingPageContent = {
         {
           title: "Ranks for milestones",
           description:
-            "Rank members when they reach a goal you track in Kite, like a number of messages or events attended.",
+            "Rank members when they reach a goal you track in Voidlink, like a number of messages or events attended.",
         },
         {
           title: "Discord roles from ranks",
@@ -86,12 +86,12 @@ const content: LandingPageContent = {
     {
       question: "Is the ranking bot free?",
       answer:
-        "Yes. You can build and host your ranking bot on Kite for free. Looking up a member with Bloxlink and changing their role cost 1 credit each, out of 10,000 free credits a month.",
+        "Yes. You can build and host your ranking bot on Voidlink for free. Looking up a member with Bloxlink and changing their role cost 1 credit each, out of 10,000 free credits a month.",
     },
     {
       question: "Do I need to give the bot my Roblox cookie?",
       answer:
-        "No. Kite uses an Open Cloud API key, which you create on Roblox's Creator Hub with only the group permissions. Kite stores it encrypted and only sends it to Roblox. Roblox only lets the key give roles below the highest role of the account it belongs to.",
+        "No. Voidlink uses an Open Cloud API key, which you create on Roblox's Creator Hub with only the group permissions. Voidlink stores it encrypted and only sends it to Roblox. Roblox only lets the key give roles below the highest role of the account it belongs to.",
     },
     {
       question: "Why do members need Bloxlink?",
@@ -99,9 +99,9 @@ const content: LandingPageContent = {
         "Roblox doesn't know which Discord account belongs to whom. Bloxlink does, once members have verified with it, so the bot asks Bloxlink for their Roblox account.",
     },
     {
-      question: "Is Kite made by Roblox?",
+      question: "Is Voidlink made by Roblox?",
       answer:
-        "No. Kite is a third-party app that uses Roblox's and Bloxlink's APIs and isn't affiliated with either. For help with your Kite bot, ask in Kite's Discord server.",
+        "No. Voidlink is a third-party app that uses Roblox's and Bloxlink's APIs and isn't affiliated with either. For help with your Voidlink bot, ask in Voidlink's Discord server.",
     },
     noCodeFaq,
   ],

@@ -19,7 +19,7 @@ func TestStatusActivity(t *testing.T) {
 			// State would be rendered as a second line with the same text
 			name:         "playing has no state",
 			activityType: discord.GameActivity,
-			want:         discord.Activity{Type: discord.GameActivity, Name: "Kite"},
+			want:         discord.Activity{Type: discord.GameActivity, Name: "Voidlink"},
 		},
 		{
 			name:         "streaming keeps url and has no state",
@@ -27,45 +27,45 @@ func TestStatusActivity(t *testing.T) {
 			url:          " https://twitch.tv/kite ",
 			want: discord.Activity{
 				Type: discord.StreamingActivity,
-				Name: "Kite",
+				Name: "Voidlink",
 				URL:  "https://twitch.tv/kite",
 			},
 		},
 		{
 			name:         "custom shows the text as state",
 			activityType: discord.CustomActivity,
-			want:         discord.Activity{Type: discord.CustomActivity, Name: "Kite", State: "Kite"},
+			want:         discord.Activity{Type: discord.CustomActivity, Name: "Voidlink", State: "Voidlink"},
 		},
 		{
 			name:         "playing shows state as second line",
 			activityType: discord.GameActivity,
 			state:        " 42 servers ",
-			want:         discord.Activity{Type: discord.GameActivity, Name: "Kite", State: "42 servers"},
+			want:         discord.Activity{Type: discord.GameActivity, Name: "Voidlink", State: "42 servers"},
 		},
 		{
 			// Older statuses stored a copy of the name as the state
 			name:         "state equal to name is dropped",
 			activityType: discord.ListeningActivity,
-			state:        "Kite",
-			want:         discord.Activity{Type: discord.ListeningActivity, Name: "Kite"},
+			state:        "Voidlink",
+			want:         discord.Activity{Type: discord.ListeningActivity, Name: "Voidlink"},
 		},
 		{
 			name:         "custom ignores state",
 			activityType: discord.CustomActivity,
 			state:        "Other",
-			want:         discord.Activity{Type: discord.CustomActivity, Name: "Kite", State: "Kite"},
+			want:         discord.Activity{Type: discord.CustomActivity, Name: "Voidlink", State: "Voidlink"},
 		},
 		{
 			name:         "url dropped for non streaming",
 			activityType: discord.WatchingActivity,
 			url:          "https://twitch.tv/kite",
-			want:         discord.Activity{Type: discord.WatchingActivity, Name: "Kite"},
+			want:         discord.Activity{Type: discord.WatchingActivity, Name: "Voidlink"},
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			assert.Equal(t, tt.want, StatusActivity(tt.activityType, "Kite", tt.state, tt.url))
+			assert.Equal(t, tt.want, StatusActivity(tt.activityType, "Voidlink", tt.state, tt.url))
 		})
 	}
 }

@@ -57,7 +57,7 @@ export function TemplateInstalledCard({ template }: { template: Template }) {
     (i): i is BundleInstall => i?.bundle_id === template.id
   );
   const updateMutation = useBundleInstallUpdateMutation(appId);
-  // Apps on the Kite bot show it under the template's name, and only have
+  // Apps on the Voidlink bot show it under the template's name, and only have
   // what templates add.
   const sharedBot = useSharedBot();
 

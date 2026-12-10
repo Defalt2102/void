@@ -3,7 +3,7 @@ import { placeholderRe, secretMentionRe } from "./templateSecrets";
 
 // The expressions of the placeholders a request uses, which need a value when
 // it's sent from the editor, as there's no event to fill them in. The ones
-// that use a secret are evaluated by Kite, a value would replace the secret.
+// that use a secret are evaluated by Voidlink, a value would replace the secret.
 export function httpRequestPlaceholders(data: HTTPRequestData): string[] {
   const templates = [
     data.url || "",

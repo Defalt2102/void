@@ -1,4 +1,4 @@
-// The endpoints of an integration's API that Kite knows about, in one format
+// The endpoints of an integration's API that Voidlink knows about, in one format
 // for every integration. It's generated from the integration's OpenAPI spec
 // where there is one, like scripts/discord-api.mjs does for Discord, and
 // written by hand otherwise. blocks.test.ts checks request blocks against it.

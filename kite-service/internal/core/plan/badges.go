@@ -8,7 +8,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/internal/model"
 )
 
-// earlySupporterCutoff is when Kite Plus and the new Premium features
+// earlySupporterCutoff is when Voidlink Plus and the new Premium features
 // launched. Users who paid for a plan before are early supporters.
 var earlySupporterCutoff = time.Date(2026, 10, 30, 0, 0, 0, 0, time.UTC)
 
@@ -19,7 +19,7 @@ var earlyCreatorCutoff = time.Date(2026, 11, 13, 0, 0, 0, 0, time.UTC)
 
 // creatorMilestones are how many other users must have added any of a
 // creator's templates for each creator badge, highest first. The lowest is
-// what the creator role in the Kite server needs too.
+// what the creator role in the Voidlink server needs too.
 var creatorMilestones = []int{1000, 100, creatorMinInstallers}
 
 // starMilestones are how many stars users must have given a creator's

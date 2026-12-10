@@ -26,7 +26,7 @@ const methods = ["get", "post", "put", "patch", "delete"];
 
 // Endpoints the bot could call but a flow shouldn't.
 function isDenied(method, path) {
-  // Kite responds to interactions itself, and webhook tokens are credentials
+  // Voidlink responds to interactions itself, and webhook tokens are credentials
   // of their own that don't need the bot token. Followups and edits of the
   // flow's own interaction are added below.
   if (
@@ -36,9 +36,9 @@ function isDenied(method, path) {
   ) {
     return true;
   }
-  // Commands, emojis and the app's settings are managed by Kite.
+  // Commands, emojis and the app's settings are managed by Voidlink.
   if (path.startsWith("/applications") && method !== "get") return true;
-  // The bot's name and avatar are managed by Kite.
+  // The bot's name and avatar are managed by Voidlink.
   if (path === "/users/@me" && method === "patch") return true;
   // Server profiles are a premium feature, set with the Edit server profile
   // block or in the app's servers.

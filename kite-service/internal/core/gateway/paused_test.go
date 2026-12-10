@@ -17,8 +17,8 @@ func TestPausedMessage(t *testing.T) {
 	app := &model.App{ID: "app", CreditsPausedAt: null.TimeFrom(now.Add(-time.Hour))}
 
 	msg := pausedMessage(app, now, g.appBaseURL)
-	if !strings.Contains(msg, "November 1 (UTC)") || !strings.Contains(msg, "[Kite](<https://kite.onl>)") {
-		t.Errorf("message = %q, want reset date and Kite link", msg)
+	if !strings.Contains(msg, "November 1 (UTC)") || !strings.Contains(msg, "[Voidlink](<https://kite.onl>)") {
+		t.Errorf("message = %q, want reset date and Voidlink link", msg)
 	}
 
 	lastMonth := pausedMessage(app, time.Date(2026, 11, 1, 0, 3, 0, 0, time.UTC), g.appBaseURL)

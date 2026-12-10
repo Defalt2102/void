@@ -8,7 +8,7 @@ import env from "@/lib/env/client";
 const content: LandingPageContent = {
   title: "Make a free ER:LC Discord bot",
   description:
-    "Make your own ER:LC Discord bot for free with Kite. Show your private server's status and players, run in-game commands from Discord and log game events, without writing code.",
+    "Make your own ER:LC Discord bot for free with Voidlink. Show your private server's status and players, run in-game commands from Discord and log game events, without writing code.",
   heading: "Make your own ER:LC Discord bot",
   intro:
     "Connect your Emergency Response: Liberty County private server to a Discord bot with your own name and avatar. Start with the ER:LC template, then build the commands your community needs. You don't need to write code.",
@@ -69,7 +69,7 @@ const content: LandingPageContent = {
         {
           title: "Your server's name and avatar",
           description:
-            "Give the bot your server's name and avatar, and send replies as embeds in your colors. You can replace Kite's default status with your own for free.",
+            "Give the bot your server's name and avatar, and send replies as embeds in your colors. You can replace Voidlink's default status with your own for free.",
         },
         {
           title: "Let AI build it",
@@ -83,22 +83,22 @@ const content: LandingPageContent = {
     {
       question: "Is the ER:LC bot free?",
       answer:
-        "Yes. You can build and host your ER:LC bot on Kite for free. Getting the server's status or running a command costs 1 of your 10,000 free credits per month.",
+        "Yes. You can build and host your ER:LC bot on Voidlink for free. Getting the server's status or running a command costs 1 of your 10,000 free credits per month.",
     },
     {
       question: "What do I need to connect my server?",
       answer:
-        "The server key from your private server's settings. You enter it under Integrations in your app, where Kite stores it encrypted and only sends it to ER:LC. To run commands, the server owner also authorizes Kite once on ER:LC's page.",
+        "The server key from your private server's settings. You enter it under Integrations in your app, where Voidlink stores it encrypted and only sends it to ER:LC. To run commands, the server owner also authorizes Voidlink once on ER:LC's page.",
     },
     {
       question: "Can I use it next to other ER:LC bots?",
       answer:
-        "Yes. Your Kite bot is its own Discord bot, so it runs next to any other bot in your server. Use it for the commands the others don't have.",
+        "Yes. Your Voidlink bot is its own Discord bot, so it runs next to any other bot in your server. Use it for the commands the others don't have.",
     },
     {
-      question: "Is Kite made by ER:LC?",
+      question: "Is Voidlink made by ER:LC?",
       answer:
-        "No. Kite is a third-party app that uses the ER:LC API and isn't affiliated with ER:LC or Police Roleplay Community. For help with your Kite bot, ask in Kite's Discord server.",
+        "No. Voidlink is a third-party app that uses the ER:LC API and isn't affiliated with ER:LC or Police Roleplay Community. For help with your Voidlink bot, ask in Voidlink's Discord server.",
     },
     noCodeFaq,
   ],

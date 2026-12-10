@@ -7,25 +7,25 @@ import TabItem from "@theme/TabItem";
 
 # Building with AI clients (MCP)
 
-Kite is an MCP server, so AI clients like Claude, ChatGPT, Claude Code and Codex can read and build your apps. You describe what your bot should do in the client, and it creates the commands, event listeners and message templates for you. It can also look at your logs to find out why a flow failed, and fix it.
+Voidlink is an MCP server, so AI clients like Claude, ChatGPT, Claude Code and Codex can read and build your apps. You describe what your bot should do in the client, and it creates the commands, event listeners and message templates for you. It can also look at your logs to find out why a flow failed, and fix it.
 
 The client uses its own AI model, so this doesn't use [Flow AI](./flow-ai.md) prompts or [credits](../reference/credit-system.md). The flows it builds use credits when they run, like any other flow.
 
 ## Connect your client
 
-The server is at `https://kite.onl/api/mcp`. Most clients connect by signing in: you add the URL, the client opens Kite, and you pick what it can do. Clients that can't sign in, like Cursor, use an [API token](#api-tokens) instead.
+The server is at `https://kite.onl/api/mcp`. Most clients connect by signing in: you add the URL, the client opens Voidlink, and you pick what it can do. Clients that can't sign in, like Cursor, use an [API token](#api-tokens) instead.
 
 <Tabs groupId="mcp-client" queryString>
 <TabItem value="claude" label="Claude">
 
-[Add Kite to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Kite&connectorUrl=https%3A%2F%2Fkite.onl%2Fapi%2Fmcp). This opens Claude's **Add custom connector** dialog with Kite filled in. You can also open **Customize**, then **Connectors** in claude.ai or the Claude app, click **+**, choose **Add custom connector** and paste the URL. Claude opens Kite so you can sign in.
+[Add Voidlink to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Voidlink&connectorUrl=https%3A%2F%2Fkite.onl%2Fapi%2Fmcp). This opens Claude's **Add custom connector** dialog with Voidlink filled in. You can also open **Customize**, then **Connectors** in claude.ai or the Claude app, click **+**, choose **Add custom connector** and paste the URL. Claude opens Voidlink so you can sign in.
 
 Claude asks you before it uses each tool. You can allow a tool for good in the same prompt, or in the connector's settings.
 
 </TabItem>
 <TabItem value="chatgpt" label="ChatGPT">
 
-Open [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+**, choose **Add custom MCP server** and paste the URL. ChatGPT opens Kite so you can sign in. Then mention **@Kite** in a chat to use it.
+Open [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+**, choose **Add custom MCP server** and paste the URL. ChatGPT opens Voidlink so you can sign in. Then mention **@Voidlink** in a chat to use it.
 
 Which plans can add their own MCP servers depends on OpenAI. If you can't find the option, your plan might not have it.
 
@@ -41,7 +41,7 @@ claude mcp add --transport http kite https://kite.onl/api/mcp
 </TabItem>
 <TabItem value="codex" label="Codex">
 
-Run this in a terminal. If Codex doesn't open Kite to sign in, run `codex mcp login kite`.
+Run this in a terminal. If Codex doesn't open Voidlink to sign in, run `codex mcp login kite`.
 
 ```bash
 codex mcp add kite --url https://kite.onl/api/mcp
@@ -52,7 +52,7 @@ In the ChatGPT app, you can add the URL under **Settings**, **Plugins**, **MCPs*
 </TabItem>
 <TabItem value="vs-code" label="VS Code">
 
-[Install Kite in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=kite&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fkite.onl%2Fapi%2Fmcp%22%7D), or run `MCP: Open User Configuration` from the command palette and add this. VS Code asks you to sign in when it starts Kite, and GitHub Copilot's agent mode can then use it.
+[Install Voidlink in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=kite&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fkite.onl%2Fapi%2Fmcp%22%7D), or run `MCP: Open User Configuration` from the command palette and add this. VS Code asks you to sign in when it starts Voidlink, and GitHub Copilot's agent mode can then use it.
 
 ```json
 {
@@ -68,7 +68,7 @@ In the ChatGPT app, you can add the URL under **Settings**, **Plugins**, **MCPs*
 </TabItem>
 <TabItem value="cursor" label="Cursor">
 
-Cursor can't sign in to Kite yet, so it needs an [API token](#api-tokens). Add this to `~/.cursor/mcp.json` and replace `kite_...` with your token.
+Cursor can't sign in to Voidlink yet, so it needs an [API token](#api-tokens). Add this to `~/.cursor/mcp.json` and replace `kite_...` with your token.
 
 ```json
 {
@@ -147,7 +147,7 @@ Add a remote MCP server with Streamable HTTP and the URL above. If the client ca
 
 ## Signing in
 
-When a client signs in, Kite shows which client it is and the domain it comes from, like claude.ai. Kite marks the clients it knows, like Claude and ChatGPT, as verified. Only connect a client you just added yourself.
+When a client signs in, Voidlink shows which client it is and the domain it comes from, like claude.ai. Voidlink marks the clients it knows, like Claude and ChatGPT, as verified. Only connect a client you just added yourself.
 
 Then you pick what it can do:
 
@@ -162,7 +162,7 @@ Connected clients are listed under [API tokens](https://kite.onl/apps?api-tokens
 
 Clients that can't sign in connect with an API token, and so do clients that need the [Discord API](#discord-api). Open [API tokens](https://kite.onl/apps?api-tokens) in the dashboard and pick what the token can do, like when [signing in](#signing-in), and whether it can send requests to Discord.
 
-A token is a password to your bots. Anyone who has it can make them do anything your flows can, like ban members or delete messages. Never share it with anyone, not even Kite staff, and delete it in the same dialog if it leaks.
+A token is a password to your bots. Anyone who has it can make them do anything your flows can, like ban members or delete messages. Never share it with anyone, not even Voidlink staff, and delete it in the same dialog if it leaks.
 
 The token is only shown once, right after you create it. The dialog also shows how to add it to Claude Code, Codex, Cursor and VS Code.
 
@@ -181,7 +181,7 @@ Start by telling the client which app to work on, or ask it to list your apps. S
 
 The client can see the channels and roles of your servers to fill in blocks, and it looks up how each block works before using it.
 
-Changes are saved and live right away, and new commands show up in Discord within a minute. Every change is kept in the [history](./getting-started.md#saving-and-history) of the command, event listener or message template, so you can undo it there. Kite tells the client to only delete or disable things you asked for.
+Changes are saved and live right away, and new commands show up in Discord within a minute. Every change is kept in the [history](./getting-started.md#saving-and-history) of the command, event listener or message template, so you can undo it there. Voidlink tells the client to only delete or disable things you asked for.
 
 ## Testing Flows
 
@@ -189,11 +189,11 @@ The client can test the flows it builds, instead of asking you to try them in Di
 
 Tests don't change anything. Reads from Discord are real, so placeholders like the user's name and blocks like `Get Member` work as usual. Messages, role changes and every other change are reported to the client instead of made, with a warning when Discord would reject them, like when the bot lacks a permission or a role is above the bot's own. Stored variables can change during a test, but the changes aren't saved. The client can also set the stored values a test starts with, like a member's balance or XP.
 
-Blocks that call other services, like `Send API Request`, AI blocks and integrations, don't run in tests. The client tells Kite what they return instead, or makes them fail, to check what the flow does with each answer. Tests don't use credits, and clients can run up to 30 of them per minute.
+Blocks that call other services, like `Send API Request`, AI blocks and integrations, don't run in tests. The client tells Voidlink what they return instead, or makes them fail, to check what the flow does with each answer. Tests don't use credits, and clients can run up to 30 of them per minute.
 
 ## Templates
 
-The client can search the [marketplace](https://kite.onl/marketplace) and add templates to your app, which is often quicker than building the same thing from scratch. It finds Kite's templates, the ones other users published, and your own. It picks channels and roles for the template's parameters and asks you for the rest. Messages the template posts, like the button of the verification template, are posted in the channel you chose.
+The client can search the [marketplace](https://kite.onl/marketplace) and add templates to your app, which is often quicker than building the same thing from scratch. It finds Voidlink's templates, the ones other users published, and your own. It picks channels and roles for the template's parameters and asks you for the rest. Messages the template posts, like the button of the verification template, are posted in the channel you chose.
 
 Before adding a template made by another user, the client tells you who made it and asks you first. It can also update a template your app has to a new version. Commands and messages you changed are kept, unless you tell it to replace them.
 
@@ -211,4 +211,4 @@ Every change is logged in your app's [logs](./troubleshooting.md#logs) with the 
 
 ## Self-hosting
 
-The MCP server runs in the Kite website's server. If you self-host Kite with the static export of the website, it isn't available.
+The MCP server runs in the Voidlink website's server. If you self-host Voidlink with the static export of the website, it isn't available.

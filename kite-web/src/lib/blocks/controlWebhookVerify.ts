@@ -24,7 +24,7 @@ export const webhookVerifyPresets = [
     label: "Slack",
     key: "The app's signing secret, like {{secrets.SLACK_SECRET}}.",
   },
-  // Discord signs with the app's public key, which Kite knows.
+  // Discord signs with the app's public key, which Voidlink knows.
   { value: "discord", label: "Discord" },
   {
     value: "standard_webhooks",

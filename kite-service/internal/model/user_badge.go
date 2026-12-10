@@ -11,13 +11,13 @@ import (
 type UserBadgeKind string
 
 const (
-	// UserBadgeStaff is for the Kite team, including the staff of the Discord
+	// UserBadgeStaff is for the Voidlink team, including the staff of the Discord
 	// server. Admins give it by hand.
 	UserBadgeStaff UserBadgeKind = "staff"
-	// UserBadgeContributor is for people who helped build Kite. Admins give it
+	// UserBadgeContributor is for people who helped build Voidlink. Admins give it
 	// by hand.
 	UserBadgeContributor UserBadgeKind = "contributor"
-	// UserBadgeEarlySupporter is for users who paid for a plan before Kite
+	// UserBadgeEarlySupporter is for users who paid for a plan before Voidlink
 	// Plus launched, also after they cancelled.
 	UserBadgeEarlySupporter UserBadgeKind = "early_supporter"
 	// UserBadgeSubscriber is for users who pay for a plan now.

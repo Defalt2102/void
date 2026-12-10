@@ -304,7 +304,7 @@ func TestDescribeTemplates(t *testing.T) {
 	assert.Equal(t, `
 
 Templates of the marketplace:
-Made by Kite:
+Made by Voidlink:
 - moderation: "Moderation" (moderation) "Ban and kick."
 Made by other users:
 - tickets: "Tickets" (support) "Private ticket channels."`, describeTemplates([]Template{

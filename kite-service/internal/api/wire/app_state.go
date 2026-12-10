@@ -66,7 +66,7 @@ func (s NameStyle) ToProvider() (*provider.NameStyle, error) {
 	return provider.NewNameStyle(s.Font, s.Effect, s.Colors)
 }
 
-// NameStyleToWire returns nil for styles with a font or effect Kite doesn't
+// NameStyleToWire returns nil for styles with a font or effect Voidlink doesn't
 // offer, like the ones Discord no longer offers.
 func NameStyleToWire(style *provider.NameStyle) *NameStyle {
 	if style == nil {

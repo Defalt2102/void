@@ -136,11 +136,11 @@ func (h *BillingHandler) creditAddonError(subscription *model.Subscription, err 
 }
 
 // creditAddonUnavailable names the plans with extra credits, like "Extra
-// credits are only available on Kite Ultimate."
+// credits are only available on Voidlink Ultimate."
 func (h *BillingHandler) creditAddonUnavailable() error {
 	var titles []string
 	for _, plan := range h.planManager.CreditAddonPlans() {
-		titles = append(titles, "Kite "+plan.Title)
+		titles = append(titles, "Voidlink "+plan.Title)
 	}
 
 	message := "Extra credits aren't available."

@@ -59,7 +59,7 @@ UPDATE apps SET
     updated_at = $3
 WHERE id = $1 AND enabled;
 
--- Stops the apps of a user Kite banned. Apps stopped for other reasons are
+-- Stops the apps of a user Voidlink banned. Apps stopped for other reasons are
 -- left alone, so unbanning doesn't start them.
 -- name: DisableAppsOfOwner :exec
 UPDATE apps SET
@@ -110,7 +110,7 @@ INSERT INTO apps (
 ) RETURNING *;
 
 -- Starts the shared app of the server again if it was stopped for the reason,
--- like the Kite bot being removed from the server, so it can't undo the user
+-- like the Voidlink bot being removed from the server, so it can't undo the user
 -- stopping it.
 -- name: EnableSharedAppDisabledWithReason :execrows
 UPDATE apps SET
@@ -405,7 +405,7 @@ WHERE id = $1;
 UPDATE apps SET discord_verify_key = $2 WHERE id = $1;
 
 -- Doesn't touch updated_at either, and only writes when the avatar changed.
--- Shared apps run on the Kite bot, whose avatar isn't theirs.
+-- Shared apps run on the Voidlink bot, whose avatar isn't theirs.
 -- name: UpdateAppDiscordAvatar :execrows
 UPDATE apps SET discord_avatar = sqlc.narg(discord_avatar)
 WHERE id = @id AND bot_type = 'own' AND discord_avatar IS DISTINCT FROM sqlc.narg(discord_avatar);

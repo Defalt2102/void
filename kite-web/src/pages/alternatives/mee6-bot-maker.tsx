@@ -11,12 +11,12 @@ import {
 const content: ComparisonPageContent = {
   title: "Free MEE6 Bot Maker alternative",
   description:
-    "Looking for a MEE6 Bot Maker alternative? Kite is a free, open source Discord bot maker. Your own bot runs 24/7 on up to 100 servers for free, with no 3-day limit.",
+    "Looking for a MEE6 Bot Maker alternative? Voidlink is a free, open source Discord bot maker. Your own bot runs 24/7 on up to 100 servers for free, with no 3-day limit.",
   competitor: "MEE6 Bot Maker",
   lastChecked: "December 2026",
   heading: "A free MEE6 Bot Maker alternative",
   intro:
-    "MEE6 Bot Maker is free to build with. Running your modules on a server costs €19.99 a month after 3 days. Kite runs your own Discord bot for free on up to 100 servers, with no time limit. Connect the blocks yourself, or ask Flow AI, the AI assistant that builds your bot.",
+    "MEE6 Bot Maker is free to build with. Running your modules on a server costs €19.99 a month after 3 days. Voidlink runs your own Discord bot for free on up to 100 servers, with no time limit. Connect the blocks yourself, or ask Flow AI, the AI assistant that builds your bot.",
   chooseKite: [
     "You want your bot to keep running without a subscription",
     "Your bot should be in more than 1 server without paying €49.99 a month",
@@ -58,7 +58,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Building with AI (paid)",
-      kite: "10 prompts a month on Kite Plus, 25 on Kite Premium",
+      kite: "10 prompts a month on Voidlink Plus, 25 on Voidlink Premium",
       competitor: "20,000 credits a month, about 700 requests",
     },
     {
@@ -78,7 +78,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Play audio in voice",
-      kite: "Kite Plus and up",
+      kite: "Voidlink Plus and up",
       competitor: "No",
     },
     {
@@ -106,27 +106,27 @@ const content: ComparisonPageContent = {
     {
       title: "Run your bot for free",
       description:
-        "On MEE6 Bot Maker, building and testing in the browser are free. You can run your modules on 1 server for 3 days. After that, running them needs Bot Maker at €19.99 a month. Kite's free plan keeps your bot online 24/7 on up to 100 servers, with no time limit and no credit card.",
+        "On MEE6 Bot Maker, building and testing in the browser are free. You can run your modules on 1 server for 3 days. After that, running them needs Bot Maker at €19.99 a month. Voidlink's free plan keeps your bot online 24/7 on up to 100 servers, with no time limit and no credit card.",
     },
     {
       title: "More servers for less",
       description:
-        "Bot Maker runs your modules on 1 server, and Bot Maker Plus on 5 for €49.99 a month. Kite Plus costs $2.99 a month for 250 servers, and Kite Premium $5.99 for 1,000.",
+        "Bot Maker runs your modules on 1 server, and Bot Maker Plus on 5 for €49.99 a month. Voidlink Plus costs $2.99 a month for 250 servers, and Voidlink Premium $5.99 for 1,000.",
     },
     {
       title: "Your own bot",
       description:
-        "MEE6 modules run on the MEE6 bot, next to MEE6's plugins. On Kite you make your own bot in the Discord Developer Portal, so it has its own name, avatar, and status. Setting your own status is free.",
+        "MEE6 modules run on the MEE6 bot, next to MEE6's plugins. On Voidlink you make your own bot in the Discord Developer Portal, so it has its own name, avatar, and status. Setting your own status is free.",
     },
     {
       title: "Connect other websites",
       description:
-        "MEE6 says Bot Maker can't connect to other websites or play audio in voice channels. Kite's HTTP Request block gets data from other websites, like a Google Sheet or a GIF site, on the free plan too. Kite Plus and up can play audio in voice.",
+        "MEE6 says Bot Maker can't connect to other websites or play audio in voice channels. Voidlink's HTTP Request block gets data from other websites, like a Google Sheet or a GIF site, on the free plan too. Voidlink Plus and up can play audio in voice.",
     },
     {
       title: "AI checks on the free plan",
       description:
-        "Both let your bot ask the AI about a message, like whether it's a scam or the right answer to a quiz. On MEE6 that needs a Bot Maker plan after the 3-day trial. On Kite the AI Check and AI Choice blocks cost 1 credit each, and the free plan has 10,000 credits a month.",
+        "Both let your bot ask the AI about a message, like whether it's a scam or the right answer to a quiz. On MEE6 that needs a Bot Maker plan after the 3-day trial. On Voidlink the AI Check and AI Choice blocks cost 1 credit each, and the free plan has 10,000 credits a month.",
     },
     aiBuilderPoint,
     openSourcePoint,
@@ -135,14 +135,14 @@ const content: ComparisonPageContent = {
     freeFaq,
     noCodeFaq,
     {
-      question: "Can I move my MEE6 Bot Maker modules to Kite?",
+      question: "Can I move my MEE6 Bot Maker modules to Voidlink?",
       answer:
-        "Not automatically. MEE6 modules are code, and Kite bots are built from blocks. Describe the module to Flow AI, or start from a template like counting, honeypot, or suggestions and change it.",
+        "Not automatically. MEE6 modules are code, and Voidlink bots are built from blocks. Describe the module to Flow AI, or start from a template like counting, honeypot, or suggestions and change it.",
     },
     {
-      question: "Can I use Kite and MEE6 in the same server?",
+      question: "Can I use Voidlink and MEE6 in the same server?",
       answer:
-        "Yes. Your Kite bot is its own bot and runs next to MEE6 and its plugins.",
+        "Yes. Your Voidlink bot is its own bot and runs next to MEE6 and its plugins.",
     },
   ],
 };

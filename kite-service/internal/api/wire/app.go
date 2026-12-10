@@ -17,17 +17,17 @@ type App struct {
 	Description    null.String `json:"description"`
 	Enabled        bool        `json:"enabled"`
 	DisabledReason null.String `json:"disabled_reason"`
-	// DiscordID is empty for apps on the Kite bot, which have no bot of
+	// DiscordID is empty for apps on the Voidlink bot, which have no bot of
 	// their own.
 	DiscordID string `json:"discord_id"`
 	// AvatarURL is the avatar of the app's bot, Discord's default avatar if it
-	// has none. It's empty for apps on the Kite bot.
+	// has none. It's empty for apps on the Voidlink bot.
 	AvatarURL     string            `json:"avatar_url"`
 	DiscordStatus *AppDiscordStatus `json:"discord_status,omitempty"`
 	// BotType is "own" for apps with a custom bot and "shared" for apps on
-	// the Kite bot.
+	// the Voidlink bot.
 	BotType string `json:"bot_type"`
-	// DiscordGuildID is the server of an app on the Kite bot.
+	// DiscordGuildID is the server of an app on the Voidlink bot.
 	DiscordGuildID null.String `json:"discord_guild_id"`
 	// Ref is where the app came from, like "xenon" for links from Xenon.
 	Ref           null.String `json:"ref"`
@@ -169,7 +169,7 @@ func (req AppTokenUpdateRequest) Validate() error {
 
 type AppTokenUpdateResponse = App
 
-// AppSwitchToCustomRequest moves an app on the Kite bot to the user's own
+// AppSwitchToCustomRequest moves an app on the Voidlink bot to the user's own
 // bot, with its token.
 type AppSwitchToCustomRequest struct {
 	DiscordToken string `json:"discord_token"`

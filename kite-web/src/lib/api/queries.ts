@@ -373,7 +373,7 @@ export function useBundleQuery(
 }
 
 // useLatestBundleQuery loads the user's bundle with the content of its newest
-// version, which apps don't get before Kite approves it.
+// version, which apps don't get before Voidlink approves it.
 export function useLatestBundleQuery(bundleId: string) {
   return useQuery({
     queryKey: ["bundles", bundleId, "latest"],

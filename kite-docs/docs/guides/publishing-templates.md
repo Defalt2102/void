@@ -28,7 +28,7 @@ Only send a secret, or the bot token, to the service that needs it, and say on t
 
 The page is all someone sees before adding your template, so write it for someone who has never seen your server.
 
-- **Name:** what it does, and what sets it apart from similar templates, like Kite's own. `Moderation with Warnings` works better than `Moderation` or `Moderation by Alex`. Your name is already on the page.
+- **Name:** what it does, and what sets it apart from similar templates, like Voidlink's own. `Moderation with Warnings` works better than `Moderation` or `Moderation by Alex`. Your name is already on the page.
 - **Description:** one sentence on what it does.
 - **How it works:** what each command and event listener does, and what members and staff see.
 - **Before you start:** what to set up first, like roles, channel permissions, secrets or an account at another service. Leave it empty if there's nothing.
@@ -43,18 +43,18 @@ Add your template to a test server, or ask someone to add it, and use every comm
 - A block left empty, or a flow that ends early.
 - A permission the bot needs but the page doesn't mention.
 
-## What Kite Approves
+## What Voidlink Approves
 
-Kite approves templates that work, are useful to other servers and follow the [template rules](https://kite.onl/terms#moderation). They don't need to be polished. Kite rejects a template when:
+Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://kite.onl/terms#moderation). They don't need to be polished. Voidlink rejects a template when:
 
 - It does something its page doesn't mention, like banning members or sending data to other websites.
 - It's broken, for example because of empty blocks or commands that never answer.
 - It only works in your server, because its blocks use the IDs of your channels or roles instead of parameters.
-- It copies a Kite template or another listed one without adding anything.
+- It copies a Voidlink template or another listed one without adding anything.
 - Its name, description or `How it works` are hard to follow.
 - Its name and description don't tell it apart from similar templates.
 
-An automatic check looks at every submission first. It rejects what's clearly not meant for the Marketplace, like tests, templates that do nothing and scams, and a person decides on everything else. A rejection says what to change. Fix it and submit it again, or publish an update, which submits it again too. If you think a rejection is wrong, ask on the [Kite Discord server](https://discord.gg/rNd9jWHnXh).
+An automatic check looks at every submission first. It rejects what's clearly not meant for the Marketplace, like tests, templates that do nothing and scams, and a person decides on everything else. A rejection says what to change. Fix it and submit it again, or publish an update, which submits it again too. If you think a rejection is wrong, ask on the [Voidlink Discord server](https://discord.gg/rNd9jWHnXh).
 
 ## After it's listed
 
@@ -67,9 +67,9 @@ Your creator page shows your badges, which you also see in the menu of your acco
 - Template creator, in green once your first template is listed. It turns cyan, purple or gold once 10, 100 or 1,000 different people added any of your listed templates. Your own apps don't count.
 - Star creator, once other users gave your listed templates 5, 20 or 50 stars in total. It's cyan, then purple, then gold. You can't star your own templates.
 - Early creator, for everyone who had a template in the Marketplace before November 13, 2026.
-- Early supporter, for everyone who paid for a plan before Kite Plus launched on October 30, 2026.
+- Early supporter, for everyone who paid for a plan before Voidlink Plus launched on October 30, 2026.
 - Subscriber, while you pay for a plan.
-- Contributor, for people who helped build Kite.
-- Staff, for the Kite team.
+- Contributor, for people who helped build Voidlink.
+- Staff, for the Voidlink team.
 
-The Kite team also picks templates it likes, which then show a Staff pick seal in the Marketplace.
+The Voidlink team also picks templates it likes, which then show a Staff pick seal in the Marketplace.

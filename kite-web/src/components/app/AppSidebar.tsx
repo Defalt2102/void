@@ -41,7 +41,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const router = useRouter();
   const { isMobile, openMobile, setOpenMobile } = useSidebar();
   const appId = useAppId();
-  // Apps on the Kite bot only add templates, so they only get a few pages.
+  // Apps on the Voidlink bot only add templates, so they only get a few pages.
   const sharedBot = useSharedBot();
 
   // Close the mobile drawer after navigating or when resizing to desktop.
@@ -163,7 +163,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <DrawerHeader className="sr-only">
             <DrawerTitle>Navigation menu</DrawerTitle>
             <DrawerDescription>
-              Mobile navigation options for Kite
+              Mobile navigation options for Voidlink
             </DrawerDescription>
           </DrawerHeader>
 

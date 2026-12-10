@@ -27,7 +27,7 @@ export default function ImprintPage() {
             target="_blank"
             rel="noreferrer"
           >
-            Kite support server
+            Voidlink support server
           </a>
         </p>
         <p>

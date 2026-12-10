@@ -5,7 +5,7 @@ import { nameStyleFontFamily } from "@/components/app/nameStyleFonts";
 // Simplified Discord UI for the status and profile features, drawn with the
 // site's colors like the Ask AI panel on the homepage.
 
-// The bot isn't Kite's, to show that it can look like anything.
+// The bot isn't Voidlink's, to show that it can look like anything.
 const botName = "Froggy";
 const botEmoji = "🐸";
 

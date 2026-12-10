@@ -19,7 +19,7 @@ export function loadLucide() {
   return lucide;
 }
 
-// TemplateIcon shows the icon of a template by its name. The icons of Kite's
+// TemplateIcon shows the icon of a template by its name. The icons of Voidlink's
 // templates are bundled, and pages rendered on the server have the SVGs of
 // the others. Elsewhere the first other icon loads all of Lucide. Unknown
 // icons are a package.

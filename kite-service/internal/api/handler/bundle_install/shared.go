@@ -10,7 +10,7 @@ import (
 )
 
 // checkSharedParameters refuses channels and roles of other servers for an app
-// on the Kite bot. Its flows can only reach its own server, see the sharedbot
+// on the Voidlink bot. Its flows can only reach its own server, see the sharedbot
 // package, so they would fail when they run. Roles also have to be below the
 // user's highest role, like Discord requires to give them, so Manage Server
 // doesn't let them hand out roles through the bot they couldn't give.

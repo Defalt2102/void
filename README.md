@@ -1,4 +1,4 @@
-# 🪁 Kite
+# 🪁 Voidlink
 
 [![Release](https://github.com/merlinfuchs/kite/actions/workflows/release.yaml/badge.svg)](https://github.com/merlinfuchs/kite/releases)
 [![Docker image](https://github.com/merlinfuchs/kite/actions/workflows/docker-push.yaml/badge.svg)](https://hub.docker.com/r/merlintor/kite)
@@ -7,7 +7,7 @@
 [![MIT License](https://img.shields.io/github/license/merlinfuchs/kite)](LICENSE)
 [![Discord Server](https://img.shields.io/discord/845800518458540083)](https://discord.gg/rNd9jWHnXh)
 
-Make your own Discord Bot with Kite for free without a single line of code. With support for slash commands, buttons, select menus, events, and more.
+Make your own Discord Bot with Voidlink for free without a single line of code. With support for slash commands, buttons, select menus, events, and more.
 
 ![Flow Example](./example-flow.png)
 
@@ -19,20 +19,20 @@ Commands and event listeners are built as flows of blocks in a visual editor.
 - HTTP Request and AI blocks to connect your bot to other services
 - Event listeners that run on Discord events, on a schedule or when a webhook is called
 - A flow AI that builds flows from a description
-- A [Marketplace](https://kite.onl/marketplace) with 150+ templates from Kite and the community, like moderation, modmail and a welcomer
+- A [Marketplace](https://kite.onl/marketplace) with 150+ templates from Voidlink and the community, like moderation, modmail and a welcomer
 
-Kite is actively developed and new blocks and integrations are added regularly. If something you need is missing, open an issue or ask on [Discord](https://discord.gg/rNd9jWHnXh).
+Voidlink is actively developed and new blocks and integrations are added regularly. If something you need is missing, open an issue or ask on [Discord](https://discord.gg/rNd9jWHnXh).
 
 ## Self Hosting
 
 > [!WARNING]
-> Self-hosting is not officially supported. These instructions are provided as-is for people who are comfortable running Docker, Postgres and their own Discord application. We don't answer self-hosting questions in issues or on Discord, and they may be closed without a reply. Bug reports that also affect the hosted version of Kite are welcome.
+> Self-hosting is not officially supported. These instructions are provided as-is for people who are comfortable running Docker, Postgres and their own Discord application. We don't answer self-hosting questions in issues or on Discord, and they may be closed without a reply. Bug reports that also affect the hosted version of Voidlink are welcome.
 
-This describes the easiest way to self host an instance of Kite by using a single binary that contains both the backend and frontend.
+This describes the easiest way to self host an instance of Voidlink by using a single binary that contains both the backend and frontend.
 
 You can find prebuilt binaries of the server with the frontend files included [here](https://github.com/merlinfuchs/kite/releases/latest).
 
-To run Kite you will also need to run a [Postgres](https://www.postgresql.org/) server alongside it, so it's recommended to use `docker-compose` to simplify the process.
+To run Voidlink you will also need to run a [Postgres](https://www.postgresql.org/) server alongside it, so it's recommended to use `docker-compose` to simplify the process.
 
 ### Configure the server
 
@@ -115,7 +115,7 @@ volumes:
 
 Run the file using `docker-compose up`. It will automatically mount the `kite.toml` file into the container. You should not configure postgres in your config file as it's using the postgres instance from the container.
 
-Kite should now be accessible in your browser at [localhost:8080](http://localhost:8080).
+Voidlink should now be accessible in your browser at [localhost:8080](http://localhost:8080).
 
 ### Building from source
 

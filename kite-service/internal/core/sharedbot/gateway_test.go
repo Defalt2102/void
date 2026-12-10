@@ -7,7 +7,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/internal/model"
 )
 
-// The Kite bot only asks for the privileged intents Discord granted, and for
+// The Voidlink bot only asks for the privileged intents Discord granted, and for
 // what the templates that can run with them need.
 func TestIntents(t *testing.T) {
 	none := Intents(0)

@@ -89,11 +89,11 @@ type AppStore interface {
 	UnpauseAppForCredits(ctx context.Context, appID string, now time.Time) (bool, error)
 	CreditsPausedAppIDs(ctx context.Context) ([]string, error)
 	DeleteApp(ctx context.Context, id string) error
-	// SharedAppIDs are the apps on the Kite bot, which the clusters skip.
+	// SharedAppIDs are the apps on the Voidlink bot, which the clusters skip.
 	SharedAppIDs(ctx context.Context) ([]string, error)
-	// EnabledSharedApps are the apps the Kite bot runs.
+	// EnabledSharedApps are the apps the Voidlink bot runs.
 	EnabledSharedApps(ctx context.Context) ([]*model.App, error)
-	// SharedAppByGuild is the app on the Kite bot of the server, enabled or
+	// SharedAppByGuild is the app on the Voidlink bot of the server, enabled or
 	// not.
 	SharedAppByGuild(ctx context.Context, guildID string) (*model.App, error)
 	// CreateSharedApp returns ErrAlreadyExists if the server has one.

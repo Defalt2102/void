@@ -158,11 +158,11 @@ func (b *Bot) registerCommands() error {
 	cmds := []api.CreateCommandData{
 		{
 			Name:        "ask",
-			Description: "Ask the Kite support bot a question.",
+			Description: "Ask the Voidlink support bot a question.",
 			Options: discord.CommandOptions{
 				&discord.StringOption{
 					OptionName:  "question",
-					Description: "What do you want to know about Kite?",
+					Description: "What do you want to know about Voidlink?",
 					Required:    true,
 				},
 			},

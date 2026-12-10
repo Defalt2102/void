@@ -23,12 +23,12 @@ import (
 	"gopkg.in/guregu/null.v4"
 )
 
-// InstallConfig is what adding the Kite bot to a server needs. See
+// InstallConfig is what adding the Voidlink bot to a server needs. See
 // design/kite-lite.md.
 type InstallConfig struct {
-	// Bot is nil without a Kite bot, which turns adding it off.
+	// Bot is nil without a Voidlink bot, which turns adding it off.
 	Bot *sharedbot.Bot
-	// ClientSecret is the OAuth2 secret of the Kite bot's application.
+	// ClientSecret is the OAuth2 secret of the Voidlink bot's application.
 	ClientSecret   string
 	MaxAppsPerUser int
 }
@@ -50,7 +50,7 @@ var refPattern = regexp.MustCompile(`^[a-z0-9_-]{1,32}$`)
 
 func (h *AuthHandler) installOAuth2Config(c *handler.Context) (*oauth2.Config, error) {
 	if h.install.Bot == nil {
-		return nil, handler.ErrNotFound("no_shared_bot", "The Kite bot isn't set up")
+		return nil, handler.ErrNotFound("no_shared_bot", "The Voidlink bot isn't set up")
 	}
 	appID, err := h.install.Bot.AppID(c.Context())
 	if err != nil {
@@ -66,7 +66,7 @@ func (h *AuthHandler) installOAuth2Config(c *handler.Context) (*oauth2.Config, e
 	}, nil
 }
 
-// HandleInstall logs the user in and adds the Kite bot to a server on the
+// HandleInstall logs the user in and adds the Voidlink bot to a server on the
 // same page of Discord. guild_id picks the server, the rest of the query goes
 // to the setup page afterwards.
 func (h *AuthHandler) HandleInstall(c *handler.Context) error {
@@ -112,8 +112,8 @@ func (h *AuthHandler) HandleInstall(c *handler.Context) error {
 	return nil
 }
 
-// HandleInstallCallback gets the server the user added the Kite bot to from
-// Discord, gives it an app on the Kite bot, and sends the user to set it up.
+// HandleInstallCallback gets the server the user added the Voidlink bot to from
+// Discord, gives it an app on the Voidlink bot, and sends the user to set it up.
 // Discord only lets users with Manage Server add a bot. The first one owns the
 // app and the others become collaborators, which only lists it in their apps.
 // Who can change it follows Manage Server in the server, see
@@ -188,7 +188,7 @@ func (h *AuthHandler) HandleInstallCallback(c *handler.Context) error {
 	return nil
 }
 
-// sharedApp returns the server's app on the Kite bot for the user and whether
+// sharedApp returns the server's app on the Voidlink bot for the user and whether
 // it's new, or the code of why they can't have it. ref is only stored on a
 // new app.
 func (h *AuthHandler) sharedApp(ctx context.Context, user *model.User, guildID string, guildName string, ref null.String) (app *model.App, created bool, errCode string, err error) {
@@ -215,7 +215,7 @@ func (h *AuthHandler) sharedApp(ctx context.Context, user *model.User, guildID s
 		}
 
 		if guildName == "" {
-			guildName = "Kite bot"
+			guildName = "Voidlink bot"
 		}
 		app, err = h.appStore.CreateSharedApp(ctx, store.SharedAppCreateOpts{
 			ID:             util.UniqueID(),

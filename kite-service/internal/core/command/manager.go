@@ -17,12 +17,12 @@ type CommandManager struct {
 	pluginInstanceStore store.PluginInstanceStore
 	pluginRegistry      *plugin.Registry
 	tokenCrypt          *util.SymmetricCrypt
-	// sharedBot is the Kite bot, which the commands of shared apps are
+	// sharedBot is the Voidlink bot, which the commands of shared apps are
 	// deployed with. Nil without one.
 	sharedBot SharedBot
 }
 
-// SharedBot is the Kite bot, see the sharedbot package.
+// SharedBot is the Voidlink bot, see the sharedbot package.
 type SharedBot interface {
 	Client(ctx context.Context) *api.Client
 	AppID(ctx context.Context) (discord.AppID, error)

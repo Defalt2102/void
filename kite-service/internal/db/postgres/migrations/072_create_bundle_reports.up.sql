@@ -1,4 +1,4 @@
--- Kite took the bundle down for breaking the rules. Only its owner can still
+-- Voidlink took the bundle down for breaking the rules. Only its owner can still
 -- see it, with the reason, and it can't be shared again. Taking it down is
 -- final, appeals are handled by hand.
 ALTER TABLE bundles ADD COLUMN IF NOT EXISTS removed_at TIMESTAMP;

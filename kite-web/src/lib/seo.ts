@@ -15,7 +15,7 @@ export function faqJsonLd(faqs: { question: string; answer: string }[]) {
 export const softwareApplicationJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Kite",
+  name: "Voidlink",
   url: env.NEXT_PUBLIC_SITE_URL,
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Web",
@@ -40,7 +40,7 @@ export function toolJsonLd(title: string, path: string, description: string) {
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       publisher: {
         "@type": "Organization",
-        name: "Kite",
+        name: "Voidlink",
         url: env.NEXT_PUBLIC_SITE_URL,
       },
     },

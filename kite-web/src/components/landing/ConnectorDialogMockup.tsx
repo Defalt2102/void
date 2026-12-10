@@ -1,6 +1,6 @@
 import { PlugIcon } from "lucide-react";
 
-// A simplified dialog of an AI client for adding Kite as an MCP server, like
+// A simplified dialog of an AI client for adding Voidlink as an MCP server, like
 // Claude's "Add custom connector".
 export default function ConnectorDialogMockup({
   title,
@@ -10,7 +10,7 @@ export default function ConnectorDialogMockup({
   button: string;
 }) {
   const fields = [
-    { label: "Name", value: "Kite" },
+    { label: "Name", value: "Voidlink" },
     { label: "Remote MCP server URL", value: "https://kite.onl/api/mcp" },
   ];
 

@@ -11,7 +11,7 @@ import { useUserQuery } from "@/lib/api/queries";
 import env from "@/lib/env/client";
 import { useLogout } from "@/lib/hooks/auth";
 
-// KiteBanDialog tells users that Kite banned them and why, as every request
+// KiteBanDialog tells users that Voidlink banned them and why, as every request
 // they make is refused. It can't be closed, only left by logging out.
 export default function KiteBanDialog() {
   const { data } = useUserQuery();
@@ -22,7 +22,7 @@ export default function KiteBanDialog() {
     <AlertDialog open={error?.code === "kite_banned"}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>You can&apos;t use Kite anymore</AlertDialogTitle>
+          <AlertDialogTitle>You can&apos;t use Voidlink anymore</AlertDialogTitle>
           <AlertDialogDescription className="whitespace-pre-wrap">
             {error?.message}
           </AlertDialogDescription>

@@ -32,7 +32,7 @@ export default function PlanCards<P extends BillingPlan>({
   button: (plan: P) => ReactNode;
   // Shown next to the title, like the current plan of an app.
   badge?: (plan: P) => ReactNode;
-  // For an app on the Kite bot, which only uses the credits and look of a
+  // For an app on the Voidlink bot, which only uses the credits and look of a
   // plan.
   kiteBot?: boolean;
 }) {

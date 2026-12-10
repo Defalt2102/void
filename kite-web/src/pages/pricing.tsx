@@ -142,7 +142,7 @@ export default function PricingPage({
 }: Props) {
   const faqs = [
     {
-      question: "Is Kite free?",
+      question: "Is Voidlink free?",
       answer:
         "Yes. Every bot starts on the free plan, with 24/7 hosting, 10,000 credits per month, and up to 100 servers. You don't need a credit card, and the free plan has no time limit. Paid plans raise the limits, but you don't need one to run a bot.",
     },
@@ -164,16 +164,16 @@ export default function PricingPage({
     {
       question: "Can my bot have more than 1,000,000 credits?",
       answer:
-        "Yes. On Kite Ultimate, you can add extra credits 1,000,000 at a time, for $5 a month each, up to 10,000,000 extra a month. Add them on the Plans page in the dashboard, under Extra credits.",
+        "Yes. On Voidlink Ultimate, you can add extra credits 1,000,000 at a time, for $5 a month each, up to 10,000,000 extra a month. Add them on the Plans page in the dashboard, under Extra credits.",
     },
     {
-      question: "Does Kite have AI features?",
+      question: "Does Voidlink have AI features?",
       answer: `Yes. Flow AI, the AI assistant in the editor, builds and changes flows from a description. The free plan includes 2 prompts per bot each month, and they don't use credits. Your bot can also use AI blocks, like Ask AI to answer questions or AI Check to answer yes or no questions, which cost credits.`,
     },
     {
       question: "Can my bot send messages with a different name and avatar?",
       answer:
-        "Every bot has its own name, avatar, and banner on every plan. Kite Premium and Kite Ultimate add the Send message as block, which sends a single message with another name and avatar, like the name and avatar of the user who ran a command or of a character in a roleplay. Your bot's own profile doesn't change. The message goes through a webhook your bot creates in the channel, so it needs the Manage Webhooks permission there.",
+        "Every bot has its own name, avatar, and banner on every plan. Voidlink Premium and Voidlink Ultimate add the Send message as block, which sends a single message with another name and avatar, like the name and avatar of the user who ran a command or of a character in a roleplay. Your bot's own profile doesn't change. The message goes through a webhook your bot creates in the channel, so it needs the Manage Webhooks permission there.",
     },
     {
       question: "Can I cancel or get a refund?",
@@ -184,16 +184,16 @@ export default function PricingPage({
   return (
     <HomeLayout
       title="Pricing: free Discord bot maker plans"
-      description="Kite's pricing: make a Discord bot for free with 10,000 credits per month, up to 100 servers and 15 commands per bot. No credit card. Compare the free and paid plans and the credit costs."
+      description="Voidlink's pricing: make a Discord bot for free with 10,000 credits per month, up to 100 servers and 15 commands per bot. No credit card. Compare the free and paid plans and the credit costs."
       jsonLd={[faqJsonLd(faqs)]}
     >
       <HomePricingSection
         initial={plans}
         header={
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold">Kite pricing</h1>
+            <h1 className="text-4xl md:text-5xl font-bold">Voidlink pricing</h1>
             <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
-              Kite is a free Discord bot maker. Every bot starts on the free
+              Voidlink is a free Discord bot maker. Every bot starts on the free
               plan and is hosted 24/7 with your own name, avatar and status.
               Paid plans raise the limits of a single bot when it needs more,
               and you can cancel any time.
@@ -247,7 +247,7 @@ export default function PricingPage({
         </h2>
         <p className="text-lg text-muted-foreground mt-4 text-center">
           Pick what your bot will do and how big your server is to see if the
-          free plan is enough. The costs come from Kite&apos;s templates.
+          free plan is enough. The costs come from Voidlink&apos;s templates.
         </p>
         <CreditCalculator templates={calculatorTemplates} />
       </section>

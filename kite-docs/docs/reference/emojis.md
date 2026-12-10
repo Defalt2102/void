@@ -6,7 +6,7 @@ sidebar_position: 8
 
 Your app can have its own custom emojis, which it can use in every server it's in. You can see them under `Emojis` in the sidebar, together with their IDs.
 
-Kite can't upload emojis itself. Click on `Create emoji` to open the emoji page of your app in the [Discord Developer Portal](https://discord.com/developers/applications) and upload them there. New emojis can take up to a minute to show up in Kite.
+Voidlink can't upload emojis itself. Click on `Create emoji` to open the emoji page of your app in the [Discord Developer Portal](https://discord.com/developers/applications) and upload them there. New emojis can take up to a minute to show up in Voidlink.
 
 ## Using emojis
 

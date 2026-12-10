@@ -44,7 +44,7 @@ type BundleStore interface {
 	// ErrLimitReached if the user has maxPerOwner bundles already.
 	CreateBundle(ctx context.Context, bundle *model.Bundle, maxPerOwner int) error
 	// UpdateBundlePage changes the page of a user's bundle. It returns
-	// ErrNotFound if Kite took it down.
+	// ErrNotFound if Voidlink took it down.
 	UpdateBundlePage(ctx context.Context, id string, page model.BundleListing) error
 	// PublishBundleVersion stores the content as the bundle's new version and
 	// makes it the version apps install, keeping a few versions before it. A
@@ -55,7 +55,7 @@ type BundleStore interface {
 	// ErrOutdated if the bundle isn't at fromVersion anymore.
 	PublishBundleVersion(ctx context.Context, bundle *model.Bundle, fromVersion int) (bool, error)
 	// DeleteBundle deletes the bundle with its versions and listing. Apps
-	// that installed it keep what it added. It returns ErrNotFound if Kite
+	// that installed it keep what it added. It returns ErrNotFound if Voidlink
 	// took it down, which keeps it.
 	DeleteBundle(ctx context.Context, id string) error
 	// UnlistBundle takes the bundle out of the marketplace and withdraws its

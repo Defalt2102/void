@@ -3,7 +3,7 @@
 # The support bot, deployed to /opt/kite-support by deploy/support.sh. Reads
 # kite-support.toml from there.
 [Unit]
-Description=Kite support bot
+Description=Voidlink support bot
 After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=0

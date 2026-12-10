@@ -293,7 +293,7 @@ const discordModalComponentTypes: Record<number, string> = {
   23: "checkbox",
 };
 
-// The fields Kite supports and their JSON types. Fields of another type are
+// The fields Voidlink supports and their JSON types. Fields of another type are
 // left out too, as the editor can't show them, e.g. an object as label. Wrong
 // values of the right type, e.g. an unknown type, are flagged by the schema.
 type ImportKeys = Record<
@@ -342,10 +342,10 @@ function hasImportType(value: unknown, type: ImportKeys[string]) {
   return typeof value === type;
 }
 
-// Imports a modal from JSON, e.g. pasted in the editor. Besides Kite's own
+// Imports a modal from JSON, e.g. pasted in the editor. Besides Voidlink's own
 // format, it accepts the format of Discord's API, which has numbered types,
 // one "component" per label and named text input styles, and returns the
-// fields Kite doesn't support, which are left out.
+// fields Voidlink doesn't support, which are left out.
 export function importModalData(data: unknown): {
   modal: ModalData;
   ignored: string[];

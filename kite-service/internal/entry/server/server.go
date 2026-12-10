@@ -52,7 +52,7 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		return fmt.Errorf("failed to sync official bundles: %w", err)
 	}
 
-	// S3 is optional. Without it Kite runs fine, just without support for
+	// S3 is optional. Without it Voidlink runs fine, just without support for
 	// assets, so a failure here must not stop the server from starting.
 	var objectStore store.ObjectStore = store.DisabledObjectStore{}
 	s3Client, err := s3.New(cfg.Database.S3)
@@ -190,7 +190,7 @@ func StartServer(c context.Context, cfg *config.Config) error {
 	sharedBot := sharedbot.New(cfg.SharedBot.Token)
 	if cfg.RunSharedBot {
 		if sharedBot == nil {
-			return errors.New("the Kite bot needs shared_bot.token")
+			return errors.New("the Voidlink bot needs shared_bot.token")
 		}
 
 		sharedGateway := sharedbot.NewGateway(sharedBot, pg, handler, sharedbot.GatewayConfig{
@@ -199,7 +199,7 @@ func StartServer(c context.Context, cfg *config.Config) error {
 			AppBaseURL:       cfg.App.PublicBaseURL,
 		})
 		if err := sharedGateway.Run(ctx); err != nil {
-			return fmt.Errorf("failed to start the Kite bot: %w", err)
+			return fmt.Errorf("failed to start the Voidlink bot: %w", err)
 		}
 		engine.RunScheduler(ctx, sharedGateway)
 		js.Warm(ctx, time.Minute)

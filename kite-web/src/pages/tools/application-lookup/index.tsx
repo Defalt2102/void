@@ -21,7 +21,7 @@ const faqs = [
       "Access to server members, their online status, and the content of messages. Bots in 100 or more servers need Discord's approval for each one.",
   },
   {
-    question: "Can I look up my own bot made with Kite?",
+    question: "Can I look up my own bot made with Voidlink?",
     answer:
       "Yes. Copy its application ID from the General Information page of your app in the Discord Developer Portal.",
   },

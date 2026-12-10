@@ -20,7 +20,7 @@ import (
 	"gopkg.in/guregu/null.v4"
 )
 
-// Intents are what the Kite bot identifies with: what its templates need,
+// Intents are what the Voidlink bot identifies with: what its templates need,
 // with the privileged intents Discord granted, see
 // config.SharedBotConfig.Intents. Guild messages are always on, as message
 // templates are cleaned up when their messages are deleted.
@@ -34,7 +34,7 @@ func Intents(granted model.Intents) gateway.Intents {
 	return intents
 }
 
-// presence is the Kite bot's status, the same in every server. It has to fit
+// presence is the Voidlink bot's status, the same in every server. It has to fit
 // the member list, which cuts it off after about 25 characters.
 var presence = gateway.UpdatePresenceCommand{
 	Status: discord.OnlineStatus,
@@ -46,15 +46,15 @@ var presence = gateway.UpdatePresenceCommand{
 }
 
 type GatewayConfig struct {
-	// Intents are the privileged intents Discord granted the Kite bot.
+	// Intents are the privileged intents Discord granted the Voidlink bot.
 	Intents          model.Intents
 	PopulateInterval time.Duration
-	// AppBaseURL is where the Kite app runs, for the link in the reply of
+	// AppBaseURL is where the Voidlink app runs, for the link in the reply of
 	// paused apps.
 	AppBaseURL string
 }
 
-// Gateway is the Kite bot's connection to Discord. It sends each event to the
+// Gateway is the Voidlink bot's connection to Discord. It sends each event to the
 // app of the server it happened in, and drops the events of servers without
 // one.
 type Gateway struct {
@@ -162,7 +162,7 @@ func (g *Gateway) Run(ctx context.Context) error {
 		}
 
 		slog.Info(
-			"Kite bot received ready event",
+			"Voidlink bot received ready event",
 			slog.String("user_id", e.User.ID.String()),
 			slog.Int("guilds", len(e.Guilds)),
 		)
@@ -186,7 +186,7 @@ func (g *Gateway) Run(ctx context.Context) error {
 
 	go func() {
 		if err := g.session.Connect(ctx); err != nil && ctx.Err() == nil {
-			slog.Error("Kite bot failed to connect to the gateway", slog.String("error", err.Error()))
+			slog.Error("Voidlink bot failed to connect to the gateway", slog.String("error", err.Error()))
 		}
 	}()
 
@@ -233,7 +233,7 @@ func (g *Gateway) populate(ctx context.Context) error {
 func (g *Gateway) guildJoined(ctx context.Context, guildID discord.GuildID) {
 	started, err := g.appStore.EnableSharedAppDisabledWithReason(ctx, guildID.String(), model.AppDisabledReasonSharedBotRemoved, time.Now())
 	if err != nil {
-		slog.Error("Failed to start the app of a server that added the Kite bot", slog.String("guild_id", guildID.String()), slog.String("error", err.Error()))
+		slog.Error("Failed to start the app of a server that added the Voidlink bot", slog.String("guild_id", guildID.String()), slog.String("error", err.Error()))
 		return
 	}
 	if started {
@@ -257,7 +257,7 @@ func (g *Gateway) guildLeft(ctx context.Context, guildID discord.GuildID) {
 		UpdatedAt:      time.Now().UTC(),
 	})
 	if err != nil {
-		slog.Error("Failed to stop the app of a server that removed the Kite bot", slog.String("app_id", app.ID), slog.String("error", err.Error()))
+		slog.Error("Failed to stop the app of a server that removed the Voidlink bot", slog.String("app_id", app.ID), slog.String("error", err.Error()))
 		return
 	}
 	if err := g.populate(ctx); err != nil {
@@ -337,7 +337,7 @@ func (g *Gateway) AppIDs() []string {
 	return ids
 }
 
-// AppSession is the app's view of the Kite bot's session, for the shared
+// AppSession is the app's view of the Voidlink bot's session, for the shared
 // apps that run flows.
 func (g *Gateway) AppSession(ctx context.Context, appID string) (*state.State, error) {
 	g.mu.Lock()

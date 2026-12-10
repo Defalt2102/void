@@ -8,7 +8,7 @@ const steps = [
       "Create an application in the Discord Developer Portal and copy its bot token. It takes two minutes.",
   },
   {
-    title: "Add it to Kite",
+    title: "Add it to Voidlink",
     description:
       "Sign in with Discord, paste the token, and invite the bot to your server. It's online right away.",
   },

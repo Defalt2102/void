@@ -86,7 +86,7 @@ VALUES ('switch_collab', 'switch_app', 'admin', now(), now())`)
 }
 
 // The avatar is only written when it changed, without bumping updated_at,
-// which the gateway watches. Shared apps run on the Kite bot and keep none.
+// which the gateway watches. Shared apps run on the Voidlink bot and keep none.
 func TestUpdateAppDiscordAvatar(t *testing.T) {
 	c := testDB(t)
 	ctx := context.Background()

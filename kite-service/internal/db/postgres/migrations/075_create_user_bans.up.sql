@@ -1,4 +1,4 @@
--- Users Kite banned from a feature, like marketplace, which keeps them from
+-- Users Voidlink banned from a feature, like marketplace, which keeps them from
 -- submitting bundles and gets new versions of their bundles no review. What
 -- they listed before stays listed until it's taken down.
 CREATE TABLE IF NOT EXISTS user_bans (

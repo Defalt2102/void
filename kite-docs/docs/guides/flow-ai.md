@@ -2,7 +2,7 @@
 sidebar_position: 4
 ---
 
-# Building flows with Kite's Flow AI
+# Building flows with Voidlink's Flow AI
 
 Flow AI is the AI assistant in the flow editor. It builds and changes flows for you. Describe what the flow should do, and it adds the blocks and connects them. You can also ask it how something works.
 
@@ -22,7 +22,7 @@ Write what you want, like "Ban the user from the argument and log why" or "Add a
 
 ![Flow AI asking for the channel to log suggestions to](./img/flow-ai-fields.webp)
 
-Kite checks the flow after every change. If the AI's changes cause problems, like a missing setting, it tries to fix them itself.
+Voidlink checks the flow after every change. If the AI's changes cause problems, like a missing setting, it tries to fix them itself.
 
 ## What it can't do
 

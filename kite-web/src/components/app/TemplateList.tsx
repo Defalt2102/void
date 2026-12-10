@@ -30,7 +30,7 @@ const sorts: Sort[] = ["installs", "stars", "newest", "name"];
 
 const sources: { value: Source; label: string }[] = [
   { value: "all", label: "Anyone" },
-  { value: "kite", label: "Kite" },
+  { value: "kite", label: "Voidlink" },
   { value: "users", label: "Users" },
 ];
 
@@ -316,7 +316,7 @@ export function TemplateList({
   );
 }
 
-// Rows are picks from the templates: the featured ones, the categories, Kite's
+// Rows are picks from the templates: the featured ones, the categories, Voidlink's
 // own, and the most added and newest of the users.
 function Rows({
   templates,
@@ -397,7 +397,7 @@ function Rows({
       )}
       {!!byKite.length && (
         <Row
-          title="Made by Kite"
+          title="Made by Voidlink"
           description="The templates we made, most added first."
           action={{
             label: "See all",
@@ -412,7 +412,7 @@ function Rows({
       {!!popular.length && (
         <Row
           title="Popular in the community"
-          description="The templates made by users of Kite that the most bots use."
+          description="The templates made by users of Voidlink that the most bots use."
           action={{
             label: "See all",
             onClick: () => showAll("installs", "users"),
@@ -426,7 +426,7 @@ function Rows({
       {!!newest.length && (
         <Row
           title="New from the community"
-          description="Made by users of Kite, who are responsible for them. Kite reviews them before they're listed."
+          description="Made by users of Voidlink, who are responsible for them. Voidlink reviews them before they're listed."
           action={{
             label: `See all ${users.length}`,
             onClick: () => showAll("newest", "users"),

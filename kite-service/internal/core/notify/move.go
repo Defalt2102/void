@@ -30,10 +30,10 @@ type SubscriptionMoveNotice struct {
 }
 
 func (n SubscriptionMoveNotice) message() api.SendMessageData {
-	headline := fmt.Sprintf("**Please move the Kite %s subscription for %s by December 31.**", n.Target.Plan.Title, escape(n.App.Name))
+	headline := fmt.Sprintf("**Please move the Voidlink %s subscription for %s by December 31.**", n.Target.Plan.Title, escape(n.App.Name))
 	shutdown := "Lemon Squeezy, which bills you now, shuts down on March 31, 2027. The button moves your subscription to Paddle, and we cancel the Lemon Squeezy one for you."
 	if n.Reminder {
-		headline = fmt.Sprintf("**Reminder: your Kite %s subscription for %s still needs to move by December 31.**", n.Target.Plan.Title, escape(n.App.Name))
+		headline = fmt.Sprintf("**Reminder: your Voidlink %s subscription for %s still needs to move by December 31.**", n.Target.Plan.Title, escape(n.App.Name))
 		shutdown = "Lemon Squeezy, which bills you now, shuts down on March 31, 2027. It can't renew your plan after that. The button moves your subscription to Paddle, and we cancel the Lemon Squeezy one for you."
 	}
 
@@ -42,7 +42,7 @@ func (n SubscriptionMoveNotice) message() api.SendMessageData {
 			"%s\n"+
 				"Moving costs nothing, and you keep your plan. Your next payment of $%.2f a %s stays on %s.\n"+
 				"-# %s\n"+
-				"-# You get this because you pay for this bot's plan on Kite. The button opens %s, no login needed.",
+				"-# You get this because you pay for this bot's plan on Voidlink. The button opens %s, no login needed.",
 			headline, n.Target.Amount(), n.Target.Interval(), n.NextPaymentAt.Format("January 2, 2006"), shutdown, n.host(),
 		),
 		Components: discord.Components(&discord.ActionRowComponent{
@@ -63,7 +63,7 @@ func (n SubscriptionMoveNotice) host() string {
 	return u.Host
 }
 
-// SendSubscriptionMove sends the notice with the app's own bot, or Kite's bot
+// SendSubscriptionMove sends the notice with the app's own bot, or Voidlink's bot
 // if that fails. It waits for Discord, so the caller knows who didn't get it.
 func SendSubscriptionMove(
 	ctx context.Context,

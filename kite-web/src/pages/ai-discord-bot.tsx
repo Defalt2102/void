@@ -8,7 +8,7 @@ import env from "@/lib/env/client";
 const content: LandingPageContent = {
   title: "Make a free AI Discord bot",
   description:
-    "Make your own AI Discord bot for free with Kite. Answer questions with /ask, reply when someone mentions the bot, and search the web, all without writing code.",
+    "Make your own AI Discord bot for free with Voidlink. Answer questions with /ask, reply when someone mentions the bot, and search the web, all without writing code.",
   heading: "Make your own AI Discord bot",
   intro:
     "Build an AI chatbot for your Discord server with your own name, avatar, and personality. Start with the Ask AI template, or describe a command and let Flow AI, the AI assistant in the editor, build it. You don't need to write code or get an API key.",

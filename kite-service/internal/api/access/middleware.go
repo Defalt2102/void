@@ -62,7 +62,7 @@ func (m *AccessManager) AppAccess(next handler.HandlerFunc) handler.HandlerFunc 
 	}
 }
 
-// sharedAppMember is the user in the server of an app on the Kite bot, nil
+// sharedAppMember is the user in the server of an app on the Voidlink bot, nil
 // for other apps. Who can change those follows Manage Server in the server,
 // which Discord is asked about. Without the bot in the server it can't be, so
 // the app's owner and collaborators can still open it then. Nothing of it
@@ -85,7 +85,7 @@ func (m *AccessManager) sharedAppMember(c *handler.Context, app *model.App) (*mo
 }
 
 // sharedAppAccess decides the access of a member of the server of an app on
-// the Kite bot. It's left to the app's owner and collaborators when Discord
+// the Voidlink bot. It's left to the app's owner and collaborators when Discord
 // can't say, see sharedAppMember.
 func sharedAppAccess(member *model.SharedAppMember) (decided bool, err error) {
 	switch {
@@ -209,7 +209,7 @@ func (m *AccessManager) PluginInstanceAccess(next handler.HandlerFunc) handler.H
 	}
 }
 
-// CustomBotOnly refuses changes to apps on the Kite bot, which only run the
+// CustomBotOnly refuses changes to apps on the Voidlink bot, which only run the
 // official templates they add, unless the route allows them, see
 // HandlerGroup.AllowSharedApp. Reading stays allowed. API tokens, and so MCP,
 // can't use these apps at all yet. See design/kite-lite.md.
@@ -219,10 +219,10 @@ func (m *AccessManager) CustomBotOnly(next handler.HandlerFunc) handler.HandlerF
 			return next(c)
 		}
 		if c.APIToken != nil {
-			return handler.ErrForbidden("kite_bot_without_api", "Apps on the Kite bot can't be used with API tokens or MCP.")
+			return handler.ErrForbidden("kite_bot_without_api", "Apps on the Voidlink bot can't be used with API tokens or MCP.")
 		}
 		if c.Method() != http.MethodGet && !c.SharedAppAllowed() {
-			return handler.ErrForbidden("needs_custom_bot", "Apps on the Kite bot only run templates. Create an app with a custom bot to build your own.")
+			return handler.ErrForbidden("needs_custom_bot", "Apps on the Voidlink bot only run templates. Create an app with a custom bot to build your own.")
 		}
 		return next(c)
 	}

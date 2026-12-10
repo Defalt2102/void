@@ -23,12 +23,12 @@ const cacheDuration = 10 * time.Minute
 var snowflakeRegex = regexp.MustCompile(`^[0-9]{17,20}$`)
 
 // LookupHandler looks up Discord users for the lookup tool on the website,
-// with the bot of the Kite server. Discord only shows users to bots.
+// with the bot of the Voidlink server. Discord only shows users to bots.
 type LookupHandler struct {
 	botToken string
 	baseURL  string
 	// The client waits for Discord's rate limits instead of running into them,
-	// because the bot also hands out roles and sends Kite's notifications.
+	// because the bot also hands out roles and sends Voidlink's notifications.
 	client *api.Client
 	// Users by ID, nil for IDs that aren't a user.
 	cache *ristretto.Cache

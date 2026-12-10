@@ -42,7 +42,7 @@ export default function OAuthAuthorizePage() {
   }, [res, router.asPath]);
 
   return (
-    <BaseLayout title="Connect to Kite" noindex>
+    <BaseLayout title="Connect to Voidlink" noindex>
       <AccountPageLayout showAccount={!!res?.success}>
         {!res || (!res.success && res.error.code === "unauthorized") ? (
           <Skeleton className="h-96" />
@@ -98,7 +98,7 @@ function ConsentForm({
     },
   });
   const understood = form.watch("understood");
-  // Apps on the Kite bot can't be used with MCP.
+  // Apps on the Voidlink bot can't be used with MCP.
   const apps = useResponseData(useAppsQuery())?.filter(
     (app) => app?.bot_type !== "shared"
   );
@@ -146,10 +146,10 @@ function ConsentForm({
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="text-lg font-semibold md:text-2xl mb-1">
-          Connect {client.name} to Kite
+          Connect {client.name} to Voidlink
         </h1>
         <p className="text-muted-foreground text-sm">
-          {client.name} wants to use your Kite apps. Pick what it can do, you
+          {client.name} wants to use your Voidlink apps. Pick what it can do, you
           can disconnect it anytime under API tokens.
         </p>
         <div className="mt-3 flex items-center gap-1.5 text-sm">
@@ -158,7 +158,7 @@ function ConsentForm({
           {verified && (
             <BadgeCheckIcon
               className="size-4 text-primary"
-              aria-label="Verified by Kite"
+              aria-label="Verified by Voidlink"
             />
           )}
         </div>
@@ -167,7 +167,7 @@ function ConsentForm({
       {!verified && (
         <Alert variant="destructive">
           <TriangleAlertIcon className="size-4" />
-          <AlertTitle>Kite doesn&apos;t know this app</AlertTitle>
+          <AlertTitle>Voidlink doesn&apos;t know this app</AlertTitle>
           <AlertDescription>
             Anyone can give an app any name, its domain {client.domain} is what
             says who made it. Only connect it if you just started connecting it
@@ -268,7 +268,7 @@ function NoApps({
       <div>
         <div className="font-medium">Create your bot first</div>
         <p className="text-muted-foreground text-sm">
-          {clientName} builds and changes your Kite apps, and you don&apos;t
+          {clientName} builds and changes your Voidlink apps, and you don&apos;t
           have one yet. Create it here, then connect.
         </p>
       </div>

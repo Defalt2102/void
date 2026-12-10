@@ -48,12 +48,12 @@ Values that aren't picked from a list can use [parameters](../../parameters.md),
 
 For [Audit log entry](../../event.md#audit-log-entry) listeners, filter on the **Audit log action** and pick the actions the flow runs for, like Member Banned and Member Kicked.
 
-On Message delete, the message content and the user ID of the author are only known for messages Kite saw before they were deleted.
+On Message delete, the message content and the user ID of the author are only known for messages Voidlink saw before they were deleted.
 
 Filtering on the message ID and the reaction emoji is useful for reaction roles: the flow only runs for the right emoji on the right message.
 
 ## How filters run
 
-Kite checks filters before the flow starts. Events that don't match don't run any blocks, unlike a condition block, which only runs once the flow has started. If a listener only cares about some events, like messages in one channel, a filter is the better choice.
+Voidlink checks filters before the flow starts. Events that don't match don't run any blocks, unlike a condition block, which only runs once the flow has started. If a listener only cares about some events, like messages in one channel, a filter is the better choice.
 
 <NodeInfoExplorer type="option_event_filter" />

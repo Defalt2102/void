@@ -129,7 +129,7 @@ type NameStyle struct {
 	Colors   []int `json:"colors"`
 }
 
-// NewNameStyle returns the style with the font and effect of the names Kite
+// NewNameStyle returns the style with the font and effect of the names Voidlink
 // uses for them.
 func NewNameStyle(font, effect string, colors []int) (*NameStyle, error) {
 	fontID, ok := NameStyleFonts[font]
@@ -151,8 +151,8 @@ func NewNameStyle(font, effect string, colors []int) (*NameStyle, error) {
 	return &NameStyle{FontID: fontID, EffectID: effectID, Colors: colors}, nil
 }
 
-// Names returns the names Kite uses for the font and effect, and false for
-// ones Kite doesn't offer.
+// Names returns the names Voidlink uses for the font and effect, and false for
+// ones Voidlink doesn't offer.
 func (s NameStyle) Names() (font string, effect string, ok bool) {
 	for name, id := range NameStyleFonts {
 		if id == s.FontID {
@@ -177,9 +177,9 @@ type StyledMember struct {
 // MaxNameStyleColors is how many colors Discord takes for a name style.
 const MaxNameStyleColors = 5
 
-// NameStyleFonts are the fonts of name styles by the name Kite uses for them,
+// NameStyleFonts are the fonts of name styles by the name Voidlink uses for them,
 // which is the one Discord shows. Discord still takes some it no longer
-// offers, which Kite leaves out.
+// offers, which Voidlink leaves out.
 var NameStyleFonts = map[string]int{
 	"default":     11,
 	"sakura":      3,
@@ -195,7 +195,7 @@ var NameStyleFonts = map[string]int{
 	"journal":     16,
 }
 
-// NameStyleEffects are the effects of name styles by the name Kite uses for
+// NameStyleEffects are the effects of name styles by the name Voidlink uses for
 // them.
 var NameStyleEffects = map[string]int{
 	"solid":    1,

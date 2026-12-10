@@ -263,7 +263,7 @@ export default function CookieApiPlayground() {
       <div className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col rounded-md bg-muted/50 p-5">
           <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-4">
-            Your flow in Kite
+            Your flow in Voidlink
           </div>
           {demo.blocks.map((block, i) => (
             <FlowStep

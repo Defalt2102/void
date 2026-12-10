@@ -4,20 +4,20 @@ sidebar_position: 2.6
 
 # Cookie API Discord bot
 
-Kite can connect your Discord bot to [Cookie API](https://cookie-api.com). Your bot can save ticket transcripts, make welcome cards, check new members with a captcha, link Minecraft accounts and make QR codes, all with blocks in the flow editor.
+Voidlink can connect your Discord bot to [Cookie API](https://cookie-api.com). Your bot can save ticket transcripts, make welcome cards, check new members with a captcha, link Minecraft accounts and make QR codes, all with blocks in the flow editor.
 
 If you don't have a bot yet, create one first with the [getting started guide](./getting-started.md).
 
-For help with your Kite bot, ask in [Kite's Discord server](https://discord.gg/rNd9jWHnXh). For your Cookie API account and key, ask in [Cookie API's Discord server](https://discord.cookie-api.com).
+For help with your Voidlink bot, ask in [Voidlink's Discord server](https://discord.gg/rNd9jWHnXh). For your Cookie API account and key, ask in [Cookie API's Discord server](https://discord.cookie-api.com).
 
 ## Connecting Cookie API
 
 1. Sign up for Cookie API and copy your API key from the [dashboard](https://dashboard.cookie-api.com). Cookie API has a free plan.
-2. In Kite, open your app, go to `Integrations`, click on `Enable` next to Cookie API and paste the key.
+2. In Voidlink, open your app, go to `Integrations`, click on `Enable` next to Cookie API and paste the key.
 
 ![The dialog that enables Cookie API with your key](./img/cookie-api-enable.webp)
 
-The key is stored encrypted and is only ever sent to Cookie API. The Create transcript block also sends your bot's token, which Cookie API needs to read the channel. Kite adds it to the request itself, so you never paste the token into a block. See [Integrations](../reference/integrations.md) for more.
+The key is stored encrypted and is only ever sent to Cookie API. The Create transcript block also sends your bot's token, which Cookie API needs to read the channel. Voidlink adds it to the request itself, so you never paste the token into a block. See [Integrations](../reference/integrations.md) for more.
 
 The Cookie API blocks are in the `Cookie API` section of the action blocks. Each costs 1 credit when it runs.
 

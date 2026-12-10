@@ -23,7 +23,7 @@ type Engine struct {
 	lastUpdate time.Time
 	apps       map[string]*App
 
-	// sharedAppIDs are the apps on the Kite bot, refreshed on each poll. The
+	// sharedAppIDs are the apps on the Voidlink bot, refreshed on each poll. The
 	// shared process runs them, so the clusters don't load their entities.
 	// Only the populate goroutine uses it.
 	sharedAppIDs map[string]struct{}
@@ -453,7 +453,7 @@ type EngineConfig struct {
 	MaxCredits    int
 	ClusterCount  int
 	ClusterIndex  int
-	// SharedApps is set in the process of the Kite bot, which runs only the
+	// SharedApps is set in the process of the Voidlink bot, which runs only the
 	// shared apps.
 	SharedApps bool
 

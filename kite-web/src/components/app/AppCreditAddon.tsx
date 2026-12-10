@@ -87,7 +87,7 @@ function CreditAddonCard({
         <CardDescription>
           Add credits on top of the{" "}
           {formatNumber(plan.feature_usage_credits_per_month)} that come with
-          Kite {plan.title}. Each {formatNumber(addon.credits)} extra costs $
+          Voidlink {plan.title}. Each {formatNumber(addon.credits)} extra costs $
           {formatPrice(unitPrice)} a {per}, and you can change them any time.
         </CardDescription>
       </CardHeader>

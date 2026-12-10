@@ -285,8 +285,8 @@ func TestListIntegrations(t *testing.T) {
 	assert.Equal(t, map[string]bool{"discord": true, "roblox": true, "roblox_open_cloud": false, "bloxlink": false, "cookie_api": false, "erlc": false, "test_api": true, "test_lookup": false}, enabled)
 }
 
-// ER:LC gets Kite's key with every request, and its server owners a link to
-// authorize Kite once the key is entered.
+// ER:LC gets Voidlink's key with every request, and its server owners a link to
+// authorize Voidlink once the key is entered.
 func TestConnectERLC(t *testing.T) {
 	require.NoError(t, flow.ConfigureIntegration("erlc", "k1te-k3y", "1234"))
 	t.Cleanup(func() { _ = flow.ConfigureIntegration("erlc", "", "") })

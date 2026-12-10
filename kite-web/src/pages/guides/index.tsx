@@ -15,21 +15,21 @@ const guides = [
     icon: BlocksIcon,
     title: "How to make a Discord bot without coding",
     description:
-      "Create a Discord application, add it to Kite and build your first slash command in the editor.",
+      "Create a Discord application, add it to Voidlink and build your first slash command in the editor.",
     href: "/guides/how-to-make-a-discord-bot",
   },
   {
     icon: SparklesIcon,
     title: "How to make a Discord bot with Claude",
     description:
-      "Connect Claude to Kite and let it build the commands and events of your bot.",
+      "Connect Claude to Voidlink and let it build the commands and events of your bot.",
     href: "/guides/make-a-discord-bot-with-claude",
   },
   {
     icon: BotIcon,
     title: "How to make a Discord bot with ChatGPT",
     description:
-      "Connect ChatGPT to Kite and describe your bot instead of copying code.",
+      "Connect ChatGPT to Voidlink and describe your bot instead of copying code.",
     href: "/guides/make-a-discord-bot-with-chatgpt",
   },
 ];
@@ -55,7 +55,7 @@ export default function GuidesPage() {
         <h1 className="text-4xl md:text-5xl font-bold">Discord bot guides</h1>
         <p className="text-xl text-muted-foreground mt-6 max-w-3xl">
           Make your own Discord bot for free, step by step. Build it in
-          Kite&apos;s editor, or let Claude or ChatGPT build it for you.
+          Voidlink&apos;s editor, or let Claude or ChatGPT build it for you.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
           {guides.map((guide) => (
@@ -107,7 +107,7 @@ export default function GuidesPage() {
           >
             documentation
           </a>{" "}
-          covers everything in Kite.
+          covers everything in Voidlink.
         </p>
       </section>
 

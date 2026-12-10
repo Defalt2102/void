@@ -78,8 +78,8 @@ export default function TemplatePage({ bundle, related }: Props) {
       title={`${template.name} template for Discord bots`}
       description={`${template.description} ${
         bundle.official
-          ? "A free Kite template."
-          : "A free template made with Kite."
+          ? "A free Voidlink template."
+          : "A free template made with Voidlink."
       }`}
       // The questions every template users made has aren't structured data,
       // which would repeat them on every page.
@@ -144,7 +144,7 @@ function TemplateGetStartedCard({ template }: { template: Template }) {
     <Card id="use" className="p-5 scroll-mt-20">
       <div className="font-semibold mb-1">Use this template</div>
       <p className="text-sm text-muted-foreground mb-4">
-        Create your bot in Kite for free, then add {template.name} from the
+        Create your bot in Voidlink for free, then add {template.name} from the
         Marketplace in your app and change anything you like in the editor.
       </p>
       <Button className="w-full" asChild>

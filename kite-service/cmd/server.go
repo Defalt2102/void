@@ -11,11 +11,11 @@ import (
 
 var serverCMD = cli.Command{
 	Name:  "server",
-	Usage: "Manage the Kite server.",
+	Usage: "Manage the Voidlink server.",
 	Subcommands: []*cli.Command{
 		{
 			Name:  "start",
-			Usage: "Start the Kite server.",
+			Usage: "Start the Voidlink server.",
 			Flags: []cli.Flag{
 				&cli.IntFlag{
 					Name:  "cluster_count",
@@ -29,7 +29,7 @@ var serverCMD = cli.Command{
 				},
 				&cli.BoolFlag{
 					Name:  "shared_bot",
-					Usage: "Run the Kite bot and the apps on it, instead of a cluster.",
+					Usage: "Run the Voidlink bot and the apps on it, instead of a cluster.",
 				},
 				&cli.IntFlag{
 					Name:  "port",

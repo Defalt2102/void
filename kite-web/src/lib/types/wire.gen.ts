@@ -80,23 +80,23 @@ export interface App {
   enabled: boolean;
   disabled_reason: null | string;
   /**
-   * DiscordID is empty for apps on the Kite bot, which have no bot of
+   * DiscordID is empty for apps on the Voidlink bot, which have no bot of
    * their own.
    */
   discord_id: string;
   /**
    * AvatarURL is the avatar of the app's bot, Discord's default avatar if it
-   * has none. It's empty for apps on the Kite bot.
+   * has none. It's empty for apps on the Voidlink bot.
    */
   avatar_url: string;
   discord_status?: AppDiscordStatus;
   /**
    * BotType is "own" for apps with a custom bot and "shared" for apps on
-   * the Kite bot.
+   * the Voidlink bot.
    */
   bot_type: string;
   /**
-   * DiscordGuildID is the server of an app on the Kite bot.
+   * DiscordGuildID is the server of an app on the Voidlink bot.
    */
   discord_guild_id: null | string;
   /**
@@ -185,7 +185,7 @@ export interface AppTokenUpdateRequest {
 }
 export type AppTokenUpdateResponse = App;
 /**
- * AppSwitchToCustomRequest moves an app on the Kite bot to the user's own
+ * AppSwitchToCustomRequest moves an app on the Voidlink bot to the user's own
  * bot, with its token.
  */
 export interface AppSwitchToCustomRequest {
@@ -591,7 +591,7 @@ export interface Bundle {
   name: string;
   description: string;
   /**
-   * Listing is how it's shown: the listing Kite approved while it's listed,
+   * Listing is how it's shown: the listing Voidlink approved while it's listed,
    * otherwise the page of a user's bundle. Name and Description are the same
    * as its own.
    */
@@ -605,7 +605,7 @@ export interface Bundle {
    */
   content: Record<string, any> | null;
   /**
-   * Official bundles are made by Kite, the others by users.
+   * Official bundles are made by Voidlink, the others by users.
    */
   official: boolean;
   /**
@@ -633,7 +633,7 @@ export interface Bundle {
    */
   star_count: number /* int */;
   /**
-   * StaffPick is whether Kite picked it.
+   * StaffPick is whether Voidlink picked it.
    */
   staff_pick: boolean;
   /**
@@ -729,7 +729,7 @@ export interface UserBundle {
   approved_version: null | number;
   /**
    * Page is its listing as the user last wrote it. While it's listed, the
-   * marketplace shows the one Kite approved last.
+   * marketplace shows the one Voidlink approved last.
    */
   page: BundleListing;
   /**
@@ -738,7 +738,7 @@ export interface UserBundle {
    */
   latest_review?: BundleReview;
   /**
-   * RemovedReason is why Kite took the bundle down, null if it didn't.
+   * RemovedReason is why Voidlink took the bundle down, null if it didn't.
    */
   removed_reason: null | string;
 }
@@ -798,7 +798,7 @@ export interface BundleRestoreRequest {
 export type BundleRestoreResponse = BundleImportResponse;
 /**
  * BundleUpdateRequest changes the page of a bundle that isn't in the
- * marketplace. Kite reviews changes to one that is, so they're submitted with
+ * marketplace. Voidlink reviews changes to one that is, so they're submitted with
  * BundleListingSubmitRequest instead.
  */
 export interface BundleUpdateRequest extends BundleListing {
@@ -823,7 +823,7 @@ export interface BundleInstall {
   bundle_version: number /* int */;
   parameters: { [key: string]: string};
   /**
-   * Official is whether the bundle is a template made by Kite.
+   * Official is whether the bundle is a template made by Voidlink.
    */
   official: boolean;
   /**
@@ -845,7 +845,7 @@ export interface BundleInstall {
    */
   available_version: null | number;
   /**
-   * Removed is whether Kite took the bundle down for breaking the rules.
+   * Removed is whether Voidlink took the bundle down for breaking the rules.
    */
   removed: boolean;
   items: BundleInstallItem[];
@@ -992,7 +992,7 @@ export interface OpenBundleReport {
   details: string;
   created_at: string /* RFC3339 */;
   /**
-   * OwnerUserID is the Kite user ID of who made the bundle, to ban them.
+   * OwnerUserID is the Voidlink user ID of who made the bundle, to ban them.
    */
   owner_user_id: string;
 }
@@ -1020,7 +1020,7 @@ export interface BundleStaffPickDeleteResponse {
 
 /**
  * BundleListingSubmitRequest submits the newest version of a bundle to
- * the marketplace with its page, which becomes the bundle's page. Kite reviews
+ * the marketplace with its page, which becomes the bundle's page. Voidlink reviews
  * both before they're listed.
  */
 export interface BundleListingSubmitRequest extends BundleListing {
@@ -1056,7 +1056,7 @@ export interface PendingBundleReview extends BundleReview {
    */
   bundle?: Bundle;
   /**
-   * OwnerUserID is the Kite user ID of who made the bundle, to ban them.
+   * OwnerUserID is the Voidlink user ID of who made the bundle, to ban them.
    */
   owner_user_id: string;
   /**
@@ -1161,7 +1161,7 @@ export interface AppCollaboratorCreateRequest {
 }
 /**
  * AppCollaboratorCreateResponse has the invite instead of the collaborator when
- * the user hasn't logged in to Kite yet.
+ * the user hasn't logged in to Voidlink yet.
  */
 export interface AppCollaboratorCreateResponse {
   collaborator?: AppCollaborator;
@@ -1657,7 +1657,7 @@ export interface AppIntegration {
    */
   credential_updated_at: null | string /* RFC3339 */;
   /**
-   * Where the owner of the credential authorizes Kite, for integrations
+   * Where the owner of the credential authorizes Voidlink, for integrations
    * that need it, like ER:LC to run commands.
    */
   authorize_url: null | string;
@@ -1835,7 +1835,7 @@ export interface MessageUpdateRequest {
 export type MessageUpdateResponse = Message;
 /**
  * MessageDataUpdateRequest changes only what a message says and keeps its
- * flows, for apps on the Kite bot, which can't change flows.
+ * flows, for apps on the Voidlink bot, which can't change flows.
  */
 export interface MessageDataUpdateRequest {
   data: MessageData;
@@ -2099,7 +2099,7 @@ export type UserBanListResponse = (UserBan | undefined)[];
  */
 export interface UserBanCreateRequest {
   /**
-   * UserID is the Kite user to ban. Set either it or DiscordID.
+   * UserID is the Voidlink user to ban. Set either it or DiscordID.
    */
   user_id?: string;
   /**

@@ -5,16 +5,16 @@
   "description": "Show your ER:LC private server's status and players, and announce messages in it.",
   "about": [
     "The template connects your bot to your Emergency Response: Liberty County private server. /status shows the server's name, player count and join code, and /players lists who's online with their team.",
-    "/announce shows a message to everyone in the server, like the :m command in the game. Only members with the Manage Server permission see it. To set it up, enable ER:LC under Integrations in your app and add your server key. Then authorize Kite once, so /announce can run commands."
+    "/announce shows a message to everyone in the server, like the :m command in the game. Only members with the Manage Server permission see it. To set it up, enable ER:LC under Integrations in your app and add your server key. Then authorize Voidlink once, so /announce can run commands."
   ],
   "faq": [
     {
       "question": "Where do I find my server key?",
-      "answer": "In ER:LC, open the settings of your private server and copy the server key. Paste it under Integrations in your Kite app."
+      "answer": "In ER:LC, open the settings of your private server and copy the server key. Paste it under Integrations in your Voidlink app."
     },
     {
       "question": "Can the bot react to what happens in the game?",
-      "answer": "Yes. ER:LC can send your bot emergency calls and chat messages that start with ;, so you can build your own in-game commands with a webhook event listener. The ER:LC guide in Kite's docs shows how."
+      "answer": "Yes. ER:LC can send your bot emergency calls and chat messages that start with ;, so you can build your own in-game commands with a webhook event listener. The ER:LC guide in Voidlink's docs shows how."
     },
     {
       "question": "Can the bot run other ER:LC commands?",
@@ -30,7 +30,7 @@
   "category": "games",
   "setup": [
     "Enable ER:LC under Integrations and add your server key.",
-    "Authorize Kite for your server once, so /announce can run commands."
+    "Authorize Voidlink for your server once, so /announce can run commands."
   ],
   "parameters": [],
   "commands": [

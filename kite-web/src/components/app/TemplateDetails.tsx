@@ -144,7 +144,7 @@ export function TemplateDetails({
             {template.author.kind === "kite" ? (
               <span className="flex items-center gap-1">
                 <BadgeCheckIcon className="h-4 w-4 text-primary" />
-                Made by Kite
+                Made by Voidlink
               </span>
             ) : template.author.kind === "user" ? (
               <span className="flex items-center gap-1.5">
@@ -382,18 +382,18 @@ function TemplateAuthorName({
   );
 }
 
-// UserContentNotice says that a bundle is made by a user. Kite only reviews
+// UserContentNotice says that a bundle is made by a user. Voidlink only reviews
 // the ones listed in the marketplace, so it can't vouch for the others.
 function UserContentNotice({ madeBy }: { madeBy: string }) {
   return (
     <div className="flex gap-3 rounded-lg border border-amber-500/50 bg-amber-500/10 p-4 mb-8">
       <ShieldAlertIcon className="h-5 w-5 flex-none mt-0.5 text-amber-500" />
       <div className="text-sm">
-        <div className="font-semibold mb-1">Made by {madeBy}, not by Kite</div>
+        <div className="font-semibold mb-1">Made by {madeBy}, not by Voidlink</div>
         <p className="text-muted-foreground">
-          This template is user content. Kite only reviews templates before
+          This template is user content. Voidlink only reviews templates before
           listing them in the Marketplace, and this one isn&apos;t listed, so
-          Kite can&apos;t tell you whether it works or is safe, and {madeBy}{" "}
+          Voidlink can&apos;t tell you whether it works or is safe, and {madeBy}{" "}
           alone is responsible for it. It runs with your bot and your credits
           once you add it, so read what it does first, and report it if it
           breaks the rules.

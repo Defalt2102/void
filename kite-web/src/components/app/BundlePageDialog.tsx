@@ -44,7 +44,7 @@ import TemplateIcon, { loadLucide } from "./TemplateIcon";
 import { BundleListing, UserBundle } from "@/lib/types/wire.gen";
 
 // BundlePageDialog edits the page of a bundle the user made. Its link shows
-// changes right away, unless it's in the marketplace, where Kite reviews them
+// changes right away, unless it's in the marketplace, where Voidlink reviews them
 // first. With submit, it lists the bundle in the marketplace.
 export default function BundlePageDialog({
   bundle,
@@ -164,8 +164,8 @@ function BundlePageForm({
       mode === "save"
         ? `Saved ${page.name}`
         : mode === "review"
-        ? "Submitted your changes, Kite reviews them soon"
-        : `Submitted ${page.name}, Kite reviews it soon`
+        ? "Submitted your changes, Voidlink reviews them soon"
+        : `Submitted ${page.name}, Voidlink reviews it soon`
     );
     onDone();
   }
@@ -181,7 +181,7 @@ function BundlePageForm({
         <DialogDescription>
           {mode === "list" ? (
             <>
-              Kite reviews version {bundle.version} and this page before
+              Voidlink reviews version {bundle.version} and this page before
               it&apos;s listed. Once it is, its link leads to the Marketplace,
               and new versions are reviewed before apps get them.{" "}
               <a
@@ -195,9 +195,9 @@ function BundlePageForm({
           ) : mode === "review" &&
             bundle.listed_version !== null &&
             bundle.listed_version !== bundle.version ? (
-            `Kite reviews your changes with version ${bundle.version}, which apps get once it's approved.`
+            `Voidlink reviews your changes with version ${bundle.version}, which apps get once it's approved.`
           ) : mode === "review" ? (
-            "Kite reviews your changes before the Marketplace shows them. Apps that added it don't get an update for them."
+            "Voidlink reviews your changes before the Marketplace shows them. Apps that added it don't get an update for them."
           ) : (
             "Anyone with its link sees your changes right away. Apps that added it don't get an update for them."
           )}
@@ -279,7 +279,7 @@ function BundlePageForm({
             id="page-setup"
             value={form.setup}
             rows={2}
-            placeholder="Steps outside of Kite it needs, like turning on an intent. One per line, optional."
+            placeholder="Steps outside of Voidlink it needs, like turning on an intent. One per line, optional."
             onChange={(e) => set("setup")(e.target.value)}
           />
           {steps.length > maxSteps && (
@@ -313,7 +313,7 @@ function BundlePageForm({
 }
 
 // suggestedIcons are Lucide components that suit Discord bots, which the
-// picker shows after Kite's icons and before all others.
+// picker shows after Voidlink's icons and before all others.
 const suggestedIcons = [
   "Shield",
   "ShieldBan",
@@ -430,11 +430,11 @@ const suggestedIcons = [
   "Languages",
 ];
 
-// pickerLimit is how many icons the picker shows at once, Kite's and the
+// pickerLimit is how many icons the picker shows at once, Voidlink's and the
 // suggested ones before searching. Searching finds the others.
 const pickerLimit = Object.keys(templateIcons).length + suggestedIcons.length;
 
-// IconPicker picks any Lucide icon, found by its name. Kite's template icons
+// IconPicker picks any Lucide icon, found by its name. Voidlink's template icons
 // come first, then the suggested ones.
 function IconPicker({
   value,
@@ -450,7 +450,7 @@ function IconPicker({
     let live = true;
     loadLucide().then((icons) => {
       if (!live) return;
-      // Kite's icons keep their names, like arrow-up-1-0 for ArrowUp10.
+      // Voidlink's icons keep their names, like arrow-up-1-0 for ArrowUp10.
       const own = Object.keys(templateIcons);
       const components = new Set([
         ...suggestedIcons.filter((c) => c in icons),

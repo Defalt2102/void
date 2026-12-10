@@ -64,7 +64,7 @@ export default function UserLookup() {
       "This isn't a Discord user ID. IDs are numbers with 17 to 20 digits.",
     ready: !!session?.success,
     fetch: fetchUser,
-    unreachable: "Couldn't reach Kite. Check your connection and try again.",
+    unreachable: "Couldn't reach Voidlink. Check your connection and try again.",
     staleTime: 10 * 60 * 1000,
   });
 

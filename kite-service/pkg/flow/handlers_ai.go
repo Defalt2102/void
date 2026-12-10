@@ -108,7 +108,7 @@ func executeActionAIChatCompletion(n *CompiledFlowNode, ctx *FlowContext) error 
 	// The block's credits, which cover the first step of input and output,
 	// were charged before it ran. The input's other steps are charged now, the
 	// output's once the answer is there. The most the output can cost has to
-	// fit the credits limit before Kite pays for either.
+	// fit the credits limit before Voidlink pays for either.
 	if err := ctx.ensureCredits(ask.extraInputCredits() + ask.maxExtraOutputCredits()); err != nil {
 		return err
 	}
@@ -166,7 +166,7 @@ func (a aiAsk) maxExtraOutputCredits() int {
 }
 
 // run asks the model and charges the steps of its answer after the first with
-// chargeOutput, also when it fails, as Kite pays for an incomplete answer too.
+// chargeOutput, also when it fails, as Voidlink pays for an incomplete answer too.
 func (a aiAsk) run(ctx *FlowContext, chargeOutput func(credits int) error) (string, error) {
 	opts := provider.CreateResponseOpts{
 		Model:           a.tier.Model,

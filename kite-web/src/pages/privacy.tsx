@@ -10,8 +10,8 @@ export default function PrivacyPolicyPage() {
         <h1>Privacy Policy</h1>
         <p>Last updated: {formatLegalDate(legalUpdatedAt)}</p>
         <p>
-          Kite is a no-code Discord bot builder. This policy explains which
-          personal data we process when you use kite.onl and when Kite runs a
+          Voidlink is a no-code Discord bot builder. This policy explains which
+          personal data we process when you use kite.onl and when Voidlink runs a
           bot, why we process it, and how long we keep it.
         </p>
 
@@ -24,11 +24,11 @@ export default function PrivacyPolicyPage() {
           <a href="mailto:contact@kite.onl">contact@kite.onl</a>
         </p>
         <p>
-          For the data of your Kite account and your use of kite.onl, we are the
+          For the data of your Voidlink account and your use of kite.onl, we are the
           controller. For the data of people on Discord that a bot built with
-          Kite processes, the owner of that bot is the controller, and we
+          Voidlink processes, the owner of that bot is the controller, and we
           process the data on their behalf (see{" "}
-          <a href="#bot-data">section 6</a>). For the Kite bot, which we run
+          <a href="#bot-data">section 6</a>). For the Voidlink bot, which we run
           ourselves, we are the controller (see{" "}
           <a href="#kite-bot">section 7</a>).
         </p>
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
           address. It doesn&apos;t use cookies, and it doesn&apos;t keep your IP
           address. When you are logged in, we link these events to your account
           and send OpenPanel your user ID, Discord username and display name, so
-          we can see where people get stuck and improve Kite (Art. 6(1)(f)
+          we can see where people get stuck and improve Voidlink (Art. 6(1)(f)
           GDPR). You can object at any time by emailing us.
         </p>
 
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
           until you delete your account.
         </p>
         <p>
-          For your apps, we store what you create in Kite: the bot token, name,
+          For your apps, we store what you create in Voidlink: the bot token, name,
           description and avatar of the bot, your commands, event listeners,
           messages, variables, images, secrets, integration settings and the
           collaborators you invite. Everything is stored on encrypted disks in
@@ -108,14 +108,14 @@ export default function PrivacyPolicyPage() {
           plan&apos;s limit. Prompts are deleted with the app.
         </p>
         <p>
-          We process this data to provide Kite to you (Art. 6(1)(b) GDPR).
+          We process this data to provide Voidlink to you (Art. 6(1)(b) GDPR).
           Encrypted backups of the database are stored with an object storage
           provider in Germany and overwritten within five weeks.
         </p>
         <p>
-          Apps with Quick setup run on the Kite bot instead of a bot of your
+          Apps with Quick setup run on the Voidlink bot instead of a bot of your
           own. Everyone with the Manage Server permission in the app&apos;s
-          server can open and change it. To check this permission, the Kite bot
+          server can open and change it. To check this permission, the Voidlink bot
           fetches your roles in that server when you use the app, and we keep
           the answer in memory for one minute.
         </p>
@@ -161,18 +161,18 @@ export default function PrivacyPolicyPage() {
           Digital Services Act requires (Art. 6(1)(c) and (f) GDPR).
         </p>
 
-        <h2 id="bot-data">6. Data processed by bots built with Kite</h2>
+        <h2 id="bot-data">6. Data processed by bots built with Voidlink</h2>
         <p>
           This section is about custom bots, which their owner creates in
-          Discord and runs with Kite. For the Kite bot, see{" "}
+          Discord and runs with Voidlink. For the Voidlink bot, see{" "}
           <a href="#kite-bot">section 7</a>.
         </p>
         <p>
-          Bots built with Kite receive data from Discord, like the user IDs,
+          Bots built with Voidlink receive data from Discord, like the user IDs,
           names, roles and messages of the people in the servers they are in,
           and run the flows their owner built. They may store this data in
           variables and logs or send it to other services, depending on how the
-          bot is built. Kite processes this data only on behalf of the
+          bot is built. Voidlink processes this data only on behalf of the
           bot&apos;s owner, who decides what it is used for (Art. 28 GDPR). Our{" "}
           <Link href="/terms#data-processing">Terms of Service</Link> contain
           the data processing agreement with bot owners.
@@ -181,23 +181,23 @@ export default function PrivacyPolicyPage() {
           If you have questions about how a bot uses your data, or want it
           deleted, contact the bot&apos;s owner. If you can&apos;t reach them,
           email us and we&apos;ll forward your request. When a bot&apos;s owner
-          deletes the app in Kite, we delete its data.
+          deletes the app in Voidlink, we delete its data.
         </p>
         <p>
           Flows can send HTTP requests to services their owner chooses. These
           requests go through a proxy server we run ourselves in Germany.
         </p>
 
-        <h2 id="kite-bot">7. The Kite bot</h2>
+        <h2 id="kite-bot">7. The Voidlink bot</h2>
         <p>
-          The Kite bot is a Discord bot we run ourselves. Servers add it with
+          The Voidlink bot is a Discord bot we run ourselves. Servers add it with
           Quick setup and turn on templates we made, like Leveling or
           Verification. It only runs these templates. For the data it processes,
           we are the controller. The people with the Manage Server permission in
           a server choose which templates run there and how they&apos;re set up.
         </p>
         <p>
-          Discord sends the Kite bot data about the servers it&apos;s in, like
+          Discord sends the Voidlink bot data about the servers it&apos;s in, like
           their channels and roles. It also sends data about the people in them,
           like their user IDs, names, avatars, roles and messages. The bot uses
           this data only to run the templates a server turned on, and only in
@@ -208,14 +208,14 @@ export default function PrivacyPolicyPage() {
           kept for the times listed there.
         </p>
         <p>
-          The Kite bot only reads the text of messages in servers with a
+          The Voidlink bot only reads the text of messages in servers with a
           template that needs it, like one that moderates messages. The text is
           kept in memory while the template runs and isn&apos;t stored, unless
           storing it is what the template does, like the current number in a
           counting game.
         </p>
         <p>
-          When the Kite bot is removed from a server, its app stops and its data
+          When the Voidlink bot is removed from a server, its app stops and its data
           is kept, so the server can add the bot again and continue. Everyone
           with the Manage Server permission can delete the app in its settings.
           When someone switches the app to Custom setup, the app&apos;s data
@@ -225,7 +225,7 @@ export default function PrivacyPolicyPage() {
         <p>
           We process this data to run the features a server turned on, in our
           interest and the server&apos;s (Art. 6(1)(f) GDPR). If you want to
-          know what the Kite bot stores about you, or want it deleted, email us.
+          know what the Voidlink bot stores about you, or want it deleted, email us.
         </p>
 
         <h2 id="ai">8. AI features</h2>
@@ -245,7 +245,7 @@ export default function PrivacyPolicyPage() {
             OpenRouter, which forwards it to the provider of the model. Search
             the Web also sends what the model searches for to Parallel, the
             search engine OpenRouter uses. Which data that is depends on how the
-            bot is built, and it can include Discord messages. On the Kite bot,
+            bot is built, and it can include Discord messages. On the Voidlink bot,
             our templates decide what is sent.
           </li>
           <li>
@@ -261,7 +261,7 @@ export default function PrivacyPolicyPage() {
           that don&apos;t keep them, and keeps none itself. For the flow AI and
           support bot, the legal basis is Art. 6(1)(b) GDPR. For AI blocks, it
           is the instruction of the bot&apos;s owner (see{" "}
-          <a href="#bot-data">section 6</a>), and on the Kite bot Art. 6(1)(f)
+          <a href="#bot-data">section 6</a>), and on the Voidlink bot Art. 6(1)(f)
           GDPR (see <a href="#kite-bot">section 7</a>).
         </p>
 
@@ -347,7 +347,7 @@ export default function PrivacyPolicyPage() {
         <p>
           Paddle.com (UK) and Lemon Squeezy (USA) process payment data as their
           own controllers, see <a href="#payments">section 9</a>. Bots built
-          with Kite also send data to Discord and to the services their owner
+          with Voidlink also send data to Discord and to the services their owner
           chooses. We disclose data to authorities only when the law requires
           it.
         </p>
@@ -386,9 +386,9 @@ export default function PrivacyPolicyPage() {
 
         <h2 id="other">14. Other information</h2>
         <p>
-          Kite is only for people who are at least 18 years old. We don&apos;t
+          Voidlink is only for people who are at least 18 years old. We don&apos;t
           make decisions about you based solely on automated processing.
-          Providing your data is required to use Kite, but you aren&apos;t
+          Providing your data is required to use Voidlink, but you aren&apos;t
           legally obliged to use it.
         </p>
         <p>

@@ -52,7 +52,7 @@ type APIToken struct {
 	RefreshKeyHash  null.String
 	AccessExpiresAt null.Time
 
-	// KiteBanReason is set when Kite banned the user, like Session's. It's
+	// KiteBanReason is set when Voidlink banned the user, like Session's. It's
 	// only loaded by APITokenByKeyHash.
 	KiteBanReason null.String
 }

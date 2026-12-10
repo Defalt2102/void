@@ -96,7 +96,7 @@ var actionNames = map[discord.AuditLogEvent]string{
 
 // Action names the action of an entry, like member_ban_add. A member update
 // that times a member out or changes when their timeout ends is
-// member_timeout_add, one that removes it member_timeout_remove. Actions Kite
+// member_timeout_add, one that removes it member_timeout_remove. Actions Voidlink
 // doesn't know yet are named by their number.
 func Action(e discord.AuditLogEntry) string {
 	if e.ActionType == discord.MemberUpdate {

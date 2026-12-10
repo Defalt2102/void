@@ -75,9 +75,9 @@ export function TemplateInstallCard({
   onInstalled?: (unposted: { name: string; error: string }[]) => void;
 }) {
   const appId = useAppId();
-  // Apps on the Kite bot can't edit what they add, and the bot isn't theirs.
+  // Apps on the Voidlink bot can't edit what they add, and the bot isn't theirs.
   const sharedBot = useSharedBot();
-  const botName = sharedBot ? "the Kite bot" : "your bot";
+  const botName = sharedBot ? "the Voidlink bot" : "your bot";
   // An app has a template once, adding it again adds to that install.
   const existing = useBundleInstalls()?.find(
     (i): i is BundleInstall => i?.bundle_id === template.id
@@ -215,7 +215,7 @@ export function TemplateInstallCard({
             </span>
           </div>
         ))}
-        {/* Apps on the Kite bot can't open what they added. */}
+        {/* Apps on the Voidlink bot can't open what they added. */}
         {!sharedBot && (
           <div className="flex flex-col gap-2">
             {!!installed.commands && (
@@ -317,7 +317,7 @@ export function TemplateInstallCard({
         </div>
       ))}
 
-      {/* Apps on the Kite bot add all of it, the parts are code to them. */}
+      {/* Apps on the Voidlink bot add all of it, the parts are code to them. */}
       {!sharedBot && (
         <>
           <div className="text-sm font-medium mb-2.5">Include</div>

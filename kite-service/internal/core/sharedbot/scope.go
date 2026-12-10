@@ -23,25 +23,25 @@ import (
 	"github.com/kitecloud/kite/kite-service/internal/util"
 )
 
-// The Kite bot is in the servers of every shared app, so each app gets a view
+// The Voidlink bot is in the servers of every shared app, so each app gets a view
 // of it that only reaches its own server: a REST client that checks the path
 // of every request, and a cache that only has the app's server. The engine
 // and the API use the view like the bot of an own app.
 
 var (
 	// errOutOfScope is a request a shared app isn't allowed to send.
-	errOutOfScope = errors.New("This app runs on the Kite bot and can only act in its own server.")
+	errOutOfScope = errors.New("This app runs on the Voidlink bot and can only act in its own server.")
 	// errPaused is a request of an app whose requests Discord kept refusing.
 	errPaused = errors.New("Discord refused too many requests of this app, so it can't send any for a few minutes.")
 	// errAllPaused is a request while Discord kept refusing the requests of
 	// many apps.
-	errAllPaused = errors.New("Discord refused too many requests of apps on the Kite bot, so they can't send any for a few minutes.")
+	errAllPaused = errors.New("Discord refused too many requests of apps on the Voidlink bot, so they can't send any for a few minutes.")
 )
 
 // channelGuilds finds the server of a channel, which the paths of most
 // requests only name the channel of.
 type channelGuilds struct {
-	// channels is the Kite bot's cache, nil in the API, which has none.
+	// channels is the Voidlink bot's cache, nil in the API, which has none.
 	channels store.ChannelStore
 	client   *api.Client
 
@@ -135,7 +135,7 @@ const (
 	// Many apps could each stay just below maxFailures, so all shared apps of
 	// a process are paused too once Discord refused this many of their
 	// requests. The limit is per IP and the processes count on their own, so
-	// together they stay below it: the Kite bot's process, which sends nearly
+	// together they stay below it: the Voidlink bot's process, which sends nearly
 	// all requests, and each of the 4 API clusters of kite.onl. More clusters
 	// on one host need a lower maxAPIFailures.
 	maxGatewayFailures = 4_000
@@ -423,7 +423,7 @@ func (r refusedResponse) GetHeader() http.Header {
 }
 func (r refusedResponse) GetBody() io.ReadCloser { return io.NopCloser(bytes.NewReader(r.body)) }
 
-// scopedState is the Kite bot's session as the app of one server sees it. It
+// scopedState is the Voidlink bot's session as the app of one server sees it. It
 // shares the bot's connection, cache and rate limits.
 func scopedState(shared *state.State, s *scope) *state.State {
 	session := *shared.Session

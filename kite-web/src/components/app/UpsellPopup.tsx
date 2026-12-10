@@ -37,7 +37,7 @@ export default function UpsellPopup() {
   const appId = useAppId();
   // Only apps on the free plan are asked, about the cheapest paid plan.
   const current = useAppPlan();
-  // Apps on the Kite bot only use the credits and look of a plan.
+  // Apps on the Voidlink bot only use the credits and look of a plan.
   const sharedBot = useSharedBot();
   const plans = useBillingPlans();
   const plan = plans
@@ -72,7 +72,7 @@ export default function UpsellPopup() {
     <Card className="shadow-md max-w-96 fixed inset-x-3 ml-auto bottom-[calc(5rem+env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-5 md:right-5 z-50 p-5 space-y-4">
       <div>
         <div className="font-semibold text-lg pr-8">
-          Do more with Kite {plan.title}
+          Do more with Voidlink {plan.title}
         </div>
         <div className="text-sm text-muted-foreground">
           ${planPrice(plan, "monthly").perMonth} a month
@@ -95,7 +95,7 @@ export default function UpsellPopup() {
         </Link>
       </Button>
       <div className="text-xs text-muted-foreground text-center">
-        Enjoying Kite?{" "}
+        Enjoying Voidlink?{" "}
         <Link
           href={env.NEXT_PUBLIC_GITHUB_LINK}
           target="_blank"

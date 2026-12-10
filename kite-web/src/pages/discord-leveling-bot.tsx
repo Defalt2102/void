@@ -7,7 +7,7 @@ import { levelingFlow } from "@/components/landing/flows";
 const content: LandingPageContent = {
   title: "Make a free Discord leveling bot",
   description:
-    "Make your own Discord leveling bot for free with Kite. Members earn XP for chatting, level up, and get reward roles, with /rank and /leaderboard.",
+    "Make your own Discord leveling bot for free with Voidlink. Members earn XP for chatting, level up, and get reward roles, with /rank and /leaderboard.",
   heading: "Make your own Discord leveling bot",
   intro:
     "Members earn XP for chatting and level up, under your bot's own name and avatar. Start with the Leveling template, then change the XP, the messages, or the rewards. You don't need to write code.",
@@ -63,7 +63,7 @@ const content: LandingPageContent = {
         {
           title: "1. Create your bot",
           description:
-            "Create a Discord application, add its token to Kite, and invite the bot to your server.",
+            "Create a Discord application, add its token to Voidlink, and invite the bot to your server.",
         },
         {
           title: "2. Add the template",

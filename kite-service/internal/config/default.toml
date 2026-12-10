@@ -96,7 +96,7 @@ checkout_provider = "lemonsqueezy"
 [[billing.plans]]
 id = "basic"
 title = "Basic"
-description = "Get started with Kite for free. No credit card required."
+description = "Get started with Voidlink for free. No credit card required."
 price = 0
 default = true
 feature_max_collaborators = 3

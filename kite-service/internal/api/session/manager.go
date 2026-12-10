@@ -115,7 +115,7 @@ func (s *SessionManager) DeleteSession(c *handler.Context) error {
 
 // Session is the session of the request's login, or of its API token if it
 // has one in the Authorization header. Routes that don't allow API tokens
-// reject them before anything else runs. Users banned from Kite are refused.
+// reject them before anything else runs. Users banned from Voidlink are refused.
 func (s *SessionManager) Session(c *handler.Context) (*model.Session, error) {
 	if token, ok := bearerToken(c); ok {
 		if !c.APITokenAllowed() {
@@ -223,5 +223,5 @@ func (s *SessionManager) apiTokenSession(c *handler.Context, token string) (*mod
 }
 
 func errKiteBanned(reason string) error {
-	return handler.ErrForbidden("kite_banned", "Kite banned you: "+reason)
+	return handler.ErrForbidden("kite_banned", "Voidlink banned you: "+reason)
 }

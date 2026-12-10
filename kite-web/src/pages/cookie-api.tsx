@@ -39,9 +39,9 @@ const steps: { title: string; description: ReactNode }[] = [
     ),
   },
   {
-    title: "Enable Cookie API in Kite",
+    title: "Enable Cookie API in Voidlink",
     description:
-      "Open your app's Integrations and paste the key. Kite stores it encrypted and only sends it to Cookie API.",
+      "Open your app's Integrations and paste the key. Voidlink stores it encrypted and only sends it to Cookie API.",
   },
   {
     title: "Add the blocks",
@@ -55,7 +55,7 @@ const extras = [
     icon: LockIcon,
     title: "No token pasting",
     description:
-      "Transcripts need your bot's token. Kite adds it to the request itself, so it's never in a block.",
+      "Transcripts need your bot's token. Voidlink adds it to the request itself, so it's never in a block.",
   },
   {
     icon: CoinsIcon,
@@ -75,22 +75,22 @@ const faqs: FAQProps[] = [
   {
     question: "Do I need a Cookie API account?",
     answer:
-      "Yes. Sign up on cookie-api.com, which has a free plan, and copy your API key from its dashboard. You enter it under Integrations in your app, where Kite stores it encrypted and only sends it to Cookie API.",
+      "Yes. Sign up on cookie-api.com, which has a free plan, and copy your API key from its dashboard. You enter it under Integrations in your app, where Voidlink stores it encrypted and only sends it to Cookie API.",
   },
   {
-    question: "What does it cost on Kite?",
+    question: "What does it cost on Voidlink?",
     answer:
-      "Building and hosting your bot on Kite is free. Each Cookie API block costs 1 of your 10,000 free credits per month when it runs.",
+      "Building and hosting your bot on Voidlink is free. Each Cookie API block costs 1 of your 10,000 free credits per month when it runs.",
   },
   {
     question: "Why does the transcript block send my bot's token?",
     answer:
-      "Cookie API reads the channel's messages itself, so it needs your bot's token. Kite adds the token to that one request, so it's never written in your flow or visible to anyone who sees it.",
+      "Cookie API reads the channel's messages itself, so it needs your bot's token. Voidlink adds the token to that one request, so it's never written in your flow or visible to anyone who sees it.",
   },
   {
     question: "Who do I ask for help?",
     answer:
-      "Ask in Kite's Discord server for help with your bot, and in Cookie API's Discord server for your Cookie API account and key.",
+      "Ask in Voidlink's Discord server for help with your bot, and in Cookie API's Discord server for your Cookie API account and key.",
   },
   noCodeFaq,
 ];
@@ -118,7 +118,7 @@ export default function CookieAPIPage() {
   return (
     <HomeLayout
       title="Use Cookie API in a Discord bot without code"
-      description="Use Cookie API in your own Discord bot without writing code. Save ticket transcripts, make welcome cards, verify members with a captcha, and link Minecraft accounts with Kite."
+      description="Use Cookie API in your own Discord bot without writing code. Save ticket transcripts, make welcome cards, verify members with a captcha, and link Minecraft accounts with Voidlink."
       jsonLd={[faqJsonLd(faqs)]}
     >
       <section className="relative container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-16 md:py-24">
@@ -133,7 +133,7 @@ export default function CookieAPIPage() {
           <p className="text-xl text-muted-foreground mt-6">
             <ExternalLink href={cookieApiUrl}>Cookie API</ExternalLink> makes
             ticket transcripts, welcome cards, captchas, and Minecraft
-            verification for Discord communities. Enable it in Kite with your
+            verification for Discord communities. Enable it in Voidlink with your
             key, and they become blocks you add to your bot&apos;s commands. You
             don&apos;t need any code.
           </p>
@@ -205,7 +205,7 @@ export default function CookieAPIPage() {
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold">See the blocks run</h2>
           <p className="text-lg text-muted-foreground mt-4">
-            Pick an example to see the flow in Kite and what your bot replies in
+            Pick an example to see the flow in Voidlink and what your bot replies in
             Discord.
           </p>
         </div>

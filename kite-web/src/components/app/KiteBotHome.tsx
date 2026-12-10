@@ -19,7 +19,7 @@ import KiteBotLook from "./KiteBotLook";
 import KiteBotStatus from "./KiteBotStatus";
 import TemplateIcon from "./TemplateIcon";
 
-// KiteBotHome is the dashboard of apps on the Kite bot: whether the bot runs
+// KiteBotHome is the dashboard of apps on the Voidlink bot: whether the bot runs
 // fine, and the templates it runs in the server, with their settings.
 export default function KiteBotHome() {
   const appId = useAppId();
@@ -43,7 +43,7 @@ export default function KiteBotHome() {
           {guild?.name ?? "Your server"}
         </h1>
         <p className="text-muted-foreground text-sm">
-          What the Kite bot does in your server, and whether it works.
+          What the Voidlink bot does in your server, and whether it works.
         </p>
       </div>
 
@@ -82,7 +82,7 @@ export default function KiteBotHome() {
             <Card className="p-8 text-center">
               <div className="font-medium mb-1">No templates yet</div>
               <p className="text-sm text-muted-foreground mb-4">
-                Add one and the Kite bot starts running it in your server.
+                Add one and the Voidlink bot starts running it in your server.
               </p>
               <Button asChild>
                 <Link href={setupHref}>Add templates</Link>

@@ -23,7 +23,7 @@ type AppHandler struct {
 	maxAppsPerUser int
 
 	tokenCrypt *util.SymmetricCrypt
-	// appStateManager reaches the Kite bot for apps on it.
+	// appStateManager reaches the Voidlink bot for apps on it.
 	appStateManager store.AppStateManager
 }
 
@@ -52,7 +52,7 @@ func (h *AppHandler) HandleAppList(c *handler.Context) (*wire.AppListResponse, e
 
 	res := make([]*wire.App, 0, len(apps))
 	for _, app := range apps {
-		// Apps on the Kite bot can't be used with tokens, see CustomBotOnly.
+		// Apps on the Voidlink bot can't be used with tokens, see CustomBotOnly.
 		if c.APIToken != nil && (app.IsShared() || !c.APIToken.CanUseApp(app.ID)) {
 			continue
 		}
@@ -115,7 +115,7 @@ func (h *AppHandler) HandleAppCreate(c *handler.Context, req wire.AppCreateReque
 	})
 	if err != nil {
 		if errors.Is(err, store.ErrAlreadyExists) {
-			return nil, handler.ErrBadRequest("app_exists", "This bot is already in Kite. If it's yours, open it from your apps and update its token in the settings. Otherwise ask the person who added it to invite you.")
+			return nil, handler.ErrBadRequest("app_exists", "This bot is already in Voidlink. If it's yours, open it from your apps and update its token in the settings. Otherwise ask the person who added it to invite you.")
 		}
 		slog.Error(
 			"Failed to create app",
@@ -158,8 +158,8 @@ func (h *AppHandler) HandleAppUpdate(c *handler.Context, req wire.AppUpdateReque
 		h.retryFailedCommandsDeploy(c)
 	}
 
-	// The Kite bot's name is the same in every server, so a shared app's name
-	// is only its name in Kite.
+	// The Voidlink bot's name is the same in every server, so a shared app's name
+	// is only its name in Voidlink.
 	if !app.IsShared() && (req.Name != c.App.Name || req.Description != c.App.Description) {
 		if err := h.updateDiscordApp(c.Context(), app); err != nil {
 			if util.IsDiscordRestStatusCode(err, http.StatusUnauthorized) {
@@ -237,9 +237,9 @@ func (h *AppHandler) HandleAppCreditNoticesUpdate(c *handler.Context, req wire.A
 	return wire.AppToWire(app), nil
 }
 
-// HandleAppSwitchToCustom moves an app on the Kite bot to the user's own bot,
+// HandleAppSwitchToCustom moves an app on the Voidlink bot to the user's own bot,
 // Custom setup. It keeps its templates, which become editable, its stored
-// variables, logs and plan. The Kite bot stays in the server, its commands
+// variables, logs and plan. The Voidlink bot stays in the server, its commands
 // for the app are removed.
 // The user becomes its only owner, see design/kite-lite.md.
 func (h *AppHandler) HandleAppSwitchToCustom(c *handler.Context, req wire.AppSwitchToCustomRequest) (*wire.AppSwitchToCustomResponse, error) {
@@ -249,7 +249,7 @@ func (h *AppHandler) HandleAppSwitchToCustom(c *handler.Context, req wire.AppSwi
 	// Taking the app over needs Manage Server now, not access through an old
 	// record while the bot isn't in the server.
 	if c.SharedAppMember == nil {
-		return nil, handler.ErrForbidden("kite_bot_missing", "Add the Kite bot to your server again to switch this app.")
+		return nil, handler.ErrForbidden("kite_bot_missing", "Add the Voidlink bot to your server again to switch this app.")
 	}
 	// So a banned owner can't get the app running again through someone else.
 	if err := h.checkOwnerNotBanned(c); err != nil {
@@ -278,7 +278,7 @@ func (h *AppHandler) HandleAppSwitchToCustom(c *handler.Context, req wire.AppSwi
 		return nil, fmt.Errorf("failed to encrypt discord token: %w", err)
 	}
 
-	// Before the switch, as only the app on the Kite bot reaches them.
+	// Before the switch, as only the app on the Voidlink bot reaches them.
 	h.removeSharedCommands(c)
 
 	app, err := h.appStore.SwitchSharedAppToOwn(c.Context(), store.SharedAppSwitchOpts{
@@ -293,12 +293,12 @@ func (h *AppHandler) HandleAppSwitchToCustom(c *handler.Context, req wire.AppSwi
 		UpdatedAt:        time.Now().UTC(),
 	})
 	if err != nil {
-		// The Kite bot sends the commands it had again.
+		// The Voidlink bot sends the commands it had again.
 		if err := h.appStore.QueueAppCommandsDeploy(c.Context(), c.App.ID, true); err != nil {
 			slog.Error("Failed to queue commands deploy", slog.String("app_id", c.App.ID), slog.String("error", err.Error()))
 		}
 		if errors.Is(err, store.ErrAlreadyExists) {
-			return nil, handler.ErrBadRequest("app_exists", "This bot is already an app in Kite. Create a new bot for this app in the Discord Developer Portal.")
+			return nil, handler.ErrBadRequest("app_exists", "This bot is already an app in Voidlink. Create a new bot for this app in the Discord Developer Portal.")
 		}
 		if errors.Is(err, store.ErrNotFound) {
 			return nil, handler.ErrBadRequest("not_shared_app", "This app already has a bot of its own.")
@@ -364,7 +364,7 @@ func (h *AppHandler) HandleAppTokenUpdate(c *handler.Context, req wire.AppTokenU
 	return wire.AppToWire(app), nil
 }
 
-// checkOwnerNotBanned refuses to start an app whose owner Kite banned, which
+// checkOwnerNotBanned refuses to start an app whose owner Voidlink banned, which
 // its collaborators could otherwise do.
 func (h *AppHandler) checkOwnerNotBanned(c *handler.Context) error {
 	_, err := h.userStore.UserBan(c.Context(), c.App.OwnerUserID, model.UserBanFeatureKite)
@@ -374,7 +374,7 @@ func (h *AppHandler) checkOwnerNotBanned(c *handler.Context) error {
 	if err != nil {
 		return fmt.Errorf("failed to get user ban: %w", err)
 	}
-	return handler.ErrForbidden("app_owner_banned", "Kite banned the owner of this app, so it can't be started")
+	return handler.ErrForbidden("app_owner_banned", "Voidlink banned the owner of this app, so it can't be started")
 }
 
 func (h *AppHandler) HandleAppDelete(c *handler.Context) (*wire.AppDeleteResponse, error) {
@@ -393,7 +393,7 @@ func (h *AppHandler) HandleAppDelete(c *handler.Context) (*wire.AppDeleteRespons
 	return &wire.AppDeleteResponse{}, nil
 }
 
-// removeSharedCommands removes the commands of an app on the Kite bot from its
+// removeSharedCommands removes the commands of an app on the Voidlink bot from its
 // server, where nothing would answer them anymore. The bot stays in the
 // server, adding it again sets up a new app. A failure doesn't stop the app
 // from being deleted.
@@ -416,7 +416,7 @@ func (h *AppHandler) removeSharedCommands(c *handler.Context) {
 	}()
 	if err != nil {
 		slog.Error(
-			"Failed to remove the commands of a deleted app on the Kite bot",
+			"Failed to remove the commands of a deleted app on the Voidlink bot",
 			slog.String("app_id", c.App.ID),
 			slog.String("error", err.Error()),
 		)
@@ -424,7 +424,7 @@ func (h *AppHandler) removeSharedCommands(c *handler.Context) {
 }
 
 func (h *AppHandler) HandleAppEmojisList(c *handler.Context) (*wire.AppEmojiListResponse, error) {
-	// The Kite bot's emojis aren't the app's.
+	// The Voidlink bot's emojis aren't the app's.
 	if c.App.IsShared() {
 		return &wire.AppEmojiListResponse{}, nil
 	}

@@ -23,7 +23,7 @@ type UserBanListResponse = []*UserBan
 // UserBanCreateRequest bans a user from a feature, replacing their ban from
 // it.
 type UserBanCreateRequest struct {
-	// UserID is the Kite user to ban. Set either it or DiscordID.
+	// UserID is the Voidlink user to ban. Set either it or DiscordID.
 	UserID string `json:"user_id,omitempty"`
 	// DiscordID is the Discord ID of the user or of one of their bots.
 	DiscordID string `json:"discord_id,omitempty"`

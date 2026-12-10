@@ -66,9 +66,9 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-05",
-    title: "Buy extra credits on Kite Ultimate",
+    title: "Buy extra credits on Voidlink Ultimate",
     description:
-      "On Kite Ultimate, you can add 1,000,000 credits a month at a time. Each costs $5 a month or $50 a year, up to 10,000,000 extra. Add them on the Plans page under Extra credits. If you still pay through Lemon Squeezy, move your subscription first.",
+      "On Voidlink Ultimate, you can add 1,000,000 credits a month at a time. Each costs $5 a month or $50 a year, up to 10,000,000 extra. Add them on the Plans page under Extra credits. If you still pay through Lemon Squeezy, move your subscription first.",
   },
   {
     date: "2026-12-05",
@@ -112,7 +112,7 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-11-21",
-    title: "Install Kite from the account menu",
+    title: "Install Voidlink from the account menu",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/managing-your-app#installing-kite`,
   },
   {
@@ -224,7 +224,7 @@ export const changelog: ChangelogEntry[] = [
     date: "2026-11-11",
     title: "Name styles for your bot in each server",
     description:
-      "The Edit server profile block and the server profile on the Servers page can give your bot's name a font, an effect, and colors, like Nitro members can. Servers show the font. The bot's profile also shows the effect and colors. Kite Premium and up.",
+      "The Edit server profile block and the server profile on the Servers page can give your bot's name a font, an effect, and colors, like Nitro members can. Servers show the font. The bot's profile also shows the effect and colors. Voidlink Premium and up.",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/reference/blocks/actions/action_server_profile_edit`,
   },
   {
@@ -285,7 +285,7 @@ export const changelog: ChangelogEntry[] = [
     date: "2026-11-05",
     title: "AI apps can test your flows",
     description:
-      "Claude, ChatGPT, and other apps connected to Kite's MCP server can run a flow as a test before you use it. A test shows the messages and changes the flow would make without making them, and doesn't use credits.",
+      "Claude, ChatGPT, and other apps connected to Voidlink's MCP server can run a flow as a test before you use it. A test shows the messages and changes the flow would make without making them, and doesn't use credits.",
     href: "/discord-mcp-server",
   },
   {
@@ -313,27 +313,27 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-10-30",
-    title: "Kite Plus for $2.99 a month",
+    title: "Voidlink Plus for $2.99 a month",
     description:
-      "Kite Plus sits between the free plan and Kite Premium, with 50 commands, 30,000 credits, and 250 servers. The free plan now has 15 commands.",
+      "Voidlink Plus sits between the free plan and Voidlink Premium, with 50 commands, 30,000 credits, and 250 servers. The free plan now has 15 commands.",
     href: "/pricing",
   },
   {
     date: "2026-10-30",
     title: "Play audio in voice channels",
     description:
-      "Upload a sound and your bot plays it in a voice channel with the Play audio block. Kite Plus and up.",
+      "Upload a sound and your bot plays it in a voice channel with the Play audio block. Voidlink Plus and up.",
   },
   {
     date: "2026-10-30",
     title: "Profile per server and Send message as",
     description:
-      "Your bot can have another nickname, avatar, banner, and About Me in each server. The Send message as block sends one message with another name and avatar. Kite Premium and up.",
+      "Your bot can have another nickname, avatar, banner, and About Me in each server. The Send message as block sends one message with another name and avatar. Voidlink Premium and up.",
     href: "/pricing",
   },
   {
     date: "2026-10-30",
-    title: "Animated avatar and banner on Kite Plus and up",
+    title: "Animated avatar and banner on Voidlink Plus and up",
   },
   {
     date: "2026-10-30",
@@ -379,7 +379,7 @@ export const changelog: ChangelogEntry[] = [
     date: "2026-10-27",
     title: "MCP server",
     description:
-      "Build and change your bot from Claude, ChatGPT, Codex, Cursor, or VS Code. You sign in with your Kite account, so there's no token to copy.",
+      "Build and change your bot from Claude, ChatGPT, Codex, Cursor, or VS Code. You sign in with your Voidlink account, so there's no token to copy.",
     href: "/discord-mcp-server",
   },
   {
@@ -410,7 +410,7 @@ export const changelog: ChangelogEntry[] = [
     date: "2026-10-26",
     title: "Giveaways, Sticky Message, Reminders, Honeypot, and AFK templates",
     description:
-      "Five more templates by Kite. Giveaways picks random winners from everyone who clicks Enter.",
+      "Five more templates by Voidlink. Giveaways picks random winners from everyone who clicks Enter.",
     href: "/marketplace/giveaway",
   },
   {
@@ -444,7 +444,7 @@ export const changelog: ChangelogEntry[] = [
     title:
       "Counting, Starboard, Suggestions, Server Info, and Verification templates",
     description:
-      "Five more templates by Kite. When you add a template, you pick its channels and roles from your server instead of typing IDs.",
+      "Five more templates by Voidlink. When you add a template, you pick its channels and roles from your server instead of typing IDs.",
     href: "/marketplace",
   },
   {
@@ -536,7 +536,7 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-09-25",
-    title: "Kite is out of beta",
+    title: "Voidlink is out of beta",
     description:
       "The open beta that started in September 2024 is over. Your bot shows its plan where it said beta.",
   },
@@ -544,7 +544,7 @@ export const changelog: ChangelogEntry[] = [
     date: "2026-09-25",
     title: "Scheduled tasks",
     description:
-      "Run a flow on a schedule, like every morning at 9. Kite shows when it runs next.",
+      "Run a flow on a schedule, like every morning at 9. Voidlink shows when it runs next.",
   },
   {
     date: "2026-09-25",
@@ -572,9 +572,9 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-01-08",
-    title: "Kite moves to the AGPL-3.0 license",
+    title: "Voidlink moves to the AGPL-3.0 license",
     description:
-      "Kite's code is open source under the AGPL-3.0. Anyone can read it or host Kite themselves.",
+      "Voidlink's code is open source under the AGPL-3.0. Anyone can read it or host Voidlink themselves.",
   },
   {
     date: "2025-09-06",
@@ -655,8 +655,8 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2024-09-24",
-    title: "Kite opens to everyone",
+    title: "Voidlink opens to everyone",
     description:
-      "Kite starts as a free open beta. You build slash commands from blocks, design messages with buttons, and set your bot's own status.",
+      "Voidlink starts as a free open beta. You build slash commands from blocks, design messages with buttons, and set your bot's own status.",
   },
 ];

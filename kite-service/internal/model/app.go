@@ -46,7 +46,7 @@ type App struct {
 	// created, or for older apps the first time a flow needs it.
 	DiscordVerifyKey null.String
 	// DiscordAvatar is the avatar hash of the app's bot, null when it has
-	// none. It's stored when the token is set, the avatar is changed in Kite
+	// none. It's stored when the token is set, the avatar is changed in Voidlink
 	// and the bot connects, so it's known while the bot isn't running. Shared
 	// apps never have one.
 	DiscordAvatar null.String
@@ -66,21 +66,21 @@ type AppBotType string
 const (
 	// AppBotTypeOwn apps run on a bot of their own, with its token.
 	AppBotTypeOwn AppBotType = "own"
-	// AppBotTypeShared apps run on the Kite bot in one server, see
+	// AppBotTypeShared apps run on the Voidlink bot in one server, see
 	// design/kite-lite.md. The shared process runs them, the clusters don't.
 	AppBotTypeShared AppBotType = "shared"
 )
 
-// IsShared is whether the app runs on the Kite bot instead of its own bot.
+// IsShared is whether the app runs on the Voidlink bot instead of its own bot.
 func (a *App) IsShared() bool {
 	return a.BotType == AppBotTypeShared
 }
 
-// SharedAppMember is a user in the server of an app on the Kite bot, as
+// SharedAppMember is a user in the server of an app on the Voidlink bot, as
 // Discord says right now. Who can change the app follows Manage Server, not
 // its owner and collaborators, which only list it in their apps.
 type SharedAppMember struct {
-	// BotInServer is false when the Kite bot isn't in the server, so the
+	// BotInServer is false when the Voidlink bot isn't in the server, so the
 	// user's permissions there aren't known.
 	BotInServer   bool
 	ManagesServer bool
@@ -118,14 +118,14 @@ const AppDisabledReasonInvalidToken = "Discord bot token is invalid, please upda
 // needs privileged intents that are turned off in the Developer Portal.
 const AppDisabledReasonDisallowedIntents = "Your bot needs privileged intents that are turned off. Turn them on under Bot in the Discord Developer Portal, then start the app again."
 
-// AppDisabledReasonSharedBotRemoved is the reason an app on the Kite bot is
+// AppDisabledReasonSharedBotRemoved is the reason an app on the Voidlink bot is
 // disabled when the bot was removed from its server. Adding the bot again
 // starts it.
-const AppDisabledReasonSharedBotRemoved = "The Kite bot was removed from this server. Add it again to start the app."
+const AppDisabledReasonSharedBotRemoved = "The Voidlink bot was removed from this server. Add it again to start the app."
 
-// AppDisabledReasonOwnerBanned is the reason the apps of a user Kite banned
+// AppDisabledReasonOwnerBanned is the reason the apps of a user Voidlink banned
 // are stopped. Unbanning them starts the apps stopped for this reason again.
-const AppDisabledReasonOwnerBanned = "Kite banned the owner of this app"
+const AppDisabledReasonOwnerBanned = "Voidlink banned the owner of this app"
 
 // HasInvalidToken reports whether the app was disabled because Discord doesn't
 // accept its token.
@@ -154,7 +154,7 @@ type AppGatewayRequirements struct {
 	// PluginEventTypes are the Discord event types the app's enabled plugin
 	// instances subscribe to.
 	PluginEventTypes []ws.EventType
-	// HasMessageInstances reports whether the app has sent messages that Kite
+	// HasMessageInstances reports whether the app has sent messages that Voidlink
 	// still tracks. Those rows are cleaned up in response to MESSAGE_DELETE,
 	// which requires the guild messages intent.
 	//
@@ -396,7 +396,7 @@ type AppCollaborator struct {
 	UpdatedAt time.Time
 }
 
-// AppCollaboratorInvite adds the user with a Discord username that no Kite user
+// AppCollaboratorInvite adds the user with a Discord username that no Voidlink user
 // has as a collaborator when they log in.
 type AppCollaboratorInvite struct {
 	AppID           string

@@ -17,7 +17,7 @@ export const erlc: Integration = {
   availability: "opt_in",
   test_path: "/v2/server",
   data_shared:
-    "Its blocks send ER:LC your server key and the commands you run. To run commands, authorize Kite for your server once after enabling it.",
+    "Its blocks send ER:LC your server key and the commands you run. To run commands, authorize Voidlink for your server once after enabling it.",
   authorize_url:
     "https://api.erlc.gg/server-owners/server/{credential_id}/authorize/{app_id}",
   rate_limit_headers: true,

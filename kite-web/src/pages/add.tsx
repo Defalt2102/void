@@ -2,7 +2,7 @@ import RedirectScreen from "@/components/common/RedirectScreen";
 import { installUrl } from "@/lib/api/client";
 import { useEffect, useState } from "react";
 
-// The short link for adding the Kite bot, like in links from Xenon. The query
+// The short link for adding the Voidlink bot, like in links from Xenon. The query
 // is passed on, so kite.onl/add?guild_id=…&templates=verification picks the
 // server and the templates.
 export default function AddPage() {
@@ -15,9 +15,9 @@ export default function AddPage() {
   return (
     <RedirectScreen
       noindex
-      title="Add the Kite bot"
+      title="Add the Voidlink bot"
       url={url}
-      linkLabel="Add the Kite bot with Discord"
+      linkLabel="Add the Voidlink bot with Discord"
     />
   );
 }

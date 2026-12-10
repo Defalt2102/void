@@ -2,7 +2,7 @@
 
 Status: phase 1 implemented for Discord, 2026-09-29. Later phases are proposals.
 
-Integrations let Kite call other services through blocks that are defined as data instead of code. An integration is an API with a spec, a host, an auth scheme and a set of blocks. An app enables it once, by entering a credential if it needs one, and its blocks work in every flow of the app. Discord is an integration too, always enabled and using the app's bot token.
+Integrations let Voidlink call other services through blocks that are defined as data instead of code. An integration is an API with a spec, a host, an auth scheme and a set of blocks. An app enables it once, by entering a credential if it needs one, and its blocks work in every flow of the app. Discord is an integration too, always enabled and using the app's bot token.
 
 ## Why
 
@@ -12,7 +12,7 @@ Meanwhile users work around the missing blocks with the HTTP request block, and 
 
 - 207 apps call `discord.com` from HTTP blocks, and on the most used endpoints 85 to 90% paste their bot token into a header.
 - 178 apps call cookie-api, and 95 of them paste a Discord bot token, almost all for `/api/transcript`. None use cookie-api's own stored-token option.
-- 89 apps call cookie-api's Roblox user lookup, although Kite has had `action_roblox_user_get` since 2025-07. cookie-api also returns an avatar URL, which is probably why.
+- 89 apps call cookie-api's Roblox user lookup, although Voidlink has had `action_roblox_user_get` since 2025-07. cookie-api also returns an avatar URL, which is probably why.
 
 Pasted credentials end up in exports and share codes, which any logged-in user can read.
 
@@ -20,13 +20,13 @@ The Discord API Request block (#469) already has most of the machinery: endpoint
 
 ## Concepts
 
-**Integration.** A service Kite can talk to, defined in the repo, one directory each. It has an id, name, icon, the operations of its API (`api.json`), a base URL and an auth scheme. Discord, cookie-api and Roblox would be the first ones. Integrations don't list blocks: blocks reference the integrations they need.
+**Integration.** A service Voidlink can talk to, defined in the repo, one directory each. It has an id, name, icon, the operations of its API (`api.json`), a base URL and an auth scheme. Discord, cookie-api and Roblox would be the first ones. Integrations don't list blocks: blocks reference the integrations they need.
 
 **Credential.** What an app enters to enable an integration, usually an API key. It's stored per app, encrypted, write-only, and bound to the integration's host. Discord's credential is the bot token the app already has.
 
 **Block definition.** One file per block, and self-contained: the fields the user fills in with their types, how the block runs, e.g. a request to an integration and how the fields map onto it, and what the block returns. Both the service and the editor read the same file, and nothing at runtime reads a spec. A block needs the integrations its requests go to, plus any it lists in `requires`, and only works when the app has them enabled.
 
-**Spec.** Every integration with request blocks has an `api.json` in its folder: the operations Kite knows about, in one trimmed format (method, path, and path, query and body parameters). For a service with an official OpenAPI spec it's generated from it at a pinned commit by a script. For one without, like cookie-api, it's written by hand from their docs. The service embeds all of them as `kite-service/pkg/flow/operations.json`, and request blocks and the raw request block send the method and path from there. So a change to an `api.json` changes what running blocks send, not just the editor. It's also the input for generating block definitions and for checking them when the service changes its API, see Operations for code.
+**Spec.** Every integration with request blocks has an `api.json` in its folder: the operations Voidlink knows about, in one trimmed format (method, path, and path, query and body parameters). For a service with an official OpenAPI spec it's generated from it at a pinned commit by a script. For one without, like cookie-api, it's written by hand from their docs. The service embeds all of them as `kite-service/pkg/flow/operations.json`, and request blocks and the raw request block send the method and path from there. So a change to an `api.json` changes what running blocks send, not just the editor. It's also the input for generating block definitions and for checking them when the service changes its API, see Operations for code.
 
 **Raw request block.** An integration can turn on a raw block like Discord API Request, where any operation of its spec can be picked, as the escape hatch for endpoints nobody has curated yet. The block is generated for the integration, and its operation list is the integration's `api.json`, like Discord's today.
 
@@ -56,10 +56,10 @@ kite-web/src/lib/
     discordInviteCreate.ts
     discordRoleCreate.ts
     discordMessageList.ts
-    controlConditionCompare.ts  a block of Kite itself
+    controlConditionCompare.ts  a block of Voidlink itself
 ```
 
-The blocks folder is flat. File names are the integration a block mainly acts on, if any, followed by its type, like `discordInviteCreate.ts` for `action_invite_create`, so sorting groups them. Blocks of Kite itself, like conditions and variables, have no prefix. Category folders would repeat the `category` field and drift from it when a block moves to another section of the block explorer. A block that needs several integrations, like a transcript that reads Discord messages and renders them with cookie-api, lists them all.
+The blocks folder is flat. File names are the integration a block mainly acts on, if any, followed by its type, like `discordInviteCreate.ts` for `action_invite_create`, so sorting groups them. Blocks of Voidlink itself, like conditions and variables, have no prefix. Category folders would repeat the `category` field and drift from it when a block moves to another section of the block explorer. A block that needs several integrations, like a transcript that reads Discord messages and renders them with cookie-api, lists them all.
 
 Discord's spec is trimmed to `integrations/discord/api.json` by `scripts/discord-api.mjs`, which the raw block uses too. `api.json` records where it came from in `source`, the spec's URL at a commit or a note that it's hand-written. Top-level body properties are listed where the body is an object or a union of objects, so body fields of request blocks are checked as well.
 
@@ -128,7 +128,7 @@ export const cookieApiTranscriptCreate: BlockDefinition = {
 
 A block's integrations are those of its requests and its `requires` together. Discord blocks name Discord too, although it's always enabled, so they keep working if Discord ever becomes one platform among several.
 
-A field's `name` is the setting in the node's data, and `target` its name in the request if it differs. Where the field goes, in the path, the query or the body, comes from the operation's parameter of that name, and so do its type and whether it's required. A field only sets `type` for what Kite converts, like `seconds`, `color` or a list of IDs, and `required` to require more than the spec. Types are checked in the editor and again when the flow runs. `fallback` fills an empty field with the server or channel the flow runs in, like `guild_target` of other blocks.
+A field's `name` is the setting in the node's data, and `target` its name in the request if it differs. Where the field goes, in the path, the query or the body, comes from the operation's parameter of that name, and so do its type and whether it's required. A field only sets `type` for what Voidlink converts, like `seconds`, `color` or a list of IDs, and `required` to require more than the spec. Types are checked in the editor and again when the flow runs. `fallback` fills an empty field with the server or channel the flow runs in, like `guild_target` of other blocks.
 
 The generator copies what the spec doesn't already give the block into the definition: allowed values, limits and the response schema. The method, path, credits, and each field's location, type and whether it's required stay in the spec, which definitions read when they load. People then add what the spec lacks: which fields to show and in what order, labels and descriptions (Discord's spec describes about 10% of its properties), input widgets, fixed or hidden values, and how the result is exposed. `run.operation` stays as a reference back to the spec, for the drift check below.
 
@@ -176,7 +176,7 @@ The service embeds all definitions and builds a table of node type to block defi
 
 The credential is only ever added to requests to the integration's own base URL, which comes from the repo, never from a flow. It never appears in templates, results, errors or logs. This is the same property Discord API Request has for the bot token, extended to every integration.
 
-Credits come from the operation in the `api.json`, the same as for calls from code. Partner APIs that charge Kite can cost more.
+Credits come from the operation in the `api.json`, the same as for calls from code. Partner APIs that charge Voidlink can cost more.
 
 ## Editor
 
@@ -252,7 +252,7 @@ export const discordChannelGet: BlockDefinition = {
 
 A custom block runs the Go handler registered under its node type in `nodeHandlers`, so no separate ID is needed. `block_definitions.json` lists every block, and tests check that every custom block has a handler and every handler a definition, and that the credits of a definition match what `CreditsCost` charges.
 
-All definitions live in the flat `blocks` folder, whether they're requests or custom. Blocks of Kite itself, like conditions, loops, sleep, variables, AI, calculate value and log, need no integration. Custom blocks that call a service, like pin or ban, name it in `requires`, so enable prompts and error nodes work the same for every block. Roblox is an integration too, without a credential.
+All definitions live in the flat `blocks` folder, whether they're requests or custom. Blocks of Voidlink itself, like conditions, loops, sleep, variables, AI, calculate value and log, need no integration. Custom blocks that call a service, like pin or ban, name it in `requires`, so enable prompts and error nodes work the same for every block. Roblox is an integration too, without a credential.
 
 The definitions are listed in `blocks/index.ts` in the order of the block explorer. The explorer's sections take their blocks from the definitions' `category`, and the flow AI's catalog follows the same order, which is how the move could be checked: the only change in the catalog is the order of the raw block's list of dedicated endpoints.
 
@@ -289,7 +289,7 @@ Condition items and the loop's each and end blocks are definitions of their own,
 
 ## Existing blocks
 
-About 18 of Kite's actions are a single Discord REST call: reactions, pin and unpin, message delete, ban, unban, kick, timeout, member edit, role add and remove, the channel blocks and the thread blocks. After the step above they're definitions with a custom `run`, and converting one means replacing its Go handler with a request `run`, until custom handlers are left only where there's real logic: responses, message blocks with the builder, voice and status (gateway), AI, variables and control flow.
+About 18 of Voidlink's actions are a single Discord REST call: reactions, pin and unpin, message delete, ban, unban, kick, timeout, member edit, role add and remove, the channel blocks and the thread blocks. After the step above they're definitions with a custom `run`, and converting one means replacing its Go handler with a request `run`, until custom handlers are left only where there's real logic: responses, message blocks with the builder, voice and status (gateway), AI, variables and control flow.
 
 A converted block keeps its node type, its field names (`channel_target`, `message_target`, `emoji_data`, ...) and its result type, so saved flows keep working unchanged. Definitions therefore map existing field names onto the request, and a few fields need a named conversion, done by the field types `emoji` (`emoji_data` becomes `name:id` in the reaction path) and `seconds_until` (a timeout's duration in seconds becomes the `communication_disabled_until` timestamp). A block that needs more than a named conversion stays in code. Converted blocks keep their zod schema and editor inputs, so the editor and the flow AI see no change, and their fields only describe the request. The ban's `seconds` field drops fractions like the Go code did. A timeout is marked `partial`, as it's one of several things `update_guild_member` does, so the raw request block isn't pointed at it.
 
@@ -305,13 +305,13 @@ Scripts call operations, not blocks. Blocks are presets of operations for the ed
 
 **Operation kinds.** Most operations are requests: a method, a path and parameters, sent to the integration's base URL with its auth. The second kind, `handler`, names Go code instead, with a JSON Schema for its parameters and its result. They're defined with zod in `kite-web/src/lib/integrations/handlerOperations.ts`, generated into `operations.json` with the requests, and run by the function registered under their name in `operationHandlers`. A handler decodes the argument into a struct that rejects unknown fields, so a wrong argument fails before anything is charged. `http.request` is the first one. The stored variable blocks run the `variables.*` operations with their settings evaluated, and the Send API Request block runs `http.request` the same way. Blocks and code share how a value is changed and listed. They differ in how they name the variable. Blocks are charged when they start, and code per call. Stored variables, AI and voice are that kind. The executor runs both kinds, and credits, logs, limits and the generated SDK work the same for them. Some costs depend on the input, like AI by its tokens, so a handler can compute its cost, like `CreditsCost` does for blocks.
 
-**Built-in integrations.** Kite's own features are integrations too, one per feature group, like `variables`, `ai`, `voice` and `http`, whose one operation sends a request to any URL like the HTTP Request block. A group is what an SDK namespace, a docs page, a plan limit and a section of the flow AI's catalog follow, which one `kite` integration would mix together. They have the availability `always` and aren't on the Integrations page, as there's nothing to enable or enter. A group a plan doesn't include, like voice without Kite Plus, says so where it's used, like the Paid badge in the block explorer.
+**Built-in integrations.** Voidlink's own features are integrations too, one per feature group, like `variables`, `ai`, `voice` and `http`, whose one operation sends a request to any URL like the HTTP Request block. A group is what an SDK namespace, a docs page, a plan limit and a section of the flow AI's catalog follow, which one `kite` integration would mix together. They have the availability `always` and aren't on the Integrations page, as there's nothing to enable or enter. A group a plan doesn't include, like voice without Voidlink Plus, says so where it's used, like the Paid badge in the block explorer.
 
 Reads that the gateway cache can answer stay the operation of their request. `DiscordProvider.APIRequest` answers `GET /guilds/{guild.id}/members/{user.id}`, the roles and the channels of a server, and a channel from the cache when it has them, with the fields Discord's API returns, and calls Discord otherwise. Members only come from the cache with the Server Members intent, without which their roles and nickname aren't kept up to date. A channel only comes from it if the cache shows the bot can see it, as Discord answers 403 otherwise. Cached channels leave out `last_message_id` and `last_pin_timestamp`, which the cache doesn't update. Data only the gateway has, like presences, would be operations of the Discord integration of their own.
 
 **Read at runtime.** Calls from scripts name an operation, so the service needs a table of operations, generated like `block_definitions.json`. That's `kite-service/pkg/flow/operations.json`, generated from the `api.json` files with each operation's policy by `operations.ts`. Request blocks and the Discord API Request block look up their operation in it and send it through `sendOperation`. Each entry has the operation's credits, how its target is proven to be in the app's server, and limits for destructive operations. Blocks keep running from their definitions, and both go through the same executor.
 
-Once scripts call them, an `api.json` is the list of what code may do, and changes to it are changes to what apps can do. It leaves out operations that would break how Kite manages an app, like registering Discord application commands or editing the application. Names of operations are fixed once scripts can call them, and a renamed operation keeps its old name as an alias. Each operation's credits are in its `api.json`. Discord's generator makes reads free and other calls cost 1. Targets are derived from the path where they can be, with a short list written by hand for fields in bodies, like a forwarded message reference.
+Once scripts call them, an `api.json` is the list of what code may do, and changes to it are changes to what apps can do. It leaves out operations that would break how Voidlink manages an app, like registering Discord application commands or editing the application. Names of operations are fixed once scripts can call them, and a renamed operation keeps its old name as an alias. Each operation's credits are in its `api.json`. Discord's generator makes reads free and other calls cost 1. Targets are derived from the path where they can be, with a short list written by hand for fields in bodies, like a forwarded message reference.
 
 ## Future: platform integrations
 
@@ -330,7 +330,7 @@ Checked against the live APIs on 2026-09-30. ER:LC is being built.
 [Popcat](https://popcat.xyz/api) is a keyless utility API for Discord bots with 62 endpoints, like Cookie API. It publishes no spec, so its `api.json` is written by hand. It has two kinds of endpoints:
 
 - JSON endpoints under `/v2/`: joke, fact, 8ball, color info, Steam search, lyrics, GitHub user and more. They're request blocks with `auth: { type: "none" }`. Responses are wrapped as `{ "error": false, "message": { ... } }`, so the definition needs a way to expose `message` as the result, like a `result.path`. Errors are 422 with a readable message.
-- Image endpoints like the drake meme, pet GIF, welcome card and color swatch return the image itself, not JSON. Kite doesn't need to fetch them: a new run kind that only builds the URL from the fields, with the URL as the result, lets a message embed it and Discord fetch it. No request, and nothing that can run into the 30 second limit.
+- Image endpoints like the drake meme, pet GIF, welcome card and color swatch return the image itself, not JSON. Voidlink doesn't need to fetch them: a new run kind that only builds the URL from the fields, with the URL as the result, lets a message embed it and Discord fetch it. No request, and nothing that can run into the 30 second limit.
 
 It's `opt_in`: an unaffiliated hobby project with no stated uptime or rate limits, and blocks send user-entered text to it. Endpoints are picked rather than all exposed, as some meme generators put text on images of real politicians.
 
@@ -348,13 +348,13 @@ So the integration has two blocks, both on v2: Get server (`GET /v2/server`), wi
 
 Every request needs the server's key in the `server-key` header, which the server owner gets in game after buying the paid ERLC API server pack. That's the app's credential, entered when enabling the integration. One credential per app means one ER:LC server per app.
 
-ER:LC rate limits per IP and doesn't support shared-IP services, which Kite is, so Kite is registered as a public application on their [API dashboard](https://api.erlc.gg/developers):
+ER:LC rate limits per IP and doesn't support shared-IP services, which Voidlink is, so Voidlink is registered as a public application on their [API dashboard](https://api.erlc.gg/developers):
 
-1. Kite sends its global key in `Authorization` on every request, next to the app's `server-key`. The integration's `auth.kite_key_header` names the header, and the key is `api_key` under `[integrations.erlc]` in `kite.toml`. Without it, as on self-hosted instances, the header is left out and requests fall under the per-IP limits.
-2. Running commands needs the server owner to authorize Kite once, through `https://api.erlc.gg/server-owners/server/{server_id}/authorize/{app_id}`. The server ID is the part of the server key after its `-`, which ER:LC says can be shared, and the app ID is `app_id` in the same config. The integration's `authorize_url` holds the link, and the Integrations page shows it once the key is entered. Read blocks work without it.
+1. Voidlink sends its global key in `Authorization` on every request, next to the app's `server-key`. The integration's `auth.kite_key_header` names the header, and the key is `api_key` under `[integrations.erlc]` in `kite.toml`. Without it, as on self-hosted instances, the header is left out and requests fall under the per-IP limits.
+2. Running commands needs the server owner to authorize Voidlink once, through `https://api.erlc.gg/server-owners/server/{server_id}/authorize/{app_id}`. The server ID is the part of the server key after its `-`, which ER:LC says can be shared, and the app ID is `app_id` in the same config. The integration's `authorize_url` holds the link, and the Integrations page shows it once the key is entered. Read blocks work without it.
 3. Integrations with `rate_limit_headers` follow ER:LC's rate limit headers. Requests of an app to the same endpoint run one at a time, and wait until the `X-RateLimit-Reset` of a bucket with no requests left, or the `Retry-After` of a 429, for at most 10 seconds. Otherwise the block fails without sending the request. `global` and `invalid-requests` buckets are shared by all apps, as are 429s that don't name their bucket, buckets ending in `-server` by all requests with the server key, and others like `command` by the requests with the server key to that endpoint. Limits are waited out for at most a day. Connecting an integration is limited to 5 times a minute per user, as each attempt checks the key with ER:LC, which blocks apps that keep sending invalid keys. Commands are limited to one per 5 seconds per server, so two commands in a row wait instead of getting a 429, which ER:LC punishes with blocks that last hours if requests continue. The state is in memory, which works as apps are pinned to one cluster, but each of the 4 clusters learns about a global 429 on its own.
 
-ER:LC also bans IPs that keep sending regenerated server keys. Kite doesn't track invalid keys: a 403 fails the block, the key is checked when it's entered, and the HTTP blocks that call ER:LC today have the same risk. HTTP blocks to ER:LC keep working, with a note in the editor to use the ER:LC blocks, like the one for Discord's API. They may be blocked later.
+ER:LC also bans IPs that keep sending regenerated server keys. Voidlink doesn't track invalid keys: a 403 fails the block, the key is checked when it's entered, and the HTTP blocks that call ER:LC today have the same risk. HTTP blocks to ER:LC keep working, with a note in the editor to use the ER:LC blocks, like the one for Discord's API. They may be blocked later.
 
 Event webhooks for `;` chat commands and emergency calls fit triggers (#181). ER:LC signs them all with one key, so the signature doesn't say which server sent them, and each app would need its own secret URL.
 
@@ -362,10 +362,10 @@ Event webhooks for `;` chat commands and emergency calls fit triggers (#181). ER
 
 1. Done: definition format, executor and editor rendering, with create invite (#212), bulk delete (#210), role create (#208) and the message list from #468.
 2. Done: one format for all blocks. Every block has a definition with a custom or request `run`, custom blocks name their widgets, conditions and loops their structure, and Go runs custom blocks from a handler map instead of the switch in `Execute`.
-3. Done: 14 blocks that are a single request run as requests: message delete, reactions, pin and unpin, ban, unban, kick, timeout, member roles, channel delete and thread members. They keep their schema and editor inputs, and their fields only describe the request, with the field types `emoji` and `seconds_until` for the two conversions they need. Still custom: member edit (nested settings), channel and thread create and edit and forum posts (settings that are whole objects), and the get blocks, which read Kite's cache.
+3. Done: 14 blocks that are a single request run as requests: message delete, reactions, pin and unpin, ban, unban, kick, timeout, member roles, channel delete and thread members. They keep their schema and editor inputs, and their fields only describe the request, with the field types `emoji` and `seconds_until` for the two conversions they need. Still custom: member edit (nested settings), channel and thread create and edit and forum posts (settings that are whole objects), and the get blocks, which read Voidlink's cache.
 4. Done: app secrets (#419) in an `app_secrets` table that also holds integration credentials, the Integrations page, enable badges in the block explorer, blocks marked red when their integration isn't enabled, and the flow AI's catalog limited to enabled integrations. An integration's `availability` says whether apps can use it without doing anything: `always` (Discord), `default`, on until the app turns it off (Roblox), or `opt_in`, off until the app turns it on. Integrations that need a credential are `opt_in` and enabled by entering it. `app_integrations` records the integrations an app set up, a missing row means the default, and credentials in `app_secrets` reference their row, so removing an integration removes its credential while disabling keeps it. Cookie API has a hand-written `api.json` and blocks for transcripts, cards, QR codes, captchas and Minecraft verification. Transcripts send the app's bot token, which `run.inject` adds to the body, as cookie-api reads the channel itself. That's safer than the pasted tokens it replaces, and the Enable dialog says so, with cookie-api's privacy policy and terms. Cards take the JSON of cookie-api's card builder in a `json_object` field, which is sent as the body. Apps pay cookie-api with their own key, so its blocks cost 1 credit like those of other integrations. Charts return the image and fit the URL-only run kind proposed for Popcat.
 5. The LLM draft script and contributor docs.
-6. Triggers from other services (the webhook listener, #181), if Kite goes beyond Discord. Integrations only add actions.
+6. Triggers from other services (the webhook listener, #181), if Voidlink goes beyond Discord. Integrations only add actions.
 7. Proposed: operations for code, with operation kinds, built-in integrations and the table of operations the service reads at runtime.
 
 ## Open questions

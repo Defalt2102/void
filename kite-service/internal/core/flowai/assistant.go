@@ -110,7 +110,7 @@ type Template struct {
 	Name        string
 	Description string
 	Category    string
-	// Official is whether Kite made it rather than a user.
+	// Official is whether Voidlink made it rather than a user.
 	Official bool
 	// Added is whether the app already has it, or is the app it's made from.
 	Added bool
@@ -274,7 +274,7 @@ func describeTemplates(templates []Template) string {
 	for i, t := range templates {
 		if i == 0 || t.Official != templates[i-1].Official {
 			if t.Official {
-				b.WriteString("\nMade by Kite:")
+				b.WriteString("\nMade by Voidlink:")
 			} else {
 				b.WriteString("\nMade by other users:")
 			}

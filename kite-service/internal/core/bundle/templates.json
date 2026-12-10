@@ -21,7 +21,7 @@
       },
       {
         "question": "Can I change the replies or log actions to a channel?",
-        "answer": "Yes. Once added, the commands are normal Kite commands. Open one in the editor to change its reply, or add a Send message block that posts each action to a log channel."
+        "answer": "Yes. Once added, the commands are normal Voidlink commands. Open one in the editor to change its reply, or add a Send message block that posts each action to a log channel."
       }
     ],
     "setup": [],
@@ -1862,7 +1862,7 @@
     "setup": [],
     "shared_bot": true,
     "shared_bot_about": [
-      "Whenever someone joins your server, the Kite bot posts a message that mentions them in the channel you pick. When a member leaves, it posts a goodbye in the same channel. You write both messages when you add the template and can change them on its page later."
+      "Whenever someone joins your server, the Voidlink bot posts a message that mentions them in the channel you pick. When a member leaves, it posts a goodbye in the same channel. You write both messages when you add the template and can change them on its page later."
     ],
     "intents": [
       "guild_members"
@@ -1999,7 +1999,7 @@
     "icon": "shield-check",
     "category": "welcome",
     "about": [
-      "When you add the template, Kite posts a message with a Verify button in the channel you pick. Members who click it get the role you chose, and the bot tells them in a reply only they see that they can now see the rest of the server.",
+      "When you add the template, Voidlink posts a message with a Verify button in the channel you pick. Members who click it get the role you chose, and the bot tells them in a reply only they see that they can now see the rest of the server.",
       "To keep new members out until they verify, hide your channels from @everyone and let the verified role see them. The verification channel itself has to stay visible to everyone. The message is a message template, so its button keeps working for as long as the message exists, and you can change it and send it again under Message templates."
     ],
     "faq": [
@@ -2022,7 +2022,7 @@
     ],
     "shared_bot": true,
     "shared_bot_about": [
-      "When you add the template, the Kite bot posts a message with a Verify button in the channel you pick. Members who click it get the role you chose, and the bot tells them in a reply only they see that they can now see the rest of the server.",
+      "When you add the template, the Voidlink bot posts a message with a Verify button in the channel you pick. Members who click it get the role you chose, and the bot tells them in a reply only they see that they can now see the rest of the server.",
       "To keep new members out until they verify, hide your channels from @everyone and let the verified role see them. The verification channel itself has to stay visible to everyone. The Verify button keeps working for as long as the message exists, and you can post the message again from the template's page on the dashboard."
     ],
     "parameters": [
@@ -4442,7 +4442,7 @@
       },
       {
         "question": "Can I show more info about a user?",
-        "answer": "Yes. Open /userinfo in the editor and add fields to the embed. The placeholder picker lists everything Kite knows about a member, like their nickname, role color or whether they're boosting."
+        "answer": "Yes. Open /userinfo in the editor and add fields to the embed. The placeholder picker lists everything Voidlink knows about a member, like their nickname, role color or whether they're boosting."
       },
       {
         "question": "Why does /userinfo say \"Not in this server\"?",
@@ -5341,16 +5341,16 @@
     "category": "games",
     "about": [
       "The template connects your bot to your Emergency Response: Liberty County private server. /status shows the server's name, player count and join code, and /players lists who's online with their team.",
-      "/announce shows a message to everyone in the server, like the :m command in the game. Only members with the Manage Server permission see it. To set it up, enable ER:LC under Integrations in your app and add your server key. Then authorize Kite once, so /announce can run commands."
+      "/announce shows a message to everyone in the server, like the :m command in the game. Only members with the Manage Server permission see it. To set it up, enable ER:LC under Integrations in your app and add your server key. Then authorize Voidlink once, so /announce can run commands."
     ],
     "faq": [
       {
         "question": "Where do I find my server key?",
-        "answer": "In ER:LC, open the settings of your private server and copy the server key. Paste it under Integrations in your Kite app."
+        "answer": "In ER:LC, open the settings of your private server and copy the server key. Paste it under Integrations in your Voidlink app."
       },
       {
         "question": "Can the bot react to what happens in the game?",
-        "answer": "Yes. ER:LC can send your bot emergency calls and chat messages that start with ;, so you can build your own in-game commands with a webhook event listener. The ER:LC guide in Kite's docs shows how."
+        "answer": "Yes. ER:LC can send your bot emergency calls and chat messages that start with ;, so you can build your own in-game commands with a webhook event listener. The ER:LC guide in Voidlink's docs shows how."
       },
       {
         "question": "Can the bot run other ER:LC commands?",
@@ -5359,7 +5359,7 @@
     ],
     "setup": [
       "Enable ER:LC under Integrations and add your server key.",
-      "Authorize Kite for your server once, so /announce can run commands."
+      "Authorize Voidlink for your server once, so /announce can run commands."
     ],
     "parameters": [],
     "commands": [
@@ -5687,11 +5687,11 @@
     "faq": [
       {
         "question": "Do I need Bloxlink?",
-        "answer": "Yes. The commands find a member's Roblox account through Bloxlink, so add the Bloxlink bot to your server and have members verify with it. Enable Bloxlink under Integrations in your Kite app with your server's API key from the Bloxlink dashboard."
+        "answer": "Yes. The commands find a member's Roblox account through Bloxlink, so add the Bloxlink bot to your server and have members verify with it. Enable Bloxlink under Integrations in your Voidlink app with your server's API key from the Bloxlink dashboard."
       },
       {
-        "question": "Do I need to give Kite my Roblox password or cookie?",
-        "answer": "No. The template uses an Open Cloud API key with only the group permissions. Create it on the API keys page of an account that can manage the group's roles, not on the group's own page, as keys owned by a group can't change roles. The Roblox ranking guide in Kite's docs shows each step. Then enable Roblox Open Cloud under Integrations with the key."
+        "question": "Do I need to give Voidlink my Roblox password or cookie?",
+        "answer": "No. The template uses an Open Cloud API key with only the group permissions. Create it on the API keys page of an account that can manage the group's roles, not on the group's own page, as keys owned by a group can't change roles. The Roblox ranking guide in Voidlink's docs shows each step. Then enable Roblox Open Cloud under Integrations with the key."
       },
       {
         "question": "Can it give members several roles?",

@@ -41,7 +41,7 @@ function planLimits(plan: BillingPlan) {
   ].join(", ");
 }
 
-// llmsTxt is /llms.txt, a summary of Kite for AI assistants with the numbers of
+// llmsTxt is /llms.txt, a summary of Voidlink for AI assistants with the numbers of
 // the API, like the homepage shows them.
 export function llmsTxt(data: LlmsTxtData) {
   const { stats, docsUrl, githubUrl, today } = data;
@@ -54,11 +54,11 @@ export function llmsTxt(data: LlmsTxtData) {
   const blocks = blockDefinitions.filter((b) => b.category);
 
   const lines: string[] = [
-    "# Kite",
+    "# Voidlink",
     "",
-    "> Kite is a free Discord bot maker. You build slash commands and event listeners by connecting blocks in a visual editor, and Kite hosts the bot 24/7. Kite is open source under AGPL-3.0.",
+    "> Voidlink is a free Discord bot maker. You build slash commands and event listeners by connecting blocks in a visual editor, and Voidlink hosts the bot 24/7. Voidlink is open source under AGPL-3.0.",
     "",
-    "Each bot is your own Discord application, with your own name, avatar, and status. Kite started in 2024.",
+    "Each bot is your own Discord application, with your own name, avatar, and status. Voidlink started in 2024.",
   ];
 
   if (stats) {
@@ -79,9 +79,9 @@ export function llmsTxt(data: LlmsTxtData) {
     "## Free plan",
     "",
     "- No credit card and no time limit.",
-    "- Online 24/7, whether the bot is used or not. Kite never turns a bot off for inactivity.",
+    "- Online 24/7, whether the bot is used or not. Voidlink never turns a bot off for inactivity.",
     "- Up to 10 bots per account, each with its own plan and limits.",
-    '- Shows "Powered by Kite.onl" as its status until you set your own, which is free.'
+    '- Shows "Powered by Voidlink.onl" as its status until you set your own, which is free.'
   );
   if (free) lines.push(`- ${capitalize(planLimits(free))}.`);
 
@@ -98,7 +98,7 @@ export function llmsTxt(data: LlmsTxtData) {
         .filter(([key]) => plan[key] === true)
         .map(([, name]) => name);
       lines.push(
-        `- Kite ${plan.title}: ${price(plan.price)} a month${
+        `- Voidlink ${plan.title}: ${price(plan.price)} a month${
           plan.yearly_price > 0 ? ` or ${price(plan.yearly_price)} a year` : ""
         }. ${capitalize(planLimits(plan))}.${
           features.length > 0 ? ` Includes ${list(features)}.` : ""
@@ -132,12 +132,12 @@ export function llmsTxt(data: LlmsTxtData) {
       "",
       `The Marketplace has ${
         bundles.length
-      } templates, ${official} made by Kite and ${
+      } templates, ${official} made by Voidlink and ${
         bundles.length - official
-      } from the community. These are the templates by Kite, the most added first. The community's are in the [Marketplace](${site}/marketplace).`,
+      } from the community. These are the templates by Voidlink, the most added first. The community's are in the [Marketplace](${site}/marketplace).`,
       ""
     );
-    // Only Kite's own templates, since the text of the others is up to their
+    // Only Voidlink's own templates, since the text of the others is up to their
     // authors.
     for (const b of bundles
       .filter((b) => b.official)
@@ -157,8 +157,8 @@ export function llmsTxt(data: LlmsTxtData) {
     const plan = paid.find((p) => p[key] === true);
     if (!plan) return null;
     return plan === paid[paid.length - 1]
-      ? `Kite ${plan.title}`
-      : `Kite ${plan.title} and up`;
+      ? `Voidlink ${plan.title}`
+      : `Voidlink ${plan.title} and up`;
   };
 
   lines.push(
@@ -191,18 +191,18 @@ export function llmsTxt(data: LlmsTxtData) {
     "## Pages",
     "",
     `- [Features](${site}/features): Every block, what's free, and what each plan adds.`,
-    `- [What's new](${site}/changelog): Dated changes to Kite, newest first.`,
+    `- [What's new](${site}/changelog): Dated changes to Voidlink, newest first.`,
     `- [Pricing](${site}/pricing): Every plan and what each block costs in credits.`,
     `- [Marketplace](${site}/marketplace): Templates to add to a bot.`,
-    `- [Free Discord bot hosting](${site}/discord-bot-hosting): How Kite hosts bots 24/7.`,
+    `- [Free Discord bot hosting](${site}/discord-bot-hosting): How Voidlink hosts bots 24/7.`,
     `- [Discord leveling bot](${site}/discord-leveling-bot): XP, levels, reward roles, /rank, and /leaderboard from the Leveling template.`,
     `- [Roblox ranking bot](${site}/roblox-ranking-bot): /setrank, /getrank, and /joingroup for a Roblox group from the Roblox Ranking template.`,
     `- [AI Discord bot maker](${site}/ai-discord-bot-maker): Building a bot with Flow AI.`,
     `- [Discord MCP server](${site}/discord-mcp-server): Building a bot from Claude, ChatGPT, and other AI apps.`,
     `- [How to make a Discord bot](${site}/guides/how-to-make-a-discord-bot): A step by step guide.`,
-    `- [Kite compared to other bot makers](${site}/alternatives): BotGhost, inventor.bot, BotWiz, Bot Designer for Discord, SCNX, FromFlow, and VibeBot, with their free limits and the date they were checked.`,
+    `- [Voidlink compared to other bot makers](${site}/alternatives): BotGhost, inventor.bot, BotWiz, Bot Designer for Discord, SCNX, FromFlow, and VibeBot, with their free limits and the date they were checked.`,
     `- [Documentation](${docsUrl}): Every block, event, and placeholder.`,
-    `- [Source code](${githubUrl}): Kite on GitHub.`,
+    `- [Source code](${githubUrl}): Voidlink on GitHub.`,
     ""
   );
 

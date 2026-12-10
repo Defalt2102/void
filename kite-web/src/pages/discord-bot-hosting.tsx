@@ -8,10 +8,10 @@ import env from "@/lib/env/client";
 const content: LandingPageContent = {
   title: "Free 24/7 Discord bot hosting",
   description:
-    "Host your Discord bot 24/7 for free with Kite. Build the bot in a visual editor and Kite runs it for you. No server, no code and no credit card needed.",
+    "Host your Discord bot 24/7 for free with Voidlink. Build the bot in a visual editor and Voidlink runs it for you. No server, no code and no credit card needed.",
   heading: "Free 24/7 Discord bot hosting",
   intro:
-    "Kite runs your Discord bot on its servers 24/7, for free. You build the bot in Kite's editor and add your bot token. You don't need a VPS or a computer that stays on.",
+    "Voidlink runs your Discord bot on its servers 24/7, for free. You build the bot in Voidlink's editor and add your bot token. You don't need a VPS or a computer that stays on.",
   secondaryAction: {
     label: "Read the guide",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/getting-started`,
@@ -28,7 +28,7 @@ const content: LandingPageContent = {
         {
           title: "24/7 uptime",
           description:
-            "Your bot stays connected to Discord at all times. If the connection drops, Kite reconnects it for you.",
+            "Your bot stays connected to Discord at all times. If the connection drops, Voidlink reconnects it for you.",
         },
         {
           title: "10,000 credits per month",
@@ -43,7 +43,7 @@ const content: LandingPageContent = {
         {
           title: "Your own name and avatar",
           description:
-            "Your bot is your own Discord application with your name and avatar. You can replace Kite's default status with your own for free.",
+            "Your bot is your own Discord application with your name and avatar. You can replace Voidlink's default status with your own for free.",
         },
         {
           title: "No credit card",
@@ -54,8 +54,8 @@ const content: LandingPageContent = {
       ],
     },
     {
-      heading: "Can Kite host my discord.js or discord.py bot?",
-      body: "No. Kite only runs bots that are built in Kite. If your bot is written in JavaScript or Python, you need a server or a hosting service that runs your code. If your bot mostly responds to commands and events, building it again in Kite is often faster than keeping a server running.",
+      heading: "Can Voidlink host my discord.js or discord.py bot?",
+      body: "No. Voidlink only runs bots that are built in Voidlink. If your bot is written in JavaScript or Python, you need a server or a hosting service that runs your code. If your bot mostly responds to commands and events, building it again in Voidlink is often faster than keeping a server running.",
     },
     {
       heading: "How it works",
@@ -66,9 +66,9 @@ const content: LandingPageContent = {
             "Create an application in the Discord Developer Portal and copy its bot token.",
         },
         {
-          title: "2. Add it to Kite",
+          title: "2. Add it to Voidlink",
           description:
-            "Sign in to Kite with Discord, click Create app, and paste the token.",
+            "Sign in to Voidlink with Discord, click Create app, and paste the token.",
         },
         {
           title: "3. Build your commands",
@@ -87,12 +87,12 @@ const content: LandingPageContent = {
     {
       question: "Will my bot stay online when I close my computer?",
       answer:
-        "Yes. Your bot runs on Kite's servers, not on your computer. It stays online when your computer is off.",
+        "Yes. Your bot runs on Voidlink's servers, not on your computer. It stays online when your computer is off.",
     },
     {
       question: "Can I host a bot that I wrote in code?",
       answer:
-        "No. Kite runs bots built with its visual editor. It can't run discord.js, discord.py, or other code.",
+        "No. Voidlink runs bots built with its visual editor. It can't run discord.js, discord.py, or other code.",
     },
     {
       question: "What happens when my bot runs out of credits?",

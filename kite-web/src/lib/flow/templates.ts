@@ -28,7 +28,7 @@ import { Bundle } from "../types/wire.gen";
 import { parameterKeyPattern, referencedParameters } from "./parameters";
 import userAvatar from "@/tools/common/utils/discordCdn";
 
-// templateIcons are the icons of Kite's templates, which are bundled. User
+// templateIcons are the icons of Voidlink's templates, which are bundled. User
 // templates can have any Lucide icon, see TemplateIcon.
 export const templateIcons: Record<string, LucideIcon> = {
   gavel: GavelIcon,
@@ -163,7 +163,7 @@ export function templateCategory(template: Template) {
 }
 
 // featuredTemplates are the templates the marketplace shows first: up to
-// three made by users, one per creator, picked again every day. Kite's own
+// three made by users, one per creator, picked again every day. Voidlink's own
 // have their own rows, so the community's get the spot. Only staff picks and
 // the ones an AI check found good enough are featured. day is the number of
 // days since 1970 in UTC, so everyone sees the same ones.
@@ -421,16 +421,16 @@ export const templateFileSchema = z.object({
   ),
   // The steps outside of the template that it needs to work.
   setup: z.array(z.string()).optional(),
-  // Whether servers can add the template to an app on the Kite bot, which
+  // Whether servers can add the template to an app on the Voidlink bot, which
   // runs it in their server without a bot of their own. The service checks
-  // that it only uses what the Kite bot can run.
+  // that it only uses what the Voidlink bot can run.
   shared_bot: z.boolean().optional(),
-  // The about for apps on the Kite bot, if it has to differ, like when it
+  // The about for apps on the Voidlink bot, if it has to differ, like when it
   // mentions the editor or message templates, which they don't have.
   shared_bot_about: z.array(z.string().min(1)).min(1).optional(),
   // The gateway intents the template needs, like guild_messages for a
   // Message Create listener or message_content to read the text of messages.
-  // The service checks that they match the flows. On the Kite bot, templates
+  // The service checks that they match the flows. On the Voidlink bot, templates
   // that need a privileged intent show up once Discord granted it.
   intents: z
     .array(
@@ -598,7 +598,7 @@ type TemplateSource = Omit<BundleContent, "messages" | "variables"> & {
   versionNotes?: Template["versionNotes"];
 };
 
-// TemplateAuthor is who made the template: Kite for official ones, a user for
+// TemplateAuthor is who made the template: Voidlink for official ones, a user for
 // bundles.
 export type TemplateAuthor =
   | { kind: "kite" }
@@ -633,14 +633,14 @@ export type Template = {
   activeInstalls?: number;
   // How many users starred it, unknown for the official ones from the files.
   stars?: number;
-  // Whether Kite picked it, which only templates of users can be.
+  // Whether Voidlink picked it, which only templates of users can be.
   staffPick?: boolean;
   // Whether an AI check found a user's template good enough to be featured.
   featurable?: boolean;
-  // Whether apps on the Kite bot can add it, which only official templates
+  // Whether apps on the Voidlink bot can add it, which only official templates
   // can be.
   sharedBot: boolean;
-  // What apps on the Kite bot show instead of about, see shared_bot_about.
+  // What apps on the Voidlink bot show instead of about, see shared_bot_about.
   sharedBotAbout?: string[];
   // When it was made, unknown for the official ones from the files.
   createdAt?: string;

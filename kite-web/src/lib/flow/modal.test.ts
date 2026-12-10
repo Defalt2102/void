@@ -456,7 +456,7 @@ describe("importModalData", () => {
     ]);
   });
 
-  it("keeps modals in Kite's format as they are", () => {
+  it("keeps modals in Voidlink's format as they are", () => {
     const data = {
       title: "Form",
       components: [

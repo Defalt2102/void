@@ -296,13 +296,13 @@ func TestRobloxProviderUserAvatarURL(t *testing.T) {
 	}
 }
 
-// The Kite bot's status is the same in every server, so shared apps can't
+// The Voidlink bot's status is the same in every server, so shared apps can't
 // change it.
 func TestDiscordProviderSharedPresence(t *testing.T) {
 	p := NewDiscordProvider("app", nil, nil, NewBlockRateLimiter(), nil, state.New("Bot token"), nil)
 	p.shared = true
 
 	if err := p.UpdatePresence(context.Background(), discord.OnlineStatus, discord.Activity{}); err == nil {
-		t.Error("shared app changed the Kite bot's status")
+		t.Error("shared app changed the Voidlink bot's status")
 	}
 }

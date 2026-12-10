@@ -20,7 +20,7 @@ if [ -z "${DEPLOY_HOST:-}" ]; then
   exit 1
 fi
 
-# The clusters and the Kite bot, which run the same binary.
+# The clusters and the Voidlink bot, which run the same binary.
 SERVICE_UNITS=""
 for ((i = 0; i < CLUSTER_COUNT; i++)); do
   SERVICE_UNITS="$SERVICE_UNITS kite-service@$i"

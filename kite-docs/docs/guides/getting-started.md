@@ -23,18 +23,18 @@ Open the [Discord Developer Portal](https://discord.com/developers/applications)
 5. Enable the `Presence Intent`, `Server Members Intent`, and `Message Content Intent`
 6. Click on `Reset Token` and copy the token for your bot
 
-Instead of creating a new application, you can also add any existing application to Kite. Just make sure to configure them correctly as described above.
+Instead of creating a new application, you can also add any existing application to Voidlink. Just make sure to configure them correctly as described above.
 
-## Adding the app to Kite
+## Adding the app to Voidlink
 
-After creating your app in Discord, it's now time to add it to Kite.
+After creating your app in Discord, it's now time to add it to Voidlink.
 
-Open the [Kite dashboard](https://kite.onl/apps) and sign-in with your Discord account. This is where you will add your app, manage commands, and more.
+Open the [Voidlink dashboard](https://kite.onl/apps) and sign-in with your Discord account. This is where you will add your app, manage commands, and more.
 
 1. Click on `Create app`
-2. Fill in the bot token and click on `Create app`. Kite opens the dashboard of your new app.
+2. Fill in the bot token and click on `Create app`. Voidlink opens the dashboard of your new app.
 
-You have now added your app to Kite and are ready to create your first command!
+You have now added your app to Voidlink and are ready to create your first command!
 
 ## Invite the app
 
@@ -49,7 +49,7 @@ Just click on `Invite app` at top-right of the dashboard's overview page and sel
 3. In the no-code editor drag in a `Create response message` block from the block explorer on the left side
 4. Connect it to the command block by dragging your mouse from the blue dot of one block to the other
 5. Click on the `Create response message` block and type in some text for the response
-6. Save the command by clicking on `Save changes` at the top. Kite adds it to Discord a few seconds later.
+6. Save the command by clicking on `Save changes` at the top. Voidlink adds it to Discord a few seconds later.
 
 ![Example Flow](./img/example-flow.webp)
 

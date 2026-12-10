@@ -1,27 +1,27 @@
 ---
 slug: introducing-kite
-title: Introducing Kite
+title: Introducing Voidlink
 authors: [merlin]
 tags: []
 ---
 
-I'm excited to announce the beta release of Kite - a free and open source Discord bot builder that makes creating custom bots accessible to everyone!
+I'm excited to announce the beta release of Voidlink - a free and open source Discord bot builder that makes creating custom bots accessible to everyone!
 
 <!-- truncate -->
 
-## What is Kite?
+## What is Voidlink?
 
-Kite is a modern platform that lets you build Discord bots without writing code. Using an intuitive visual interface, you can create commands, set up automations, and add interactive features to your bot with just a few clicks.
+Voidlink is a modern platform that lets you build Discord bots without writing code. Using an intuitive visual interface, you can create commands, set up automations, and add interactive features to your bot with just a few clicks.
 
-## Why Choose Kite?
+## Why Choose Voidlink?
 
 ### 🆓 Completely Free
 
-Unlike many alternatives, Kite is completely free to use. There are no premium features, no usage limits, and no hidden costs. We believe that bot creation tools should be accessible to everyone.
+Unlike many alternatives, Voidlink is completely free to use. There are no premium features, no usage limits, and no hidden costs. We believe that bot creation tools should be accessible to everyone.
 
 ### 📖 Open Source & Transparent
 
-Kite is fully open source, meaning you can:
+Voidlink is fully open source, meaning you can:
 
 - Review the code for security and privacy
 - Contribute to the project
@@ -34,7 +34,7 @@ We've focused on creating a streamlined, uncluttered interface that's easy to na
 
 ### 🚀 Actively Developed
 
-While Kite is still in beta and may not have every feature you can imagine, we're constantly working on improvements and new functionality. Updates are regular, and we actively listen to community feedback to prioritize the features you want most.
+While Voidlink is still in beta and may not have every feature you can imagine, we're constantly working on improvements and new functionality. Updates are regular, and we actively listen to community feedback to prioritize the features you want most.
 
 ## Join Us!
 

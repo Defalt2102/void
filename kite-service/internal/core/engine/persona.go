@@ -15,9 +15,9 @@ import (
 	"golang.org/x/sync/singleflight"
 )
 
-// personaWebhookName is the name of the webhook Kite creates in a channel to
+// personaWebhookName is the name of the webhook Voidlink creates in a channel to
 // send persona messages. It doesn't show, as every message sets its own name.
-const personaWebhookName = "Kite"
+const personaWebhookName = "Voidlink"
 
 // guildMediaChannel is Discord's media channel type, which arikawa doesn't
 // have.

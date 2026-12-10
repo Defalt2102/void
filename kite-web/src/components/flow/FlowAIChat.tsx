@@ -528,7 +528,7 @@ export default memo(function FlowAIChat({
                   newTab
                   className="inline-flex items-center gap-0.5 text-primary hover:underline"
                 >
-                  {morePlan.feature_max_ai_prompts_per_month} with Kite{" "}
+                  {morePlan.feature_max_ai_prompts_per_month} with Voidlink{" "}
                   {morePlan.title}
                   <ArrowRightIcon className="size-3" />
                 </PlansLink>
@@ -755,7 +755,7 @@ function LimitNotice({
       {morePlan && (
         <UpgradeButton plan={morePlan} from="flow_ai_limit" size="sm" newTab>
           <CrownIcon className="mr-2 size-4" />
-          Get {morePlan.feature_max_ai_prompts_per_month} prompts with Kite{" "}
+          Get {morePlan.feature_max_ai_prompts_per_month} prompts with Voidlink{" "}
           {morePlan.title}
         </UpgradeButton>
       )}

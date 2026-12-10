@@ -95,7 +95,7 @@ func (s Env) FlowProviders(appID string, session *state.State) flow.FlowProvider
 }
 
 // discordProvider is the app's Discord provider. Shared apps can't change the
-// Kite bot's status or voice.
+// Voidlink bot's status or voice.
 func (s Env) discordProvider(appID string, session *state.State) *DiscordProvider {
 	p := NewDiscordProvider(appID, s.AppStore, s.FeatureProvider, s.BlockRateLimiter, s.WebhookCache, session, s.Voice)
 	p.shared = s.Config.SharedApps

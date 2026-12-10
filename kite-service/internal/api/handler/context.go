@@ -26,12 +26,12 @@ type Context struct {
 	apiTokenAllowed bool
 	// Set for routes that check the scope of API tokens themselves.
 	apiTokenScopeUnchecked bool
-	// Set for the routes of groups that let apps on the Kite bot change
+	// Set for the routes of groups that let apps on the Voidlink bot change
 	// things.
 	sharedAppAllowed bool
 
 	App *model.App
-	// SharedAppMember is the user in the server of an app on the Kite bot.
+	// SharedAppMember is the user in the server of an app on the Voidlink bot.
 	SharedAppMember *model.SharedAppMember
 	UserAppRole     model.AppCollaboratorRole
 	Features        model.Features
@@ -51,7 +51,7 @@ func (c *Context) ItemChange(editorSession string) store.ItemChange {
 	return store.EditorChange(c.Session.UserID, editorSession)
 }
 
-// SharedAppAllowed says whether apps on the Kite bot can change things with
+// SharedAppAllowed says whether apps on the Voidlink bot can change things with
 // the route.
 func (c *Context) SharedAppAllowed() bool {
 	return c.sharedAppAllowed

@@ -21,26 +21,26 @@ export function badgeInfo(badge: UserBadge): BadgeInfo | undefined {
     case "staff":
       return {
         svg: badgeIcons.staff,
-        title: "Kite staff",
-        description: "Part of the team behind Kite",
+        title: "Voidlink staff",
+        description: "Part of the team behind Voidlink",
       };
     case "contributor":
       return {
         svg: badgeIcons.contributor,
         title: "Contributor",
-        description: "Helped build Kite",
+        description: "Helped build Voidlink",
       };
     case "early_supporter":
       return {
         svg: badgeIcons.early_supporter,
         title: "Early supporter",
-        description: "Paid for Kite before Kite Plus launched in October 2026",
+        description: "Paid for Voidlink before Voidlink Plus launched in October 2026",
       };
     case "subscriber":
       return {
         svg: badgeIcons.subscriber,
         title: badge.plan ? `${badge.plan} subscriber` : "Subscriber",
-        description: "Supports Kite with a paid plan",
+        description: "Supports Voidlink with a paid plan",
       };
     case "early_creator":
       return {
@@ -149,7 +149,7 @@ export function UserBadges({
   );
 }
 
-// StaffPickIcon marks a template the Kite team picked.
+// StaffPickIcon marks a template the Voidlink team picked.
 export function StaffPickIcon({ className }: { className?: string }) {
   return (
     <BadgeTooltip
@@ -160,7 +160,7 @@ export function StaffPickIcon({ className }: { className?: string }) {
         <>
           <div className="font-semibold">Staff pick</div>
           <div className="text-xs text-muted-foreground">
-            Picked by the Kite team
+            Picked by the Voidlink team
           </div>
         </>
       }

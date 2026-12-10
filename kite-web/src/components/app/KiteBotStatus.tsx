@@ -34,7 +34,7 @@ import GetCreditsButton from "./GetCreditsButton";
 
 const list = (items: string[]) => new Intl.ListFormat("en").format(items);
 
-// KiteBotStatus tells whether the Kite bot can run the templates in the
+// KiteBotStatus tells whether the Voidlink bot can run the templates in the
 // server: that it's there with what they need, recent errors, and credits.
 export default function KiteBotStatus({
   added,
@@ -117,7 +117,7 @@ function BotRow({
     return (
       <StatusRow
         state="error"
-        title="The Kite bot isn't in your server"
+        title="The Voidlink bot isn't in your server"
         action={
           <Button size="sm" asChild>
             <a
@@ -150,7 +150,7 @@ function BotRow({
           </Button>
         }
       >
-        The Kite bot doesn&apos;t run your templates until you start it again.
+        The Voidlink bot doesn&apos;t run your templates until you start it again.
       </StatusRow>
     );
   }
@@ -196,7 +196,7 @@ function BotRow({
     return (
       <StatusRow
         state="ok"
-        title={`The Kite bot is running in ${guild.name}`}
+        title={`The Voidlink bot is running in ${guild.name}`}
       />
     );
   }
@@ -204,7 +204,7 @@ function BotRow({
   return (
     <StatusRow
       state="warn"
-      title="The Kite bot can't do everything your templates need"
+      title="The Voidlink bot can't do everything your templates need"
     >
       {!!missing.length && (
         <p>

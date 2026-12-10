@@ -9,7 +9,7 @@ import (
 
 var app = cli.App{
 	Name:        "kite",
-	Description: "Kite CLI",
+	Description: "Voidlink CLI",
 	Commands: []*cli.Command{
 		&serverCMD,
 		&databaseCMD,

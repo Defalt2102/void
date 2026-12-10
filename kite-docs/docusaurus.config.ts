@@ -4,7 +4,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 import "dotenv/config";
 
 const config: Config = {
-  title: "Kite",
+  title: "Voidlink",
   tagline: "Discord Bots made easy",
   favicon: "img/favicon.ico",
 
@@ -67,9 +67,9 @@ const config: Config = {
     // The color of link previews on Discord, like kite.onl.
     metadata: [{ name: "theme-color", content: "#f97316" }],
     navbar: {
-      title: "Kite",
+      title: "Voidlink",
       logo: {
-        alt: "Kite Logo",
+        alt: "Voidlink Logo",
         src: "img/logo.svg",
       },
       items: [

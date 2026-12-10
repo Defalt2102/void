@@ -32,7 +32,7 @@ type Client struct {
 }
 
 // New builds an S3 client without talking to the server. Buckets are created
-// on demand by the code that uses them, so that a Kite instance which doesn't
+// on demand by the code that uses them, so that a Voidlink instance which doesn't
 // need S3 (or has it misconfigured) can still start up.
 func New(cfg config.S3Config) (*Client, error) {
 	client, err := minio.New(cfg.Endpoint, &minio.Options{

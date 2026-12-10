@@ -84,7 +84,7 @@ func cacheTestState(intents gateway.Intents) *state.State {
 			Overwrites: []discord.Overwrite{{ID: 1, Type: discord.OverwriteRole, Deny: discord.PermissionViewChannel}},
 		},
 	}
-	s.Cabinet.GuildSet(&discord.Guild{ID: 1, Name: "Kite"}, false)
+	s.Cabinet.GuildSet(&discord.Guild{ID: 1, Name: "Voidlink"}, false)
 	for _, c := range channels {
 		s.Cabinet.ChannelSet(&c, false)
 	}

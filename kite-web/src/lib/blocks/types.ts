@@ -46,7 +46,7 @@ export interface BlockField {
   target?: string;
   // How a request sends the setting, and the generated schema and input of a
   // setting without a schema. Request blocks default to the type of the
-  // parameter, so it's only needed for what Kite converts, like seconds.
+  // parameter, so it's only needed for what Voidlink converts, like seconds.
   type?: BlockFieldType;
   // The setting's zod schema, for settings that need more than their type
   // gives, like objects or IDs that can be placeholders. It's generated from
@@ -95,7 +95,7 @@ export interface BlockRequest {
   // with the operation's method and path from
   // kite-service/pkg/flow/operations.json.
   operation: string;
-  // Values Kite adds to the request, which aren't settings.
+  // Values Voidlink adds to the request, which aren't settings.
   inject?: BlockRequestInject[];
   // The block does one of several things the endpoint does, like a timeout
   // is one way of editing a member, so it doesn't replace the raw request.

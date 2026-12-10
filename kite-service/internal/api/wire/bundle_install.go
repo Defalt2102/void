@@ -21,7 +21,7 @@ type BundleInstall struct {
 	BundleID      string            `json:"bundle_id"`
 	BundleVersion int               `json:"bundle_version"`
 	Parameters    map[string]string `json:"parameters"`
-	// Official is whether the bundle is a template made by Kite.
+	// Official is whether the bundle is a template made by Voidlink.
 	Official bool `json:"official"`
 	// Owner is who made a user's bundle, null for official ones and ones that
 	// were deleted.
@@ -33,7 +33,7 @@ type BundleInstall struct {
 	// AvailableVersion is the version the app can update to, null if the
 	// user can't see the bundle anymore.
 	AvailableVersion null.Int `json:"available_version"`
-	// Removed is whether Kite took the bundle down for breaking the rules.
+	// Removed is whether Voidlink took the bundle down for breaking the rules.
 	Removed   bool                `json:"removed"`
 	Items     []BundleInstallItem `json:"items"`
 	CreatedAt time.Time           `json:"created_at"`

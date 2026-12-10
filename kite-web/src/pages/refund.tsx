@@ -10,7 +10,7 @@ export default function RefundPolicyPage() {
         <h1>Refund Policy</h1>
         <p>Last updated: {formatLegalDate(legalUpdatedAt)}</p>
         <p>
-          Kite&apos;s paid plans are sold by Paddle.com or Lemon Squeezy as
+          Voidlink&apos;s paid plans are sold by Paddle.com or Lemon Squeezy as
           merchant of record, as described in our{" "}
           <Link href="/terms#plans">Terms of Service</Link>. This policy
           explains when you get your money back.
@@ -22,7 +22,7 @@ export default function RefundPolicyPage() {
           within 14 days of it, for any reason. This applies once per app. Email
           us at <a href="mailto:contact@kite.onl">contact@kite.onl</a> with the
           email address you paid with or the app the subscription is for. You
-          don&apos;t have to tell us why, but it helps us improve Kite.
+          don&apos;t have to tell us why, but it helps us improve Voidlink.
         </p>
         <p>
           When we refund a payment, we also cancel the subscription, so it

@@ -230,7 +230,7 @@ function TemplateAuthor({ template }: { template: Template }) {
     return (
       <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <img src={logo.src} alt="" className="h-3.5 w-3.5" />
-        Kite
+        Voidlink
       </span>
     );
   }

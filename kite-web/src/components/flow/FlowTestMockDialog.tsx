@@ -171,7 +171,7 @@ function MockForm({
               value={value}
               onChange={(e) => setValue(e.target.value)}
               className="font-mono"
-              placeholder='{"name": "Kite"}'
+              placeholder='{"name": "Voidlink"}'
             />
           </Field>
         </>

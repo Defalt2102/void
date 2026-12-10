@@ -20,7 +20,7 @@ const (
 	maxMembers = 10_000
 )
 
-// Members asks Discord about users in the servers of the Kite bot, for who
+// Members asks Discord about users in the servers of the Voidlink bot, for who
 // can change the apps on it.
 type Members struct {
 	bot *Bot
@@ -39,7 +39,7 @@ type cachedMember struct {
 	expires time.Time
 }
 
-// NewMembers returns nil without a Kite bot.
+// NewMembers returns nil without a Voidlink bot.
 func NewMembers(bot *Bot) *Members {
 	if bot == nil {
 		return nil

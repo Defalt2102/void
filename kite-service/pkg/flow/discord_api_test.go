@@ -28,7 +28,7 @@ func TestDiscordAPIOperations(t *testing.T) {
 		assert.Contains(t, operations["discord"], id)
 	}
 
-	// Managed by Kite, premium, or not authenticated with the bot token.
+	// Managed by Voidlink, premium, or not authenticated with the bot token.
 	for _, id := range []string{
 		"update_my_guild_member",
 		"update_my_application",

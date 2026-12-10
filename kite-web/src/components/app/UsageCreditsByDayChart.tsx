@@ -146,7 +146,7 @@ export default function UsageCreditsByDayChart() {
                     className="inline-flex items-center gap-0.5 text-primary hover:underline"
                   >
                     {formatNumber(morePlan.feature_usage_credits_per_month)}{" "}
-                    with Kite {morePlan.title}
+                    with Voidlink {morePlan.title}
                     <ArrowRightIcon className="size-3" />
                   </PlansLink>
                 </>

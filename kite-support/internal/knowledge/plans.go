@@ -33,7 +33,7 @@ type Plan struct {
 	Personas                   bool    `json:"feature_personas"`
 }
 
-// FetchPlans gets the plans from the Kite API, the same ones the Plans page of
+// FetchPlans gets the plans from the Voidlink API, the same ones the Plans page of
 // the dashboard shows.
 func FetchPlans(ctx context.Context, url string) ([]Plan, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
@@ -98,7 +98,7 @@ func FormatPlans(plans []Plan) string {
 	return b.String()
 }
 
-// limit formats a limit that Kite doesn't enforce when it's 0.
+// limit formats a limit that Voidlink doesn't enforce when it's 0.
 func limit(n int) string {
 	if n == 0 {
 		return "unlimited"

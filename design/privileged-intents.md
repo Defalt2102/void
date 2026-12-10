@@ -1,12 +1,12 @@
-# Privileged intents for the Kite bot
+# Privileged intents for the Voidlink bot
 
 Status: submitted 2026-12-07, waiting for Discord's answer. The answers and videos below are what was sent.
 
-The Kite bot (application 844710218864656414) asks Discord for Server Members and Message Content, so the templates that need them can run on it. It doesn't ask for Presence. This follows Xenon's application, see `docs/privileged-intent-review.md` in the Xen repo, which has the form and what Discord's review guide asks for. Xenon Staging was approved with the same structure on 2026-11-29, 21 days after it applied.
+The Voidlink bot (application 844710218864656414) asks Discord for Server Members and Message Content, so the templates that need them can run on it. It doesn't ask for Presence. This follows Xenon's application, see `docs/privileged-intent-review.md` in the Xen repo, which has the form and what Discord's review guide asks for. Xenon Staging was approved with the same structure on 2026-11-29, 21 days after it applied.
 
 ## Why we have to apply
 
-Since June 2026, apps that reach fewer than 10,000 unique users turn privileged intents on in the Developer Portal. Bigger apps apply, and approved apps reapply every year. The review form only offers intents the app already holds. On 2026-11-19 the Kite bot was in 116 servers with 117,930 members in total and had never held either intent. On 2026-11-20 it left 112 servers that had no app and hadn't joined in the last 7 days, to get under 10,000 and turn the toggles on. By 2026-12-07 it was over 10,000 again, which opened the review.
+Since June 2026, apps that reach fewer than 10,000 unique users turn privileged intents on in the Developer Portal. Bigger apps apply, and approved apps reapply every year. The review form only offers intents the app already holds. On 2026-11-19 the Voidlink bot was in 116 servers with 117,930 members in total and had never held either intent. On 2026-11-20 it left 112 servers that had no app and hadn't joined in the last 7 days, to get under 10,000 and turn the toggles on. By 2026-12-07 it was over 10,000 again, which opened the review.
 
 Discord's guide asks for three things. The use case has to need the access and be impossible with interactions. Stored data needs a reason, a retention and security. Screenshots or a video have to show the feature working. Unclear or incomplete answers are a reason to reject.
 
@@ -40,17 +40,17 @@ Other templates need no privileged intent. Leveling, Sticky Message, AFK and Hon
 
 ## Gaps
 
-**Message text reaches every app's flows.** Intents are global, so once Discord grants Message Content, every app on the Kite bot gets message events with their text, like any bot with the intent. Only the templates that declare it read the text, which the test checks. Filtering the text out for the other apps was built and dropped. Text stays in Discord and with people who can read it there, as the Kite bot has no HTTP blocks and stored variables stay in the server. So the answers say which templates read the text, not that it only reaches them.
+**Message text reaches every app's flows.** Intents are global, so once Discord grants Message Content, every app on the Voidlink bot gets message events with their text, like any bot with the intent. Only the templates that declare it read the text, which the test checks. Filtering the text out for the other apps was built and dropped. Text stays in Discord and with people who can read it there, as the Voidlink bot has no HTTP blocks and stored variables stay in the server. So the answers say which templates read the text, not that it only reaches them.
 
 **Users can't opt out of message reading.** The form asks, and opting out isn't a requirement. The answer is no, and the Message Content answer says why. AI Automod is moderation, and letting the people it moderates opt out would defeat it.
 
-**Edited messages weren't checked on the Kite bot.** The answer says AI Automod checks edits. On the Kite bot, edits were dropped before reaching any flow, because `EventGuildID` had no case for the derived `guildevent.MessageEdit` (fixed in #1239). Custom bots weren't affected. The video leaves edits out. #1239 has to be deployed for the answer to be true.
+**Edited messages weren't checked on the Voidlink bot.** The answer says AI Automod checks edits. On the Voidlink bot, edits were dropped before reaching any flow, because `EventGuildID` had no case for the derived `guildevent.MessageEdit` (fixed in #1239). Custom bots weren't affected. The video leaves edits out. #1239 has to be deployed for the answer to be true.
 
 **Counting stores message content past 30 days.** The current number is kept until the template is removed. It's the parsed number, not the message text, and could be called game state like XP. Privacy policy section 7 calls it stored message text though, so the answer to "30 days or less" is No, and the deletion answer explains it.
 
 ## Evidence
 
-The videos were recorded on the Kite bot itself on 2026-12-07, after the toggles were turned on below 10,000 users. They use the server "merl0n's server OG", with the owner Merlin2 on the left and a second account, Merlin, on the right. Captions are in a bar above the recording, like Xenon's: one caption PNG per step, rendered from SVG with rsvg-convert and overlaid with ffmpeg's `enable='between(t,a,b)'`. The local ffmpeg has no drawtext. Nothing is cut, and the videos keep the full 2760 px width so reviewers can zoom.
+The videos were recorded on the Voidlink bot itself on 2026-12-07, after the toggles were turned on below 10,000 users. They use the server "merl0n's server OG", with the owner Merlin2 on the left and a second account, Merlin, on the right. Captions are in a bar above the recording, like Xenon's: one caption PNG per step, rendered from SVG with rsvg-convert and overlaid with ffmpeg's `enable='between(t,a,b)'`. The local ffmpeg has no drawtext. Nothing is cut, and the videos keep the full 2760 px width so reviewers can zoom.
 
 | Intent | Video | Length |
 | --- | --- | --- |
@@ -105,9 +105,9 @@ Server Members "storing off-platform" is Yes because the bot stores data about m
 
 ### What does your application do?
 
-> Kite (https://kite.onl) is a no-code Discord bot builder. People build their own bots in a visual editor, with commands, event listeners and messages. Those bots run on a bot account they create themselves in the Developer Portal. Each of those bots is a separate application with its own token, and it applies for its own intents.
+> Voidlink (https://kite.onl) is a no-code Discord bot builder. People build their own bots in a visual editor, with commands, event listeners and messages. Those bots run on a bot account they create themselves in the Developer Portal. Each of those bots is a separate application with its own token, and it applies for its own intents.
 >
-> This application is the Kite bot. People also use it to log in to kite.onl. Server admins who don't want to create their own bot can add the Kite bot to their server instead. They then turn on ready-made features in that server, like Leveling, Verification, Giveaways, Suggestions, Welcomer and AI Automod. The same features are available to bots built with Kite. Server admins set up each feature the way they want, like writing their own welcome messages, picking channels, or adding their own moderation rules. A server's setup only runs in that server. When an admin wants a bot with its own name and their own commands, they can move their setup to a bot of their own.
+> This application is the Voidlink bot. People also use it to log in to kite.onl. Server admins who don't want to create their own bot can add the Voidlink bot to their server instead. They then turn on ready-made features in that server, like Leveling, Verification, Giveaways, Suggestions, Welcomer and AI Automod. The same features are available to bots built with Voidlink. Server admins set up each feature the way they want, like writing their own welcome messages, picking channels, or adding their own moderation rules. A server's setup only runs in that server. When an admin wants a bot with its own name and their own commands, they can move their setup to a bot of their own.
 >
 > Server Members is used for Welcomer. Message Content is used for AI Automod, Counting and Starboard. Both are explained below, with videos:
 > Server Members: https://youtu.be/ckJE-oLl7NA
@@ -124,7 +124,7 @@ Why do you need it:
 
 Deletion:
 
-> Email contact@kite.onl and we delete what the Kite bot stores about you. Server admins can also delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on kite.onl. Welcomer itself stores nothing about members. Other features keep only what they need, like XP in Leveling or entries in a giveaway. Logs are deleted after 30 days.
+> Email contact@kite.onl and we delete what the Voidlink bot stores about you. Server admins can also delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on kite.onl. Welcomer itself stores nothing about members. Other features keep only what they need, like XP in Leveling or entries in a giveaway. Logs are deleted after 30 days.
 
 ### Message Content
 
@@ -147,14 +147,14 @@ Why do you need it:
 
 Deletion:
 
-> Email contact@kite.onl and we delete what the Kite bot stores about you. Server admins can delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on kite.onl. The only message content stored is the current number of a counting game, which is kept until the server removes the feature.
+> Email contact@kite.onl and we delete what the Voidlink bot stores about you. Server admins can delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on kite.onl. The only message content stored is the current number of a counting game, which is kept until the server removes the feature.
 
 ## While the review runs
 
-- Deploy #1239, so AI Automod checks edits on the Kite bot as the answer says. Restart `kite-shared` by hand after the service deploy.
+- Deploy #1239, so AI Automod checks edits on the Voidlink bot as the answer says. Restart `kite-shared` by hand after the service deploy.
 - Keep the decision models on endpoints in OpenRouter's zero data retention list. Bumping `aiDecisionModel` or `screenModel` to a version that isn't on it makes OpenRouter reject the requests.
 - Prompt logging stays off in the OpenRouter account. With it on, OpenRouter may use inputs for its own purposes (section 6.2 of its terms), which section 12(a) of Discord's Developer Terms rules out.
-- Don't add templates to the Kite bot that read message text or member events without updating these answers. The form certifies they're complete.
+- Don't add templates to the Voidlink bot that read message text or member events without updating these answers. The form certifies they're complete.
 
 ## If it's declined
 

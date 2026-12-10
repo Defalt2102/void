@@ -51,7 +51,7 @@ var billingCMD = cli.Command{
 				},
 				&cli.StringSliceFlag{
 					Name:  "subscription",
-					Usage: "Only DM about these subscriptions, by their Kite ID. Can be repeated.",
+					Usage: "Only DM about these subscriptions, by their Voidlink ID. Can be repeated.",
 				},
 				&cli.BoolFlag{
 					Name:  "reminder",

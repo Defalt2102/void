@@ -17,7 +17,7 @@ export default function AppIntegrationsPage() {
         <h1 className="text-lg font-semibold md:text-2xl mb-1">Integrations</h1>
         <p className="text-muted-foreground text-sm">
           Enable other services to use their blocks in your flows. Your key
-          stays with Kite and only goes to the service it belongs to.{" "}
+          stays with Voidlink and only goes to the service it belongs to.{" "}
           <a
             href={`${env.NEXT_PUBLIC_DOCS_LINK}/reference/integrations`}
             target="_blank"

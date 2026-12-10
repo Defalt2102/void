@@ -56,7 +56,7 @@ func RespondPaused(session *state.State, e *gateway.InteractionCreateEvent, app 
 }
 
 func pausedMessage(app *model.App, now time.Time, appBaseURL string) string {
-	footer := fmt.Sprintf("\n-# Made with [Kite](<%s>), the no-code Discord bot builder", appBaseURL)
+	footer := fmt.Sprintf("\n-# Made with [Voidlink](<%s>), the no-code Discord bot builder", appBaseURL)
 
 	start, _ := util.StartAndEndOfMonth(now)
 	if app.CreditsPausedAt.Time.Before(start) {
@@ -64,7 +64,7 @@ func pausedMessage(app *model.App, now time.Time, appBaseURL string) string {
 		return "This bot is paused because it used all of its credits for last month. It starts again in a few minutes." + footer
 	}
 	return fmt.Sprintf(
-		"This bot used all of its credits for this month, so its commands and events are paused until %s (UTC). Its owner can start it again sooner by upgrading its plan on Kite.",
+		"This bot used all of its credits for this month, so its commands and events are paused until %s (UTC). Its owner can start it again sooner by upgrading its plan on Voidlink.",
 		start.AddDate(0, 1, 0).Format("January 2"),
 	) + footer
 }

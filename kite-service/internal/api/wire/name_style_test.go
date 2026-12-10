@@ -16,7 +16,7 @@ func TestNameStyleValidate(t *testing.T) {
 	assert.Error(t, NameStyle{Font: "8bit", Effect: "solid", Colors: []int{0x1000000}}.Validate())
 }
 
-// Styles with fonts Discord no longer offers have no name in Kite.
+// Styles with fonts Discord no longer offers have no name in Voidlink.
 func TestNameStyleToWire(t *testing.T) {
 	assert.Equal(t,
 		&NameStyle{Font: "monkey_bars", Effect: "prism", Colors: []int{1, 2}},

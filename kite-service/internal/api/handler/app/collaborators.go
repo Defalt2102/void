@@ -38,8 +38,8 @@ func (h *AppHandler) HandleAppCollaboratorsList(c *handler.Context) (*wire.AppCo
 	return &res, nil
 }
 
-// collaboratorInviteTTL is how long a user has to log in to Kite after being
-// added by a Discord username that no Kite user has.
+// collaboratorInviteTTL is how long a user has to log in to Voidlink after being
+// added by a Discord username that no Voidlink user has.
 const collaboratorInviteTTL = 7 * 24 * time.Hour
 
 func (h *AppHandler) HandleAppCollaboratorCreate(c *handler.Context, req wire.AppCollaboratorCreateRequest) (*wire.AppCollaboratorCreateResponse, error) {
@@ -76,7 +76,7 @@ func (h *AppHandler) HandleAppCollaboratorCreate(c *handler.Context, req wire.Ap
 			return nil, err
 		}
 		if isUserID {
-			return nil, handler.ErrNotFound("unknown_user", "User not found. They need to log in to Kite once, or add them by their Discord username instead.")
+			return nil, handler.ErrNotFound("unknown_user", "User not found. They need to log in to Voidlink once, or add them by their Discord username instead.")
 		}
 
 		invite, err := h.appStore.UpsertCollaboratorInvite(c.Context(), &model.AppCollaboratorInvite{

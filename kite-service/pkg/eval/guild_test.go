@@ -27,7 +27,7 @@ func testSession(t *testing.T) *state.State {
 	cabinet := defaultstore.New()
 	guild := discord.Guild{
 		ID:                 testGuildID,
-		Name:               "Kite HQ",
+		Name:               "Voidlink HQ",
 		Icon:               "abc",
 		OwnerID:            7,
 		ApproximateMembers: 1234,
@@ -69,7 +69,7 @@ func TestGuildPlaceholders(t *testing.T) {
 	c := Context{Env: Env{"guild": env.Guild}}
 
 	got := evalString(t, c, "{{guild.id}}|{{guild.name}}|{{guild.member_count}}|{{guild.boost_count}}|{{guild.owner_id}}")
-	if want := "100|Kite HQ|1234|3|7"; got != want {
+	if want := "100|Voidlink HQ|1234|3|7"; got != want {
 		t.Errorf("got %q, want %q", got, want)
 	}
 	if got := evalString(t, c, "{{guild.icon_url}}"); got != "https://cdn.discordapp.com/icons/100/abc.png" {
@@ -83,12 +83,12 @@ func TestGuildPlaceholders(t *testing.T) {
 
 func TestGuildJoinPlaceholders(t *testing.T) {
 	env := NewEventEnv(&state.GuildJoinEvent{GuildCreateEvent: &gateway.GuildCreateEvent{
-		Guild:       discord.Guild{ID: testGuildID, Name: "Kite HQ"},
+		Guild:       discord.Guild{ID: testGuildID, Name: "Voidlink HQ"},
 		MemberCount: 42,
 	}}, nil)
 	c := Context{Env: Env{"guild": env.Guild}}
 
-	if got := evalString(t, c, "{{guild.name}}|{{guild.member_count}}"); got != "Kite HQ|42" {
+	if got := evalString(t, c, "{{guild.name}}|{{guild.member_count}}"); got != "Voidlink HQ|42" {
 		t.Errorf("got %q", got)
 	}
 }

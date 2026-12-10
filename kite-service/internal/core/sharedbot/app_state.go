@@ -15,7 +15,7 @@ import (
 )
 
 // AppStateManager is the gateway manager's, with the shared apps added. The
-// API runs in the clusters, which have no connection of the Kite bot, so a
+// API runs in the clusters, which have no connection of the Voidlink bot, so a
 // shared app's state comes from Discord's REST API.
 type AppStateManager struct {
 	next     store.AppStateManager
@@ -92,7 +92,7 @@ func (m *AppStateManager) AppClient(ctx context.Context, appID string) (*api.Cli
 	return client, err
 }
 
-// appState is the Kite bot as one shared app sees it. The app only sees its
+// appState is the Voidlink bot as one shared app sees it. The app only sees its
 // own server, even though the bot is in many.
 type appState struct {
 	bot     *Bot
@@ -127,7 +127,7 @@ func (s *appState) ownGuild(guildID string) bool {
 }
 
 func (s *appState) AppStatus(ctx context.Context) (store.AppStateStatus, error) {
-	// Whether the Kite bot is connected is only known in its own process.
+	// Whether the Voidlink bot is connected is only known in its own process.
 	return store.AppStateStatus{Online: true}, nil
 }
 

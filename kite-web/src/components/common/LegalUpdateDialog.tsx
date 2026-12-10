@@ -56,16 +56,16 @@ export default function LegalUpdateDialog() {
         </DialogHeader>
         <ul className="list-disc space-y-1.5 pl-5 text-sm">
           <li>
-            They cover Quick setup, where apps run on the Kite bot instead of a
+            They cover Quick setup, where apps run on the Voidlink bot instead of a
             bot of your own.
           </li>
           <li>
-            The privacy policy says what the Kite bot does with the data of
+            The privacy policy says what the Voidlink bot does with the data of
             servers and their members.
           </li>
           <li>
             The privacy policy also covers badges, API tokens and AI apps you
-            connect to Kite.
+            connect to Voidlink.
           </li>
         </ul>
         <DialogFooter>

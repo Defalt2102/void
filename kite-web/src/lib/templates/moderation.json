@@ -19,7 +19,7 @@
     },
     {
       "question": "Can I change the replies or log actions to a channel?",
-      "answer": "Yes. Once added, the commands are normal Kite commands. Open one in the editor to change its reply, or add a Send message block that posts each action to a log channel."
+      "answer": "Yes. Once added, the commands are normal Voidlink commands. Open one in the editor to change its reply, or add a Send message block that posts each action to a log channel."
     }
   ],
   "usage": {

@@ -11,16 +11,16 @@ export default function TermsOfServicePage() {
         <p>Last updated: {formatLegalDate(legalUpdatedAt)}</p>
         <p>
           These terms are an agreement between you and Merlin Fuchs, Alte Str.
-          5, 04229 Leipzig, Germany (&quot;Kite&quot;, &quot;we&quot;,
+          5, 04229 Leipzig, Germany (&quot;Voidlink&quot;, &quot;we&quot;,
           &quot;us&quot;). They cover kite.onl, the dashboard, the API and the
-          bots Kite runs for you (together, the &quot;Service&quot;). The{" "}
+          bots Voidlink runs for you (together, the &quot;Service&quot;). The{" "}
           <Link href="/privacy">Privacy Policy</Link> explains which data we
           process and why.
         </p>
 
         <h2 id="account">1. Your account</h2>
         <p>
-          You must be at least 18 years old to use Kite. If you use Kite for an
+          You must be at least 18 years old to use Voidlink. If you use Voidlink for an
           organization, you confirm that you may agree to these terms for it.
         </p>
         <p>
@@ -34,8 +34,8 @@ export default function TermsOfServicePage() {
         <h2 id="bots">2. Your bots</h2>
         <p>
           Apps with Custom setup run on a custom bot, a Discord application that
-          you create in the Discord Developer Portal and own. You give Kite its
-          bot token so Kite can run the bot for you. Towards Discord, you stay
+          you create in the Discord Developer Portal and own. You give Voidlink its
+          bot token so Voidlink can run the bot for you. Towards Discord, you stay
           the developer of the application.
         </p>
         <p>
@@ -73,17 +73,17 @@ export default function TermsOfServicePage() {
           messages, and for following the laws that apply to your bot.
         </p>
         <p>
-          Kite isn&apos;t affiliated with or endorsed by Discord. Discord can
+          Voidlink isn&apos;t affiliated with or endorsed by Discord. Discord can
           take action against your application on its own, and we have no
           influence on that.
         </p>
         <p id="kite-bot">
-          Apps with Quick setup run on the Kite bot, which is our own Discord
+          Apps with Quick setup run on the Voidlink bot, which is our own Discord
           application. It only runs templates we make, which we can change,
           update and remove. You choose which of them run in your server and how
           they&apos;re set up. You&apos;re responsible for the settings, texts
           and images you add, like the bot&apos;s name and avatar in your
-          server. We are the developer of the Kite bot towards Discord and the
+          server. We are the developer of the Voidlink bot towards Discord and the
           controller of its data. The{" "}
           <Link href="/privacy#kite-bot">Privacy Policy</Link> explains how we
           handle it. Sections 3 and 4 don&apos;t apply to these apps.
@@ -91,14 +91,14 @@ export default function TermsOfServicePage() {
         <p>
           When you switch an app to Custom setup, you become its owner and it
           runs on your custom bot from then on. Sections 3 and 4 then apply to
-          it. The Kite bot stays in your server until you remove it.
+          it. The Voidlink bot stays in your server until you remove it.
         </p>
 
-        <h2 id="service-provider">3. Kite as your service provider</h2>
+        <h2 id="service-provider">3. Voidlink as your service provider</h2>
         <p>
-          Under the Discord Developer Terms of Service, Kite is a service
+          Under the Discord Developer Terms of Service, Voidlink is a service
           provider that runs your application on your behalf. By adding a bot
-          token to Kite, you instruct us to use it for you, and we agree to:
+          token to Voidlink, you instruct us to use it for you, and we agree to:
         </p>
         <ul>
           <li>
@@ -117,36 +117,36 @@ export default function TermsOfServicePage() {
             as if we were in your place;
           </li>
           <li>
-            when you delete your app or stop using Kite, immediately stop using
+            when you delete your app or stop using Voidlink, immediately stop using
             the Discord APIs for it and promptly delete the API Data we have for
             it, as described in the Privacy Policy.
           </li>
         </ul>
         <p>
           Your instructions are the flows, messages and settings you create in
-          Kite for your app, and the actions you and your collaborators take for
+          Voidlink for your app, and the actions you and your collaborators take for
           it in the dashboard or through our API. You also instruct us to send
           you notices about your app through your bot, like when it has used
           most or all of its credits. You can turn them off in your app&apos;s
           settings. While your app is paused for credits, you also instruct us
           to reply to anyone who uses it that it&apos;s paused, with a short
-          note that it&apos;s made with Kite. This section is our written
+          note that it&apos;s made with Voidlink. This section is our written
           agreement as your service provider under section 12(a) of the Discord
           Developer Terms of Service.
         </p>
 
         <h2 id="data-processing">4. Data processing on your behalf</h2>
         <p>
-          When your bot runs, Kite processes personal data of people on Discord,
+          When your bot runs, Voidlink processes personal data of people on Discord,
           like their user IDs, names, roles and messages, and anything your
           flows store or send elsewhere. For this data, you are the controller
-          and Kite is your processor under Art. 28 GDPR. This section is our
+          and Voidlink is your processor under Art. 28 GDPR. This section is our
           data processing agreement.
         </p>
         <ul>
           <li>
             Subject, purpose and duration: running your bot as you build it in
-            Kite, for as long as the app exists in Kite.
+            Voidlink, for as long as the app exists in Voidlink.
           </li>
           <li>
             Data and data subjects: data about Discord users, server members,
@@ -156,7 +156,7 @@ export default function TermsOfServicePage() {
           </li>
           <li>
             We only process this data on your instructions, which are your
-            flows, messages and settings in Kite and the actions taken for your
+            flows, messages and settings in Voidlink and the actions taken for your
             app in the dashboard or through our API. If we think an instruction
             breaks data protection law, we&apos;ll tell you.
           </li>
@@ -166,14 +166,14 @@ export default function TermsOfServicePage() {
             measures under Art. 32 GDPR. Among them: servers in Germany with
             encrypted disks, encrypted connections and backups, bot tokens and
             secrets encrypted once more, and access limited to the people who
-            run Kite.
+            run Voidlink.
           </li>
           <li>
             You allow us to use the subprocessors listed in the{" "}
             <Link href="/privacy#recipients">Privacy Policy</Link>. We bind them
             to the same data protection obligations. We add new subprocessors to
             that list before we use them, and you can object by contacting us.
-            If we can&apos;t resolve the objection, you can stop using Kite for
+            If we can&apos;t resolve the objection, you can stop using Voidlink for
             the affected app.
           </li>
           <li>
@@ -207,7 +207,7 @@ export default function TermsOfServicePage() {
         </p>
 
         <h2 id="acceptable-use">6. Acceptable use</h2>
-        <p>You must not use Kite to:</p>
+        <p>You must not use Voidlink to:</p>
         <ul>
           <li>break the law or the rules of Discord;</li>
           <li>
@@ -227,7 +227,7 @@ export default function TermsOfServicePage() {
             Discord passwords or user tokens;
           </li>
           <li>
-            attack, overload or probe Kite, Discord or other services, including
+            attack, overload or probe Voidlink, Discord or other services, including
             through HTTP requests from flows;
           </li>
           <li>
@@ -239,12 +239,12 @@ export default function TermsOfServicePage() {
           If you break these terms, we can disable a flow or bot, remove
           content, or suspend your account. We&apos;ll usually warn you first,
           unless the violation is serious or we have to act right away to
-          protect people, Discord or Kite.
+          protect people, Discord or Voidlink.
         </p>
 
         <h2 id="plans">7. Plans, credits and payment</h2>
         <p>
-          Kite has a free plan and paid plans, which are described on the{" "}
+          Voidlink has a free plan and paid plans, which are described on the{" "}
           <Link href="/pricing">pricing page</Link>. Running blocks uses
           credits, and each plan includes a number of credits per month. When an
           app runs out of credits, its bot pauses until it has credits again,
@@ -270,7 +270,7 @@ export default function TermsOfServicePage() {
         <h2 id="content">8. Your content and templates</h2>
         <p>
           You keep all rights to the flows, messages, images and other content
-          you add to Kite. You give us the rights we need to store, run and show
+          you add to Voidlink. You give us the rights we need to store, run and show
           it to provide the Service to you and your collaborators.
         </p>
         <p>
@@ -281,11 +281,11 @@ export default function TermsOfServicePage() {
           you listed.
         </p>
         <p>
-          By making a template or a share code, you give other Kite users a
+          By making a template or a share code, you give other Voidlink users a
           free, non-exclusive, worldwide and permanent license to add it to
           their apps, use and change it there, and keep what they added if you
           change or delete the template later. You also give us the right to
-          show and describe it in Kite and on kite.onl. Only share content you
+          show and describe it in Voidlink and on kite.onl. Only share content you
           have the rights to, and never put secrets or other people&apos;s
           personal data in a template.
         </p>
@@ -327,7 +327,7 @@ export default function TermsOfServicePage() {
         </p>
         <p>
           You can report a template on its page when you are logged in. Anyone
-          can also report a template, or other content on Kite they believe is
+          can also report a template, or other content on Voidlink they believe is
           illegal, by email to{" "}
           <a href="mailto:contact@kite.onl">contact@kite.onl</a>, with the link
           and the reason. We look at every report by hand. If you report by
@@ -344,22 +344,22 @@ export default function TermsOfServicePage() {
         </p>
         <p>
           Authorities, the European Commission and users can reach us about
-          content on Kite at{" "}
+          content on Voidlink at{" "}
           <a href="mailto:contact@kite.onl">contact@kite.onl</a>, in English or
           German.
         </p>
 
         <h2 id="availability">10. Availability and changes</h2>
         <p>
-          We work to keep Kite running, but we can&apos;t promise it will always
+          We work to keep Voidlink running, but we can&apos;t promise it will always
           be available. Maintenance, problems with Discord or other services,
           and things outside our control can interrupt it. Integrations with
           other services only work while those services allow it.
         </p>
         <p>
-          We keep developing Kite and may change or remove features. We&apos;ll
+          We keep developing Voidlink and may change or remove features. We&apos;ll
           tell you in advance about changes that significantly affect how you
-          use Kite.
+          use Voidlink.
         </p>
 
         <h2 id="liability">11. Liability</h2>
@@ -386,7 +386,7 @@ export default function TermsOfServicePage() {
 
         <h2 id="termination">12. Ending the agreement</h2>
         <p>
-          You can stop using Kite at any time. You can delete an app in its
+          You can stop using Voidlink at any time. You can delete an app in its
           settings. To delete your account, email us at{" "}
           <a href="mailto:contact@kite.onl">contact@kite.onl</a>.
         </p>
@@ -405,7 +405,7 @@ export default function TermsOfServicePage() {
           changes in the law, or changes to Discord&apos;s terms. We&apos;ll
           tell you about changes at least two weeks before they apply to you, in
           the dashboard or by email. If you don&apos;t agree, you can stop using
-          Kite and delete your apps before then. If you keep using Kite after
+          Voidlink and delete your apps before then. If you keep using Voidlink after
           that date, the new terms apply, and we&apos;ll point this out when we
           tell you about the change. Changes that only benefit you or that the
           law requires can apply right away. Changes to plans and prices follow{" "}

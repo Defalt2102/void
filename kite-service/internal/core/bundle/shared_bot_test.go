@@ -12,10 +12,10 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// sharedBotBlocks are the blocks bundles for the Kite bot can use. Others are
+// sharedBotBlocks are the blocks bundles for the Voidlink bot can use. Others are
 // left out on purpose, like DMs, HTTP requests, code, the bot's status and
-// voice, or because no bundle for the Kite bot needs them yet. Add a block
-// once it's checked that it works in the view of the Kite bot an app gets,
+// voice, or because no bundle for the Voidlink bot needs them yet. Add a block
+// once it's checked that it works in the view of the Voidlink bot an app gets,
 // see the sharedbot package.
 var sharedBotBlocks = map[flow.FlowNodeType]bool{
 	"entry_command":          true,
@@ -43,7 +43,7 @@ var sharedBotBlocks = map[flow.FlowNodeType]bool{
 	"action_variable_set":            true,
 }
 
-// sharedBotIntents are the intents the Kite bot can get, with the
+// sharedBotIntents are the intents the Voidlink bot can get, with the
 // privileged ones once Discord grants them. Templates that need others, like
 // voice states or DMs, can't run on it.
 const sharedBotIntents = model.Intents(gateway.IntentGuildMessages | gateway.IntentGuildMessageReactions | gateway.IntentGuildMembers | gateway.IntentMessageContent)
@@ -51,7 +51,7 @@ const sharedBotIntents = model.Intents(gateway.IntentGuildMessages | gateway.Int
 // readsContent matches what reads the text of messages in a flow, like
 // event.message.content in a placeholder or an event filter on it. Get
 // Message is there for the text too. A bundle that reads it without saying so
-// gets empty text on the Kite bot.
+// gets empty text on the Voidlink bot.
 var readsContent = regexp.MustCompile(`\.(content|embeds|attachments|components)\b|"action_message_get"|"event_filter_target":\s*"message_content"`)
 
 // neededIntents are the intents the bundle's flows need: what its event
@@ -112,7 +112,7 @@ func TestSharedBotBundles(t *testing.T) {
 			require.Equal(t, "discord", l.Source, "%s: %s", b.ID, l.ID)
 		}
 
-		require.True(t, sharedBotIntents.Has(b.Intents), "%s needs intents the Kite bot can't get: %v", b.ID, b.Intents.Names())
+		require.True(t, sharedBotIntents.Has(b.Intents), "%s needs intents the Voidlink bot can't get: %v", b.ID, b.Intents.Names())
 
 		for _, raw := range bundleFlows(b) {
 			var f flow.FlowData
@@ -123,14 +123,14 @@ func TestSharedBotBundles(t *testing.T) {
 				allowed := sharedBotBlocks[node.Type] ||
 					strings.HasPrefix(typ, "control_") ||
 					strings.HasPrefix(typ, "option_")
-				require.True(t, allowed, "%s uses %s, which the Kite bot can't run", b.ID, typ)
+				require.True(t, allowed, "%s uses %s, which the Voidlink bot can't run", b.ID, typ)
 			}
 		}
 	}
 }
 
 // readsContent finds the templates that read message text, also ones that
-// aren't on the Kite bot yet.
+// aren't on the Voidlink bot yet.
 func TestReadsContent(t *testing.T) {
 	want := map[string]bool{
 		"ai-automod":     true,

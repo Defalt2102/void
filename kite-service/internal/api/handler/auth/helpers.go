@@ -27,7 +27,7 @@ func (h *AuthHandler) authenticateWithCode(c *handler.Context, code string) (str
 	return token, session, err
 }
 
-// authenticate logs in the Discord user of the client, creating their Kite
+// authenticate logs in the Discord user of the client, creating their Voidlink
 // user on their first login.
 func (h *AuthHandler) authenticate(c *handler.Context, client *http.Client) (string, *model.Session, *model.User, error) {
 	resp, err := client.Get("https://discord.com/api/users/@me")

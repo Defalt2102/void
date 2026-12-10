@@ -20,7 +20,7 @@ export default function AppCreditsPopup() {
   const app = useApp();
   const credits = useUsageCredits();
   const creditsPerMonth = useAppFeature((f) => f.usage_credits_per_month);
-  // The page of apps on the Kite bot shows the credits itself.
+  // The page of apps on the Voidlink bot shows the credits itself.
   const sharedBot = useSharedBot();
   const router = useRouter();
   const onKiteBotHome = sharedBot && router.pathname === "/apps/[appId]";

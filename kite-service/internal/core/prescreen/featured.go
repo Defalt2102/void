@@ -18,7 +18,7 @@ var featuredSchema = map[string]any{
 	"properties": map[string]any{
 		"reason": map[string]any{
 			"type":        "string",
-			"description": "What made you decide, in one short sentence, for the Kite staff.",
+			"description": "What made you decide, in one short sentence, for the Voidlink staff.",
 		},
 		"featurable": map[string]any{
 			"type":        "boolean",

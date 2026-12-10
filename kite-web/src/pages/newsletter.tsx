@@ -14,12 +14,12 @@ export default function NewsletterPage() {
 
   return (
     <HomeLayout
-      title="Newsletter: Kite updates by email"
-      description="Updates by email from Merlin, the developer of Kite, the free Discord bot maker, about Kite and the new things he builds."
+      title="Newsletter: Voidlink updates by email"
+      description="Updates by email from Merlin, the developer of Voidlink, the free Discord bot maker, about Voidlink and the new things he builds."
     >
       <section className="container max-w-3xl py-16 md:py-24">
         <h1 className="text-4xl md:text-5xl font-bold">
-          Kite updates by email
+          Voidlink updates by email
         </h1>
 
         <div className="mt-10 rounded-lg border bg-muted/30 p-6">

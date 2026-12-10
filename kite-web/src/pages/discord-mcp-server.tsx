@@ -55,9 +55,9 @@ const clients = [
 
 const steps = [
   {
-    title: "Add Kite to your client",
+    title: "Add Voidlink to your client",
     description:
-      "Paste Kite's URL into Claude, ChatGPT, Claude Code, or Codex. Cursor and a few others use an API token instead.",
+      "Paste Voidlink's URL into Claude, ChatGPT, Claude Code, or Codex. Cursor and a few others use an API token instead.",
   },
   {
     title: "Sign in and pick its access",
@@ -67,7 +67,7 @@ const steps = [
   {
     title: "Describe your bot",
     description:
-      "Ask for a command or an event in plain words. The client builds the flow, Kite checks it, and it goes live in your server.",
+      "Ask for a command or an event in plain words. The client builds the flow, Voidlink checks it, and it goes live in your server.",
   },
 ];
 
@@ -117,7 +117,7 @@ const comparison = [
   {
     feature: "Hosting",
     code: "A server you pay for and keep running",
-    kite: "Free and 24/7 on Kite's servers",
+    kite: "Free and 24/7 on Voidlink's servers",
   },
   {
     feature: "Changes",
@@ -127,7 +127,7 @@ const comparison = [
   {
     feature: "Buttons, modals, and variables",
     code: "Code the client writes and you debug",
-    kite: "Built-in blocks that Kite checks",
+    kite: "Built-in blocks that Voidlink checks",
   },
   {
     feature: "When it breaks",
@@ -147,13 +147,13 @@ const extras = [
     icon: UserRoundIcon,
     title: "Your own bot",
     description:
-      "The bot is your own Discord application with your name and avatar. You can replace Kite's default status with your own for free.",
+      "The bot is your own Discord application with your name and avatar. You can replace Voidlink's default status with your own for free.",
   },
   {
     icon: CodeIcon,
     title: "Open source",
     description:
-      "Kite's code is on GitHub. You can see how your bot runs, or host Kite yourself.",
+      "Voidlink's code is on GitHub. You can see how your bot runs, or host Voidlink yourself.",
   },
 ];
 
@@ -179,32 +179,32 @@ const faqs: FAQProps[] = [
   {
     question: "What is an MCP server?",
     answer:
-      "MCP, the Model Context Protocol, is a standard way for AI clients to use tools of other apps. Kite's MCP server gives clients tools to read and build your Discord bot, like listing your commands or adding a block to a flow.",
+      "MCP, the Model Context Protocol, is a standard way for AI clients to use tools of other apps. Voidlink's MCP server gives clients tools to read and build your Discord bot, like listing your commands or adding a block to a flow.",
   },
   {
-    question: "Which AI clients work with Kite?",
+    question: "Which AI clients work with Voidlink?",
     answer:
-      "Claude, ChatGPT, Claude Code, Codex, and VS Code connect by signing in to Kite. Cursor, OpenCode, Antigravity, Gemini CLI, Devin Desktop and other clients that connect to remote MCP servers use an API token instead.",
+      "Claude, ChatGPT, Claude Code, Codex, and VS Code connect by signing in to Voidlink. Cursor, OpenCode, Antigravity, Gemini CLI, Devin Desktop and other clients that connect to remote MCP servers use an API token instead.",
   },
   {
     question: "Does it cost anything?",
     answer:
-      "No. Kite hosts your bot 24/7 for free, and the MCP server works on every plan without using credits or Flow AI prompts. The flows it builds use credits when they run, like any other flow, and the free plan has 10,000 a month.",
+      "No. Voidlink hosts your bot 24/7 for free, and the MCP server works on every plan without using credits or Flow AI prompts. The flows it builds use credits when they run, like any other flow, and the free plan has 10,000 a month.",
   },
   {
     question: "Why not have Claude Code or Codex write a discord.js bot?",
     answer:
-      "You can, but then you host the bot yourself and keep it running, and only someone who reads the code can change it. With Kite, the bot runs on Kite's servers for free, and anyone on your team can open what the client built in the editor and change it.",
+      "You can, but then you host the bot yourself and keep it running, and only someone who reads the code can change it. With Voidlink, the bot runs on Voidlink's servers for free, and anyone on your team can open what the client built in the editor and change it.",
   },
   {
     question: "Is it safe to let an AI change my bot?",
     answer:
-      "You choose what each client can do, and every change can be undone from the history. Kite tells the client to only delete or disable things you asked for. If you use an API token, keep it private, because anyone who has it can control your bot.",
+      "You choose what each client can do, and every change can be undone from the history. Voidlink tells the client to only delete or disable things you asked for. If you use an API token, keep it private, because anyone who has it can control your bot.",
   },
   {
     question: "Do I need to host the bot myself?",
     answer:
-      "No. Kite runs your bot 24/7. The AI client only builds and changes it, so the bot keeps running when you close the client.",
+      "No. Voidlink runs your bot 24/7. The AI client only builds and changes it, so the bot keeps running when you close the client.",
   },
 ];
 
@@ -219,7 +219,7 @@ export default function DiscordMCPServerPage() {
   return (
     <HomeLayout
       title="Discord MCP server for Claude, ChatGPT, Claude Code, and Codex"
-      description="Connect Claude, ChatGPT, Claude Code, or Codex to Kite's MCP server and let AI build the commands and events of your Discord bot. Kite hosts the bot for you."
+      description="Connect Claude, ChatGPT, Claude Code, or Codex to Voidlink's MCP server and let AI build the commands and events of your Discord bot. Voidlink hosts the bot for you."
       jsonLd={[faqJsonLd(faqs)]}
     >
       <section className="relative container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-16 md:py-24">
@@ -235,8 +235,8 @@ export default function DiscordMCPServerPage() {
             </span>
           </h1>
           <p className="text-xl text-muted-foreground mt-6">
-            Connect your AI client to Kite, describe what your bot should do,
-            and it builds the commands, event listeners, and messages. Kite runs
+            Connect your AI client to Voidlink, describe what your bot should do,
+            and it builds the commands, event listeners, and messages. Voidlink runs
             the bot 24/7 for free, so there&apos;s nothing to deploy or host.
           </p>
           <div className="mt-8 flex flex-col md:flex-row justify-center lg:justify-start gap-4">
@@ -318,7 +318,7 @@ export default function DiscordMCPServerPage() {
             copy={copy}
           />
           <p className="mt-3 text-sm text-muted-foreground">
-            For clients that need a token, Kite shows their setup when you
+            For clients that need a token, Voidlink shows their setup when you
             create one under API tokens. New to this? Follow the guide for{" "}
             <Link
               href="/guides/make-a-discord-bot-with-claude"
@@ -392,7 +392,7 @@ export default function DiscordMCPServerPage() {
           <p className="text-lg text-muted-foreground mt-4">
             Claude Code and Codex can write a discord.js or discord.py bot too.
             Then you need a server that runs it, and every change goes through
-            the code. On Kite, the client builds flows that Kite runs, and you
+            the code. On Voidlink, the client builds flows that Voidlink runs, and you
             can open them in the editor and change them yourself.
           </p>
         </div>
@@ -402,7 +402,7 @@ export default function DiscordMCPServerPage() {
               <div className="px-5 py-3 text-muted-foreground">
                 A bot in code
               </div>
-              <div className="px-5 py-3 text-primary">Kite</div>
+              <div className="px-5 py-3 text-primary">Voidlink</div>
             </div>
             {comparison.map((row) => (
               <div key={row.feature} className="border-b last:border-b-0">
@@ -425,7 +425,7 @@ export default function DiscordMCPServerPage() {
           <div className="min-w-0">
             <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
               <PencilLineIcon className="size-4 text-primary" />
-              What the client built, open in Kite&apos;s editor
+              What the client built, open in Voidlink&apos;s editor
             </div>
             <ShowcaseVisual
               showcase={{

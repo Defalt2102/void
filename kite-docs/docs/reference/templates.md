@@ -8,11 +8,11 @@ sidebar_position: 9
 
 Templates add ready-made commands and event listeners to your app. You can change them afterwards like anything you built yourself.
 
-Find them under `Marketplace` in the sidebar, or on [kite.onl/marketplace](https://kite.onl/marketplace). The marketplace has Kite's templates and [templates users made](#your-own-templates), which Kite reviews before listing them.
+Find them under `Marketplace` in the sidebar, or on [kite.onl/marketplace](https://kite.onl/marketplace). The marketplace has Voidlink's templates and [templates users made](#your-own-templates), which Voidlink reviews before listing them.
 
 Click on `Star` on a template's page to find it again later under `Starred` in the Marketplace. The marketplace can sort by `Most starred`, and shows how many users starred a template once it's 5 or more. You can't star your own templates.
 
-Kite's templates:
+Voidlink's templates:
 
 - **Moderation**: The commands `/ban`, `/unban`, `/kick` and `/mute`.
 - **AI Automod**: Checks every message with AI, also when it's edited, and deletes spam, scams, ads and insults. Deleted messages go to a log channel you pick. Messages the AI isn't sure about stay up and go to the log channel for a moderator to decide. You can add rules of your own. Each check costs 1 credit, so on a busy server set `New Member Days` to only check members who joined recently.
@@ -91,13 +91,13 @@ Click on `Edit page` on the page of your template to change its name, descriptio
 
 Click on `Copy link` on the page of your template and send the link. Anyone with it can see what's inside and add it to their app after logging in.
 
-The link can't be guessed, and search engines are told not to index it. Kite doesn't review templates shared this way, so their page says they're made by a user.
+The link can't be guessed, and search engines are told not to index it. Voidlink doesn't review templates shared this way, so their page says they're made by a user.
 
 The page also lists what the blocks can do, like banning members, deleting messages or sending requests to other websites. A template runs with the bot and credits of whoever adds it, so check this before adding one.
 
 ### Listing in the Marketplace
 
-Click on `List in Marketplace` on its page, choose an icon and category, and write `How it works`. Read [Publishing a template](../guides/publishing-templates.md) first. Kite reviews the newest version and the page before listing it. The page shows whether it's in review, or why it wasn't approved. If you're on the [Kite Discord server](https://discord.gg/rNd9jWHnXh), the Kite bot also sends you a direct message when it's approved, rejected or taken down.
+Click on `List in Marketplace` on its page, choose an icon and category, and write `How it works`. Read [Publishing a template](../guides/publishing-templates.md) first. Voidlink reviews the newest version and the page before listing it. The page shows whether it's in review, or why it wasn't approved. If you're on the [Voidlink Discord server](https://discord.gg/rNd9jWHnXh), the Voidlink bot also sends you a direct message when it's approved, rejected or taken down.
 
 Once it's listed, its link leads to its page in the Marketplace. New versions and changes to its page are reviewed too. Until they're approved, apps keep getting the last approved version and the Marketplace shows the last approved page.
 
@@ -107,17 +107,17 @@ Your name on the page of a listed template leads to your creator page. It shows 
 
 `Remove from Marketplace` takes it out again. Apps that added it stay on the last approved version, and listing it again needs a new review.
 
-### What Kite Approves
+### What Voidlink Approves
 
-Kite approves templates that work, are useful to other servers and follow the [template rules](https://kite.onl/terms#moderation). [Publishing a template](../guides/publishing-templates.md#what-kite-approves) explains what gets rejected, and how to build a template that works in any server.
+Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://kite.onl/terms#moderation). [Publishing a template](../guides/publishing-templates.md#what-kite-approves) explains what gets rejected, and how to build a template that works in any server.
 
 ### Templates made by others
 
 They show up under `Added to this app` on the `Your templates` page of the app you added them to. If the maker deletes one, what it added stays in your app and keeps working, but doesn't get updates anymore. You can still remove it from its page.
 
-If a template breaks the rules, for example because it harms servers or collects data it shouldn't, click on `Report` on its page. Kite looks at every report, and the maker doesn't see who reported it.
+If a template breaks the rules, for example because it harms servers or collects data it shouldn't, click on `Report` on its page. Voidlink looks at every report, and the maker doesn't see who reported it.
 
-A template Kite takes down is gone for everyone but its maker, who sees why and can appeal on the Discord server. Apps that added it keep what it added, but should check what it does.
+A template Voidlink takes down is gone for everyone but its maker, who sees why and can appeal on the Discord server. Apps that added it keep what it added, but should check what it does.
 
 ## Sharing commands, event listeners, and message templates
 

@@ -165,7 +165,7 @@ func warnNoEgressProxy() {
 }
 
 // flowAIDecisions is the decision model that checks Flow AI prompts, or nil
-// without an OpenRouter key. The calls are Kite's own, so they skip the
+// without an OpenRouter key. The calls are Voidlink's own, so they skip the
 // egress proxy of flow requests.
 func flowAIDecisions(cfg *config.Config) provider.DecisionProvider {
 	if cfg.OpenRouter.APIKey == "" {

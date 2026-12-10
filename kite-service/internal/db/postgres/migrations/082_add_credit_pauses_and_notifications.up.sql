@@ -15,7 +15,7 @@ UPDATE apps SET
     credits_paused_at = updated_at
 WHERE NOT enabled AND disabled_reason = 'No credits remaining';
 
--- Notifications are what Kite told the owner of an app or a user, for the
+-- Notifications are what Voidlink told the owner of an app or a user, for the
 -- dashboard. Ones with a dedupe_key are sent once per key, like once a month.
 CREATE TABLE IF NOT EXISTS notifications (
     id TEXT PRIMARY KEY,

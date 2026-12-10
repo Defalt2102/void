@@ -50,7 +50,7 @@ type DiscordProvider struct {
 	webhooks        *WebhookCache
 	session         *state.State
 	voice           *VoiceManager
-	// shared is set for apps on the Kite bot. Their session only reaches
+	// shared is set for apps on the Voidlink bot. Their session only reaches
 	// their own server, but commands sent over the bot's gateway connection
 	// aren't checked by it.
 	shared bool
@@ -455,7 +455,7 @@ func (p *DiscordProvider) StopAudio(ctx context.Context, guildID discord.GuildID
 
 func (p *DiscordProvider) UpdatePresence(ctx context.Context, status discord.Status, activity discord.Activity) error {
 	if p.shared {
-		return fmt.Errorf("this app runs on the Kite bot, whose status is the same in every server and can't be changed")
+		return fmt.Errorf("this app runs on the Voidlink bot, whose status is the same in every server and can't be changed")
 	}
 
 	// Part of the same paid feature as rotating statuses in the app settings
@@ -860,7 +860,7 @@ func (p *DecisionProvider) Decide(ctx context.Context, opts provider.DecideOpts)
 		}
 		json.NewDecoder(io.LimitReader(resp.Body, 64*1024)).Decode(&res)
 
-		// Problems with Kite's own key or credits are the operator's, not
+		// Problems with Voidlink's own key or credits are the operator's, not
 		// something the app's flow should show.
 		switch resp.StatusCode {
 		case http.StatusUnauthorized, http.StatusPaymentRequired, http.StatusForbidden:

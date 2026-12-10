@@ -43,12 +43,12 @@ func (n *Notifier) BundleReviewDecided(b *model.Bundle, review *model.BundleRevi
 	}
 	if review.Status == model.BundleReviewStatusApproved {
 		n.DM(b.Owner.DiscordID, fmt.Sprintf(
-			"Kite approved version %d of your template **%s**. It's listed in the Marketplace: %s/marketplace/%s",
+			"Voidlink approved version %d of your template **%s**. It's listed in the Marketplace: %s/marketplace/%s",
 			review.Version, escape(b.Name), n.appBaseURL, b.ID,
 		))
 		return
 	}
-	n.rejected(b, review, "Kite", "")
+	n.rejected(b, review, "Voidlink", "")
 }
 
 // BundleAutoRejected tells the owner of the bundle that the pre-screen
@@ -58,7 +58,7 @@ func (n *Notifier) BundleAutoRejected(b *model.Bundle, review *model.BundleRevie
 	if n == nil {
 		return
 	}
-	n.rejected(b, review, "Kite's automatic check", "\nIf you think the check got it wrong, ask on our Discord server.")
+	n.rejected(b, review, "Voidlink's automatic check", "\nIf you think the check got it wrong, ask on our Discord server.")
 	n.Review(fmt.Sprintf(
 		"The pre-screen rejected version %d of **%s** (%s): %s\nReopen it if that's wrong: %s/admin/reviews",
 		review.Version, escape(b.Name), rejectReason, review.Reason, n.appBaseURL,
@@ -74,14 +74,14 @@ func (n *Notifier) rejected(b *model.Bundle, review *model.BundleReview, who str
 	))
 }
 
-// BundleRemoved tells the owner of the bundle that Kite took it down. The
+// BundleRemoved tells the owner of the bundle that Voidlink took it down. The
 // bundle has its owner.
 func (n *Notifier) BundleRemoved(b *model.Bundle, reason string) {
 	if n == nil {
 		return
 	}
 	n.DM(b.Owner.DiscordID, fmt.Sprintf(
-		"Kite took your template **%s** down for breaking the rules: %s\n\nOnly you can see it now. To appeal, ask on our Discord server.%s",
+		"Voidlink took your template **%s** down for breaking the rules: %s\n\nOnly you can see it now. To appeal, ask on our Discord server.%s",
 		escape(b.Name), reason, n.bundlePageLink(b),
 	))
 }
@@ -106,14 +106,14 @@ func escape(s string) string {
 	return markdownEscaper.Replace(s)
 }
 
-// UserBanned tells the user that Kite banned them from a feature and why.
+// UserBanned tells the user that Voidlink banned them from a feature and why.
 func (n *Notifier) UserBanned(user *model.User, ban *model.UserBan) {
 	if n == nil {
 		return
 	}
-	msg := "Kite banned you from submitting templates to the Marketplace: %s\n\nYour listed templates stay listed, but new versions of them aren't reviewed, so apps keep the version they have. To appeal, ask on our Discord server."
+	msg := "Voidlink banned you from submitting templates to the Marketplace: %s\n\nYour listed templates stay listed, but new versions of them aren't reviewed, so apps keep the version they have. To appeal, ask on our Discord server."
 	if ban.Feature == model.UserBanFeatureKite {
-		msg = "Kite banned you: %s\n\nYou can't use Kite anymore and your bots were stopped. To appeal, ask on our Discord server."
+		msg = "Voidlink banned you: %s\n\nYou can't use Voidlink anymore and your bots were stopped. To appeal, ask on our Discord server."
 	}
 	n.DM(user.DiscordID, fmt.Sprintf(msg, ban.Reason))
 }

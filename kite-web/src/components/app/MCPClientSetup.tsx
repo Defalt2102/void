@@ -6,12 +6,12 @@ interface Client {
   name: string;
   hint: string;
   config: string;
-  // Opens the client with Kite filled in, like Claude's add connector dialog.
+  // Opens the client with Voidlink filled in, like Claude's add connector dialog.
   link?: { label: string; href: string };
 }
 
 // How to connect MCP clients to the server at url, as config to copy. Without
-// a token, clients sign in to Kite. Clients that can't, like Cursor, need a
+// a token, clients sign in to Voidlink. Clients that can't, like Cursor, need a
 // token.
 export default function MCPClientSetup({
   url,
@@ -78,20 +78,20 @@ function signInClients(url: string): Client[] {
   return [
     {
       name: "Claude",
-      hint: "Click Add to Claude to open its Add custom connector dialog with Kite filled in, or add the URL under Customize, Connectors in claude.ai or the Claude app. Claude then opens Kite so you can sign in.",
+      hint: "Click Add to Claude to open its Add custom connector dialog with Voidlink filled in, or add the URL under Customize, Connectors in claude.ai or the Claude app. Claude then opens Voidlink so you can sign in.",
       config: url,
       link: {
         label: "Add to Claude",
         href: `https://claude.ai/customize/connectors?${new URLSearchParams({
           modal: "add-custom-connector",
-          connectorName: "Kite",
+          connectorName: "Voidlink",
           connectorUrl: url,
         })}`,
       },
     },
     {
       name: "ChatGPT",
-      hint: "Open chatgpt.com/plugins, click +, choose Add custom MCP server and paste this URL. Then mention @Kite in a chat.",
+      hint: "Open chatgpt.com/plugins, click +, choose Add custom MCP server and paste this URL. Then mention @Voidlink in a chat.",
       config: url,
     },
     {
@@ -101,12 +101,12 @@ function signInClients(url: string): Client[] {
     },
     {
       name: "Codex",
-      hint: "Run this in a terminal, or add the URL under Plugins, MCPs in the ChatGPT app. Run codex mcp login kite if it doesn't open Kite to sign in.",
+      hint: "Run this in a terminal, or add the URL under Plugins, MCPs in the ChatGPT app. Run codex mcp login kite if it doesn't open Voidlink to sign in.",
       config: `codex mcp add kite --url ${url}`,
     },
     {
       name: "VS Code",
-      hint: "Click Install in VS Code, or run MCP: Open User Configuration and add this. VS Code asks you to sign in when it starts Kite.",
+      hint: "Click Install in VS Code, or run MCP: Open User Configuration and add this. VS Code asks you to sign in when it starts Voidlink.",
       config: JSON.stringify(
         { servers: { kite: { type: "http", url } } },
         null,

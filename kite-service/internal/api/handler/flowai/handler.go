@@ -214,7 +214,7 @@ func (h *FlowAIHandler) HandleFlowAIChat(c *handler.Context, req wire.FlowAIChat
 		if err := h.promptStore.RefuseAssistantPrompt(ctx, c.App.ID, prompt.ID, refused.Chance, isRepair, time.Now().UTC()); err != nil {
 			slog.Error("Failed to record refused assistant prompt", slog.String("app_id", c.App.ID), slog.Any("error", err))
 		}
-		return nil, handler.ErrForbidden("flow_ai_refused", "Flow AI can't help with this. Kite doesn't allow bots that nuke or raid servers, spam members, or steal accounts or data.")
+		return nil, handler.ErrForbidden("flow_ai_refused", "Flow AI can't help with this. Voidlink doesn't allow bots that nuke or raid servers, spam members, or steal accounts or data.")
 	}
 	// Answers without edits don't count. Ones that can't be used do, as they
 	// cost as much.
@@ -290,7 +290,7 @@ func (h *FlowAIHandler) usage(count model.AssistantPromptCount, limit int) wire.
 }
 
 // templates returns the templates of the marketplace for the AI to suggest,
-// Kite's first.
+// Voidlink's first.
 func (h *FlowAIHandler) templates(ctx context.Context, appID string) ([]flowai.Template, error) {
 	bundles, err := h.bundleStore.MarketplaceTemplates(ctx, maxTemplates)
 	if err != nil {

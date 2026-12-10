@@ -344,7 +344,7 @@ export function discordApiRequestDataSchema(dedicated: string) {
     })
     .superRefine(refineDiscordApiRequest)
     .describe(
-      "The Discord API request to send. The bot's token is added. create_followup_message, update_original_interaction_response and update_followup_message act on the interaction the flow runs with, Kite fills in application_id and interaction_token and defers first if nothing responded."
+      "The Discord API request to send. The bot's token is added. create_followup_message, update_original_interaction_response and update_followup_message act on the interaction the flow runs with, Voidlink fills in application_id and interaction_token and defers first if nothing responded."
     );
 }
 

@@ -4,17 +4,17 @@ sidebar_position: 2.5
 
 # ER:LC Discord bot
 
-Kite can connect your Discord bot to your [Emergency Response: Liberty County](https://apidocs.erlc.gg) private server. Your bot can show the server's status and players, run commands like `:m` or `:kick` from Discord, and post what happens in the game to a channel.
+Voidlink can connect your Discord bot to your [Emergency Response: Liberty County](https://apidocs.erlc.gg) private server. Your bot can show the server's status and players, run commands like `:m` or `:kick` from Discord, and post what happens in the game to a channel.
 
 If you don't have a bot yet, create one first with the [getting started guide](./getting-started.md).
 
-Kite is a third-party app and isn't affiliated with ER:LC or Police Roleplay Community. For help with your Kite bot, ask in [Kite's Discord server](https://discord.gg/rNd9jWHnXh).
+Voidlink is a third-party app and isn't affiliated with ER:LC or Police Roleplay Community. For help with your Voidlink bot, ask in [Voidlink's Discord server](https://discord.gg/rNd9jWHnXh).
 
 ## Connecting your server
 
 1. In ER:LC, open the settings of your private server and copy its server key. ER:LC explains where to find it in [their docs](https://apidocs.erlc.gg/how-to-obtain-your-server-key).
-2. In Kite, open your app, go to `Integrations`, click on `Enable` next to ER:LC and paste the server key.
-3. Click on `Authorize Kite` and confirm it on ER:LC's page. Your bot can read the server's status without it, but ER:LC only runs commands from apps the server owner authorized.
+2. In Voidlink, open your app, go to `Integrations`, click on `Enable` next to ER:LC and paste the server key.
+3. Click on `Authorize Voidlink` and confirm it on ER:LC's page. Your bot can read the server's status without it, but ER:LC only runs commands from apps the server owner authorized.
 
 The key is stored encrypted and is only ever sent to ER:LC. See [Integrations](../reference/integrations.md) for more.
 
@@ -58,4 +58,4 @@ ER:LC can send your bot a request when something happens in the game. Right now 
 4. After `Valid`, add a Respond to webhook block with status `200`, then what the flow should do. To see what ER:LC sends, start with a [Create channel message](../reference/blocks/actions/action_message_create.md) block that posts `{{webhook.body}}` to a staff channel. Enter the channel's ID, as a webhook run has no channel of its own.
 5. Copy the webhook URL from the settings of the first block. In ER:LC, open the settings of your private server, search for `Event Webhook` and paste it.
 
-ER:LC tests the URL when you save it, so save the event listener in Kite first. Once you know what the requests look like, pick out fields with `{{webhook.data...}}` and react to the ones you want with a Comparison Condition. See [Webhooks](../reference/event.md#webhook-event-listeners) for all placeholders and limits.
+ER:LC tests the URL when you save it, so save the event listener in Voidlink first. Once you know what the requests look like, pick out fields with `{{webhook.data...}}` and react to the ones you want with a Comparison Condition. See [Webhooks](../reference/event.md#webhook-event-listeners) for all placeholders and limits.

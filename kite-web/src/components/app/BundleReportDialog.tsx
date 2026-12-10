@@ -35,7 +35,7 @@ const categories = [
 ];
 
 // BundleReportDialog reports a bundle of another user that breaks the rules.
-// Kite looks at the reports and can take the bundle down.
+// Voidlink looks at the reports and can take the bundle down.
 export default function BundleReportDialog({
   bundleId,
   name,
@@ -98,7 +98,7 @@ function BundleReportForm({
       <DialogHeader>
         <DialogTitle>Report {name}</DialogTitle>
         <DialogDescription>
-          Kite looks at every report and takes down templates that break the
+          Voidlink looks at every report and takes down templates that break the
           rules. Whoever made it doesn&apos;t see who reported it.
         </DialogDescription>
       </DialogHeader>

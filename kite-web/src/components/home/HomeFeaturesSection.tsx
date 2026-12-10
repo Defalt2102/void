@@ -141,7 +141,7 @@ const extras: {
   {
     title: "Online 24/7",
     description:
-      "Kite hosts the bot, so it stays up when your computer is off.",
+      "Voidlink hosts the bot, so it stays up when your computer is off.",
     visual: (
       <div className="flex gap-0.5">
         {Array.from({ length: 14 }, (_, i) => (
@@ -178,7 +178,7 @@ const extras: {
   },
   {
     title: "Open source",
-    description: "See how Kite works, or host it on your own server.",
+    description: "See how Voidlink works, or host it on your own server.",
     href: env.NEXT_PUBLIC_GITHUB_LINK,
     visual: (
       <code className="rounded-md bg-muted px-2 py-1 text-xs">

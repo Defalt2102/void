@@ -16,7 +16,7 @@ export default function HomeAISection() {
             Describe it, and AI builds it
           </h2>
           <p className="text-xl text-muted-foreground mt-4">
-            Flow AI is the AI assistant in Kite&apos;s editor. Tell it what your
+            Flow AI is the AI assistant in Voidlink&apos;s editor. Tell it what your
             command should do in your own words.
           </p>
           <ul className="mt-6 space-y-3">
@@ -33,7 +33,7 @@ export default function HomeAISection() {
               href="/discord-mcp-server"
               className="text-primary hover:underline"
             >
-              Connect them to Kite
+              Connect them to Voidlink
             </Link>{" "}
             and build your bot from there.
           </p>

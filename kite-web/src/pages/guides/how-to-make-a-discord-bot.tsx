@@ -21,7 +21,7 @@ const FlowExample = dynamic(() => import("@/components/flow/FlowExample"), {
 
 const steps = [
   "Create a Discord application",
-  "Add your bot to Kite",
+  "Add your bot to Voidlink",
   "Build your first command",
   "Try it in Discord",
 ];
@@ -30,12 +30,12 @@ const faqs = [
   {
     question: "Can I make a Discord bot for free?",
     answer:
-      "Yes. Creating a Discord application is free, and Kite builds and hosts your bot for free. The free plan includes 10,000 credits per month and up to 100 servers.",
+      "Yes. Creating a Discord application is free, and Voidlink builds and hosts your bot for free. The free plan includes 10,000 credits per month and up to 100 servers.",
   },
   {
     question: "Do I need to know how to code to make a Discord bot?",
     answer:
-      "No. With a bot maker like Kite you build commands by connecting blocks. You only need code if you want to write and host the bot yourself.",
+      "No. With a bot maker like Voidlink you build commands by connecting blocks. You only need code if you want to write and host the bot yourself.",
   },
   {
     question: "How long does it take to make a Discord bot?",
@@ -45,7 +45,7 @@ const faqs = [
   {
     question: "Can I make a Discord bot on my phone?",
     answer:
-      "You can create the application and add it to Kite on your phone. Kite's editor works best on a computer, because you drag and connect blocks.",
+      "You can create the application and add it to Voidlink on your phone. Voidlink's editor works best on a computer, because you drag and connect blocks.",
   },
 ];
 
@@ -54,9 +54,9 @@ const faqs = [
 const videoJsonLd = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: "Free Discord Bot Creator (No Code) + AI | Kite.onl Crash Course",
+  name: "Free Discord Bot Creator (No Code) + AI | Voidlink.onl Crash Course",
   description:
-    "TroubleChute shows how to create a Discord bot with Kite, from the Developer Portal to your first commands.",
+    "TroubleChute shows how to create a Discord bot with Voidlink, from the Developer Portal to your first commands.",
   thumbnailUrl: "https://i.ytimg.com/vi/2-y-6Tf7xDA/hqdefault.jpg",
   uploadDate: "2025-05-23T08:35:35-07:00",
   embedUrl: "https://www.youtube-nocookie.com/embed/2-y-6Tf7xDA",
@@ -67,7 +67,7 @@ export default function HowToMakeADiscordBotPage() {
   return (
     <HomeLayout
       title="How to make a Discord bot without coding"
-      description="Learn how to make your own Discord bot for free without coding. Create a Discord application, add it to Kite, and build your first slash command in about 10 minutes."
+      description="Learn how to make your own Discord bot for free without coding. Create a Discord application, add it to Voidlink, and build your first slash command in about 10 minutes."
       jsonLd={[faqJsonLd(faqs), videoJsonLd]}
     >
       <section className="container max-w-5xl pt-16 md:pt-24 pb-8">
@@ -81,7 +81,7 @@ export default function HowToMakeADiscordBotPage() {
         </h1>
         <p className="text-xl text-muted-foreground mt-6 max-w-3xl">
           You can make your own Discord bot for free without writing any code.
-          This guide shows you how to create the bot in Discord, add it to Kite,
+          This guide shows you how to create the bot in Discord, add it to Voidlink,
           and build your first slash command.
         </p>
         <div className="flex flex-wrap gap-2 mt-6">
@@ -145,10 +145,10 @@ export default function HowToMakeADiscordBotPage() {
 
         <GuideStep number={2} title={steps[1]} visual={<CreateAppMockup />}>
           <p>
-            Kite hosts your bot and gives you an editor to build its commands.
+            Voidlink hosts your bot and gives you an editor to build its commands.
           </p>
           <ol>
-            <li>Open Kite and sign in with Discord.</li>
+            <li>Open Voidlink and sign in with Discord.</li>
             <li>
               Click <strong>Create app</strong>, paste your token, and confirm.
             </li>
@@ -162,7 +162,7 @@ export default function HowToMakeADiscordBotPage() {
             doesn&apos;t do anything yet.
           </p>
           <Button asChild className="not-prose">
-            <Link href="/apps">Open Kite</Link>
+            <Link href="/apps">Open Voidlink</Link>
           </Button>
         </GuideStep>
 
@@ -177,7 +177,7 @@ export default function HowToMakeADiscordBotPage() {
         >
           <p>
             A slash command is what members type to use your bot, like{" "}
-            <code>/hello</code>. In Kite you build each command by connecting
+            <code>/hello</code>. In Voidlink you build each command by connecting
             blocks.
           </p>
           <ol>
@@ -194,7 +194,7 @@ export default function HowToMakeADiscordBotPage() {
               <code>Hello {"{{user.mention}}"}!</code>
             </li>
             <li>
-              Click <strong>Save changes</strong>. Kite updates the command in
+              Click <strong>Save changes</strong>. Voidlink updates the command in
               Discord a few seconds later.
             </li>
           </ol>
@@ -227,12 +227,12 @@ export default function HowToMakeADiscordBotPage() {
         </h2>
         <p className="text-lg text-muted-foreground mt-4 max-w-3xl">
           Prefer to follow along? TroubleChute shows how to create a bot with
-          Kite, from the Developer Portal to your first commands.
+          Voidlink, from the Developer Portal to your first commands.
         </p>
         <div className="mt-8 aspect-video overflow-hidden rounded-lg border">
           <YouTubeEmbed
             videoId="2-y-6Tf7xDA"
-            title="Free Discord Bot Creator (No Code) + AI | Kite.onl Crash Course"
+            title="Free Discord Bot Creator (No Code) + AI | Voidlink.onl Crash Course"
           />
         </div>
       </section>
@@ -272,7 +272,7 @@ export default function HowToMakeADiscordBotPage() {
             maker is faster to set up and easier to change.
           </p>
           <p>
-            For more details on Kite, read the{" "}
+            For more details on Voidlink, read the{" "}
             <a href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/getting-started`}>
               getting started guide
             </a>{" "}

@@ -41,7 +41,7 @@ func (h *UserBadgeHandler) HandleUserBadgeGrantCreate(c *handler.Context, req wi
 	user, err := h.userStore.UserByDiscordID(c.Context(), req.DiscordID)
 	if err != nil {
 		if errors.Is(err, store.ErrNotFound) {
-			return nil, handler.ErrNotFound("unknown_user", "no user of Kite has this Discord ID")
+			return nil, handler.ErrNotFound("unknown_user", "no user of Voidlink has this Discord ID")
 		}
 		return nil, fmt.Errorf("failed to get user: %w", err)
 	}

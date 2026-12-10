@@ -157,7 +157,7 @@ function AppIntegrationEntry({
           {state?.authorize_url && (
             <Button size="sm" variant="outline" asChild>
               <a href={state.authorize_url} target="_blank">
-                Authorize Kite
+                Authorize Voidlink
               </a>
             </Button>
           )}

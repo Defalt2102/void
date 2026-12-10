@@ -14,4 +14,4 @@ In a condition, use a secret to check a token another service sends, like a webh
 
 Once saved, a value can't be read back, not even by you. To change it, enter a new one. Everyone who can edit your app can use its secrets in their blocks, so this protects keys from people you share flows with, not from your collaborators.
 
-When you import a flow that uses secrets your app doesn't have, Kite tells you which ones to create.
+When you import a flow that uses secrets your app doesn't have, Voidlink tells you which ones to create.

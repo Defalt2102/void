@@ -9,7 +9,7 @@ export function oauthClientDomain(clientId: string) {
   }
 }
 
-// Domains of the clients Kite knows, like Claude and ChatGPT, which the
+// Domains of the clients Voidlink knows, like Claude and ChatGPT, which the
 // consent page marks as verified.
 const verifiedClientDomains = [
   "claude.ai",

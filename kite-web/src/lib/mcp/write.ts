@@ -46,7 +46,7 @@ import {
 } from "./util";
 
 // The tools that change an app. They save right away like the editor does,
-// and every change can be restored from the history of the item in Kite.
+// and every change can be restored from the history of the item in Voidlink.
 export function registerWriteTools(
   server: McpServer,
   { get, send }: APICaller

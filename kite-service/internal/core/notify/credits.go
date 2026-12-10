@@ -15,14 +15,14 @@ import (
 
 // AppOwnerNotifier tells the owners of apps about the credits of their app,
 // with a DM from the app's own bot. If that fails, because the owner shares no
-// server with their bot or doesn't allow its DMs, Kite's bot sends it.
+// server with their bot or doesn't allow its DMs, Voidlink's bot sends it.
 //
 // The terms allow these DMs as notices about the app, so they only say what
 // happened and how to get the bot running, never advertise a plan.
 type AppOwnerNotifier struct {
 	userStore  store.UserStore
 	tokenCrypt *util.SymmetricCrypt
-	// fallback is Kite's bot, nil if there is none.
+	// fallback is Voidlink's bot, nil if there is none.
 	fallback   *Notifier
 	appBaseURL string
 }
@@ -54,7 +54,7 @@ func (n *AppOwnerNotifier) CreditsUsedUp(app *model.App, limit int, resetAt time
 }
 
 func (n *AppOwnerNotifier) footer(app *model.App) string {
-	return fmt.Sprintf("\n-# You get this because you own this app on Kite. Turn these messages off in its settings: <%s/apps/%s/settings>", n.appBaseURL, app.ID)
+	return fmt.Sprintf("\n-# You get this because you own this app on Voidlink. Turn these messages off in its settings: <%s/apps/%s/settings>", n.appBaseURL, app.ID)
 }
 
 // dm sends the content to the owner of the app in the background.

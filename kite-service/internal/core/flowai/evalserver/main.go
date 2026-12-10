@@ -73,7 +73,7 @@ func main() {
 		for i, v := range req.Variables {
 			variables[i] = &model.Variable{ID: v.ID, Name: v.Name, Scoped: v.Scoped}
 		}
-		// The eval only has Kite's templates.
+		// The eval only has Voidlink's templates.
 		templates := make([]flowai.Template, len(req.Templates))
 		for i, t := range req.Templates {
 			templates[i] = flowai.Template{ID: t.ID, Name: t.Name, Description: t.Description, Category: t.Category, Official: true, Added: t.Added}

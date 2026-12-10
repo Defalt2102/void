@@ -3,7 +3,7 @@
   "version": 3,
   "shared_bot": true,
   "shared_bot_about": [
-    "Whenever someone joins your server, the Kite bot posts a message that mentions them in the channel you pick. When a member leaves, it posts a goodbye in the same channel. You write both messages when you add the template and can change them on its page later."
+    "Whenever someone joins your server, the Voidlink bot posts a message that mentions them in the channel you pick. When a member leaves, it posts a goodbye in the same channel. You write both messages when you add the template and can change them on its page later."
   ],
   "intents": ["guild_members"],
   "changelog": [

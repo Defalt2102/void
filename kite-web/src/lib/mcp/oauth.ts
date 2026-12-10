@@ -18,6 +18,6 @@ export const protectedResourceMetadata = {
   authorization_servers: [env.NEXT_PUBLIC_API_PUBLIC_BASE_URL],
   scopes_supported: apiTokenScopes,
   bearer_methods_supported: ["header"],
-  resource_name: "Kite",
+  resource_name: "Voidlink",
   resource_documentation: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/mcp`,
 };

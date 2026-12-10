@@ -105,7 +105,7 @@ export default function AppSettingsAppearance() {
       <CardHeader>
         <CardTitle>Appearance</CardTitle>
         <CardDescription>
-          Configure how your app appears to users in Discord and Kite.
+          Configure how your app appears to users in Discord and Voidlink.
         </CardDescription>
       </CardHeader>
       <Form {...form}>
@@ -237,7 +237,7 @@ function BotImages() {
               href={`/apps/${appId}/premium`}
               className="text-primary hover:underline"
             >
-              {plan ? `Kite ${plan.title}` : "a paid plan"}
+              {plan ? `Voidlink ${plan.title}` : "a paid plan"}
             </Link>
             .
           </>

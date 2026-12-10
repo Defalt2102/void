@@ -74,7 +74,7 @@ function image({ logo, label, title, description, url }) {
       "div",
       { display: "flex", alignItems: "center", gap: 16 },
       { type: "img", props: { src: logo, width: 48, height: 48 } },
-      h("div", { fontSize: 36, fontWeight: 700 }, "Kite"),
+      h("div", { fontSize: 36, fontWeight: 700 }, "Voidlink"),
       h(
         "div",
         {
@@ -141,7 +141,7 @@ function componentEmbed({ title, description, url, imageUrl, appUrl }) {
       type: 17,
       accent_color: 0xf97316,
       components: [
-        { type: 10, content: `-# ${kiteEmoji}  Kite docs` },
+        { type: 10, content: `-# ${kiteEmoji}  Voidlink docs` },
         {
           type: 10,
           content: `## [${title}](${url})${
@@ -206,7 +206,7 @@ module.exports = function linkPreviewsPlugin() {
         // 404.html, which isn't shared.
         if (url.pathname.endsWith(".html")) continue;
 
-        const pageTitle = title.replace(/ \| Kite$/, "");
+        const pageTitle = title.replace(/ \| Voidlink$/, "");
         const description = metaContent(html, "og:description");
         const svg = await satori(
           image({

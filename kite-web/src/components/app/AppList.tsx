@@ -35,7 +35,7 @@ export default function AppList() {
           <BotIcon className="h-10 w-10 mx-auto text-muted-foreground" />
           <h2 className="text-xl font-bold mt-3">Add your first bot</h2>
           <p className="text-sm text-muted-foreground mt-2 mb-5">
-            Each app in Kite is one Discord bot.
+            Each app in Voidlink is one Discord bot.
           </p>
           <AppCreateDialog>
             <Button>Create app</Button>

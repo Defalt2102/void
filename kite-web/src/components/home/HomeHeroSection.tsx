@@ -16,12 +16,12 @@ export default function HomeHeroSection() {
           </span>{" "}
           with{" "}
           <span className="inline bg-gradient-to-r from-[#f9ad15] to-primary text-transparent bg-clip-text">
-            Kite
+            Voidlink
           </span>
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground md:w-10/12 mx-auto lg:mx-0">
-          Kite is a free Discord bot maker. Build your own bot with slash
+          Voidlink is a free Discord bot maker. Build your own bot with slash
           commands, buttons, events and AI in a visual editor, without writing
           code. We host it for you 24/7, even on quiet days.
         </p>

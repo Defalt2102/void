@@ -6,9 +6,9 @@ export type AnalyticsEvent =
   // Discord.
   | "sign_up"
   | "app_create_opened"
-  // Which bot the app runs on, the Kite bot or a custom one.
+  // Which bot the app runs on, the Voidlink bot or a custom one.
   | "app_create_kind"
-  // Back from Discord after adding the Kite bot with an install link.
+  // Back from Discord after adding the Voidlink bot with an install link.
   | "kite_bot_added"
   | "kite_bot_look_changed"
   | "app_switched_to_custom"

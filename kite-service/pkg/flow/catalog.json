@@ -170,7 +170,7 @@
     },
     "option_command_cooldown": {
       "title": "Command Cooldown",
-      "description": "Limit how often the command can be used, per user, per server, or globally, for up to 1 hour. Cooldowns reset when Kite restarts.",
+      "description": "Limit how often the command can be used, per user, per server, or globally, for up to 1 hour. Cooldowns reset when Voidlink restarts.",
       "contexts": [
         "command"
       ],
@@ -202,7 +202,7 @@
                 "pattern": "^\\{\\{[^{}]+\\}\\}$"
               }
             ],
-            "description": "How many whole seconds the cooldown lasts for, from 1 to 3600 (1 hour). Cooldowns reset when Kite restarts."
+            "description": "How many whole seconds the cooldown lasts for, from 1 to 3600 (1 hour). Cooldowns reset when Voidlink restarts."
           },
           "cooldown_message": {
             "description": "Message shown when someone uses the command while it's on cooldown. Use {{var('cooldown_remaining')}} to show how many seconds are left. Leave empty for a default message.",
@@ -6070,7 +6070,7 @@
             "required": [
               "operation"
             ],
-            "description": "The Discord API request to send. The bot's token is added. create_followup_message, update_original_interaction_response and update_followup_message act on the interaction the flow runs with, Kite fills in application_id and interaction_token and defers first if nothing responded.",
+            "description": "The Discord API request to send. The bot's token is added. create_followup_message, update_original_interaction_response and update_followup_message act on the interaction the flow runs with, Voidlink fills in application_id and interaction_token and defers first if nothing responded.",
             "additionalProperties": false
           },
           "audit_log_reason": {

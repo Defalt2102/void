@@ -19,11 +19,11 @@ type UserStore interface {
 	// UserBans returns all bans, newest first, with their user.
 	UserBans(ctx context.Context) ([]*model.UserBan, error)
 	// BanUser bans the user from the feature, replacing their ban from it. A
-	// ban from the marketplace or Kite rejects the pending reviews of their
-	// bundles with its reason, and a ban from Kite stops their apps.
+	// ban from the marketplace or Voidlink rejects the pending reviews of their
+	// bundles with its reason, and a ban from Voidlink stops their apps.
 	BanUser(ctx context.Context, ban *model.UserBan) error
 	// UnbanUser lifts the user's ban from the feature. It returns ErrNotFound
-	// if they aren't banned from it. Lifting a ban from Kite starts the apps
+	// if they aren't banned from it. Lifting a ban from Voidlink starts the apps
 	// it stopped again.
 	UnbanUser(ctx context.Context, userID string, feature model.UserBanFeature) error
 	// UserBadgeGrants returns all badges admins gave, newest first, with their

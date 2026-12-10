@@ -238,7 +238,7 @@ func verifyCodeChallenge(verifier string, challenge string) bool {
 }
 
 // assertionClientID is the client of a request that signs in with a JWT
-// instead of sending its client_id, like ChatGPT can (RFC 7523). Kite treats
+// instead of sending its client_id, like ChatGPT can (RFC 7523). Voidlink treats
 // all clients as public, so the JWT isn't checked, like a client_id wouldn't
 // be. The code and PKCE prove who the client is.
 func assertionClientID(form url.Values) string {

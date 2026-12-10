@@ -14,7 +14,7 @@ export default function GetCreditsButton({ from }: { from: string }) {
     return (
       <UpgradeButton plan={plan} from={from} size="sm">
         Get {formatNumber(plan.feature_usage_credits_per_month)} credits with
-        Kite {plan.title}
+        Voidlink {plan.title}
       </UpgradeButton>
     );
   }

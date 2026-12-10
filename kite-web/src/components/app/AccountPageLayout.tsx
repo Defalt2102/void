@@ -25,7 +25,7 @@ export default function AccountPageLayout({
           className="flex items-center gap-2 rounded-md font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <img src={logo.src} className="h-6 w-6" alt="" />
-          Kite
+          Voidlink
         </Link>
         {showAccount && (
           <UserMenu returnHome={false}>

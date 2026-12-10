@@ -99,7 +99,7 @@ func (c *Client) Answer(ctx context.Context, instructions string, history []Turn
 	// A refusal has no output text.
 	text := resp.OutputText()
 	if text == "" {
-		return &Answer{Text: "Sorry, I can't help with that. I can only answer questions about Kite.", Intent: IntentQuestion}, nil
+		return &Answer{Text: "Sorry, I can't help with that. I can only answer questions about Voidlink.", Intent: IntentQuestion}, nil
 	}
 	var answer Answer
 	if err := json.Unmarshal([]byte(text), &answer); err != nil {

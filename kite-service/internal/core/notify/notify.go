@@ -14,7 +14,7 @@ import (
 
 const sendTimeout = 10 * time.Second
 
-// Notifier sends Kite's own messages with the bot of the Kite server: direct
+// Notifier sends Voidlink's own messages with the bot of the Voidlink server: direct
 // messages to users, and posts for the admins in the review channel. It does
 // nothing without a bot token, and a nil Notifier does nothing either.
 type Notifier struct {
@@ -58,7 +58,7 @@ func (n *Notifier) DM(discordUserID string, content string) {
 // dmNow is DM with any message, and waits for it.
 func (n *Notifier) dmNow(ctx context.Context, userID discord.UserID, data api.SendMessageData) error {
 	if n == nil {
-		return fmt.Errorf("no Kite bot to send it with")
+		return fmt.Errorf("no Voidlink bot to send it with")
 	}
 	ctx, cancel := context.WithTimeout(ctx, sendTimeout)
 	defer cancel()
@@ -75,8 +75,8 @@ func dm(c *api.Client, userID discord.UserID, data api.SendMessageData) error {
 
 // dmFromAppBot sends the message to the user with the app's own bot. If that
 // fails, because the user shares no server with the bot or doesn't allow its
-// DMs, or the app runs on the Kite bot, Kite's bot sends it. It returns
-// whether Kite's bot did. Each bot gets its own timeout, so pass a ctx
+// DMs, or the app runs on the Voidlink bot, Voidlink's bot sends it. It returns
+// whether Voidlink's bot did. Each bot gets its own timeout, so pass a ctx
 // without one.
 func dmFromAppBot(
 	ctx context.Context,
@@ -98,7 +98,7 @@ func dmFromAppBot(
 		}
 
 		slog.Info(
-			"Failed to DM user with the app's bot, using Kite's bot",
+			"Failed to DM user with the app's bot, using Voidlink's bot",
 			slog.String("app_id", app.ID),
 			slog.String("error", err.Error()),
 		)

@@ -370,7 +370,7 @@ func TestIntegrationRequestDisabled(t *testing.T) {
 	assert.Nil(t, httpProvider.req)
 }
 
-// configureTestERLC sets Kite's key and ID at ER:LC for the duration of a
+// configureTestERLC sets Voidlink's key and ID at ER:LC for the duration of a
 // test.
 func configureTestERLC(t *testing.T) {
 	require.NoError(t, ConfigureIntegration("erlc", "k1te-k3y", "1234"))
@@ -378,7 +378,7 @@ func configureTestERLC(t *testing.T) {
 }
 
 // executeERLCBlock runs an ER:LC block, and checks it sent the server key
-// and Kite's key.
+// and Voidlink's key.
 func executeERLCBlock(t *testing.T, nodeType FlowNodeType, data FlowNodeData, httpProvider *redirectCheckingHTTPProvider) *FlowContext {
 	configureTestERLC(t)
 	c, err := executeIntegrationBlock(t, nodeType, data, map[string]string{"erlc": "s3cret-server"}, httpProvider)

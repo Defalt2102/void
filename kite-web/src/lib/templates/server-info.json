@@ -15,7 +15,7 @@
     },
     {
       "question": "Can I show more info about a user?",
-      "answer": "Yes. Open /userinfo in the editor and add fields to the embed. The placeholder picker lists everything Kite knows about a member, like their nickname, role color or whether they're boosting."
+      "answer": "Yes. Open /userinfo in the editor and add fields to the embed. The placeholder picker lists everything Voidlink knows about a member, like their nickname, role color or whether they're boosting."
     },
     {
       "question": "Why does /userinfo say \"Not in this server\"?",

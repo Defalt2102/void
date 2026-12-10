@@ -10,8 +10,8 @@ describe("operations", () => {
     ).toMatchFileSnapshot("../../../../kite-service/pkg/flow/operations.json");
   });
 
-  it("leaves out what would break how Kite manages an app", () => {
-    // Registering commands would replace the ones Kite syncs, and editing
+  it("leaves out what would break how Voidlink manages an app", () => {
+    // Registering commands would replace the ones Voidlink syncs, and editing
     // the application could change its interactions endpoint.
     const writes = operations.filter(
       (op) =>

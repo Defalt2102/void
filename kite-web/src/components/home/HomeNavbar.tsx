@@ -23,7 +23,7 @@ export default function HomeNavbar() {
           className="mr-2 flex items-center gap-2 rounded-md font-semibold text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <img src={logo.src} className="h-6 w-6" alt="" />
-          Kite
+          Voidlink
         </Link>
 
         <HomeNavbarMenu className="hidden md:flex" />

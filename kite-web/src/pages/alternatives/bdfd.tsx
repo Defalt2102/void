@@ -10,12 +10,12 @@ import {
 const content: ComparisonPageContent = {
   title: "Free Bot Designer for Discord (BDFD) alternative",
   description:
-    "Looking for a Bot Designer for Discord alternative? Kite hosts your Discord bot 24/7 for free, without earning hosting time or watching ads. Build it from visual blocks instead of BDScript.",
+    "Looking for a Bot Designer for Discord alternative? Voidlink hosts your Discord bot 24/7 for free, without earning hosting time or watching ads. Build it from visual blocks instead of BDScript.",
   competitor: "BDFD",
   lastChecked: "December 2026",
   heading: "A free Bot Designer for Discord alternative",
   intro:
-    "A free Bot Designer for Discord (BDFD) bot only runs on hosting time you earn with a button or by watching ads. Kite keeps your bot online 24/7 for free. You build commands by connecting blocks instead of writing BDScript, so you don't need to learn a language. Kite is also open source.",
+    "A free Bot Designer for Discord (BDFD) bot only runs on hosting time you earn with a button or by watching ads. Voidlink keeps your bot online 24/7 for free. You build commands by connecting blocks instead of writing BDScript, so you don't need to learn a language. Voidlink is also open source.",
   chooseKite: [
     "You want your bot online 24/7 without earning hosting time",
     "You'd rather connect blocks than learn a scripting language",
@@ -57,7 +57,7 @@ const content: ComparisonPageContent = {
     {
       title: "Hosting without ads",
       description:
-        "A free BDFD bot runs on hosting time you earn. A button adds 30 minutes while the bot is offline, and watching an ad adds 200 minutes. Kite hosts your bot 24/7 for free, without buttons or ads.",
+        "A free BDFD bot runs on hosting time you earn. A button adds 30 minutes while the bot is offline, and watching an ad adds 200 minutes. Voidlink hosts your bot 24/7 for free, without buttons or ads.",
     },
     {
       title: "Blocks instead of script",
@@ -77,7 +77,7 @@ const content: ComparisonPageContent = {
     {
       question: "Can I import my BDScript code?",
       answer:
-        "No. Kite doesn't use BDScript. You build your commands again with blocks, or describe them to Flow AI.",
+        "No. Voidlink doesn't use BDScript. You build your commands again with blocks, or describe them to Flow AI.",
     },
   ],
 };

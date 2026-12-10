@@ -5,7 +5,7 @@ import { App } from "@/lib/types/wire.gen";
 import { BotIcon } from "lucide-react";
 
 // BotAvatar is the avatar of the app's bot, which the service stores so it's
-// known while the bot isn't running. Apps on the Kite bot show its avatar.
+// known while the bot isn't running. Apps on the Voidlink bot show its avatar.
 //
 // It shows the app from the current route unless an app is given, which is
 // how lists of apps show each app's own bot.

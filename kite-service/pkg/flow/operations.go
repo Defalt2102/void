@@ -14,7 +14,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/pkg/thing"
 )
 
-// operationsJSON has the operations of every integration's API that Kite
+// operationsJSON has the operations of every integration's API that Voidlink
 // knows about, and what calls of them from code cost and act on. Request
 // blocks run one of them. It's generated from kite-web/src/lib/integrations,
 // run `pnpm test -u` in kite-web to update it. See "Operations for code" in
@@ -53,7 +53,7 @@ type operation struct {
 	QueryParams []apiParam `json:"query_params"`
 	HasBody     bool       `json:"has_body"`
 	// Interaction is set for Discord endpoints of the interaction the flow
-	// runs with, whose {application_id} and {interaction_token} Kite fills in.
+	// runs with, whose {application_id} and {interaction_token} Voidlink fills in.
 	Interaction bool `json:"interaction"`
 	// FlowOnly is set for Discord endpoints that can't be called from
 	// outside of flows, like by MCP clients.

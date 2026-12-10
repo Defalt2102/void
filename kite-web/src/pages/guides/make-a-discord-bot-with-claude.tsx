@@ -7,7 +7,7 @@ import env from "@/lib/env/client";
 import Link from "next/link";
 
 const connectorLink =
-  "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Kite&connectorUrl=https%3A%2F%2Fkite.onl%2Fapi%2Fmcp";
+  "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Voidlink&connectorUrl=https%3A%2F%2Fkite.onl%2Fapi%2Fmcp";
 
 export default function MakeADiscordBotWithClaudePage() {
   return (
@@ -16,13 +16,13 @@ export default function MakeADiscordBotWithClaudePage() {
         client: "Claude",
         title: "How to make a Discord bot with Claude (no code)",
         description:
-          "Make a Discord bot with Claude for free, without writing code. Connect Claude to Kite, describe your commands, and Claude builds them while Kite hosts the bot 24/7.",
+          "Make a Discord bot with Claude for free, without writing code. Connect Claude to Voidlink, describe your commands, and Claude builds them while Voidlink hosts the bot 24/7.",
         heading: "How to make a Discord bot with Claude",
         intro:
-          "Claude can build your Discord bot for you. Connect it to Kite, describe what the bot should do, and Claude creates the commands and events. Kite runs the bot 24/7, so there's no code to host and nothing to deploy.",
+          "Claude can build your Discord bot for you. Connect it to Voidlink, describe what the bot should do, and Claude creates the commands and events. Voidlink runs the bot 24/7, so there's no code to host and nothing to deploy.",
         steps: [
           {
-            title: "Add Kite to Claude",
+            title: "Add Voidlink to Claude",
             visual: (
               <ConnectorDialogMockup
                 title="Add custom connector"
@@ -32,17 +32,17 @@ export default function MakeADiscordBotWithClaudePage() {
             body: (
               <>
                 <p>
-                  Kite is a connector for Claude. It gives Claude the tools to
+                  Voidlink is a connector for Claude. It gives Claude the tools to
                   read and build your bot.
                 </p>
                 <ol>
                   <li>
                     Open{" "}
                     <a href={connectorLink} target="_blank" rel="noreferrer">
-                      Add Kite to Claude
+                      Add Voidlink to Claude
                     </a>
                     . It opens Claude&apos;s{" "}
-                    <strong>Add custom connector</strong> dialog with Kite
+                    <strong>Add custom connector</strong> dialog with Voidlink
                     filled in.
                   </li>
                   <li>
@@ -57,7 +57,7 @@ export default function MakeADiscordBotWithClaudePage() {
                   <code>https://kite.onl/api/mcp</code>.
                 </p>
                 <p>
-                  The free plan of Claude can add one custom connector, so Kite
+                  The free plan of Claude can add one custom connector, so Voidlink
                   works without paying for Claude.
                 </p>
               </>
@@ -69,7 +69,7 @@ export default function MakeADiscordBotWithClaudePage() {
             body: (
               <>
                 <p>
-                  Claude opens Kite so you can sign in. Then you choose what
+                  Claude opens Voidlink so you can sign in. Then you choose what
                   Claude can do:
                 </p>
                 <ul>
@@ -81,10 +81,10 @@ export default function MakeADiscordBotWithClaudePage() {
                 </ul>
                 <p>
                   Click <strong>Connect</strong>, and Claude is ready. You can
-                  disconnect it anytime under API tokens in Kite.
+                  disconnect it anytime under API tokens in Voidlink.
                 </p>
                 <p>
-                  Claude builds your bot through Kite, but can&apos;t send
+                  Claude builds your bot through Voidlink, but can&apos;t send
                   requests to Discord itself, like creating a channel. Claude
                   Code can, if you{" "}
                   <a
@@ -122,11 +122,11 @@ export default function MakeADiscordBotWithClaudePage() {
                 </p>
                 <p>
                   Claude looks up how each block works, builds the flow, and
-                  saves it. Kite checks the flow first, so Claude can&apos;t
+                  saves it. Voidlink checks the flow first, so Claude can&apos;t
                   save one that&apos;s broken.
                 </p>
                 <p>
-                  Claude asks you before it uses a tool of Kite. Allow it once,
+                  Claude asks you before it uses a tool of Voidlink. Allow it once,
                   or for good so it stops asking.
                 </p>
               </>
@@ -148,7 +148,7 @@ export default function MakeADiscordBotWithClaudePage() {
                 </p>
                 <p>
                   The command is now part of your bot, like one you built
-                  yourself. Open it in Kite&apos;s editor to see the blocks
+                  yourself. Open it in Voidlink&apos;s editor to see the blocks
                   Claude used, or ask Claude to change it.
                 </p>
               </>
@@ -165,17 +165,17 @@ export default function MakeADiscordBotWithClaudePage() {
           {
             question: "Can I make a Discord bot with Claude for free?",
             answer:
-              "Yes. The free plan of Claude can add one custom connector, which is enough for Kite. Kite hosts the bot for free, and the free plan has 10,000 credits a month for running its commands.",
+              "Yes. The free plan of Claude can add one custom connector, which is enough for Voidlink. Voidlink hosts the bot for free, and the free plan has 10,000 credits a month for running its commands.",
           },
           {
             question: "Does Claude write code for my bot?",
             answer:
-              "No. Claude builds flows in Kite, which are made of blocks like Ban member or Send message. You can open them in Kite's editor and change them yourself, without reading code.",
+              "No. Claude builds flows in Voidlink, which are made of blocks like Ban member or Send message. You can open them in Voidlink's editor and change them yourself, without reading code.",
           },
           {
             question: "Does my bot stay online when I close Claude?",
             answer:
-              "Yes. Kite runs the bot 24/7. Claude only builds and changes it.",
+              "Yes. Voidlink runs the bot 24/7. Claude only builds and changes it.",
           },
           {
             question: "Is it safe to let Claude change my bot?",
@@ -192,7 +192,7 @@ export default function MakeADiscordBotWithClaudePage() {
           <GuideProse>
             <h2>Using Claude Code instead</h2>
             <p>
-              Claude Code can build your bot from the terminal too. Add Kite
+              Claude Code can build your bot from the terminal too. Add Voidlink
               with this command, then run <code>/mcp</code> in Claude Code and
               pick <code>kite</code> to sign in.
             </p>
@@ -209,9 +209,9 @@ export default function MakeADiscordBotWithClaudePage() {
               night, it stays offline until you notice.
             </p>
             <p>
-              With Kite, Claude builds flows that Kite runs, and anyone on your
+              With Voidlink, Claude builds flows that Voidlink runs, and anyone on your
               team can open them in the editor. See{" "}
-              <Link href="/discord-mcp-server">Kite&apos;s MCP server</Link> for
+              <Link href="/discord-mcp-server">Voidlink&apos;s MCP server</Link> for
               everything Claude can do, or the{" "}
               <a href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/mcp`}>
                 MCP documentation

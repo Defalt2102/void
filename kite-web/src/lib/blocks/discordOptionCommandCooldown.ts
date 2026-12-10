@@ -2,7 +2,7 @@ import { z } from "zod";
 import { numericRegex, placeholderRegex, templated } from "../flow/dataSchema";
 import { BlockDefinition } from "./types";
 
-// Cooldowns are kept in memory and reset when Kite restarts, so they're kept
+// Cooldowns are kept in memory and reset when Voidlink restarts, so they're kept
 // short. Matches maxCooldownDuration in kite-service/pkg/flow/data.go.
 export const maxCooldownDurationSeconds = 60 * 60;
 
@@ -14,7 +14,7 @@ export const discordOptionCommandCooldown: BlockDefinition = {
   id_prefix: "cooldown",
   title: "Command Cooldown",
   description:
-    "Limit how often the command can be used, per user, per server, or globally, for up to 1 hour. Cooldowns reset when Kite restarts.",
+    "Limit how often the command can be used, per user, per server, or globally, for up to 1 hour. Cooldowns reset when Voidlink restarts.",
   icon: "hourglass",
   category: "Commands",
   component: "option",
@@ -42,7 +42,7 @@ export const discordOptionCommandCooldown: BlockDefinition = {
         )
         .or(z.string().regex(placeholderRegex, durationMessage))
         .describe(
-          `How many whole seconds the cooldown lasts for, from 1 to ${maxCooldownDurationSeconds} (1 hour). Cooldowns reset when Kite restarts.`
+          `How many whole seconds the cooldown lasts for, from 1 to ${maxCooldownDurationSeconds} (1 hour). Cooldowns reset when Voidlink restarts.`
         ),
     },
     {

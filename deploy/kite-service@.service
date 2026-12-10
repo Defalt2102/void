@@ -3,7 +3,7 @@
 # Service cluster %i of 4, run as kite-service@0 to kite-service@N.
 # Reads kite.toml from /opt/kite and applies migrations on every start.
 [Unit]
-Description=Kite cluster %i
+Description=Voidlink cluster %i
 After=network-online.target postgresql.service
 Wants=network-online.target
 StartLimitIntervalSec=0

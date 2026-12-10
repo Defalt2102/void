@@ -13,13 +13,13 @@ export default function MakeADiscordBotWithChatGPTPage() {
         client: "ChatGPT",
         title: "How to make a Discord bot with ChatGPT (no code)",
         description:
-          "Use ChatGPT to make a Discord bot without coding. Add Kite as an MCP server, ask ChatGPT for the commands you want, and Kite keeps the bot online for free.",
+          "Use ChatGPT to make a Discord bot without coding. Add Voidlink as an MCP server, ask ChatGPT for the commands you want, and Voidlink keeps the bot online for free.",
         heading: "How to make a Discord bot with ChatGPT",
         intro:
-          "You can ask ChatGPT for a Discord bot and get one that actually runs. Add Kite to ChatGPT, say which commands and events you want, and ChatGPT builds them in Kite. Kite hosts the bot for free, so there's no code to paste into a file and no server to keep running.",
+          "You can ask ChatGPT for a Discord bot and get one that actually runs. Add Voidlink to ChatGPT, say which commands and events you want, and ChatGPT builds them in Voidlink. Voidlink hosts the bot for free, so there's no code to paste into a file and no server to keep running.",
         steps: [
           {
-            title: "Add Kite to ChatGPT",
+            title: "Add Voidlink to ChatGPT",
             visual: (
               <ConnectorDialogMockup
                 title="Add custom MCP server"
@@ -29,7 +29,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
             body: (
               <>
                 <p>
-                  Kite is an MCP server, which gives ChatGPT the tools to read
+                  Voidlink is an MCP server, which gives ChatGPT the tools to read
                   and build your bot.
                 </p>
                 <ol>
@@ -46,7 +46,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
                     <strong>Add custom MCP server</strong>.
                   </li>
                   <li>
-                    Name it <code>Kite</code> and paste{" "}
+                    Name it <code>Voidlink</code> and paste{" "}
                     <code>https://kite.onl/api/mcp</code> as the URL.
                   </li>
                   <li>
@@ -68,7 +68,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
             body: (
               <>
                 <p>
-                  After you create it, ChatGPT sends you to Kite to sign in. On
+                  After you create it, ChatGPT sends you to Voidlink to sign in. On
                   that page you decide how much ChatGPT gets:
                 </p>
                 <ul>
@@ -83,7 +83,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
                 </ul>
                 <p>
                   Click <strong>Connect</strong> to finish. To cut ChatGPT off
-                  later, remove it under API tokens in Kite.
+                  later, remove it under API tokens in Voidlink.
                 </p>
                 <p>
                   ChatGPT works on your bot&apos;s commands, events, and
@@ -106,7 +106,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
                 title="chatgpt · my-bot"
                 session={{
                   prompt:
-                    "@Kite Add a /suggest command that posts the suggestion in #suggestions with 👍 and 👎 reactions.",
+                    "@Voidlink Add a /suggest command that posts the suggestion in #suggestions with 👍 and 👎 reactions.",
                   calls: [
                     { tool: "list_apps", result: "Found My Bot" },
                     { tool: "list_channels", result: "Found #suggestions" },
@@ -122,12 +122,12 @@ export default function MakeADiscordBotWithChatGPTPage() {
               <>
                 <p>
                   Start a new chat, type <code>@</code> and pick{" "}
-                  <strong>Kite</strong>. Then tell ChatGPT what your bot should
+                  <strong>Voidlink</strong>. Then tell ChatGPT what your bot should
                   do. Name the app if you have more than one.
                 </p>
                 <p>
                   Before it saves anything, ChatGPT reads how the blocks it
-                  needs work. Kite then checks the finished flow and turns down
+                  needs work. Voidlink then checks the finished flow and turns down
                   broken ones, so a half-built command never reaches your
                   server.
                 </p>
@@ -149,7 +149,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
                   to a minute to show new commands.
                 </p>
                 <p>
-                  From here on it&apos;s a normal Kite command. Change the text
+                  From here on it&apos;s a normal Voidlink command. Change the text
                   yourself in the editor, or go back to the chat and ask ChatGPT
                   for a cooldown or a log channel.
                 </p>
@@ -167,22 +167,22 @@ export default function MakeADiscordBotWithChatGPTPage() {
           {
             question: "Can I make a Discord bot with ChatGPT for free?",
             answer:
-              "Yes. Kite hosts the bot for free, and the free plan has 10,000 credits a month for running its commands. Which ChatGPT plans can add their own MCP servers is up to OpenAI, so check that you see Add custom MCP server under Plugins.",
+              "Yes. Voidlink hosts the bot for free, and the free plan has 10,000 credits a month for running its commands. Which ChatGPT plans can add their own MCP servers is up to OpenAI, so check that you see Add custom MCP server under Plugins.",
           },
           {
             question: "Does ChatGPT write code for my bot?",
             answer:
-              "No. It builds flows out of Kite's blocks, like Ban member or Send message, and Kite runs them. To tweak something, open the command in the editor. There's no code to read.",
+              "No. It builds flows out of Voidlink's blocks, like Ban member or Send message, and Voidlink runs them. To tweak something, open the command in the editor. There's no code to read.",
           },
           {
             question: "Can I make a bot that answers with ChatGPT?",
             answer:
-              "Yes, but that's a different thing. It's a bot that uses AI to answer your members. Kite's Ask AI block does that without an OpenAI API key. Start with the Ask AI template from the AI Discord bot page.",
+              "Yes, but that's a different thing. It's a bot that uses AI to answer your members. Voidlink's Ask AI block does that without an OpenAI API key. Start with the Ask AI template from the AI Discord bot page.",
           },
           {
             question: "Does my bot stay online when I close ChatGPT?",
             answer:
-              "Yes. You only need ChatGPT while you build. The bot itself runs on Kite's servers around the clock.",
+              "Yes. You only need ChatGPT while you build. The bot itself runs on Voidlink's servers around the clock.",
           },
           {
             question: "Is it safe to let ChatGPT change my bot?",
@@ -203,8 +203,8 @@ export default function MakeADiscordBotWithChatGPTPage() {
             </p>
             <h2>Using Codex instead</h2>
             <p>
-              Codex can build your bot from the terminal too. Add Kite with this
-              command. If Codex doesn&apos;t open Kite to sign in, run{" "}
+              Codex can build your bot from the terminal too. Add Voidlink with this
+              command. If Codex doesn&apos;t open Voidlink to sign in, run{" "}
               <code>codex mcp login kite</code>.
             </p>
             <pre>
@@ -218,9 +218,9 @@ export default function MakeADiscordBotWithChatGPTPage() {
               breaks when the libraries change.
             </p>
             <p>
-              With Kite, ChatGPT builds flows that Kite runs and keeps up to
+              With Voidlink, ChatGPT builds flows that Voidlink runs and keeps up to
               date. See{" "}
-              <Link href="/discord-mcp-server">Kite&apos;s MCP server</Link> for
+              <Link href="/discord-mcp-server">Voidlink&apos;s MCP server</Link> for
               everything ChatGPT can do, or the{" "}
               <a href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/mcp`}>
                 MCP documentation

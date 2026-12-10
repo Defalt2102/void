@@ -9,7 +9,7 @@ import AppDisabledPopup from "./AppDisabledPopup";
 import { useAppOrLeave } from "./AppShell";
 import UserMenu, { UserAvatar } from "./UserMenu";
 
-// KiteBotSetupShell is the shell of the setup page of apps on the Kite bot.
+// KiteBotSetupShell is the shell of the setup page of apps on the Voidlink bot.
 // It has no navigation, so nothing distracts from picking templates.
 export default function KiteBotSetupShell({
   children,
@@ -28,7 +28,7 @@ export default function KiteBotSetupShell({
             className="flex flex-none items-center gap-2 rounded-md font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <img src={logo.src} className="h-6 w-6" alt="" />
-            Kite
+            Voidlink
           </Link>
           <span className="text-muted-foreground/50">/</span>
           <div className="flex min-w-0 items-center gap-2 text-sm font-medium">

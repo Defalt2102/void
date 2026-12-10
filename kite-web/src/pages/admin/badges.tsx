@@ -42,11 +42,11 @@ const grantableBadges = {
   staff: {
     title: "Staff",
     description:
-      "For the Kite team, including the staff of the Kite Discord server.",
+      "For the Voidlink team, including the staff of the Voidlink Discord server.",
   },
   contributor: {
     title: "Contributor",
-    description: "For people who helped build Kite.",
+    description: "For people who helped build Voidlink.",
   },
 };
 

@@ -96,7 +96,7 @@ type HandlerGroup struct {
 	allowAPIToken bool
 	// Whether the routes check the token's scope themselves.
 	apiTokenScopeUnchecked bool
-	// Whether apps on the Kite bot can change things with the group's routes.
+	// Whether apps on the Voidlink bot can change things with the group's routes.
 	// Groups inherit it.
 	allowSharedApp bool
 }
@@ -189,7 +189,7 @@ func (g HandlerGroup) DenyAPIToken() HandlerGroup {
 	return g
 }
 
-// AllowSharedApp returns the group with apps on the Kite bot allowed to change
+// AllowSharedApp returns the group with apps on the Voidlink bot allowed to change
 // things with its routes. They only run the official templates they add, so
 // all other routes only let them read, see access.CustomBotOnly. A new route
 // isn't open to them by accident.

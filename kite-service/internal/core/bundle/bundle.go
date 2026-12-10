@@ -32,15 +32,15 @@ type Bundle struct {
 	EventListeners []EventListener `json:"event_listeners"`
 	Messages       []Message       `json:"messages"`
 	Variables      []Variable      `json:"variables"`
-	// SharedBot is set on official bundles that apps on the Kite bot can add.
-	// They only use what the Kite bot can run, which a test checks.
+	// SharedBot is set on official bundles that apps on the Voidlink bot can add.
+	// They only use what the Voidlink bot can run, which a test checks.
 	SharedBot bool `json:"shared_bot,omitempty"`
-	// SharedBotAbout is what apps on the Kite bot show instead of the
+	// SharedBotAbout is what apps on the Voidlink bot show instead of the
 	// listing's about, if it has to differ.
 	SharedBotAbout []string `json:"shared_bot_about,omitempty"`
 	// Intents are the gateway intents the bundle needs, like guild_messages
 	// for a Message Create listener or message_content to read the text of
-	// messages. A test checks that they match its flows. On the Kite bot it
+	// messages. A test checks that they match its flows. On the Voidlink bot it
 	// can only be added once Discord granted the privileged ones, see
 	// SyncOfficial.
 	Intents model.Intents `json:"intents,omitempty"`
@@ -112,7 +112,7 @@ type Message struct {
 	Customize bool `json:"customize,omitempty"`
 }
 
-// SharedBotGranted reports whether Discord granted the Kite bot every
+// SharedBotGranted reports whether Discord granted the Voidlink bot every
 // privileged intent the bundle needs.
 func (b *Bundle) SharedBotGranted(granted model.Intents) bool {
 	return granted.Has(b.Intents & model.PrivilegedIntents)
@@ -198,7 +198,7 @@ func Parse(content []byte) (*Bundle, error) {
 // SyncOfficial stores the official bundles, so they're installed from the
 // store like any other. The embedded ones are the source of truth for them,
 // so a stored version gets their content. Bundles that read an intent the
-// Kite bot wasn't granted are stored without SharedBot, so apps on it can't
+// Voidlink bot wasn't granted are stored without SharedBot, so apps on it can't
 // add them yet.
 func SyncOfficial(ctx context.Context, s store.BundleStore, sharedBotIntents model.Intents) error {
 	now := time.Now().UTC()

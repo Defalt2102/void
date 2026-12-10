@@ -67,7 +67,7 @@ export default function AppCollaboratorAddDialog({
             });
             if (res.data.invite) {
               toast.success(
-                `@${res.data.invite.discord_username} will be added when they log in to Kite.`
+                `@${res.data.invite.discord_username} will be added when they log in to Voidlink.`
               );
             } else {
               toast.success("Collaborator added.");
@@ -110,7 +110,7 @@ export default function AppCollaboratorAddDialog({
                     <Input type="text" placeholder="username" {...field} />
                   </FormControl>
                   <FormDescription>
-                    If they haven&apos;t logged in to Kite yet, they&apos;re
+                    If they haven&apos;t logged in to Voidlink yet, they&apos;re
                     added when they first log in.
                   </FormDescription>
                   <FormMessage />

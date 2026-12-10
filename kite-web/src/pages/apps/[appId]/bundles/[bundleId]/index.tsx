@@ -38,7 +38,7 @@ export default function AppBundlePage() {
   const own = useUserBundles()?.find((b) => b?.id === bundleId);
   const fromHere = own?.source_app_id === appId;
 
-  // Apps on the Kite bot only have official templates, without their blocks.
+  // Apps on the Voidlink bot only have official templates, without their blocks.
   if (useSharedBot()) {
     return (
       <AppLayout
@@ -122,7 +122,7 @@ function GoneBundleCard({
       <div className="font-semibold mb-1">{install.name}</div>
       {removed ? (
         <p className="text-sm text-muted-foreground mb-4">
-          Kite took this template down for breaking the rules. What it added is
+          Voidlink took this template down for breaking the rules. What it added is
           still in your app and keeps running, so check what it does, and remove
           it if you&apos;re not sure.
         </p>

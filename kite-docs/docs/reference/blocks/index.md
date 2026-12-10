@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Blocks
 
-Each flow in Kite consists of a number of blocks that are connected. The blocks are executed from top to bottom. When multiple blocks are connected to the same parent node the order of execution is not defined.
+Each flow in Voidlink consists of a number of blocks that are connected. The blocks are executed from top to bottom. When multiple blocks are connected to the same parent node the order of execution is not defined.
 
 The output of previously executed blocks is available in all subsequent blocks and can be accessed using the `result(...)` variables. In case there is an error in a block the execution will stop and no further blocks will be executed.
 

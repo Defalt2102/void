@@ -52,7 +52,7 @@ export default function PermissionsCalculator() {
     "applications.commands",
   ]);
 
-  // Signed in users can pick one of their Kite apps instead of pasting its ID.
+  // Signed in users can pick one of their Voidlink apps instead of pasting its ID.
   const userQuery = useUserQuery();
   const user = useResponseData(userQuery);
   const apps = useResponseData(useAppsQuery(!!user))?.filter(
@@ -176,7 +176,7 @@ export default function PermissionsCalculator() {
         </div>
         {!!apps?.length && (
           <div className="space-y-2">
-            <Label>Your Kite bots</Label>
+            <Label>Your Voidlink bots</Label>
             <Select
               value={
                 apps.some((app) => app.discord_id === clientId) ? clientId : ""
@@ -198,7 +198,7 @@ export default function PermissionsCalculator() {
         )}
         {!userQuery.isPending && !user && (
           <p className="text-sm text-muted-foreground">
-            Built your bot with Kite?{" "}
+            Built your bot with Voidlink?{" "}
             <a href={loginUrl} className="text-primary hover:underline">
               Sign in
             </a>{" "}

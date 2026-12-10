@@ -1,4 +1,4 @@
--- Collaborators added by a Discord username that no Kite user has. They become
+-- Collaborators added by a Discord username that no Voidlink user has. They become
 -- collaborators when a user with that username logs in.
 CREATE TABLE IF NOT EXISTS collaborator_invites (
     app_id TEXT NOT NULL REFERENCES apps(id) ON DELETE CASCADE,

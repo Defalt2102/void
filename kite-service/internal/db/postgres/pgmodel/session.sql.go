@@ -60,7 +60,7 @@ type GetSessionRow struct {
 	KiteBanReason pgtype.Text
 }
 
-// With the reason if Kite banned the user, so checking needs no extra query.
+// With the reason if Voidlink banned the user, so checking needs no extra query.
 func (q *Queries) GetSession(ctx context.Context, keyHash string) (GetSessionRow, error) {
 	row := q.db.QueryRow(ctx, getSession, keyHash)
 	var i GetSessionRow

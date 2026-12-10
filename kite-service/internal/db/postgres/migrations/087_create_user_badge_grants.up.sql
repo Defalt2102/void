@@ -1,4 +1,4 @@
--- Badges Kite gives users by hand, like contributor. The others follow from
+-- Badges Voidlink gives users by hand, like contributor. The others follow from
 -- what users did, like listing templates or subscribing, and aren't stored.
 CREATE TABLE IF NOT EXISTS user_badge_grants (
     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

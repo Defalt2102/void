@@ -32,7 +32,7 @@ export function bundleUrl(bundle: UserBundle) {
 }
 
 // BundleManageCards are where the user edits the page of a bundle they made,
-// shares, lists and deletes it, on its page. A bundle Kite took down can't be
+// shares, lists and deletes it, on its page. A bundle Voidlink took down can't be
 // deleted, so apps that added it keep the warning.
 export default function BundleManageCards({ bundle }: { bundle: UserBundle }) {
   return (
@@ -90,7 +90,7 @@ export function OtherSourceAppCard({ bundle }: { bundle: UserBundle }) {
           : bundle.source_app_id
           ? "It's made from an app you can't open anymore, so you can't publish updates of it."
           : "The app it was made from was deleted, so it can't get updates anymore."}
-        {/* Kite took it down, so its page can't change. */}
+        {/* Voidlink took it down, so its page can't change. */}
         {bundle.removed_reason === null &&
           " You can edit its page from any app."}
       </p>
@@ -116,7 +116,7 @@ function PageCard({ bundle }: { bundle: UserBundle }) {
       <div className="font-semibold mb-1">Page</div>
       <p className="text-sm text-muted-foreground mb-4">
         {inMarketplace(bundle)
-          ? "Its name, description and how it works. Kite reviews your changes before the Marketplace shows them."
+          ? "Its name, description and how it works. Voidlink reviews your changes before the Marketplace shows them."
           : "Its name, description and how it works, which anyone with its link sees."}
       </p>
       <BundlePageDialog bundle={bundle}>
@@ -176,7 +176,7 @@ function MarketplaceCard({ bundle }: { bundle: UserBundle }) {
     <Card className="p-5">
       <div className="font-semibold mb-1">Marketplace</div>
       <div className="text-sm text-muted-foreground mb-4">
-        <ListingStatus bundle={bundle} /> Kite reviews templates before
+        <ListingStatus bundle={bundle} /> Voidlink reviews templates before
         they&apos;re listed, and each new version of a listed one.{" "}
         <a
           href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/publishing-templates`}
@@ -201,7 +201,7 @@ function MarketplaceCard({ bundle }: { bundle: UserBundle }) {
             }
             description={
               listed
-                ? "Apps that added it stay on the last version Kite approved. Listing it again needs a new review."
+                ? "Apps that added it stay on the last version Voidlink approved. Listing it again needs a new review."
                 : "New versions you publish won't be submitted for the Marketplace again. You can still list it later."
             }
             onConfirm={unlist}
@@ -284,12 +284,12 @@ export function ListingBadge({ bundle }: { bundle: UserBundle }) {
   );
 }
 
-// RemovedStatus says why Kite took the bundle down, which can only be appealed
+// RemovedStatus says why Voidlink took the bundle down, which can only be appealed
 // on Discord.
 export function RemovedStatus({ reason }: { reason: string }) {
   return (
     <span className="text-destructive">
-      Kite took this template down for breaking the rules: {reason} Only you can
+      Voidlink took this template down for breaking the rules: {reason} Only you can
       see it now. To appeal, ask on our Discord server.
     </span>
   );
@@ -323,7 +323,7 @@ export function ListingStatus({ bundle }: { bundle: UserBundle }) {
   } else if (listed !== null) {
     status = "Listed in the Marketplace.";
   } else if (bundle.approved_version !== null) {
-    status = `Not in the Marketplace. Apps get version ${bundle.approved_version}, the last one Kite approved, until it's listed again.`;
+    status = `Not in the Marketplace. Apps get version ${bundle.approved_version}, the last one Voidlink approved, until it's listed again.`;
   }
   return <>{status}</>;
 }

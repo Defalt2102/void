@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Event listener
 
-With event listeners you can listen for events inside the Discord servers that your bot is in. They can also run on a [schedule](#scheduled-event-listeners) or when a [webhook](#webhook-event-listeners) is called. Each kind has its own page in the sidebar: **Event listeners** for Discord events, **Scheduled tasks**, and **Webhooks**. Right now, Kite supports the following Discord events:
+With event listeners you can listen for events inside the Discord servers that your bot is in. They can also run on a [schedule](#scheduled-event-listeners) or when a [webhook](#webhook-event-listeners) is called. Each kind has its own page in the sidebar: **Event listeners** for Discord events, **Scheduled tasks**, and **Webhooks**. Right now, Voidlink supports the following Discord events:
 
 - Message create
 - Message update
@@ -24,22 +24,22 @@ With event listeners you can listen for events inside the Discord servers that y
 ## Restrictions
 
 - By default, your app is limited to 5 Discord events. Scheduled tasks and webhooks each have their own limit.
-- Kite will ignore messages that are sent by a bot.
+- Voidlink will ignore messages that are sent by a bot.
 - Reaction events ignore reactions added or removed by your own app, so a flow that reacts to a message doesn't trigger itself. Reactions by other bots still fire the event.
 - Reaction events provide the emoji as `{{emoji}}`, with `{{emoji.id}}`, `{{emoji.name}}` and `{{emoji.mention}}`. `{{emoji.id}}` is empty for unicode emojis.
 - Reaction Remove only knows the user's ID, so only `{{user.id}}`, `{{user.mention}}` and `{{user.created_at}}` are available there. Fields like `{{user.username}}` are empty; use a Get User block if you need them.
 - Member events are only available when you enable the "Server Members Intent" in the [Discord Developer Portal](https://discord.dev).
 - Bot left server only provides `{{guild.id}}`, as the bot no longer knows anything else about the server.
-- Discord doesn't say what a deleted message contained, so Message delete gets `{{message.content}}` and the author as `{{user}}` from messages Kite saw before. That works for messages sent while your app was online, among the last 100 messages of each channel. For other messages only `{{message.id}}`, `{{channel}}` and `{{guild}}` are known. The content also needs the "Message Content Intent".
+- Discord doesn't say what a deleted message contained, so Message delete gets `{{message.content}}` and the author as `{{user}}` from messages Voidlink saw before. That works for messages sent while your app was online, among the last 100 messages of each channel. For other messages only `{{message.id}}`, `{{channel}}` and `{{guild}}` are known. The content also needs the "Message Content Intent".
 - The deleted message and its author stay available after the flow waits, e.g. as `{{origin.message.content}}` and `{{origin.user}}` after a button click. An Event Filter on the user ID compares with the author.
 - Messages deleted in bulk, like with the Bulk delete messages block, don't run Message delete.
-- Message update only runs for edits, not when Discord adds a link preview or the message is pinned. For a message edited before your app was last online, Kite can't tell the first of those apart from an edit.
+- Message update only runs for edits, not when Discord adds a link preview or the message is pinned. For a message edited before your app was last online, Voidlink can't tell the first of those apart from an edit.
 - Direct message received triggers when a user sends a direct message to the bot. Message create, Update and Delete only trigger for messages in servers, never for direct messages.
 - Server boost runs when a member boosts the server. `{{user}}` is the member who boosted, `{{guild}}` is the server, and `{{message.id}}` and `{{channel.id}}` are the boost message and the channel it was posted in.
-- Kite detects boosts through the message Discord posts in the server's system messages channel. Server boost only works when "Send a message when someone boosts this server" is enabled in the server settings and your bot can see that channel. It doesn't need the "Server Members Intent".
+- Voidlink detects boosts through the message Discord posts in the server's system messages channel. Server boost only works when "Send a message when someone boosts this server" is enabled in the server settings and your bot can see that channel. It doesn't need the "Server Members Intent".
 - Voice state update runs when a member joins, leaves, or moves to another voice channel. Muting, deafening, streaming, or turning on the camera doesn't run it. `{{voice.action}}` is `join`, `leave`, or `move`. `{{channel}}` is the channel the member is in now, or the one they left, and `{{voice.old_channel}}` is the one they were in before a move or a leave. To only run for some of them, add an [Event Filter](./blocks/options/option_event_filter.md) with the `Voice action` target.
 - Server boost remove runs when a member stops boosting the server. `{{user}}` is the member and `{{guild}}` is the server. It runs once their last boost ends, not for every boost they remove while they still boost the server.
-- Discord has no event for boosts ending and posts no message, so Kite detects it from Discord taking the **Server Booster** role away from the member. It needs the "Server Members Intent", and only works for members Kite has seen in the server since your app connected, like by sending a message, joining or having their roles changed. Server boost remove doesn't run for other members.
+- Discord has no event for boosts ending and posts no message, so Voidlink detects it from Discord taking the **Server Booster** role away from the member. It needs the "Server Members Intent", and only works for members Voidlink has seen in the server since your app connected, like by sending a message, joining or having their roles changed. Server boost remove doesn't run for other members.
 
 ![Example Event Flow](./img/example-event-flow.webp)
 
@@ -62,9 +62,9 @@ It runs for every kind of action, so add an [Event Filter](./blocks/options/opti
 | `{{channel}}`                                                 | The channel the entry is about, for channel changes and deleted or pinned messages                                       |
 
 - Your app's own actions don't run it, so a flow that edits a channel doesn't trigger itself.
-- Discord logs timeouts as member updates. Kite calls them `member_timeout_add` and `member_timeout_remove`, so they can be picked on their own. A timeout that runs out by itself isn't logged.
+- Discord logs timeouts as member updates. Voidlink calls them `member_timeout_add` and `member_timeout_remove`, so they can be picked on their own. A timeout that runs out by itself isn't logged.
 - Messages deleted by their author aren't in the audit log. Use Message delete for those.
-- `{{user}}` only has the ID and mention of members Kite hasn't seen in the server since your app connected. Use a Get Member block if you need more.
+- `{{user}}` only has the ID and mention of members Voidlink hasn't seen in the server since your app connected. Use a Get Member block if you need more.
 
 ### Actions
 
@@ -121,7 +121,7 @@ These are the actions the Event Filter can pick, and the value `{{audit_log.acti
 | `auto_moderation_rule_update`                 | AutoMod Rule Updated           | ID                    |
 | `auto_moderation_rule_delete`                 | AutoMod Rule Deleted           | ID                    |
 
-Rarer actions, like onboarding or soundboard changes, also run the event. Their `{{audit_log.action}}` is Discord's name of the action in lowercase, like `soundboard_sound_create`. Actions Discord added after Kite are given as their number.
+Rarer actions, like onboarding or soundboard changes, also run the event. Their `{{audit_log.action}}` is Discord's name of the action in lowercase, like `soundboard_sound_create`. Actions Discord added after Voidlink are given as their number.
 
 ## Placeholders
 
@@ -139,12 +139,12 @@ Scheduled event listeners don't wait for something to happen in Discord. They ru
 
 A scheduled run has no user, server, or channel. Blocks that act on a server, like banning a member, need a target server, and messages need a target channel. Response blocks only work after a button or select menu on a message the flow sent, as there's nothing to respond to before. The time the run was scheduled for is available as `{{schedule.time}}` and `{{schedule.unix}}`.
 
-If Kite was down when a run was due, it catches up on the latest missed run if it's at most 5 minutes late. Older runs are skipped. A run is also skipped if the previous run of the same listener is still going.
+If Voidlink was down when a run was due, it catches up on the latest missed run if it's at most 5 minutes late. Older runs are skipped. A run is also skipped if the previous run of the same listener is still going.
 
 ### Restrictions
 
 - Scheduled tasks have their own limit, 5 by default.
-- By default, a schedule can run at most once every 5 minutes. Apps on Kite Premium or Kite Ultimate can run schedules once a minute, see [paid plans](./premium.md).
+- By default, a schedule can run at most once every 5 minutes. Apps on Voidlink Premium or Voidlink Ultimate can run schedules once a minute, see [paid plans](./premium.md).
 - Every run uses credits like any other flow, so frequent schedules add up quickly. The editor shows an estimate of the credits a schedule uses per month.
 
 ## Webhooks {#webhook-event-listeners}
@@ -153,7 +153,7 @@ Webhook event listeners run their flow when another service sends a request to t
 
 To create one, select **Webhook** as the source of a new event listener. Open the settings of the first block in the flow editor to copy its webhook URL, or use **Copy Webhook URL** in the menu of the event listener. Then enter the URL wherever the other service asks for a webhook URL.
 
-The URL only accepts `POST` requests. Kite answers with status `202` right away and runs the flow in the background. To return data to the sender, or reject a request with a status like `401`, add a [Respond to webhook](./blocks/actions/action_webhook_response_create.md) block. The request then waits until the flow responds or ends, and the flow keeps running after it responded.
+The URL only accepts `POST` requests. Voidlink answers with status `202` right away and runs the flow in the background. To return data to the sender, or reject a request with a status like `401`, add a [Respond to webhook](./blocks/actions/action_webhook_response_create.md) block. The request then waits until the flow responds or ends, and the flow keeps running after it responded.
 
 You can try it from a terminal:
 

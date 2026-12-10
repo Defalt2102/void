@@ -11,12 +11,12 @@ import {
 const content: ComparisonPageContent = {
   title: "Free FromFlow alternative",
   description:
-    "Looking for a FromFlow alternative? Kite is a free, open source Discord bot maker with a visual editor, AI help and 24/7 hosting. No trial and no credit card.",
+    "Looking for a FromFlow alternative? Voidlink is a free, open source Discord bot maker with a visual editor, AI help and 24/7 hosting. No trial and no credit card.",
   competitor: "FromFlow",
   lastChecked: "December 2026",
   heading: "A free FromFlow alternative",
   intro:
-    "FromFlow has a 3-day trial and then costs $4.99 a month. Kite has a free plan that doesn't run out. Both let you build a Discord bot in a visual editor, with an AI assistant that can draft commands for you. Kite is also open source.",
+    "FromFlow has a 3-day trial and then costs $4.99 a month. Voidlink has a free plan that doesn't run out. Both let you build a Discord bot in a visual editor, with an AI assistant that can draft commands for you. Voidlink is also open source.",
   chooseKite: [
     "You want a free plan with no time limit",
     "You don't want to add a card to get started",
@@ -63,12 +63,12 @@ const content: ComparisonPageContent = {
     {
       title: "Free, not a trial",
       description:
-        "FromFlow's trial lasts 3 days and starts with a $1 card check. After that, Pro costs $4.99 a month. Kite's free plan keeps your bot online with no time limit.",
+        "FromFlow's trial lasts 3 days and starts with a $1 card check. After that, Pro costs $4.99 a month. Voidlink's free plan keeps your bot online with no time limit.",
     },
     {
       title: "Up to 10 free bots",
       description:
-        "You can make up to 10 bots on Kite without paying. Each one gets 24/7 hosting.",
+        "You can make up to 10 bots on Voidlink without paying. Each one gets 24/7 hosting.",
     },
     aiBuilderPoint,
     openSourcePoint,

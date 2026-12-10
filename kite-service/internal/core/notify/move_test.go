@@ -19,7 +19,7 @@ func TestSubscriptionMoveMessage(t *testing.T) {
 		URL:           "https://kite.onl/billing/move?token=abc",
 	}.message()
 
-	assert.Contains(t, msg.Content, `**Please move the Kite Premium subscription for My\_Bot by December 31.**`)
+	assert.Contains(t, msg.Content, `**Please move the Voidlink Premium subscription for My\_Bot by December 31.**`)
 	assert.Contains(t, msg.Content, "The button opens kite.onl, no login needed.")
 	assert.Contains(t, msg.Content, "$59.99 a year stays on February 3, 2027")
 
@@ -38,7 +38,7 @@ func TestSubscriptionMoveReminder(t *testing.T) {
 		Reminder:      true,
 	}.message()
 
-	assert.Contains(t, msg.Content, "**Reminder: your Kite Plus subscription for My Bot still needs to move by December 31.**")
+	assert.Contains(t, msg.Content, "**Reminder: your Voidlink Plus subscription for My Bot still needs to move by December 31.**")
 	assert.Contains(t, msg.Content, "$2.99 a month stays on December 20, 2026")
 	assert.Contains(t, msg.Content, "It can't renew your plan after that.")
 }

@@ -49,7 +49,7 @@ func executeJavaScript(t *testing.T, data JavaScriptData, env eval.Env, results 
 }
 
 func TestJavaScriptRunInputs(t *testing.T) {
-	user := discord.User{ID: 123456789012345678, Username: "kite", DisplayName: "Kite"}
+	user := discord.User{ID: 123456789012345678, Username: "kite", DisplayName: "Voidlink"}
 	res, logs, err := executeJavaScript(t, JavaScriptData{
 		Code: `console.log("types", typeof input.n, typeof input.text, Array.isArray(input.list)); console.log("second"); console.warn("warn")
 return {sum: input.list.reduce((a, b) => a + b, input.n), text: input.text + "!", empty: input.empty}`,
@@ -69,14 +69,14 @@ return {sum: input.list.reduce((a, b) => a + b, input.n), text: input.text + "!"
 }
 
 func TestJavaScriptRunDiscordInputs(t *testing.T) {
-	user := discord.User{ID: 123456789012345678, Username: "kite", DisplayName: "Kite"}
+	user := discord.User{ID: 123456789012345678, Username: "kite", DisplayName: "Voidlink"}
 	member := discord.Member{User: discord.User{ID: 223456789012345678, Username: "member"}, Nick: "Nick", RoleIDs: []discord.RoleID{42}}
 	results := map[string]thing.Thing{
 		"member_1":  thing.NewDiscordMember(member),
 		"members_1": thing.NewArray([]thing.Thing{thing.NewDiscordMember(member)}),
 		"channel_1": thing.NewDiscordChannel(discord.Channel{ID: 11, Name: "general"}),
 		"role_1":    thing.NewDiscordRole(discord.Role{ID: 12, Name: "Mod"}),
-		"guild_1":   thing.NewDiscordGuild(discord.Guild{ID: 13, Name: "Kite"}),
+		"guild_1":   thing.NewDiscordGuild(discord.Guild{ID: 13, Name: "Voidlink"}),
 		"message_1": thing.NewDiscordMessage(discord.Message{ID: 14, Content: "hi", Author: user}),
 		"http_1":    thing.NewHTTPResponse(thing.HTTPResponseValue{Status: "200 OK", StatusCode: 200, Body: []byte(`{"a": [1]}`)}),
 	}
@@ -98,9 +98,9 @@ input.channel.name, input.role.name, input.guild.name, input.message.content, in
 	}, eval.Env{"user": eval.NewUserEnv(user)}, results)
 	require.NoError(t, err)
 	got := toJSON(t, res.JSONValue())
-	assert.JSONEq(t, `["Kite", "<@123456789012345678>", "123456789012345678", "undefined",
+	assert.JSONEq(t, `["Voidlink", "<@123456789012345678>", "123456789012345678", "undefined",
 "Nick", ["42"], "member", "kite", 200, [1], "{\"a\": [1]}",
-"general", "Mod", "Kite", "hi", "kite"]`, got)
+"general", "Mod", "Voidlink", "hi", "kite"]`, got)
 }
 
 func TestJavaScriptRunPlaceholdersInCodeAreText(t *testing.T) {

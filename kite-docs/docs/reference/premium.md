@@ -4,7 +4,7 @@ sidebar_position: 10
 
 # Paid plans
 
-Kite is free to use, and every app starts on Basic, the free plan. The paid plans, Kite Plus, Kite Premium, and Kite Ultimate, raise your app's limits and add a few features. You can see every plan with its price and limits on the `Plans` page of your app. The sidebar links to it as `Upgrade`, or `Plan` once the app has a paid plan.
+Voidlink is free to use, and every app starts on Basic, the free plan. The paid plans, Voidlink Plus, Voidlink Premium, and Voidlink Ultimate, raise your app's limits and add a few features. You can see every plan with its price and limits on the `Plans` page of your app. The sidebar links to it as `Upgrade`, or `Plan` once the app has a paid plan.
 
 A subscription belongs to one app. If you have several apps, each one needs its own subscription.
 
@@ -26,7 +26,7 @@ A subscription belongs to one app. If you have several apps, each one needs its 
 
 Only enabled commands and event listeners count toward the limit, so you can keep ones you don't need right now disabled instead of deleting them. An app can have up to 3 times its limit of each, enabled or not. Scheduled tasks and webhooks count the same way.
 
-Kite Plus raises the limits and includes the rotating status, the `Set status` block, an animated avatar and banner, and the `Play audio` block. Profiles per server, the `Send message as` block, schedules every minute, and priority support need Kite Premium or Kite Ultimate.
+Voidlink Plus raises the limits and includes the rotating status, the `Set status` block, an animated avatar and banner, and the `Play audio` block. Profiles per server, the `Send message as` block, schedules every minute, and priority support need Voidlink Premium or Voidlink Ultimate.
 
 ## Subscribing
 
@@ -42,7 +42,7 @@ You can get a full refund of the first payment of a subscription within 14 days 
 
 ## Extra credits {#extra-credits}
 
-If your app needs more than the 1,000,000 credits of Kite Ultimate, you can add more on the `Plans` page. They come 1,000,000 at a time, for $5 a month each, or $50 a year each on a yearly plan. You can add up to 10,000,000 extra credits a month.
+If your app needs more than the 1,000,000 credits of Voidlink Ultimate, you can add more on the `Plans` page. They come 1,000,000 at a time, for $5 a month each, or $50 a year each on a yearly plan. You can add up to 10,000,000 extra credits a month.
 
 Choose how many under `Extra credits` and click `Add extra credits`. Before you confirm, you see what you pay now for the rest of the billing period. The credits apply right away and renew with your plan. To go back to fewer, click `Change extra credits`. You get the difference as credit toward your next payments, and your app has fewer credits right away.
 

@@ -107,7 +107,7 @@ export async function renderTemplateImage(template: Template) {
       ),
       author.kind === "kite" && (
         <div key="author" style={{ display: "flex", marginLeft: "auto" }}>
-          Made by Kite
+          Made by Voidlink
         </div>
       ),
     ],

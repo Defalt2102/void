@@ -3,7 +3,7 @@
 # The Next.js server of kite.onl, deployed to /opt/kite-web by
 # deploy/web.sh. Caddy serves /_next/static and public/ itself.
 [Unit]
-Description=Kite web
+Description=Voidlink web
 StartLimitIntervalSec=0
 
 [Service]

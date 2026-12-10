@@ -53,7 +53,7 @@ func (req AppCollaboratorCreateRequest) Validate() error {
 }
 
 // AppCollaboratorCreateResponse has the invite instead of the collaborator when
-// the user hasn't logged in to Kite yet.
+// the user hasn't logged in to Voidlink yet.
 type AppCollaboratorCreateResponse struct {
 	Collaborator *AppCollaborator       `json:"collaborator"`
 	Invite       *AppCollaboratorInvite `json:"invite"`

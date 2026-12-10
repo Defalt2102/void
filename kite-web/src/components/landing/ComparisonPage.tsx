@@ -32,7 +32,7 @@ export interface ComparisonPageContent {
   faqs: FAQProps[];
 }
 
-// Layout of the pages that compare Kite to another bot maker.
+// Layout of the pages that compare Voidlink to another bot maker.
 export default function ComparisonPage({
   content,
 }: {
@@ -49,7 +49,7 @@ export default function ComparisonPage({
       <section className="container py-16 md:py-24">
         <div className="text-center max-w-3xl mx-auto">
           <div className="text-sm font-semibold uppercase tracking-wide text-primary">
-            Kite vs. {competitor}
+            Voidlink vs. {competitor}
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mt-3">
             {content.heading}
@@ -62,7 +62,7 @@ export default function ComparisonPage({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14 max-w-4xl mx-auto">
           <Verdict
-            title="Choose Kite if"
+            title="Choose Voidlink if"
             items={content.chooseKite}
             highlight
           />
@@ -75,14 +75,14 @@ export default function ComparisonPage({
 
       <section className="container py-12 md:py-16">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-10">
-          Kite and {competitor} compared
+          Voidlink and {competitor} compared
         </h2>
         <div className="max-w-4xl mx-auto">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead></TableHead>
-                <TableHead>Kite</TableHead>
+                <TableHead>Voidlink</TableHead>
                 <TableHead>{competitor}</TableHead>
               </TableRow>
             </TableHeader>
@@ -105,7 +105,7 @@ export default function ComparisonPage({
 
       <section className="container py-12 md:py-16">
         <h2 className="text-3xl md:text-4xl font-bold text-center">
-          Why use Kite instead of {competitor}
+          Why use Voidlink instead of {competitor}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 mt-10 max-w-5xl mx-auto">
           {content.reasons.map((reason) => (
@@ -157,9 +157,9 @@ export default function ComparisonPage({
               description: `Turn your bot off in ${competitor}, so the two don't answer at the same time.`,
             },
             {
-              title: "Add it to Kite",
+              title: "Add it to Voidlink",
               description:
-                "Copy the bot token from the Discord Developer Portal, sign in to Kite, and click Create app.",
+                "Copy the bot token from the Discord Developer Portal, sign in to Voidlink, and click Create app.",
             },
             {
               title: "Build your commands",

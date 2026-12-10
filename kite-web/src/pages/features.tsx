@@ -229,7 +229,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
     });
   }
 
-  // Only Kite's own templates are listed by name, since the text of the
+  // Only Voidlink's own templates are listed by name, since the text of the
   // others is up to their authors.
   const templates = bundles && {
     count: bundles.length,
@@ -331,7 +331,7 @@ export default function FeaturesPage({
                   free.scheduleMinutes
                 )} at most${
                   free.fasterSchedule
-                    ? `, and Kite ${free.fasterSchedule.plan} ${minutes(
+                    ? `, and Voidlink ${free.fasterSchedule.plan} ${minutes(
                         free.fasterSchedule.minutes
                       )}`
                     : ""
@@ -476,7 +476,7 @@ export default function FeaturesPage({
           title: "Always online",
           icon: ServerIcon,
           description:
-            "Kite hosts your bot 24/7, whether it's used or not." +
+            "Voidlink hosts your bot 24/7, whether it's used or not." +
             (free
               ? ` On the free plan, it can be in up to ${free.servers.toLocaleString(
                   "en-US"
@@ -488,13 +488,13 @@ export default function FeaturesPage({
           title: "Your own status",
           icon: CircleDotIcon,
           description:
-            'Replace the default "Powered by Kite.onl" status with your own on every plan.',
+            'Replace the default "Powered by Voidlink.onl" status with your own on every plan.',
         },
         {
           title: "More on paid plans",
           icon: UserRoundIcon,
           description:
-            "Kite Plus adds a rotating status, an animated avatar, and voice audio. Kite Premium adds a profile per server.",
+            "Voidlink Plus adds a rotating status, an animated avatar, and voice audio. Voidlink Premium adds a profile per server.",
         },
         {
           title: "Collaborators",
@@ -509,23 +509,23 @@ export default function FeaturesPage({
 
   const faqs: FAQProps[] = [
     {
-      question: "How many blocks does Kite have?",
+      question: "How many blocks does Voidlink have?",
       answer: `${blockCount}. They're all listed on this page, grouped like in the editor, and each one has a page in the docs.`,
     },
     {
-      question: "Does Kite have variables, conditions, and loops?",
+      question: "Does Voidlink have variables, conditions, and loops?",
       answer:
         "Yes. Stored variables keep data for each member or server between runs. Conditions and loops are blocks like any other, and they cost no credits.",
     },
     {
-      question: "Can I make a leveling or economy bot with Kite?",
+      question: "Can I make a leveling or economy bot with Voidlink?",
       answer:
         "Yes. The Leveling template in the Marketplace gives members XP for chatting, with level-up messages, a reward role, /rank, and /leaderboard. The Economy template adds coins with /daily, /work, /pay, and /richest.",
     },
     {
-      question: "Can I make a ticket bot with Kite?",
+      question: "Can I make a ticket bot with Voidlink?",
       answer:
-        "Yes. The Marketplace has ticket templates from the community. The Modmail template by Kite lets members DM your bot to reach your staff.",
+        "Yes. The Marketplace has ticket templates from the community. The Modmail template by Voidlink lets members DM your bot to reach your staff.",
     },
     {
       question: "Which features are free?",
@@ -540,9 +540,9 @@ export default function FeaturesPage({
       }.`,
     },
     {
-      question: "Is Kite open source?",
+      question: "Is Voidlink open source?",
       answer:
-        "Yes. Kite's code is on GitHub under the AGPL-3.0 license, so you can see how your bot runs or host Kite yourself.",
+        "Yes. Voidlink's code is on GitHub under the AGPL-3.0 license, so you can see how your bot runs or host Voidlink yourself.",
     },
   ];
 
@@ -555,18 +555,18 @@ export default function FeaturesPage({
 
   return (
     <HomeLayout
-      title="Kite features: every block of the free Discord bot maker"
-      description={`Kite has ${blockCount} blocks for Discord bot commands and events, with conditions, loops, stored variables, AI, and ${
+      title="Voidlink features: every block of the free Discord bot maker"
+      description={`Voidlink has ${blockCount} blocks for Discord bot commands and events, with conditions, loops, stored variables, AI, and ${
         templates ? `${templates.count} ` : ""
       }templates. See what's free and what each plan adds.`}
       jsonLd={[faqJsonLd(faqs)]}
     >
       <section className="container max-w-4xl py-16 md:py-24 text-center">
         <h1 className="text-4xl md:text-5xl font-bold">
-          What your Discord bot can do with Kite
+          What your Discord bot can do with Voidlink
         </h1>
         <p className="text-xl text-muted-foreground mt-6">
-          Kite has {blockCount} blocks that you connect into commands and event
+          Voidlink has {blockCount} blocks that you connect into commands and event
           listeners. They send messages, manage members and roles, use AI, and
           keep data between runs. Your bot is online 24/7 on the free plan.
         </p>
@@ -646,9 +646,9 @@ export default function FeaturesPage({
           heading="Templates to start from instead of an empty bot"
           body={`The Marketplace has ${templates.count} templates, ${
             templates.official
-          } made by Kite and ${
+          } made by Voidlink and ${
             templates.count - templates.official
-          } from the community. Adding one gives you normal commands and event listeners that you can change. These templates by Kite are added the most.`}
+          } from the community. Adding one gives you normal commands and event listeners that you can change. These templates by Voidlink are added the most.`}
           more={{
             label: `Browse all ${templates.count} templates`,
             href: "/marketplace",

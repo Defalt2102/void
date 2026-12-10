@@ -14,7 +14,7 @@ import TemplateIcon from "./TemplateIcon";
 import { TemplateInstallCard } from "./TemplateInstallCard";
 import { TemplateInstalledCard } from "./TemplateInstalledCard";
 
-// KiteBotTemplate is the page of a template for an app on the Kite bot: how
+// KiteBotTemplate is the page of a template for an app on the Voidlink bot: how
 // it works and its settings, without the blocks inside like for custom bots.
 export default function KiteBotTemplate({ template }: { template: Template }) {
   const appId = useAppId();

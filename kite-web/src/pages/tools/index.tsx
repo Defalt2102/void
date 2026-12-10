@@ -22,7 +22,7 @@ export default function ToolsPage() {
 
       <div className="container max-w-5xl py-12 space-y-14">
         <section>
-          <h2 className="text-2xl font-bold mb-6">Kite tools</h2>
+          <h2 className="text-2xl font-bold mb-6">Voidlink tools</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {kiteTools.map((tool) => (
               <ToolCard key={tool.id} tool={tool} />

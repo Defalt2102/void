@@ -46,7 +46,7 @@ interface FormFields {
   discord_token: string;
 }
 
-const steps = ["Create the bot", "Copy its token", "Add it to Kite"];
+const steps = ["Create the bot", "Copy its token", "Add it to Voidlink"];
 
 const portalUrl = "https://discord.com/developers/applications";
 
@@ -68,13 +68,13 @@ export default function AppCreateDialog({
   children: ReactNode;
   // Instead of opening the new app.
   onCreated?: (app: App) => void;
-  // An app on the Kite bot to switch to the user's own bot, Custom setup,
+  // An app on the Voidlink bot to switch to the user's own bot, Custom setup,
   // with the same steps instead of creating an app.
   switchApp?: App;
 }) {
   const [open, setOpen] = useState(false);
-  // Whether the user picked a custom bot over the Kite bot, which is only
-  // offered where Kite has one.
+  // Whether the user picked a custom bot over the Voidlink bot, which is only
+  // offered where Voidlink has one.
   const startCustom = !!switchApp || !env.NEXT_PUBLIC_KITE_BOT_ENABLED;
   const [custom, setCustom] = useState(startCustom);
   // Switching doesn't count toward creating apps.
@@ -244,7 +244,7 @@ export default function AppCreateDialog({
             {switchApp
               ? "Create your own bot in Discord and paste its token here, which takes about a minute. The app keeps its templates, settings, and plan, and becomes yours."
               : custom
-              ? "Kite runs your bot for you. You only need to create it in Discord first, which takes about a minute."
+              ? "Voidlink runs your bot for you. You only need to create it in Discord first, which takes about a minute."
               : "Pick how you want to set up your bot."}
           </DialogDescription>
         </DialogHeader>
@@ -258,7 +258,7 @@ export default function AppCreateDialog({
             >
               <div className="font-medium">Quick setup</div>
               <p className="text-sm text-muted-foreground mt-1">
-                Add the Kite bot and turn on ready-made features like
+                Add the Voidlink bot and turn on ready-made features like
                 verification, giveaways, and leveling. You don&apos;t need a bot
                 of your own, and you can give it your own name and avatar.
               </p>
