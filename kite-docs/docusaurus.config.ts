@@ -6,7 +6,7 @@ import "dotenv/config";
 const config: Config = {
   title: "Voidlink",
   tagline: "Discord Bots made easy",
-  favicon: "img/favicon.ico",
+  favicon: "img/favicon.ico?v=2",
 
   // Set the production url of your site here
   url: "https://docs.nuggetguild.com",
