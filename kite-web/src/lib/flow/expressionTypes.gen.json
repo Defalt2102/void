@@ -371,6 +371,12 @@
         "type": "user",
         "list": true,
         "description": "Users the message pings, including the author of the message it replies to if the reply pings them"
+      },
+      {
+        "name": "attachments",
+        "type": "attachment",
+        "list": true,
+        "description": "The files sent with the message"
       }
     ],
     "reaction": [

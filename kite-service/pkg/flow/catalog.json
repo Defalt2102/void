@@ -9452,6 +9452,13 @@
             "$ref": "#/types/user"
           },
           "description": "Users the message pings, including the author of the message it replies to if the reply pings them"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/types/attachment"
+          },
+          "description": "The files sent with the message"
         }
       }
     },
