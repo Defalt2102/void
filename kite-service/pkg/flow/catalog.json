@@ -9459,6 +9459,10 @@
             "$ref": "#/types/attachment"
           },
           "description": "The files sent with the message"
+        },
+        "old_content": {
+          "type": "string",
+          "description": "Message update only: the text before the edit, empty if the bot didn't have the message yet, like after a restart"
         }
       }
     },

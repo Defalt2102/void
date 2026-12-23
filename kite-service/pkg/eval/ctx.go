@@ -676,6 +676,13 @@ func NewEventEnv(event ws.Event, session *state.State) *EventEnv {
 			env.Guild = guild(e.GuildID).guildEnv()
 		}
 		env.Message = NewMessageEnv(e.Message)
+	case *guildevent.MessageEdit:
+		// Like Discord's event inside it, with the text from before.
+		env = NewEventEnv(&e.MessageUpdateEvent, session)
+		env.event = event
+		if e.Old != nil {
+			env.Message.OldContent = e.Old.Content
+		}
 	case *guildevent.MessageDelete:
 		// Discord only sends the IDs, the rest is known if the bot saw the
 		// message before it was deleted.
@@ -1586,6 +1593,8 @@ type MessageEnv struct {
 	// Attachments are the files of the message. Their URLs stop working once
 	// the message is deleted, forward the message to keep them.
 	Attachments []*AttachmentEnv `expr:"attachments" json:"attachments" desc:"The files sent with the message"`
+	// OldContent is what an edited message said before, see guildevent.MessageEdit.
+	OldContent string `expr:"old_content" json:"old_content" desc:"Message update only: the text before the edit, empty if the bot didn't have the message yet, like after a restart"`
 }
 
 func NewMessageEnv(msg discord.Message) *MessageEnv {

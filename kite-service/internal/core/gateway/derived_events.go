@@ -99,7 +99,14 @@ func deriveEvents(c cache, edits *editTimes, e gateway.Event) []guildevent.Event
 		if !e.GuildID.IsValid() || !isEdit(c, edits, e) {
 			return nil
 		}
-		return []guildevent.Event{&guildevent.MessageEdit{MessageUpdateEvent: *e}}
+		edit := &guildevent.MessageEdit{MessageUpdateEvent: *e}
+		if old, err := c.Message(e.ChannelID, e.ID); err == nil {
+			// A copy, the cache updates its message once the event is
+			// handled.
+			msg := *old
+			edit.Old = &msg
+		}
+		return []guildevent.Event{edit}
 	case *gateway.VoiceStateUpdateEvent:
 		if !e.GuildID.IsValid() {
 			return nil

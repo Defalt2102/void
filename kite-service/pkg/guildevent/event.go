@@ -62,6 +62,9 @@ func (e *BoostRemove) derived()                {}
 // of Discord's event.
 type MessageEdit struct {
 	gateway.MessageUpdateEvent
+	// Old is the message as it was cached before the edit, nil if the bot
+	// didn't have it. Discord doesn't send what a message said before.
+	Old *discord.Message `json:"old,omitempty"`
 }
 
 func (e *MessageEdit) derived() {}

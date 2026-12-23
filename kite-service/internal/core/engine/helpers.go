@@ -17,6 +17,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/internal/util"
 	"github.com/kitecloud/kite/kite-service/pkg/eval"
 	"github.com/kitecloud/kite/kite-service/pkg/flow"
+	"github.com/kitecloud/kite/kite-service/pkg/guildevent"
 	"github.com/kitecloud/kite/kite-service/pkg/plugin"
 	"github.com/kitecloud/kite/kite-service/pkg/provider"
 	"github.com/kitecloud/kite/kite-service/pkg/thing"
@@ -158,6 +159,11 @@ func flowContextData(event gateway.Event) flow.FlowContextData {
 	if e, ok := event.(*gateway.InteractionCreateEvent); ok {
 		return &InteractionData{interaction: &e.InteractionEvent}
 	}
+	if e, ok := event.(*guildevent.MessageEdit); ok {
+		// Filters and stored triggers know Discord's event, placeholders
+		// also get the message from before the edit.
+		return &EventData{event: &e.MessageUpdateEvent, edit: e}
+	}
 	return &EventData{event: event}
 }
 
@@ -188,7 +194,7 @@ func (s Env) FlowContextWithProviders(
 	if i := data.Interaction(); i != nil {
 		evalCtx = eval.NewContextFromInteraction(i, session)
 	} else {
-		evalCtx = eval.NewContextFromEvent(data.Event(), session)
+		evalCtx = eval.NewContextFromEvent(placeholderEvent(data), session)
 	}
 
 	var earlier []eval.Context

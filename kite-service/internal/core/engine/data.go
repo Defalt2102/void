@@ -6,6 +6,7 @@ import (
 	"github.com/diamondburned/arikawa/v3/state"
 	"github.com/diamondburned/arikawa/v3/utils/ws"
 	"github.com/kitecloud/kite/kite-service/pkg/auditlog"
+	"github.com/kitecloud/kite/kite-service/pkg/flow"
 	"github.com/kitecloud/kite/kite-service/pkg/guildevent"
 )
 
@@ -64,6 +65,17 @@ func EventGuildID(event gateway.Event) discord.GuildID {
 
 type EventData struct {
 	event ws.Event
+	// edit is set when event is the Discord event of an edit.
+	edit *guildevent.MessageEdit
+}
+
+// placeholderEvent is the event the placeholders of a flow come from: the edit
+// for edits, with the message from before it.
+func placeholderEvent(data flow.FlowContextData) ws.Event {
+	if d, ok := data.(*EventData); ok && d.edit != nil {
+		return d.edit
+	}
+	return data.Event()
 }
 
 func (d *EventData) Interaction() *discord.InteractionEvent {

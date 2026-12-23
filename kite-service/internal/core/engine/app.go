@@ -359,16 +359,18 @@ func (a *App) HandleEvent(appID string, session *state.State, event gateway.Even
 }
 
 // routesForEvent returns the handlers that run for an event, after
-// shouldHandleEvent, and the event they get. Handlers get Discord's event, so
-// stored triggers and flows don't need to know MessageEdit. botID is the
-// app's own user, zero if unknown.
+// shouldHandleEvent, and the event they get. A MessageEdit is checked as
+// Discord's event inside it, and handlers get it whole, for the message from
+// before the edit. Flows store Discord's event, see flowContextData. botID is
+// the app's own user, zero if unknown.
 func (a *App) routesForEvent(event gateway.Event, botID discord.UserID) ([]eventRoute, gateway.Event) {
 	routes := a.listenersForEvent(event)
 	if len(routes) == 0 {
 		return nil, event
 	}
+	checked := event
 	if e, ok := event.(*guildevent.MessageEdit); ok {
-		event = &e.MessageUpdateEvent
+		checked = &e.MessageUpdateEvent
 	}
 
 	// The routes of a type are next to each other, so the filter runs once
@@ -379,7 +381,7 @@ func (a *App) routesForEvent(event gateway.Event, botID discord.UserID) ([]event
 	for i, route := range routes {
 		if i == 0 || route.eventType != lastType {
 			lastType = route.eventType
-			ok = shouldHandleEvent(route.eventType, event, botID)
+			ok = shouldHandleEvent(route.eventType, checked, botID)
 		}
 		if ok {
 			handled = append(handled, route)

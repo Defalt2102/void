@@ -262,6 +262,10 @@ func TestTrackDerivedEventsOnlyEdits(t *testing.T) {
 		if !ok || edit.Content != "hello, edited" {
 			t.Fatalf("got %+v, want the edit", e)
 		}
+		// From the cache, before the edit updated it.
+		if edit.Old == nil || edit.Old.Content != "hello" {
+			t.Fatalf("old message %+v, want the one from before the edit", edit.Old)
+		}
 	case <-time.After(time.Second):
 		t.Fatal("no event derived from the edit")
 	}
@@ -281,8 +285,12 @@ func TestDeriveEventsRemembersEditsOfUncachedMessages(t *testing.T) {
 	}
 
 	first := time.Date(2026, 10, 25, 12, 0, 0, 0, time.UTC)
-	if len(update(first)) != 1 {
+	got := update(first)
+	if len(got) != 1 {
 		t.Fatal("edit of an uncached message isn't an edit")
+	}
+	if old := got[0].(*guildevent.MessageEdit).Old; old != nil {
+		t.Fatalf("old message %+v of an uncached message, want none", old)
 	}
 	// The link preview of the edited content keeps the time of the edit.
 	if len(update(first)) != 0 {

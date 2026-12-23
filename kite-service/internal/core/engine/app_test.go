@@ -362,6 +362,21 @@ func TestRoutesForEventFilters(t *testing.T) {
 	}
 }
 
+// Handlers get an edit whole, for the message from before it.
+func TestRoutesForEventKeepsEdits(t *testing.T) {
+	app := NewApp("app-1", Env{})
+	app.AddEventListener(testListener("update", model.EventSourceDiscord, model.EventListenerTypeDiscordMessageUpdate))
+
+	edit := &guildevent.MessageEdit{
+		MessageUpdateEvent: gateway.MessageUpdateEvent{Message: discord.Message{GuildID: 1, Content: "new"}},
+		Old:                &discord.Message{Content: "old"},
+	}
+	routes, event := app.routesForEvent(edit, 0)
+	if len(routes) != 1 || event != edit {
+		t.Fatalf("got %d routes with %T, want the update listener with the edit", len(routes), event)
+	}
+}
+
 // Plugins subscribed to messages must not get the DMs a direct message
 // listener brings in.
 func TestPluginsIgnoreDirectMessages(t *testing.T) {
