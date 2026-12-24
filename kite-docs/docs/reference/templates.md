@@ -109,7 +109,7 @@ Your name on the page of a listed template leads to your creator page. It shows 
 
 ### What Voidlink Approves
 
-Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://nuggetguild.com/terms#moderation). [Publishing a template](../guides/publishing-templates.md#what-kite-approves) explains what gets rejected, and how to build a template that works in any server.
+Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://nuggetguild.com/terms#moderation). [Publishing a template](../guides/publishing-templates.md#what-voidlink-approves) explains what gets rejected, and how to build a template that works in any server.
 
 ### Templates made by others
 

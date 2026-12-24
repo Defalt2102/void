@@ -11,3 +11,7 @@ import (
 func NewHandler() (http.Handler, error) {
 	return nil, fmt.Errorf("not implemented")
 }
+
+func NewDocsHandler() (http.Handler, error) {
+	return nil, fmt.Errorf("not implemented")
+}

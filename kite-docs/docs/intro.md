@@ -7,7 +7,7 @@ slug: /
 
 These docs explain how to build a Discord bot with Voidlink, from creating your app to the details of every block.
 
-Voidlink is under active development, and new blocks and integrations are added regularly. The source code is on [GitHub](https://github.com/merlinfuchs/kite), and you can ask questions in the [Discord server](https://discord.gg/rNd9jWHnXh).
+Voidlink is under active development, and new blocks and integrations are added regularly. The source code is on [GitHub](https://github.com/Defalt2102/void), and you can ask questions in the [Discord server](https://discord.gg/rNd9jWHnXh).
 
 ## What's Voidlink?
 

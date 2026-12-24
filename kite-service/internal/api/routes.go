@@ -108,6 +108,13 @@ func (s *APIServer) RegisterRoutes(
 		panic(err)
 	}
 
+	docsHandler, err := kiteweb.NewDocsHandler()
+	if err == nil {
+		slog.Info("Docs embedded")
+		s.mux.Handle("/docs/", docsHandler)
+		s.mux.Handle("/docs", http.RedirectHandler("/docs/", http.StatusMovedPermanently))
+	}
+
 	webHandler, err := kiteweb.NewHandler()
 	if err == nil {
 		slog.Info("Website embedded")

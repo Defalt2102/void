@@ -37,3 +37,7 @@ next-env.d.ts
 
 .env
 eval-results/
+
+# The built docs, copied in for the embedweb build
+/docs/*
+!/docs/.gitkeep

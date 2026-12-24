@@ -16,6 +16,27 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-24",
+    title: "The docs are part of Voidlink",
+    description:
+      "The docs are now served by Voidlink itself, at /docs on the website, so every docs link in the dashboard opens them.",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}`,
+  },
+  {
+    date: "2026-12-23",
+    title: "See what a message said before it was edited",
+    description:
+      "In Message update listeners, {{message.old_content}} is the text before the edit, so an edit log can show Before and After. It's empty for messages Voidlink didn't see before the edit, like ones sent before a restart.",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/reference/event`,
+  },
+  {
+    date: "2026-12-14",
+    title: "The files of a message",
+    description:
+      "{{message.attachments}} lists the files sent with a message, with their URL, file name, type and size. Use it to log or re-upload attachments before the message is deleted.",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/reference/expressions`,
+  },
+  {
     date: "2026-12-08",
     title: "Wait for a message or reaction in the middle of a flow",
     description:

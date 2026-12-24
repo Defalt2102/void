@@ -130,3 +130,11 @@ If information is not required to understand, execute, or verify the current tas
 ## 10. Branch hygiene
 
 Delete a branch, both on GitHub and locally, once it is fully merged or abandoned and won't be worked on anymore. Don't leave empty or stale branches behind.
+
+## 11. Documenting changes
+
+When a change adds or changes something users notice (a block, a placeholder, an event, a setting), document it in the same change:
+
+- Update or add the page in `kite-docs/docs` that covers it, like the block's reference page, `reference/event.md` or `reference/expressions.md`.
+- Add an entry at the top of `kite-web/src/lib/changelog.ts`, dated the day it ships, linking to that page with `${env.NEXT_PUBLIC_DOCS_LINK}`.
+- Link docs pages as `${env.NEXT_PUBLIC_DOCS_LINK}/path`, never with a hard-coded address. The docs are served at `/docs` of the website.

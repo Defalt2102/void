@@ -13,7 +13,7 @@ The `Set stored variable` block is used to store a value in a variable that can 
 
 ### Settings
 
-> `Variable` Select a variable from your [Stored Variables](https://docs.nuggetguild.com/reference/variable) list.
+> `Variable` Select a variable from your [Stored Variables](../../variable.md) list.
 > 
 > `Operation` What should your variable do?
 >

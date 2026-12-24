@@ -52,6 +52,14 @@ message?: # For message events
   id: string
   channel_id: string
   content: string
+  old_content: string # Message update only: the text before the edit, empty if Voidlink didn't see the message before, like after a restart
+  attachments: # The files sent with the message. Their URLs stop working once the message is deleted
+    - id: string
+      url: string
+      proxy_url: string
+      filename: string
+      content_type: string # Like image/png
+      size: int # In bytes
   author: # Same fields as user, empty for reactions and deleted messages
     id: string
     username: string
