@@ -39,7 +39,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Build with AI",
-      kite: "Yes, with a monthly limit on the free plan",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "Yes, an AI builder that writes BDScript",
     },
     {

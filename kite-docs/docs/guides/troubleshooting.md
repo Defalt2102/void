@@ -37,7 +37,7 @@ Open the dashboard of your app. If the app was stopped, a popup tells you why.
 - **Your bot token stopped working**: Discord no longer accepts the token, usually because it was reset. Click on `Reset Token` under `Bot` in the Discord Developer Portal, copy the new token and click on `Update token` in the popup or under `Credentials` in the settings.
 - **Your bot needs privileged intents**: Some of your event listeners need intents that are turned off for your bot. Turn them on under `Bot` in the Discord Developer Portal, then click on `Start app` in the settings.
 - **Failed to connect to gateway**: Voidlink couldn't connect your bot to Discord. Click on `Start app` in the settings to try again.
-- **Too many servers**: Your app is in more servers than your plan allows. Remove your bot from some servers in Discord, or get a [paid plan](../reference/premium.md) with more servers, then click `Start app`.
+- **Too many servers**: Your app is in more servers than your [plan](../reference/premium.md) allows, which is 100. Remove your bot from some servers in Discord, then click `Start app`.
 
 ## My bot says it's paused
 

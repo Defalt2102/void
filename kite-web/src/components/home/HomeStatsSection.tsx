@@ -20,7 +20,6 @@ export default function HomeStatsSection({ initial }: { initial: Stats }) {
   if (!stats && (query.isError || query.isSuccess)) return null;
 
   const items = stats && [
-    { value: stats.apps, label: "bots built" },
     { value: stats.users, label: "bot builders" },
     {
       value: stats.commands + stats.event_listeners,
@@ -34,8 +33,8 @@ export default function HomeStatsSection({ initial }: { initial: Stats }) {
 
   return (
     <section className="border-y bg-muted/30">
-      <div className="container grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 py-10">
-        {(items ?? Array(4).fill(undefined)).map((item, i) => (
+      <div className="container grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8 py-10">
+        {(items ?? Array(3).fill(undefined)).map((item, i) => (
           <div key={i} className="text-center">
             {item ? (
               <>

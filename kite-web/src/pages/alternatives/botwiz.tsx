@@ -19,7 +19,7 @@ const content: ComparisonPageContent = {
   ],
   chooseCompetitor: [
     "You want to host a bot you wrote in Node.js or Python",
-    "You need more than 15 commands per bot and are fine with paying",
+    "You need more than 100 servers per bot and are fine with paying",
   ],
   rows: [
     {
@@ -34,17 +34,17 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Build with AI",
-      kite: "Yes, with a monthly limit on the free plan",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "Yes",
     },
     {
       feature: "Commands per bot",
-      kite: "15 free, up to 100 on paid plans",
+      kite: "250 free",
       competitor: "100 on paid plans",
     },
     {
       feature: "Servers per bot",
-      kite: "100 free, more on paid plans",
+      kite: "100 free",
       competitor: "Unlimited on paid plans",
     },
     {

@@ -25,7 +25,7 @@ const content: ComparisonPageContent = {
   chooseCompetitor: [
     "You want ready-made apps like tickets, giveaways, and music",
     "You'd rather pay once for lifetime access",
-    "You need more than 15 commands per bot and are fine with paying",
+    "You need more than 250 commands per bot and are fine with paying",
   ],
   rows: [
     {
@@ -50,7 +50,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Commands per bot",
-      kite: "15 free, up to 100 on paid plans",
+      kite: "250 free",
       competitor: "Unlimited on Pro",
     },
     {

@@ -22,7 +22,7 @@ export const FAQList: FAQProps[] = [
   {
     question: "Is Voidlink free to use?",
     answer:
-      "Yes. Every bot starts on the free plan, which includes 24/7 hosting, slash commands, event listeners, and custom status. Paid plans raise the limits, like the number of servers and commands, but you don't need them to run a bot.",
+      "Yes. Every bot starts on the free plan, which includes 24/7 hosting, slash commands, event listeners, and custom status. There are no paid plans.",
   },
   {
     question: "Do I need to know how to code?",
@@ -47,12 +47,11 @@ export const FAQList: FAQProps[] = [
   {
     question: "What are credits?",
     answer:
-      "Most actions your bot takes, like sending a message or banning a member, cost 1 credit. Credits are only used when your bot does something, so being online costs nothing. Conditions, loops and reading data like members or messages are free, and AI blocks cost more. The free plan includes 10,000 credits per month, which is enough for most servers. If your bot runs out, it stays online, but its commands and events pause and anyone who uses it is told why, until the next month begins or you upgrade.",
+      "Most actions your bot takes, like sending a message or banning a member, cost 1 credit. Credits are only used when your bot does something, so being online costs nothing. Conditions, loops and reading data like members or messages are free, and AI blocks cost more. The free plan includes 999,999 credits per month, which is enough for most servers. If your bot runs out, it stays online, but its commands and events pause and anyone who uses it is told why, until the next month begins.",
   },
   {
     question: "How many servers can I add my bot to?",
-    answer:
-      "On the free plan your bot can be in up to 100 servers. Paid plans raise this limit.",
+    answer: "On the free plan your bot can be in up to 100 servers.",
   },
   {
     question: "Can I create multiple bots?",

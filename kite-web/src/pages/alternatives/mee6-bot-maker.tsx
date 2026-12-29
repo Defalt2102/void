@@ -21,7 +21,7 @@ const content: ComparisonPageContent = {
     "You want your bot to keep running without a subscription",
     "Your bot should be in more than 1 server without paying €49.99 a month",
     "You want your own bot with its own name, avatar, and status",
-    "Your bot needs to get data from other websites or play audio in voice",
+    "Your bot needs to get data from other websites",
     "You want to change every step yourself without a paid plan",
     "You want a tool that is open source",
   ],
@@ -43,7 +43,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Paid plans",
-      kite: "From $2.99 a month for 250 servers",
+      kite: "None, everything is on the free plan",
       competitor: "€19.99 a month for 1 server, €49.99 for 5",
     },
     {
@@ -53,17 +53,12 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Building with AI (free)",
-      kite: "2 Flow AI prompts a month",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "250 credits once, about 8 requests",
     },
     {
-      feature: "Building with AI (paid)",
-      kite: "10 prompts a month on Voidlink Plus, 25 on Voidlink Premium",
-      competitor: "20,000 credits a month, about 700 requests",
-    },
-    {
       feature: "Change it by hand",
-      kite: "Every block, on every plan",
+      kite: "Every block",
       competitor: "The code, on paid plans only",
     },
     {
@@ -77,13 +72,8 @@ const content: ComparisonPageContent = {
       competitor: "No",
     },
     {
-      feature: "Play audio in voice",
-      kite: "Voidlink Plus and up",
-      competitor: "No",
-    },
-    {
       feature: "AI checks in a running bot",
-      kite: "1 credit each with AI Check and AI Choice, from 10,000 free credits a month",
+      kite: "1 credit each with AI Check and AI Choice, from 999,999 free credits a month",
       competitor: "100,000 a month with Bot Maker, 2,000 in the 3-day trial",
     },
     {
@@ -109,9 +99,9 @@ const content: ComparisonPageContent = {
         "On MEE6 Bot Maker, building and testing in the browser are free. You can run your modules on 1 server for 3 days. After that, running them needs Bot Maker at €19.99 a month. Voidlink's free plan keeps your bot online 24/7 on up to 100 servers, with no time limit and no credit card.",
     },
     {
-      title: "More servers for less",
+      title: "More servers for free",
       description:
-        "Bot Maker runs your modules on 1 server, and Bot Maker Plus on 5 for €49.99 a month. Voidlink Plus costs $2.99 a month for 250 servers, and Voidlink Premium $5.99 for 1,000.",
+        "Bot Maker runs your modules on 1 server, and Bot Maker Plus on 5 for €49.99 a month. Voidlink's free plan includes up to 100 servers per bot.",
     },
     {
       title: "Your own bot",
@@ -121,12 +111,12 @@ const content: ComparisonPageContent = {
     {
       title: "Connect other websites",
       description:
-        "MEE6 says Bot Maker can't connect to other websites or play audio in voice channels. Voidlink's HTTP Request block gets data from other websites, like a Google Sheet or a GIF site, on the free plan too. Voidlink Plus and up can play audio in voice.",
+        "MEE6 says Bot Maker can't connect to other websites. Voidlink's HTTP Request block gets data from other websites, like a Google Sheet or a GIF site, for free.",
     },
     {
       title: "AI checks on the free plan",
       description:
-        "Both let your bot ask the AI about a message, like whether it's a scam or the right answer to a quiz. On MEE6 that needs a Bot Maker plan after the 3-day trial. On Voidlink the AI Check and AI Choice blocks cost 1 credit each, and the free plan has 10,000 credits a month.",
+        "Both let your bot ask the AI about a message, like whether it's a scam or the right answer to a quiz. On MEE6 that needs a Bot Maker plan after the 3-day trial. On Voidlink the AI Check and AI Choice blocks cost 1 credit each, and the free plan has 999,999 credits a month.",
     },
     aiBuilderPoint,
     openSourcePoint,

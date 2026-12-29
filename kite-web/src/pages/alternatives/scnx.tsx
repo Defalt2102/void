@@ -31,12 +31,12 @@ const content: ComparisonPageContent = {
   rows: [
     {
       feature: "Servers per bot",
-      kite: "100 free, more on paid plans",
+      kite: "100 free",
       competitor: "1, extra servers cost extra on paid plans",
     },
     {
       feature: "Custom commands (free)",
-      kite: "15",
+      kite: "250",
       competitor: "10 triggers",
     },
     {

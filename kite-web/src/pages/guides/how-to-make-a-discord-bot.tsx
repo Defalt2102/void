@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "Can I make a Discord bot for free?",
     answer:
-      "Yes. Creating a Discord application is free, and Voidlink builds and hosts your bot for free. The free plan includes 10,000 credits per month and up to 100 servers.",
+      "Yes. Creating a Discord application is free, and Voidlink builds and hosts your bot for free. The free plan includes 999,999 credits per month and up to 100 servers.",
   },
   {
     question: "Do I need to know how to code to make a Discord bot?",

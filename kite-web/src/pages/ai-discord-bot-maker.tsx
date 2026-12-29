@@ -111,7 +111,7 @@ const content: LandingPageContent = {
     {
       question: "Is the AI Discord bot maker free?",
       answer:
-        "Yes. Voidlink hosts your bot for free. The free plan includes 2 Flow AI prompts per bot each month, and connecting Claude or ChatGPT doesn't use them, because they use their own model.",
+        "Yes. Voidlink hosts your bot for free. Connecting Claude or ChatGPT to it is free too, and they use their own model.",
     },
     {
       question: "Do I need to know how to code?",

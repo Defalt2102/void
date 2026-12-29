@@ -46,7 +46,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "AI builder (free)",
-      kite: "Yes, with a monthly limit",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "No, Pro only ($10/month)",
     },
     {

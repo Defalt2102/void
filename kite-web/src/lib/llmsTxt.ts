@@ -37,7 +37,13 @@ function planLimits(plan: BillingPlan) {
     `${number(plan.feature_usage_credits_per_month)} credits a month`,
     `up to ${number(plan.feature_max_guilds)} servers per bot`,
     `${number(plan.feature_max_collaborators)} collaborators`,
-    `${number(plan.feature_max_ai_prompts_per_month)} Flow AI prompts a month`,
+    ...(plan.feature_max_ai_prompts_per_month > 0
+      ? [
+          `${number(
+            plan.feature_max_ai_prompts_per_month
+          )} Flow AI prompts a month`,
+        ]
+      : []),
   ].join(", ");
 }
 
@@ -65,8 +71,6 @@ export function llmsTxt(data: LlmsTxtData) {
     lines.push(
       "",
       `As of ${today}, ${number(stats.users)} users have made ${number(
-        stats.apps
-      )} bots with ${number(
         stats.commands + stats.event_listeners
       )} commands and event listeners. They ran ${number(
         stats.executions_last_month
@@ -190,9 +194,9 @@ export function llmsTxt(data: LlmsTxtData) {
     "",
     "## Pages",
     "",
-    `- [Features](${site}/features): Every block, what's free, and what each plan adds.`,
+    `- [Features](${site}/features): Every block and what the free plan includes.`,
     `- [What's new](${site}/changelog): Dated changes to Voidlink, newest first.`,
-    `- [Pricing](${site}/pricing): Every plan and what each block costs in credits.`,
+    `- [Pricing](${site}/pricing): What the free plan includes and what each block costs in credits.`,
     `- [Marketplace](${site}/marketplace): Templates to add to a bot.`,
     `- [Free Discord bot hosting](${site}/discord-bot-hosting): How Voidlink hosts bots 24/7.`,
     `- [Discord leveling bot](${site}/discord-leveling-bot): XP, levels, reward roles, /rank, and /leaderboard from the Leveling template.`,

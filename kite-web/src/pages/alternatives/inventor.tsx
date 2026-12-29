@@ -41,7 +41,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Commands and events (free)",
-      kite: "15 commands and 10 event listeners",
+      kite: "250 commands and 50 event listeners",
       competitor: "15 combined",
     },
     {
@@ -89,7 +89,7 @@ const content: ComparisonPageContent = {
     {
       title: "Higher free limits",
       description:
-        "inventor.bot's free plan allows 15 servers per bot and 15 commands and events combined. Voidlink's free plan allows 100 servers, 15 commands and 10 event listeners.",
+        "inventor.bot's free plan allows 15 servers per bot and 15 commands and events combined. Voidlink's free plan allows 100 servers, 250 commands and 50 event listeners.",
     },
     {
       title: "No ad in your status",

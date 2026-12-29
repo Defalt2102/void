@@ -189,7 +189,7 @@ const faqs: FAQProps[] = [
   {
     question: "Does it cost anything?",
     answer:
-      "No. Voidlink hosts your bot 24/7 for free, and the MCP server works on every plan without using credits or Flow AI prompts. The flows it builds use credits when they run, like any other flow, and the free plan has 10,000 a month.",
+      "No. Voidlink hosts your bot 24/7 for free, and the MCP server works on every plan without using credits or Flow AI prompts. The flows it builds use credits when they run, like any other flow, and the free plan has 999,999 a month.",
   },
   {
     question: "Why not have Claude Code or Codex write a discord.js bot?",

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 // The credits of the free plan, which the runs are counted against.
-const freeCredits = 10000;
+const freeCredits = 999999;
 
 // TemplateCreditUsage sums up what the flows of a template cost per run, so
 // people know before adding it. Each item of the template shows its own.

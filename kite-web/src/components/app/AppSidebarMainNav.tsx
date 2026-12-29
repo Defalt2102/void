@@ -24,7 +24,12 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { useAppPlan, usePluginInstances, useSharedBot } from "@/lib/hooks/api";
+import {
+  useAppPlan,
+  useBillingPlans,
+  usePluginInstances,
+  useSharedBot,
+} from "@/lib/hooks/api";
 import { useAppId } from "@/lib/hooks/params";
 import Link from "next/link";
 import { track } from "@/lib/analytics";
@@ -48,6 +53,9 @@ export function useMainNavItems(): NavItem[] {
   // Plugins are replaced by templates, only apps that use one still see them.
   const hasPlugins = !!usePluginInstances()?.length;
   const plan = useAppPlan();
+  const hasPaidPlan = !!useBillingPlans()?.some(
+    (p) => !!p && !p.hidden && p.price > 0
+  );
   const sharedBot = useSharedBot();
 
   const isActive = useCallback(
@@ -63,10 +71,11 @@ export function useMainNavItems(): NavItem[] {
 
   return useMemo((): NavItem[] => {
     const upgrade = {
-      // Paid apps manage their plan here, the rest are asked to upgrade.
-      title: plan && !plan.default ? "Plan" : "Upgrade",
+      // Paid apps manage their plan here, the rest are asked to upgrade if
+      // there's a paid plan.
+      title: plan?.default && hasPaidPlan ? "Upgrade" : "Plan",
       url: "/apps/[appId]/premium",
-      upsell: !!plan?.default,
+      upsell: !!plan?.default && hasPaidPlan,
       icon: CrownIcon,
       active: isActive("/apps/[appId]/premium"),
     };
@@ -145,7 +154,7 @@ export function useMainNavItems(): NavItem[] {
         ],
       },
     ];
-  }, [isActive, hasPlugins, plan, sharedBot]);
+  }, [isActive, hasPlugins, plan, hasPaidPlan, sharedBot]);
 }
 
 export default function AppSidebarMainNav() {

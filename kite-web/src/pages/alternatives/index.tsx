@@ -24,8 +24,7 @@ const botMakers: {
     summary:
       "You build commands and event listeners by connecting blocks in a visual editor, or describe them to Flow AI, the AI assistant that builds your bot. You can also start from over 100 templates, like moderation, giveaways, and welcome messages, and change every block. Voidlink hosts the bot 24/7 and is open source.",
     freePlan:
-      "15 commands, 10 event listeners, and 10,000 credits a month per bot, on up to 100 servers. You can make up to 10 bots and set your own status for free. Bots stay online even when nobody uses them.",
-    paidPlans: "From $2.99 a month per bot.",
+      "250 commands, 50 event listeners, and 999,999 credits a month per bot, on up to 100 servers. You can make up to 10 bots and set your own status for free. Bots stay online even when nobody uses them.",
     bestFor:
       "Your own bot with your own commands, without paying or writing code.",
   },

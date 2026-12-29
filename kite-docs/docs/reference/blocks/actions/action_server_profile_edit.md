@@ -9,7 +9,7 @@ import NodeInfoExplorer from "../../../../src/components/NodeInfoExplorer";
 
 <EmbedFlowNode type="action_server_profile_edit" />
 
-The `Edit server profile` block changes your bot's nickname, avatar, banner, About Me, or name style in one server, without changing them anywhere else. It uses the server the flow runs in, unless you pick another one. This block needs Voidlink Premium or Voidlink Ultimate.
+The `Edit server profile` block changes your bot's nickname, avatar, banner, About Me, or name style in one server, without changing them anywhere else. It uses the server the flow runs in, unless you pick another one. The [free plan](../../premium.md) doesn't include this block.
 
 Only the fields you fill in change. The avatar and banner are URLs of a PNG, JPEG, GIF or WebP image up to 10 MB, which Voidlink downloads, so `{{user.avatar_url}}` gives your bot the avatar of the user who ran the command. The upload button next to them uploads an image to Voidlink and fills in its URL. A field whose placeholders turn out empty resets that part to your bot's own profile. Turn on `Reset profile` to reset all of them at once.
 

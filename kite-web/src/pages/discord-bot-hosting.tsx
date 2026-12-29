@@ -31,14 +31,13 @@ const content: LandingPageContent = {
             "Your bot stays connected to Discord at all times. If the connection drops, Voidlink reconnects it for you.",
         },
         {
-          title: "10,000 credits per month",
+          title: "999,999 credits per month",
           description:
             "Most actions, like sending a message, cost 1 credit. Conditions and loops are free. This is enough for most servers.",
         },
         {
           title: "Up to 100 servers",
-          description:
-            "You can add your bot to up to 100 servers. Paid plans raise this limit if you need more.",
+          description: "You can add your bot to up to 100 servers.",
         },
         {
           title: "Your own name and avatar",
@@ -82,7 +81,7 @@ const content: LandingPageContent = {
     {
       question: "Is the hosting really free?",
       answer:
-        "Yes. Every bot gets free 24/7 hosting with 10,000 credits per month. Paid plans give you more credits and higher limits, but you don't need one to keep your bot online.",
+        "Yes. Every bot gets free 24/7 hosting with 999,999 credits per month, and there are no paid plans.",
     },
     {
       question: "Will my bot stay online when I close my computer?",
@@ -97,7 +96,7 @@ const content: LandingPageContent = {
     {
       question: "What happens when my bot runs out of credits?",
       answer:
-        "The dashboard shows when your bot will run out of credits at its current rate, and warns you once it has used 80% of them. If it uses all of them, it stays online, but its commands and events pause and anyone who uses it is told why. Your bot also sends you a direct message at 80% and when it pauses. It runs again by itself when the next month begins, or a few minutes after you upgrade.",
+        "The dashboard shows when your bot will run out of credits at its current rate, and warns you once it has used 80% of them. If it uses all of them, it stays online, but its commands and events pause and anyone who uses it is told why. Your bot also sends you a direct message at 80% and when it pauses. It runs again by itself when the next month begins.",
     },
   ],
 };

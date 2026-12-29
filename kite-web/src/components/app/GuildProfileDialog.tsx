@@ -224,14 +224,20 @@ export default function GuildProfileDialog({
           </div>
         ) : (
           <p className="text-sm text-muted-foreground">
-            Server profiles are part of{" "}
-            <Link
-              href={`/apps/${appId}/premium`}
-              className="text-primary hover:underline"
-            >
-              {plan ? `Voidlink ${plan.title}` : "a paid plan"}
-            </Link>
-            .
+            {plan ? (
+              <>
+                Server profiles are part of{" "}
+                <Link
+                  href={`/apps/${appId}/premium`}
+                  className="text-primary hover:underline"
+                >
+                  Voidlink {plan.title}
+                </Link>
+                .
+              </>
+            ) : (
+              "Your plan doesn't include server profiles."
+            )}
           </p>
         )}
 

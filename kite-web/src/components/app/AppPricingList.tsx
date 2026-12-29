@@ -143,7 +143,7 @@ export default function AppPricingList() {
             href="/pricing#compare"
             className="text-sm font-medium text-primary hover:underline"
           >
-            Compare all limits
+            See all limits
           </Link>
         </div>
       )}

@@ -167,7 +167,7 @@ export default function MakeADiscordBotWithChatGPTPage() {
           {
             question: "Can I make a Discord bot with ChatGPT for free?",
             answer:
-              "Yes. Voidlink hosts the bot for free, and the free plan has 10,000 credits a month for running its commands. Which ChatGPT plans can add their own MCP servers is up to OpenAI, so check that you see Add custom MCP server under Plugins.",
+              "Yes. Voidlink hosts the bot for free, and the free plan has 999,999 credits a month for running its commands. Which ChatGPT plans can add their own MCP servers is up to OpenAI, so check that you see Add custom MCP server under Plugins.",
           },
           {
             question: "Does ChatGPT write code for my bot?",

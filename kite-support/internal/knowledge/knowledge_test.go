@@ -9,7 +9,7 @@ import (
 )
 
 func TestBuild(t *testing.T) {
-	k, err := Build("../../../kite-docs/docs", "../../../kite-service/pkg/flow/catalog.json", "https://docs.nuggetguild.com")
+	k, err := Build("../../../kite-docs/docs", "../../../kite-service/pkg/flow/catalog.json", "https://nuggetguild.com/docs")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +46,7 @@ func TestBuild(t *testing.T) {
 	}
 
 	urls := PageURLs(k)
-	for _, url := range []string{"https://docs.nuggetguild.com", "https://docs.nuggetguild.com/reference/blocks", "https://docs.nuggetguild.com/reference/blocks/actions/action_message_pin"} {
+	for _, url := range []string{"https://nuggetguild.com/docs", "https://nuggetguild.com/docs/reference/blocks", "https://nuggetguild.com/docs/reference/blocks/actions/action_message_pin"} {
 		if !slices.Contains(urls, url) {
 			t.Errorf("page %s is missing", url)
 		}

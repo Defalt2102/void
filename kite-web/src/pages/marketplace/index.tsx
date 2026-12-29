@@ -70,7 +70,7 @@ const faqs: FAQProps[] = [
   {
     question: "Are the templates free?",
     answer:
-      "Yes. Every template works on the free plan, which includes 24/7 hosting and 10,000 credits per month for everything your bot does.",
+      "Yes. Every template works on the free plan, which includes 24/7 hosting and 999,999 credits per month for everything your bot does.",
   },
   noCodeFaq,
   {

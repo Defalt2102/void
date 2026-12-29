@@ -86,7 +86,7 @@ const content: LandingPageContent = {
     {
       question: "Is the ranking bot free?",
       answer:
-        "Yes. You can build and host your ranking bot on Voidlink for free. Looking up a member with Bloxlink and changing their role cost 1 credit each, out of 10,000 free credits a month.",
+        "Yes. You can build and host your ranking bot on Voidlink for free. Looking up a member with Bloxlink and changing their role cost 1 credit each, out of 999,999 free credits a month.",
     },
     {
       question: "Do I need to give the bot my Roblox cookie?",

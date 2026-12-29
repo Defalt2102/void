@@ -89,7 +89,7 @@ const content: LandingPageContent = {
     {
       question: "Is the moderation bot free?",
       answer:
-        "Yes. You can build and host your moderation bot on Voidlink for free. Most actions, like banning a member, cost 1 of your 10,000 free credits per month.",
+        "Yes. You can build and host your moderation bot on Voidlink for free. Most actions, like banning a member, cost 1 of your 999,999 free credits per month.",
     },
     {
       question: "Can normal members use the moderation commands?",
