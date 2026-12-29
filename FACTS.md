@@ -33,7 +33,7 @@ Features (feature | what it means for the user | free or paid):
 - Stored variables | keep points, counts, and settings per member or server, up to 64 KB per value | free
 - Marketplace templates | add a ready-made bot, like moderation or giveaways, then change it | free
 - Share and list your own templates | anyone with the link can add it, and listed ones show in the Marketplace | free
-- Flow AI, opened with the Ask AI button in the editor | describe a command and it adds and connects the blocks | not on the free plan, which has 0 prompts a month
+- Flow AI, opened with the Ask AI button in the editor | describe a command and it adds and connects the blocks | not on the free plan, so don't advertise it. Point to the MCP server instead
 - AI blocks (Ask AI, Search the Web, AI Check, AI Choice, AI Score, AI Translate) | the bot answers questions and sorts messages | free, paid in credits
 - HTTP Request and Discord API Request blocks | call any API | free
 - Run JavaScript block | a short piece of JavaScript for logic that would take many blocks, up to 4,000 characters and 25 ms, can read from and change things in Discord, use ER:LC and Cookie API and stored variables, use the AI blocks, and send requests to other websites | free, 3 credits a run, plus 1 for each change in Discord, each call of ER:LC or Cookie API, and each change or list of a stored variable, 3 for each request to another website, and what the AI blocks cost for each AI call
@@ -114,7 +114,7 @@ Words to never use:
 
 Project-specific rules:
 - "app" in the dashboard, the docs, and anything about building or managing it, because that's what Discord calls it. "bot" or "Discord bot" on the marketing site, in page titles, meta descriptions, headings, and FAQ answers, because that's what people search for and ask AI about. Where a page needs both, connect them once: "Each app is your own Discord bot."
-- The AI in the editor is Flow AI. On the marketing site, in titles and meta descriptions, and on its first mention on a page, describe it with the words people search for: "Flow AI, the AI assistant that builds your bot" or "AI Discord bot builder". Say "the Ask AI button" only for the button itself.
+- Flow AI, the AI in the editor, isn't part of the free plan. Don't mention it on the marketing site. For building with AI, say people can connect Claude or ChatGPT to Voidlink.
 - Flow.ai is an unrelated chatbot company. Never use "Flow AI" alone in page titles, meta descriptions, or headings. Pair it with Voidlink, like "Voidlink's Flow AI", or lead with the search words, like "AI Discord bot maker".
 - The free plan is Basic. Say "the free plan" in sentences and FAQ answers, and "Basic" only where plans are listed by name, like plan cards, tables, and badges. Mention both once where it isn't obvious: "Basic, the free plan".
 - Don't mention paid plans, prices, or upgrading, except to say there are none.

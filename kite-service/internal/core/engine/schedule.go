@@ -176,10 +176,14 @@ func (e *Engine) RunScheduler(ctx context.Context, sessions SessionProvider) {
 		features: e.env.FeatureProvider,
 		lastRuns: make(map[string]time.Time),
 	}
-	go s.run(ctx)
+	runDone := make(chan struct{})
+	e.schedulers.Go(func() {
+		defer close(runDone)
+		s.run(ctx)
+	})
 	// Database work runs separately, so a slow database doesn't delay runs.
-	go s.runFlush(ctx)
-	go s.runTimers(ctx)
+	e.schedulers.Go(func() { s.runFlush(ctx, runDone) })
+	e.schedulers.Go(func() { s.runTimers(ctx) })
 }
 
 type scheduler struct {
@@ -215,13 +219,16 @@ func (s *scheduler) run(ctx context.Context) {
 	}
 }
 
-func (s *scheduler) runFlush(ctx context.Context) {
+// runFlush persists the last runs until ctx is done, and a last time once run
+// returned, so a restart doesn't repeat them.
+func (s *scheduler) runFlush(ctx context.Context, runDone <-chan struct{}) {
 	ticker := time.NewTicker(scheduleFlushInterval)
 	defer ticker.Stop()
 
 	for {
 		select {
 		case <-ctx.Done():
+			<-runDone
 			// ctx is already done, so the final flush needs its own.
 			s.flush(context.Background())
 			return

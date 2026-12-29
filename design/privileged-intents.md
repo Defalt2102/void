@@ -12,6 +12,8 @@ Discord's guide asks for three things. The use case has to need the access and b
 
 ## What each intent is for
 
+Starboard and Counting were removed on 2026-12-29, after the application was submitted. Its answers below still name them, so update them before applying again.
+
 | Intent | Template | Why interactions can't do it | What is stored |
 | --- | --- | --- | --- |
 | Message Content | AI Automod | It checks messages other people write, as they're sent or edited | Nothing. Deleted messages are copied into the server's own log channel on Discord |

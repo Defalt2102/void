@@ -76,7 +76,8 @@ WHERE app_id = @app_id AND guild_id = @guild_id AND author_id = @author_id AND i
 ORDER BY id DESC LIMIT @max_rows;
 
 -- name: DeleteChatbotMessagesBefore :exec
-DELETE FROM chatbot_messages WHERE app_id = $1 AND created_at < $2;
+-- Of all apps, also ones that don't have the chatbot anymore.
+DELETE FROM chatbot_messages WHERE created_at < $1;
 
 -- name: GetChatbotMemories :many
 SELECT * FROM chatbot_memories WHERE app_id = $1 AND guild_id = $2 AND user_id = $3
@@ -97,7 +98,7 @@ ON CONFLICT (app_id, id) DO UPDATE SET
     expires_at = EXCLUDED.expires_at;
 
 -- name: DeleteExpiredChatbotMemories :exec
-DELETE FROM chatbot_memories WHERE app_id = $1 AND expires_at <= $2;
+DELETE FROM chatbot_memories WHERE expires_at <= $1;
 
 -- name: DeleteChatbotMemory :exec
 DELETE FROM chatbot_memories WHERE app_id = $1 AND guild_id = $2 AND user_id = $3 AND id = $4;

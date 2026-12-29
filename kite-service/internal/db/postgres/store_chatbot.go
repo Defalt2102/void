@@ -202,8 +202,8 @@ func (c *Client) ChatbotAuthorMessages(ctx context.Context, appID string, guildI
 	return decodeAll(rows, rowToChatbotMessage)
 }
 
-func (c *Client) DeleteChatbotMessagesBefore(ctx context.Context, appID string, before time.Time) error {
-	return c.Q.DeleteChatbotMessagesBefore(ctx, pgmodel.DeleteChatbotMessagesBeforeParams{AppID: appID, CreatedAt: timestamp(before)})
+func (c *Client) DeleteChatbotMessagesBefore(ctx context.Context, before time.Time) error {
+	return c.Q.DeleteChatbotMessagesBefore(ctx, timestamp(before))
 }
 
 func (c *Client) ChatbotMemories(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID) ([]chatbot.Memory, error) {
@@ -234,8 +234,8 @@ func (c *Client) SaveChatbotMemory(ctx context.Context, appID string, memory cha
 	})
 }
 
-func (c *Client) DeleteExpiredChatbotMemories(ctx context.Context, appID string, now time.Time) error {
-	return c.Q.DeleteExpiredChatbotMemories(ctx, pgmodel.DeleteExpiredChatbotMemoriesParams{AppID: appID, ExpiresAt: timestamp(now)})
+func (c *Client) DeleteExpiredChatbotMemories(ctx context.Context, now time.Time) error {
+	return c.Q.DeleteExpiredChatbotMemories(ctx, timestamp(now))
 }
 
 func (c *Client) DeleteChatbotMemory(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID, id string) error {

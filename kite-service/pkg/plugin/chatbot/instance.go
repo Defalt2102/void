@@ -28,7 +28,6 @@ const (
 	errorNoticeInterval = time.Minute
 	limitNoticeInterval = time.Hour
 	digestRetryInterval = 15 * time.Minute
-	pruneInterval       = time.Hour
 	maxReplyParts       = 3
 	maxChainLength      = 8
 	// More than overwhelmedPings mentions and replies in overwhelmedWindow are
@@ -72,7 +71,6 @@ type instance struct {
 	recentTalk []string
 	// pings are the times of the last mentions and replies.
 	pings          map[discord.ChannelID][]time.Time
-	nextPrune      time.Time
 	digesting      map[discord.ChannelID]bool
 	recentKaomojis map[discord.ChannelID][]string
 	// lastProblem is why the last request failed, for /ai status.
@@ -953,40 +951,32 @@ func everyoneCanRead(ctx context.Context, c plugin.Context, guildID discord.Guil
 }
 
 // maintain runs after a reply: it updates the summary and memories once there
-// are enough new messages, and deletes old messages.
+// are enough new messages.
 func (i *instance) maintain(c plugin.Context, guildID, home discord.GuildID, channelID discord.ChannelID, until discord.MessageID, settings GuildSettings) {
 	i.mu.Lock()
 	now := i.p.now()
-	prune := i.p.cfg.Memory.RetentionDays > 0 && !now.Before(i.nextPrune)
-	if prune {
-		i.nextPrune = now.Add(pruneInterval)
-	}
 	busy := i.digesting[channelID] || now.Before(i.nextDigest[channelID])
 	if !busy {
 		i.digesting[channelID] = true
 	}
 	i.mu.Unlock()
 
-	if prune {
-		if err := i.p.store.DeleteExpiredChatbotMemories(i.ctx, i.appID, now); err != nil {
-			slog.Error("Failed to forget old chatbot memories", slog.String("app_id", i.appID), slog.String("error", err.Error()))
-		}
-		if err := i.p.store.DeleteChatbotMessagesBefore(i.ctx, i.appID, now.AddDate(0, 0, -i.p.cfg.Memory.RetentionDays)); err != nil {
-			slog.Error("Failed to delete old chatbot messages", slog.String("app_id", i.appID), slog.String("error", err.Error()))
-		}
-	}
 	if busy {
 		return
 	}
 
-	err := i.digest(c, guildID, home, channelID, until, settings)
-	i.mu.Lock()
-	delete(i.digesting, channelID)
-	if err != nil {
-		// The old summary stays, so there's no hurry.
-		i.nextDigest[channelID] = i.p.now().Add(digestRetryInterval)
-	}
-	i.mu.Unlock()
+	err := errors.New("it panicked")
+	defer func() {
+		i.mu.Lock()
+		defer i.mu.Unlock()
+		delete(i.digesting, channelID)
+		if err != nil {
+			// The old summary stays, so there's no hurry.
+			i.nextDigest[channelID] = i.p.now().Add(digestRetryInterval)
+		}
+	}()
+	defer i.recoverPanic()
+	err = i.digest(c, guildID, home, channelID, until, settings)
 	if err != nil && i.ctx.Err() == nil {
 		slog.Warn("Failed to update the chatbot's memory", slog.String("app_id", i.appID), slog.String("error", err.Error()))
 	}

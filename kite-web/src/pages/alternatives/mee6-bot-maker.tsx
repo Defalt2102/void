@@ -127,7 +127,7 @@ const content: ComparisonPageContent = {
     {
       question: "Can I move my MEE6 Bot Maker modules to Voidlink?",
       answer:
-        "Not automatically. MEE6 modules are code, and Voidlink bots are built from blocks. Describe the module to Flow AI, or start from a template like counting, honeypot, or suggestions and change it.",
+        "Not automatically. MEE6 modules are code, and Voidlink bots are built from blocks. Describe the module to Flow AI, or start from a template like honeypot or suggestions and change it.",
     },
     {
       question: "Can I use Voidlink and MEE6 in the same server?",

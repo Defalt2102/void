@@ -7,7 +7,6 @@ import (
 	"log/slog"
 	"math"
 	"math/rand/v2"
-	"runtime/debug"
 	"slices"
 	"strings"
 	"time"
@@ -71,11 +70,7 @@ func (i *instance) live() {
 
 // initiateSafely keeps a bug from taking down all apps of the service.
 func (i *instance) initiateSafely(c plugin.Context, guildID discord.GuildID) {
-	defer func() {
-		if r := recover(); r != nil {
-			slog.Error("The chatbot panicked", slog.String("app_id", i.appID), slog.Any("error", r), slog.String("stack", string(debug.Stack())))
-		}
-	}()
+	defer i.recoverPanic()
 	err := i.initiate(i.ctx, c, guildID)
 	if err == nil {
 		return

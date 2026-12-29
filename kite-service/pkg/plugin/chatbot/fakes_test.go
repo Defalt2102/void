@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/diamondburned/arikawa/v3/api"
@@ -213,7 +214,7 @@ func (s *memStore) ChatbotAuthorMessages(_ context.Context, _ string, guild disc
 	return s.find(limit, func(m Message) bool { return m.GuildID == guild && m.AuthorID == author && m.ID < before }), nil
 }
 
-func (s *memStore) DeleteChatbotMessagesBefore(_ context.Context, _ string, before time.Time) error {
+func (s *memStore) DeleteChatbotMessagesBefore(_ context.Context, before time.Time) error {
 	defer s.lock()()
 	s.messages = slices.DeleteFunc(s.messages, func(m Message) bool { return m.CreatedAt.Before(before) })
 	return nil
@@ -396,7 +397,9 @@ type fakeModel struct {
 	delay    time.Duration
 	reply    string
 	digest   string
-	err      error
+	// panics is for requests for a digest.
+	panics bool
+	err    error
 }
 
 func (m *fakeModel) Generate(ctx context.Context, req llm.Request) (*llm.Response, error) {
@@ -411,9 +414,12 @@ func (m *fakeModel) Generate(ctx context.Context, req llm.Request) (*llm.Respons
 	} else {
 		m.requests = append(m.requests, req)
 	}
-	err := m.err
+	err, panics := m.err, m.panics && isDigest
 	m.mu.Unlock()
 	defer func() { m.mu.Lock(); m.running--; m.mu.Unlock() }()
+	if panics {
+		panic("test")
+	}
 
 	select {
 	case <-time.After(m.delay):
@@ -465,11 +471,24 @@ func newBot(t *testing.T, cfg Config) *bot {
 			p.models[name] = m
 		}
 	}
+	go RunCleanup(t.Context(), b.store, cfg.Memory)
+	synctest.Wait()
 	i, err := p.Instance(t.Context(), testApp, nil)
 	require.NoError(t, err)
 	b.i = i.(*instance)
 	t.Cleanup(func() { b.i.Close() })
 	return b
+}
+
+// sleep lets time pass. The fakes' locks and Wait order what the test does with
+// their fields before and after it with what the chatbot does in the meantime.
+func (b *bot) sleep(d time.Duration) {
+	for _, mu := range []*sync.Mutex{&b.store.mu, &b.discord.mu, &b.model.mu} {
+		mu.Lock()
+		mu.Unlock() //nolint:staticcheck // Only for the order.
+	}
+	time.Sleep(d)
+	synctest.Wait()
 }
 
 func (b *bot) message(channel discord.ChannelID, author discord.UserID, content string) *gateway.MessageCreateEvent {
@@ -543,7 +562,7 @@ func (s *memStore) ChatbotDirectReplies(_ context.Context, _ string, id discord.
 	return n, nil
 }
 
-func (s *memStore) DeleteExpiredChatbotMemories(_ context.Context, _ string, now time.Time) error {
+func (s *memStore) DeleteExpiredChatbotMemories(_ context.Context, now time.Time) error {
 	defer s.lock()()
 	s.memories = slices.DeleteFunc(s.memories, func(m Memory) bool { return m.expired(now) })
 	return nil

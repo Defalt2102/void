@@ -204,7 +204,8 @@ type Store interface {
 	// ChatbotAuthorMessages returns the author's last messages of all of the
 	// server's channels, with the newest first.
 	ChatbotAuthorMessages(ctx context.Context, appID string, guildID discord.GuildID, authorID discord.UserID, before discord.MessageID, limit int) ([]Message, error)
-	DeleteChatbotMessagesBefore(ctx context.Context, appID string, before time.Time) error
+	// DeleteChatbotMessagesBefore deletes old messages of all apps.
+	DeleteChatbotMessagesBefore(ctx context.Context, before time.Time) error
 
 	// ChatbotMemories returns the memories about a member, or about the
 	// server for a zero userID, with the last updated first.
@@ -226,7 +227,8 @@ type Store interface {
 	SaveChatbotPlan(ctx context.Context, appID string, plan Plan) error
 	DeleteChatbotPlan(ctx context.Context, appID string, id string) error
 
-	DeleteExpiredChatbotMemories(ctx context.Context, appID string, now time.Time) error
+	// DeleteExpiredChatbotMemories deletes the ones that ran out of all apps.
+	DeleteExpiredChatbotMemories(ctx context.Context, now time.Time) error
 
 	// DeleteChatbotUserData deletes all that's known about the member, their
 	// messages, the replies to them, and the summaries of channels they wrote in.
