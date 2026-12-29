@@ -141,4 +141,8 @@ When a change adds or changes something users notice (a block, a placeholder, an
 
 ## 12. Project notes
 
-`nugget-guild/NOTES.md` has what earlier sessions built and decided: the project setup, the Nugget Guild's IDs, Nuggette's style, the import bundles in `nugget-guild/bundles/`, known limits and open items. Read it before working on Voidlink features or the Nugget Guild's flows, and keep it up to date when something it covers changes.
+The notes of earlier sessions and the import bundles are in `../nugget-guild/`, next to this repo and not in it. Read `NOTES.md` there before working on Voidlink features or the Nugget Guild's flows, and keep it up to date when something it covers changes.
+
+## 13. Privacy
+
+This repo is public. Never commit, or put in a commit message, anything personal: names, emails, Discord IDs of real users or servers, local paths, hosting details, keys. Keep them in `../nugget-guild/`, `kite.toml` or `.env`. Check the diff for them before every commit.
