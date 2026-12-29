@@ -4,8 +4,7 @@ import env from "@/lib/env/client";
 import { cn } from "@/lib/utils";
 import { FormEvent, useId, useState } from "react";
 
-// On nuggetguild.com, the newsletter runs on merlinfuchs.com, which sends the
-// confirmation email and allows requests from nuggetguild.com.
+// The endpoint takes the email address and sends the confirmation email.
 const subscribeUrl = env.NEXT_PUBLIC_NEWSLETTER_URL;
 
 export const newsletterEnabled = !!subscribeUrl;
@@ -54,8 +53,8 @@ export default function NewsletterForm({ className }: { className?: string }) {
   return (
     <div className={className}>
       <p className="text-muted-foreground mb-4">
-        Get updates from Merlin, the developer of Voidlink, about Voidlink and other new
-        projects. Emails only go out when there&apos;s something worth sending.
+        Get updates from Voidlink about Voidlink and other new projects. Emails
+        only go out when there&apos;s something worth sending.
       </p>
 
       <div>

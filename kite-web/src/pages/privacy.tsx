@@ -311,7 +311,7 @@ export default function PrivacyPolicyPage() {
         <h2 id="newsletter">11. Newsletter</h2>
         <p>
           When you sign up for the newsletter, the form sends your email address
-          to merlinfuchs.com, where we run the newsletter. We send the
+          to nuggetguild.com, where we run the newsletter. We send the
           newsletter with Brevo, which emails you a link to confirm your
           address. We only send you the newsletter after you confirm. Brevo
           stores your email address and when you signed up and confirmed, so we

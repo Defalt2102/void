@@ -15,7 +15,7 @@ export default function NewsletterPage() {
   return (
     <HomeLayout
       title="Newsletter: Voidlink updates by email"
-      description="Updates by email from Merlin, the developer of Voidlink, the free Discord bot maker, about Voidlink and the new things he builds."
+      description="Updates by email from Voidlink, the free Discord bot maker, about Voidlink and other new projects."
     >
       <section className="container max-w-3xl py-16 md:py-24">
         <h1 className="text-4xl md:text-5xl font-bold">
