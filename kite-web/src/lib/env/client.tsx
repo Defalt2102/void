@@ -7,7 +7,7 @@ export const clientEnvSchema = z.object({
   NEXT_PUBLIC_DOCS_LINK: z.string().default("http://localhost:4000/docs"),
   NEXT_PUBLIC_GITHUB_LINK: z
     .string()
-    .default("https://github.com/merlinfuchs/kite"),
+    .default("https://github.com/Defalt2102/void"),
   NEXT_PUBLIC_DISCORD_LINK: z.string().default("https://discord.gg"),
   NEXT_PUBLIC_CONTACT_EMAIL: z.string().default("contact@nuggetguild.com"),
   // Analytics are only sent when set, since they need the /ops proxy in Caddy.
@@ -18,9 +18,6 @@ export const clientEnvSchema = z.object({
     .string()
     .optional()
     .transform((v) => v === "true"),
-  // The newsletter form posts to it. Without it, the form and the newsletter
-  // page are left out.
-  NEXT_PUBLIC_NEWSLETTER_URL: z.string().optional(),
 });
 
 // The export for self-hosting, which has no server for ISR or API routes.
@@ -36,5 +33,4 @@ export default clientEnvSchema.parse({
   NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
   NEXT_PUBLIC_OPENPANEL_CLIENT_ID: process.env.NEXT_PUBLIC_OPENPANEL_CLIENT_ID,
   NEXT_PUBLIC_KITE_BOT_ENABLED: process.env.NEXT_PUBLIC_KITE_BOT_ENABLED,
-  NEXT_PUBLIC_NEWSLETTER_URL: process.env.NEXT_PUBLIC_NEWSLETTER_URL,
 });

@@ -1,9 +1,6 @@
 import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
-import NewsletterForm, {
-  newsletterEnabled,
-} from "@/components/home/NewsletterForm";
 import { changelog, ChangelogEntry } from "@/lib/changelog";
 import { ArrowRightIcon, ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
@@ -113,15 +110,6 @@ export default function ChangelogPage() {
           New blocks, templates, and plan changes, newest first. Voidlink opened to
           everyone in September 2024.
         </p>
-
-        {newsletterEnabled && (
-          <div className="mt-10 rounded-lg border bg-muted/30 p-6">
-            <h2 className="text-lg font-semibold mb-1">
-              Get these updates by email
-            </h2>
-            <NewsletterForm />
-          </div>
-        )}
 
         {months.slice(0, openMonths).map(({ key: month, items }) => (
           <div key={month} className="mt-14">

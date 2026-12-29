@@ -1,5 +1,5 @@
 import Link from "next/link";
-import logo from "@/assets/logo/purple@1024.png";
+import logo from "@/assets/logo/purple@scalable.svg";
 import env from "@/lib/env/client";
 import HomeNavbarMenu from "./HomeNavbarMenu";
 import HomeNavbarMobile from "./HomeNavbarMobile";
