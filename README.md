@@ -18,7 +18,7 @@ Commands and event listeners are built as flows of blocks in a visual editor.
 - A Discord API Request block for anything else in the Discord API
 - HTTP Request and AI blocks to connect your bot to other services
 - Event listeners that run on Discord events, on a schedule or when a webhook is called
-- A flow AI that builds flows from a description
+- An MCP server to build your bot from Claude or ChatGPT
 - A [Marketplace](https://nuggetguild.com/marketplace) with 15+ templates by Voidlink, like moderation, modmail and a welcomer
 
 Voidlink is actively developed and new blocks and integrations are added regularly. If something you need is missing, open an issue or ask on [Discord](https://discord.gg/rNd9jWHnXh).

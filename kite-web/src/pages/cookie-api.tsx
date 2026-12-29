@@ -67,7 +67,7 @@ const extras = [
     icon: SparklesIcon,
     title: "Let AI build it",
     description:
-      "Describe the command you want, like a /close command that saves a transcript, and Flow AI builds it.",
+      "Describe the command you want, like a /close command that saves a transcript, and Claude or ChatGPT builds it when you connect them to Voidlink.",
   },
 ];
 

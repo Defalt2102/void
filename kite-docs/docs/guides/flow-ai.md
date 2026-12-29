@@ -4,6 +4,12 @@ sidebar_position: 4
 
 # Building flows with Voidlink's Flow AI
 
+:::info
+
+The [free plan](../reference/premium.md) of nuggetguild.com doesn't include Flow AI. To build with AI, connect Claude or ChatGPT, see [MCP](./mcp.md). This page is for those who host Voidlink themselves and set the number of prompts per app and month in their config.
+
+:::
+
 Flow AI is the AI assistant in the flow editor. It builds and changes flows for you. Describe what the flow should do, and it adds the blocks and connects them. You can also ask it how something works.
 
 Open a command or event listener and click on `Ask AI` at the top right of the editor. For the flow of a button or select menu, the button is at the top left.
@@ -34,4 +40,4 @@ The chat isn't saved. It's gone when you leave or reload the page, or click on `
 
 Every message that changes the flow uses one prompt. Questions, answers without changes and the AI fixing its own changes don't use prompts, but you can ask at most three times as many questions as you have prompts. The AI doesn't use any [credits](../reference/credit-system.md).
 
-The [free plan](../reference/premium.md) doesn't include any prompts at the moment, so Flow AI can't change flows. You can build with AI from Claude or ChatGPT instead, see [MCP](./mcp.md). If you host Voidlink yourself, you set the number of prompts per app and month in your config. You can see how many are left below the chat. They reset on the first day of each month.
+You can see how many are left below the chat. They reset on the first day of each month.

@@ -80,7 +80,7 @@ const content: LandingPageContent = {
         {
           title: "Let AI build it",
           description:
-            "Describe the command you want, like a /warn command that counts warnings, and Flow AI builds it.",
+            "Describe the command you want, like a /warn command that counts warnings, and Claude or ChatGPT builds it when you connect them to Voidlink.",
         },
       ],
     },

@@ -189,7 +189,7 @@ const faqs: FAQProps[] = [
   {
     question: "Does it cost anything?",
     answer:
-      "No. Voidlink hosts your bot 24/7 for free, and the MCP server works on every plan without using credits or Flow AI prompts. The flows it builds use credits when they run, like any other flow, and the free plan has 999,999 a month.",
+      "No. Voidlink hosts your bot 24/7 for free, and the MCP server works on every plan without using credits. The flows it builds use credits when they run, like any other flow, and the free plan has 999,999 a month.",
   },
   {
     question: "Why not have Claude Code or Codex write a discord.js bot?",
@@ -379,7 +379,7 @@ export default function DiscordMCPServerPage() {
           </div>
           <div className="flex items-center gap-2">
             <SparklesIcon className="size-5 flex-none text-primary" />
-            Uses your client&apos;s model, not your Flow AI prompts.
+            Uses your client&apos;s model, not your credits.
           </div>
         </div>
       </section>

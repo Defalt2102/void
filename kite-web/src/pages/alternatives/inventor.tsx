@@ -21,7 +21,6 @@ const content: ComparisonPageContent = {
     "You want more than 2 bots for free",
     "Your bot should be in more than 15 servers without paying",
     "You want your own status without paying",
-    "You want AI built into the editor",
     "You want a tool that is open source",
   ],
   chooseCompetitor: [
@@ -61,7 +60,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Build with AI",
-      kite: "Built into the editor",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "With your own AI agent",
     },
     {

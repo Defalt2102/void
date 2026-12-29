@@ -199,8 +199,8 @@ export default function HowToMakeADiscordBotPage() {
             </li>
           </ol>
           <p>
-            Stuck? Click <strong>Ask AI</strong> in the editor and describe what
-            the command should do. Flow AI builds it for you.
+            Stuck? Connect <Link href="/discord-mcp-server">Claude or ChatGPT</Link>{" "}
+            to Voidlink and describe what the command should do.
           </p>
         </GuideStep>
 

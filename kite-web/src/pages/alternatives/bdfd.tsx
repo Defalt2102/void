@@ -77,7 +77,7 @@ const content: ComparisonPageContent = {
     {
       question: "Can I import my BDScript code?",
       answer:
-        "No. Voidlink doesn't use BDScript. You build your commands again with blocks, or describe them to Flow AI.",
+        "No. Voidlink doesn't use BDScript. You build your commands again with blocks, or describe them to Claude or ChatGPT when you connect them to Voidlink.",
     },
   ],
 };

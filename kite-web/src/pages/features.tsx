@@ -40,7 +40,6 @@ import {
   ServerIcon,
   ShieldIcon,
   SirenIcon,
-  SparklesIcon,
   SplitIcon,
   SquareSlashIcon,
   TicketIcon,
@@ -149,7 +148,6 @@ interface Props {
     servers: number;
     credits: number;
     collaborators: number;
-    aiPrompts: number;
     scheduleSeconds: number;
     // The cheapest plan that runs scheduled tasks more often.
     fasterSchedule: { plan: string; seconds: number } | null;
@@ -195,7 +193,6 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
         servers: freePlan.feature_max_guilds,
         credits: freePlan.feature_usage_credits_per_month,
         collaborators: freePlan.feature_max_collaborators,
-        aiPrompts: freePlan.feature_max_ai_prompts_per_month,
         scheduleSeconds: freePlan.feature_min_schedule_interval_seconds,
         fasterSchedule: fasterSchedule
           ? {
@@ -395,16 +392,6 @@ export default function FeaturesPage({
     {
       heading: "AI that builds your bot, and AI your bot can use",
       points: [
-        {
-          title: "Flow AI",
-          icon: SparklesIcon,
-          description:
-            "Describe a command and Flow AI, the AI assistant in the editor, adds and connects the blocks." +
-            (free?.aiPrompts
-              ? ` The free plan includes ${free.aiPrompts} prompts a month.`
-              : ""),
-          href: "/ai-discord-bot-maker",
-        },
         {
           title: "AI blocks",
           icon: BrainIcon,

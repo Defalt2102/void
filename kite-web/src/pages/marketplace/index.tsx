@@ -86,7 +86,7 @@ const faqs: FAQProps[] = [
   {
     question: "What if there's no template for what I need?",
     answer:
-      "Describe the command you want and Flow AI builds it for you, or connect the blocks yourself in the editor.",
+      "Connect the blocks yourself in the editor, or connect Claude or ChatGPT to Voidlink and describe the command you want.",
   },
 ];
 

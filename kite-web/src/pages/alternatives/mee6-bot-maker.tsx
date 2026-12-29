@@ -16,7 +16,7 @@ const content: ComparisonPageContent = {
   lastChecked: "December 2026",
   heading: "A free MEE6 Bot Maker alternative",
   intro:
-    "MEE6 Bot Maker is free to build with. Running your modules on a server costs €19.99 a month after 3 days. Voidlink runs your own Discord bot for free on up to 100 servers, with no time limit. Connect the blocks yourself, or ask Flow AI, the AI assistant that builds your bot.",
+    "MEE6 Bot Maker is free to build with. Running your modules on a server costs €19.99 a month after 3 days. Voidlink runs your own Discord bot for free on up to 100 servers, with no time limit. Connect the blocks yourself, or describe your bot to Claude or ChatGPT.",
   chooseKite: [
     "You want your bot to keep running without a subscription",
     "Your bot should be in more than 1 server without paying €49.99 a month",
@@ -48,7 +48,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "How you build",
-      kite: "Blocks in a visual editor, or describe it to Flow AI",
+      kite: "Blocks in a visual editor, or describe it to Claude or ChatGPT",
       competitor: "Describe it to an AI that writes the code",
     },
     {
@@ -127,7 +127,7 @@ const content: ComparisonPageContent = {
     {
       question: "Can I move my MEE6 Bot Maker modules to Voidlink?",
       answer:
-        "Not automatically. MEE6 modules are code, and Voidlink bots are built from blocks. Describe the module to Flow AI, or start from a template like honeypot or suggestions and change it.",
+        "Not automatically. MEE6 modules are code, and Voidlink bots are built from blocks. Describe the module to Claude or ChatGPT when you connect them to Voidlink, or start from a template like honeypot or suggestions and change it.",
     },
     {
       question: "Can I use Voidlink and MEE6 in the same server?",

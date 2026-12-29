@@ -2,8 +2,8 @@ import { CheckIcon, SparklesIcon } from "lucide-react";
 import Link from "next/link";
 
 const points = [
-  "Click Ask AI in the editor and describe what the command should do.",
-  "Flow AI adds and connects the blocks. You check the changes and save.",
+  "Connect Claude or ChatGPT to Voidlink and describe what your bot should do.",
+  "The AI adds and connects the blocks. You can open every flow and change it.",
   "Your bot can use AI too. It answers questions and searches the web without an API key.",
 ];
 
@@ -16,7 +16,7 @@ export default function HomeAISection() {
             Describe it, and AI builds it
           </h2>
           <p className="text-xl text-muted-foreground mt-4">
-            Flow AI is the AI assistant in Voidlink&apos;s editor. Tell it what your
+            Build your bot from the AI you already use. Tell it what your
             command should do in your own words.
           </p>
           <ul className="mt-6 space-y-3">
@@ -28,22 +28,22 @@ export default function HomeAISection() {
             ))}
           </ul>
           <p className="mt-6 text-muted-foreground">
-            Using Claude, ChatGPT, or Claude Code?{" "}
+            It works with Claude, ChatGPT, Claude Code, and more.{" "}
             <Link
               href="/discord-mcp-server"
               className="text-primary hover:underline"
             >
-              Connect them to Voidlink
-            </Link>{" "}
-            and build your bot from there.
+              See how to connect them
+            </Link>
+            .
           </p>
         </div>
 
-        {/* A simplified version of the Flow AI panel in the editor. */}
+        {/* A simplified chat with an AI client that's connected to Voidlink. */}
         <div className="rounded-xl border bg-card shadow-sm p-5 space-y-4">
           <div className="flex items-center gap-2 font-semibold">
             <SparklesIcon className="w-5 h-5 text-primary" />
-            Flow AI
+            Claude or ChatGPT
           </div>
           <div className="flex justify-end">
             <div className="rounded-lg bg-primary text-primary-foreground px-4 py-2 max-w-[85%]">
@@ -53,14 +53,8 @@ export default function HomeAISection() {
           </div>
           <div className="rounded-lg bg-muted px-4 py-2 max-w-[85%]">
             I added a number argument for how many messages to delete, a Bulk
-            delete messages block and a reply with the count. Check the
-            highlighted blocks and save when you&apos;re happy.
-          </div>
-          <div className="flex gap-2">
-            <div className="rounded-md bg-primary text-primary-foreground text-sm px-3 py-1.5">
-              Save changes
-            </div>
-            <div className="rounded-md border text-sm px-3 py-1.5">Undo</div>
+            delete messages block and a reply with the count. You can use
+            /purge in your server now.
           </div>
         </div>
       </div>
