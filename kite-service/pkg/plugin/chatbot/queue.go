@@ -150,13 +150,16 @@ func (i *instance) nextBatch(channelID discord.ChannelID, q *queue) (*batch, tim
 	return b, 0
 }
 
-// respondSafely keeps a bug from taking down all apps of the service.
+// recoverPanic keeps a bug from taking down all apps of the service. Every
+// goroutine has to defer it.
+func (i *instance) recoverPanic() {
+	if r := recover(); r != nil {
+		slog.Error("The chatbot panicked", slog.String("app_id", i.appID), slog.Any("error", r), slog.String("stack", string(debug.Stack())))
+	}
+}
+
 func (i *instance) respondSafely(c plugin.Context, b *batch) {
-	defer func() {
-		if r := recover(); r != nil {
-			slog.Error("The chatbot panicked", slog.String("app_id", i.appID), slog.Any("error", r), slog.String("stack", string(debug.Stack())))
-		}
-	}()
+	defer i.recoverPanic()
 	i.respond(c, b)
 }
 

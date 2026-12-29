@@ -107,7 +107,7 @@ export const templateCategories = [
     label: "Community",
     title: "Discord Community Bot Templates",
     description:
-      "Suggestions, giveaways, starboards and more to keep your server active.",
+      "Suggestions, giveaways, leveling and more to keep your server active.",
     icon: "text-emerald-600 dark:text-emerald-400",
     tile: "bg-emerald-500/10",
     banner: "from-emerald-500/25 via-emerald-500/5",

@@ -679,9 +679,12 @@ func (i *instance) cmdRemember(c *command) (string, error) {
 }
 
 // visibleMemories are the memories the member can know about here: all of
-// their own, and the server's that aren't from a channel they may not see.
+// their own, and the server's that aren't from a channel they may not see. Ones
+// that ran out are as good as deleted.
 func (i *instance) visibleMemories(c *command, owner discord.UserID) ([]Memory, error) {
 	list, err := i.p.store.ChatbotMemories(c, i.appID, c.event.GuildID, owner)
+	now := i.p.now()
+	list = slices.DeleteFunc(list, func(m Memory) bool { return m.expired(now) })
 	if err != nil || owner.IsValid() {
 		return list, err
 	}

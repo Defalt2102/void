@@ -56,7 +56,7 @@ func (b *bot) dmCommand(user discord.UserID, channel discord.ChannelID, name str
 func TestDirectMessages(t *testing.T) {
 	testBot(t, "off by default", func(t *testing.T, b *bot) {
 		b.send(b.dm(timoDM, timo, "hi"))
-		wait()
+		b.wait()
 		assert.Empty(t, b.model.requests)
 		assert.Empty(t, b.store.messages)
 		for _, e := range b.i.p.Events() {
@@ -66,7 +66,7 @@ func TestDirectMessages(t *testing.T) {
 	})
 	testBotWith(t, "answers without a mention", dmConfig(), func(t *testing.T, b *bot) {
 		b.send(b.dm(timoDM, timo, "hi there"))
-		wait()
+		b.wait()
 		require.Equal(t, []string{"Hello~ (＾▽＾)"}, b.sent())
 		assert.Nil(t, b.discord.sent[0].Reference)
 		p := prompts(b.model.requests[0])
@@ -74,26 +74,26 @@ func TestDirectMessages(t *testing.T) {
 		assert.Contains(t, p, "private direct message")
 
 		b.send(b.dm(timoDM, timo, "and now?"))
-		wait()
+		b.wait()
 		require.Len(t, b.model.requests, 2)
 		assert.Contains(t, prompts(b.model.requests[1]), "hi there", "it remembers the conversation")
 	})
 	testBotWith(t, "only members of a server it's on in", dmConfig(), func(t *testing.T, b *bot) {
 		b.send(b.dm(miaDM, stranger, "hi"))
-		wait()
+		b.wait()
 		assert.Empty(t, b.model.requests)
 		assert.Empty(t, b.store.messages)
 
 		b.store.guilds[guildID] = GuildSettings{}
 		b.send(b.dm(timoDM, timo, "hi"))
-		wait()
+		b.wait()
 		assert.Empty(t, b.model.requests)
 	})
 	testBotWith(t, "never bots", dmConfig(), func(t *testing.T, b *bot) {
 		e := b.dm(timoDM, botID, "hi")
 		e.Author.Bot = true
 		b.send(e)
-		wait()
+		b.wait()
 		assert.Empty(t, b.model.requests)
 	})
 	testBotWith(t, "stay private", dmConfig(), func(t *testing.T, b *bot) {
@@ -105,7 +105,7 @@ func TestDirectMessages(t *testing.T) {
 			{ID: "mia", GuildID: guildID, UserID: mia, Content: "Mia paints", Confidence: 1},
 		}
 		b.send(b.dm(timoDM, timo, "my surprise party secret"))
-		wait()
+		b.wait()
 		require.Len(t, b.model.requests, 1)
 		p := prompts(b.model.requests[0])
 		assert.Contains(t, p, "Plans a surprise party")
@@ -116,7 +116,7 @@ func TestDirectMessages(t *testing.T) {
 
 		b.send(mention(b.message(general, timo, "surprise party?")))
 		b.send(b.dm(miaDM, mia, "surprise party?"))
-		wait()
+		b.wait()
 		require.Len(t, b.model.requests, 3)
 		for _, req := range b.model.requests[1:] {
 			assert.NotContains(t, prompts(req), "Plans a surprise")
@@ -130,7 +130,7 @@ func TestDirectMessages(t *testing.T) {
 		for range 31 {
 			b.send(b.dm(timoDM, timo, "I play the violin"))
 		}
-		wait()
+		b.wait()
 		require.Len(t, b.model.digests, 1)
 		require.Len(t, b.store.memories, 1)
 		m := b.store.memories[0]
@@ -142,7 +142,7 @@ func TestDirectMessages(t *testing.T) {
 		e := b.dm(timoDM, timo, "oops")
 		b.send(e)
 		b.send(&gateway.MessageDeleteEvent{ID: e.ID, ChannelID: timoDM})
-		wait()
+		b.wait()
 		assert.Empty(t, b.model.requests)
 		assert.Empty(t, b.store.messages)
 	})
@@ -170,14 +170,14 @@ func TestManyAIChannels(t *testing.T) {
 		for _, ch := range []discord.ChannelID{general, random, private} {
 			assert.Contains(t, status, ch.Mention()+": answers every message")
 			b.send(b.message(ch, timo, "hi all"))
-			wait()
+			b.wait()
 		}
 		require.Len(t, b.sent(), 3)
 
 		b.ai(mia, general, "disable", map[string]any{"channel": random.String()})
 		b.send(b.message(random, timo, "still there?"))
 		b.send(b.message(general, timo, "and here?"))
-		wait()
+		b.wait()
 		assert.Len(t, b.sent(), 4, "the others stay on")
 	})
 }

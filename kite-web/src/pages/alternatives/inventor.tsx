@@ -100,7 +100,7 @@ const content: ComparisonPageContent = {
     {
       title: "Templates you can change",
       description:
-        "Add templates for moderation, welcome messages, counting, a starboard or an AI chatbot, and change every block of them.",
+        "Add templates for moderation, welcome messages, leveling, giveaways or an AI chatbot, and change every block of them.",
     },
     openSourcePoint,
   ],
