@@ -51,7 +51,7 @@ We also build one module for each privileged intent we apply for, so the applica
 
 These modules can't run on the Voidlink bot until Discord grants the intent. The Voidlink bot reaches far more than 10,000 users, so it can't turn privileged intents on without Discord's approval, see design/privileged-intents.md. We show the modules to Discord on a test application, which turns intents on itself while it reaches fewer than 10,000 users.
 
-Welcomer, AI Automod, Starboard and Counting are marked for the Voidlink bot. Every template lists the gateway intents it needs in `intents`. `shared_bot.intents` in the config lists the privileged ones Discord granted. The bot asks for what its templates need, without privileged intents that weren't granted, and only templates whose privileged intents are all granted can be added to its apps. Until then they're stored without `shared_bot`, so the setup page doesn't show them.
+Welcomer and AI Automod are marked for the Voidlink bot. Starboard and Counting were too, until they were removed. Every template lists the gateway intents it needs in `intents`. `shared_bot.intents` in the config lists the privileged ones Discord granted. The bot asks for what its templates need, without privileged intents that weren't granted, and only templates whose privileged intents are all granted can be added to its apps. Until then they're stored without `shared_bot`, so the setup page doesn't show them.
 
 ## The Voidlink bot
 

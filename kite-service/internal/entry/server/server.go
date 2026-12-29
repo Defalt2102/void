@@ -32,8 +32,6 @@ import (
 	"github.com/kitecloud/kite/kite-service/pkg/js"
 	"github.com/kitecloud/kite/kite-service/pkg/plugin"
 	"github.com/kitecloud/kite/kite-service/pkg/plugin/chatbot"
-	"github.com/kitecloud/kite/kite-service/pkg/plugin/counting"
-	"github.com/kitecloud/kite/kite-service/pkg/plugin/starboard"
 	"github.com/kitecloud/kite/kite-service/pkg/provider"
 	"github.com/openai/openai-go/v2"
 	"github.com/openai/openai-go/v2/option"
@@ -132,10 +130,6 @@ func StartServer(c context.Context, cfg *config.Config) error {
 	go cooldownProvider.Run(ctx)
 
 	pluginRegistry := plugin.NewRegistry()
-	pluginRegistry.Register(
-		counting.NewCountingPlugin(),
-		starboard.NewStarboardPlugin(),
-	)
 	var chatbotPlugin *chatbot.Plugin
 	if cfg.Chatbot.Enabled {
 		chatbotPlugin = chatbot.NewPlugin(cfg.Chatbot, pg)

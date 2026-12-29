@@ -134,8 +134,6 @@ func TestSharedBotBundles(t *testing.T) {
 func TestReadsContent(t *testing.T) {
 	want := map[string]bool{
 		"ai-automod":     true,
-		"counting":       true,
-		"starboard":      true,
 		"leveling":       false,
 		"sticky-message": false,
 		"verification":   false,
