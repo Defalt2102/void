@@ -515,7 +515,7 @@ export default function FeaturesPage({
     {
       question: "Can I make a ticket bot with Voidlink?",
       answer:
-        "Yes. The Marketplace has ticket templates from the community. The Modmail template by Voidlink lets members DM your bot to reach your staff.",
+        "Yes. Build a button that creates a channel for each ticket. Or add the Modmail template, which lets members DM your bot to reach your staff.",
     },
     {
       question: "Which features are free?",

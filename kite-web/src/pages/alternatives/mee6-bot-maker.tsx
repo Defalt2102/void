@@ -83,7 +83,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Ready-made features",
-      kite: "100+ templates, including leveling and economy",
+      kite: "15+ templates, including leveling and economy",
       competitor: "158 modules you can try in a simulated server",
     },
     {

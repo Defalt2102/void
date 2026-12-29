@@ -74,7 +74,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Ready-made features",
-      kite: "100+ templates, including leveling and economy",
+      kite: "15+ templates, including leveling and economy",
       competitor:
         "35+ modules and a marketplace. 11 of them are free and don't count toward the limits.",
     },
