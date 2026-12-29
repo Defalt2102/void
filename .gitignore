@@ -1,2 +1,9 @@
 .DS_Store
 deploy/.env
+
+# Local settings with secrets
+/kite.toml
+.env
+
+# Private notes, see CLAUDE.md
+/nugget-guild/
