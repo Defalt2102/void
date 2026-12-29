@@ -213,6 +213,7 @@ type ChatbotGuild struct {
 	AppID    string
 	GuildID  string
 	Settings []byte
+	State    []byte
 }
 
 type ChatbotMemory struct {
@@ -228,6 +229,7 @@ type ChatbotMemory struct {
 	Relevance  float64
 	CreatedAt  pgtype.Timestamp
 	UpdatedAt  pgtype.Timestamp
+	ExpiresAt  pgtype.Timestamp
 }
 
 type ChatbotMessage struct {
@@ -246,6 +248,35 @@ type ChatbotMessage struct {
 type ChatbotOptOut struct {
 	AppID  string
 	UserID string
+}
+
+type ChatbotPerson struct {
+	AppID              string
+	GuildID            string
+	UserID             string
+	Name               string
+	Replies            int32
+	Days               int32
+	LastSeen           pgtype.Timestamp
+	AwaySince          pgtype.Timestamp
+	BirthdayMonth      int32
+	BirthdayDay        int32
+	BirthdayChannelID  string
+	BirthdayDm         bool
+	BirthdayMessageID  int64
+	BirthdayWishedYear int32
+}
+
+type ChatbotPlan struct {
+	AppID     string
+	ID        string
+	GuildID   string
+	UserID    string
+	ChannelID string
+	Dm        bool
+	MessageID int64
+	About     string
+	DueAt     pgtype.Timestamp
 }
 
 type ChatbotUsage struct {

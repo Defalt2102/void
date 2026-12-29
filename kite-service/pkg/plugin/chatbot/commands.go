@@ -55,12 +55,17 @@ func (p *Plugin) Commands() []plugin.Command {
 	sub := func(name, description string, options ...discord.CommandOptionValue) *discord.SubcommandOption {
 		return &discord.SubcommandOption{OptionName: name, Description: description, Options: options}
 	}
+	contexts := []discord.InteractionContext{discord.InteractionContextGuild}
+	if p.cfg.DirectMessages {
+		// So members can see and delete what it remembers from there.
+		contexts = append(contexts, discord.InteractionContextBotDM)
+	}
 	return []plugin.Command{{
 		ID: "cmd_ai",
 		Data: api.CreateCommandData{
 			Name:        "ai",
 			Description: "Manage the chatbot and what it remembers",
-			Contexts:    []discord.InteractionContext{discord.InteractionContextGuild},
+			Contexts:    contexts,
 			Options: discord.CommandOptions{
 				sub("enable", "Turn the chatbot on (admins)",
 					channel("Make this an AI channel. It answers mentions and replies in all channels without one."),
@@ -74,6 +79,7 @@ func (p *Plugin) Commands() []plugin.Command {
 				sub("settings", "Show or change settings (admins)",
 					&discord.IntegerOption{OptionName: "cooldown", Description: "Seconds between answers to the same member", Min: option.NewInt(0), Max: option.NewInt(3600)},
 					&discord.BooleanOption{OptionName: "learn", Description: "Remember facts from conversations"},
+					&discord.IntegerOption{OptionName: "initiative", Description: "Messages a day it may write by itself, 0 to turn it off", Min: option.NewInt(0), Max: option.NewInt(maxInitiatives)},
 					&discord.StringOption{
 						OptionName:  "kaomojis",
 						Description: "How often it uses kaomojis",
@@ -86,6 +92,9 @@ func (p *Plugin) Commands() []plugin.Command {
 						Description: "If what's said in the channel can come up in other channels",
 						Choices:     choices("If everyone can read it", "auto", "Always", string(SharingShared), "Never", string(SharingIsolated)),
 					}),
+				sub("say", "Have it write someone a direct message in its own words (admins)",
+					&discord.UserOption{OptionName: "user", Description: "Who gets the message. You can paste a user ID.", Required: true},
+					&discord.StringOption{OptionName: "instruction", Description: "What to write, like: go say hi and introduce yourself", Required: true, MaxLength: option.NewInt(maxSayLength)}),
 				sub("usage", "Show requests, tokens and costs (admins)"),
 				sub("reset", "Delete all settings, messages and memories of this server (admins)",
 					&discord.BooleanOption{OptionName: "confirm", Description: "This can't be undone", Required: true}),
@@ -154,6 +163,7 @@ var adminCommands = map[string]func(*instance, *command) (string, error){
 	"disable":      (*instance).cmdDisable,
 	"status":       (*instance).cmdStatus,
 	"settings":     (*instance).cmdSettings,
+	"say":          (*instance).cmdSay,
 	"usage":        (*instance).cmdUsage,
 	"reset":        (*instance).cmdReset,
 	"personality":  (*instance).cmdPersonality,
@@ -172,6 +182,13 @@ func (i *instance) HandleCommand(c plugin.Context, event *gateway.InteractionCre
 	if !ok || data.Name != "ai" || len(data.Options) == 0 {
 		return nil
 	}
+	var answer func(string) error
+	if data.Options[0].Name == "say" {
+		var err error
+		if answer, err = answerLater(c, event); err != nil {
+			return err
+		}
+	}
 	text, err := i.runCommand(c, event, data.Options[0])
 	var userErr userError
 	if errors.As(err, &userErr) {
@@ -183,6 +200,9 @@ func (i *instance) HandleCommand(c plugin.Context, event *gateway.InteractionCre
 		text = string(r[:maxMessageLength-1]) + "…"
 	}
 
+	if answer != nil {
+		return errors.Join(err, answer(text))
+	}
 	_, respondErr := c.Discord().CreateInteractionResponse(c, event.ID, event.Token, api.InteractionResponse{
 		Type: api.MessageInteractionWithSource,
 		Data: &api.InteractionResponseData{
@@ -195,6 +215,12 @@ func (i *instance) HandleCommand(c plugin.Context, event *gateway.InteractionCre
 }
 
 func (i *instance) runCommand(c plugin.Context, event *gateway.InteractionCreateEvent, sub discord.CommandInteractionOption) (string, error) {
+	if !event.GuildID.IsValid() && event.User != nil && i.reads(0) {
+		// Also for people who left the server, so they can delete their data.
+		if run, ok := memberCommands[sub.Name]; ok {
+			return run(i, &command{Context: c, event: event, options: sub.Options, userID: event.User.ID})
+		}
+	}
 	if event.Member == nil || !event.GuildID.IsValid() {
 		return "", userError("This only works in a server.")
 	}
@@ -347,7 +373,26 @@ func (i *instance) cmdStatus(c *command) (string, error) {
 		"**Chatbot:** " + onOff(settings.Enabled),
 		"**Model:** " + name,
 		"**Live requests:** " + onOff(i.p.cfg.LiveRequests),
+		"**Direct messages:** " + onOff(i.p.cfg.DirectMessages),
 	}
+	state, err := i.p.store.ChatbotState(c, i.appID, c.event.GuildID)
+	if err != nil {
+		return "", err
+	}
+	rest, err := i.p.rest(c)
+	if err != nil {
+		return "", err
+	}
+	if rest.asleep {
+		lines = append(lines, fmt.Sprintf("**Asleep:** until <t:%d:f>", rest.wakeAt.Unix()))
+	}
+	if i.p.cfg.Sleep.Enabled {
+		lines = append(lines, fmt.Sprintf("**Energy left:** %d%%", int(100*max(0, 1-rest.used))))
+	}
+	feels := map[string]string{"glowing": "very happy", "happy": "happy", "down": "a bit down", "hurt": "hurt"}
+	lines = append(lines,
+		"**Mood:** "+cmp.Or(feels[moodName(state.moodNow(i.p.now()))], "calm"),
+		fmt.Sprintf("**Wrote by itself today:** %d of %d", i.p.initiativesToday(state), i.p.initiativeLimit(settings)))
 	if problem := i.p.models[name].problem; problem != "" {
 		lines = append(lines, "**Can't answer:** "+problem)
 	}
@@ -398,6 +443,7 @@ func describeChannel(ch Channel) string {
 func (i *instance) cmdSettings(c *command) (string, error) {
 	cooldown, hasCooldown := c.number("cooldown")
 	learn, hasLearn := c.flag("learn")
+	initiative, hasInitiative := c.number("initiative")
 	kaomojis := c.text("kaomojis")
 	spontaneous, hasSpontaneous := c.number("spontaneous")
 	sharing := c.text("memories")
@@ -407,7 +453,7 @@ func (i *instance) cmdSettings(c *command) (string, error) {
 	}
 
 	// Discord checks these too, but only for its own clients.
-	if hasCooldown && (cooldown < 0 || cooldown > 3600) || hasSpontaneous && (spontaneous < 0 || spontaneous > 100) ||
+	if hasCooldown && (cooldown < 0 || cooldown > 3600) || hasInitiative && (initiative < 0 || initiative > maxInitiatives) || hasSpontaneous && (spontaneous < 0 || spontaneous > 100) ||
 		!slices.Contains([]string{"", KaomojisAlways, KaomojisSometimes, KaomojisModel}, kaomojis) ||
 		!slices.Contains([]string{"", "auto", string(SharingShared), string(SharingIsolated)}, sharing) {
 		return "", userError("One of the values isn't allowed.")
@@ -417,13 +463,16 @@ func (i *instance) cmdSettings(c *command) (string, error) {
 		return "", userError("Use this in the channel itself to share its memories with the whole server.")
 	}
 
-	if hasCooldown || hasLearn || kaomojis != "" {
+	if hasCooldown || hasLearn || hasInitiative || kaomojis != "" {
 		err := i.changeGuild(c, func(s *GuildSettings) {
 			if hasCooldown {
 				s.CooldownSeconds = &cooldown
 			}
 			if hasLearn {
 				s.Learn = &learn
+			}
+			if hasInitiative {
+				s.Initiative = &initiative
 			}
 			s.Kaomojis = cmp.Or(kaomojis, s.Kaomojis)
 		})
@@ -462,28 +511,19 @@ func (i *instance) cmdSettings(c *command) (string, error) {
 	if settings.CooldownSeconds != nil {
 		wait = time.Duration(*settings.CooldownSeconds) * time.Second
 	}
-	learns := i.p.cfg.Memory.Learn && (settings.Learn == nil || *settings.Learn)
 	return strings.Join([]string{
 		"**Cooldown:** " + wait.String(),
-		"**Remember facts from conversations:** " + onOff(learns),
+		"**Remember facts from conversations:** " + onOff(i.learns(settings)),
+		fmt.Sprintf("**Messages it may write by itself:** %d a day", i.p.initiativeLimit(settings)),
 		"**Kaomojis:** " + cmp.Or(settings.Kaomojis, KaomojisAlways),
 		describeChannel(channel),
 	}, "\n"), nil
 }
 
 func (i *instance) cmdUsage(c *command) (string, error) {
-	day, month := periods(i.p.now())
-	l := i.p.cfg.Limits
 	var lines []string
-	for _, period := range []struct {
-		name             string
-		since            time.Time
-		requests, tokens int64
-		cost             float64
-	}{
-		{"Today", day, l.DailyRequests, l.DailyTokens, l.DailyCostUSD},
-		{"This month", month, l.MonthlyRequests, l.MonthlyTokens, l.MonthlyCostUSD},
-	} {
+	periods := i.p.limitPeriods(i.p.now())
+	for _, period := range periods {
 		here, err := i.p.store.ChatbotUsage(c, i.appID, c.event.GuildID, period.since)
 		if err != nil {
 			return "", err
@@ -499,7 +539,7 @@ func (i *instance) cmdUsage(c *command) (string, error) {
 			return fmt.Sprintf(format, v)
 		}
 		lines = append(lines,
-			fmt.Sprintf("**%s**", period.name),
+			map[string]string{"daily": "**Today**", "monthly": "**This month**"}[period.name],
 			fmt.Sprintf("- Requests: %d, %d of them failed", here.Requests, here.Failed),
 			fmt.Sprintf("- Tokens: %d in, %d out", here.InputTokens, here.OutputTokens),
 			fmt.Sprintf("- Estimated cost: $%.4f", here.CostUSD),
@@ -509,7 +549,7 @@ func (i *instance) cmdUsage(c *command) (string, error) {
 				all.InputTokens+all.OutputTokens, limit(period.tokens > 0, "of %d", period.tokens),
 				all.CostUSD, limit(period.cost > 0, "of $%.2f", period.cost)))
 	}
-	return strings.Join(append(lines, "Days and months start at midnight UTC."), "\n"), nil
+	return strings.Join(append(lines, fmt.Sprintf("The next day starts <t:%d:t>.", periods[0].until.Unix())), "\n"), nil
 }
 
 func (i *instance) cmdReset(c *command) (string, error) {
@@ -657,7 +697,7 @@ func (i *instance) cmdMemories(c *command) (string, error) {
 			return "", err
 		}
 		i.dropRequests(func(m Message) bool { return m.AuthorID == c.userID })
-		if err := i.p.store.DeleteChatbotUserData(c, i.appID, c.userID); err != nil {
+		if err := i.deleteUser(c); err != nil {
 			return "", err
 		}
 		return "You opted out, and what I knew about you is deleted. I'll still answer when you mention me, but your messages aren't kept.", nil
@@ -669,6 +709,9 @@ func (i *instance) cmdMemories(c *command) (string, error) {
 	}
 
 	owner := c.memoryOwner()
+	if !owner.IsValid() && i.p.cfg.mamaID().IsValid() && !i.p.cfg.isMama(c.userID) {
+		return "", userError("Only Mama can see everything I remember about the server. You can always see what I remember about you.")
+	}
 	list, err := i.visibleMemories(c, owner)
 	if err != nil {
 		return "", err
@@ -676,6 +719,13 @@ func (i *instance) cmdMemories(c *command) (string, error) {
 	title := "What I remember about you"
 	if !owner.IsValid() {
 		title = "What I remember about the server"
+	}
+	extra, err := i.describeNotes(c, owner)
+	if err != nil {
+		return "", err
+	}
+	if len(list) == 0 && len(extra) > 0 {
+		return strings.Join(append([]string{"**" + title + "**"}, append(extra, "Use `/ai forget` with an ID to delete one.")...), "\n"), nil
 	}
 	if len(list) == 0 {
 		if owner.IsValid() {
@@ -690,6 +740,9 @@ func (i *instance) cmdMemories(c *command) (string, error) {
 	page, _ := c.number("page")
 	page = min(max(page, 1), pages)
 	lines := []string{fmt.Sprintf("**%s** (page %d of %d)", title, page, pages)}
+	if page == 1 {
+		lines = append(lines, extra...)
+	}
 	for _, m := range list[(page-1)*memoriesPerPage : min(page*memoriesPerPage, len(list))] {
 		how := "learned"
 		if m.Explicit {
@@ -700,9 +753,64 @@ func (i *instance) cmdMemories(c *command) (string, error) {
 		} else if m.Confidence < 0.85 {
 			how = "learned, not certain"
 		}
+		if !m.ExpiresAt.IsZero() {
+			how += fmt.Sprintf(", until <t:%d:d>", m.ExpiresAt.Unix())
+		}
 		lines = append(lines, fmt.Sprintf("`%s` %s (%s)", m.ID, m.Content, how))
 	}
 	return strings.Join(append(lines, "Use `/ai forget` with an ID to delete one."), "\n"), nil
+}
+
+// home is the server the command is about, also in direct messages.
+func (i *instance) home(c *command) (discord.GuildID, error) {
+	_, home, err := i.settings(c, c, c.event.GuildID, c.userID)
+	return home, err
+}
+
+const birthdayID = "birthday"
+
+// describeNotes lists the member's birthday, and what they'll be asked about.
+func (i *instance) describeNotes(c *command, owner discord.UserID) ([]string, error) {
+	if !owner.IsValid() {
+		return nil, nil
+	}
+	home, err := i.home(c)
+	if err != nil || !home.IsValid() {
+		return nil, err
+	}
+	var lines []string
+	person, err := i.p.store.ChatbotPerson(c, i.appID, home, owner)
+	if err != nil {
+		return nil, err
+	}
+	if person != nil && person.Birthday.known() {
+		lines = append(lines, fmt.Sprintf("`%s` Your birthday is on %d %s", birthdayID, person.Birthday.Day, person.Birthday.Month))
+	}
+	plans, err := i.p.store.ChatbotPlans(c, i.appID, home, owner)
+	for _, p := range plans {
+		lines = append(lines, fmt.Sprintf("`%s` I want to ask you: %s (<t:%d:D>)", p.ID, p.About, p.DueAt.Unix()))
+	}
+	return lines, err
+}
+
+// forgetNote deletes the birthday or a plan with the ID, if there's one.
+func (i *instance) forgetNote(c *command, owner discord.UserID, id string) (bool, error) {
+	home, err := i.home(c)
+	if err != nil || !home.IsValid() || !owner.IsValid() {
+		return false, err
+	}
+	if id == birthdayID {
+		person, err := i.p.store.ChatbotPerson(c, i.appID, home, owner)
+		if err != nil || person == nil || !person.Birthday.known() {
+			return false, err
+		}
+		return true, i.changePerson(c, home, owner, func(p *Person) { p.Birthday = Birthday{} })
+	}
+	plans, err := i.p.store.ChatbotPlans(c, i.appID, home, owner)
+	if err != nil || !slices.ContainsFunc(plans, func(p Plan) bool { return p.ID == id }) {
+		return false, err
+	}
+	return true, i.p.store.DeleteChatbotPlan(c, i.appID, id)
 }
 
 func (i *instance) cmdForget(c *command) (string, error) {
@@ -714,10 +822,18 @@ func (i *instance) cmdForget(c *command) (string, error) {
 
 	if id == "all" && owner.IsValid() {
 		i.dropRequests(func(m Message) bool { return m.AuthorID == c.userID })
-		if err := i.p.store.DeleteChatbotUserData(c, i.appID, c.userID); err != nil {
+		if err := i.deleteUser(c); err != nil {
 			return "", err
 		}
 		return "Everything I knew about you is deleted, your messages included. To stay forgotten, use `/ai memories privacy:Opt out`.", nil
+	}
+
+	if id != "all" {
+		if found, err := i.forgetNote(c, owner, id); err != nil {
+			return "", err
+		} else if found {
+			return "Forgotten.", nil
+		}
 	}
 
 	var remove []Memory
@@ -750,4 +866,12 @@ func (i *instance) cmdForget(c *command) (string, error) {
 		return fmt.Sprintf("%d memories about the server are deleted.", len(remove)), nil
 	}
 	return "Forgotten.", nil
+}
+
+// deleteUser waits for changes to what's known about them, or one could save it
+// again.
+func (i *instance) deleteUser(c *command) error {
+	i.lifeMu.Lock()
+	defer i.lifeMu.Unlock()
+	return i.p.store.DeleteChatbotUserData(c, i.appID, c.userID)
 }

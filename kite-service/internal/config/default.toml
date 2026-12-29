@@ -128,6 +128,12 @@ live_requests = false
 # them uses your API key, so nothing is allowed unless it's listed.
 app_ids = []
 guild_ids = []
+# Also answer direct messages, but only of members of the servers above in which
+# the chatbot is on.
+direct_messages = false
+# The Discord user ID of the one the character calls Mama. Only she can ask for
+# everything it remembers. Empty lets everyone ask.
+mama_id = ""
 # The model servers use unless an admin picks another one from chatbot.models.
 model = "cogito"
 # A copy of pkg/plugin/chatbot/nuggette.toml with your changes. Empty uses the
@@ -147,14 +153,14 @@ reasoning = false
 # too high rather than too low.
 [chatbot.context]
 budget = 16384
-system = 1500
+system = 2900
 server_lore = 1000
 personal_memory = 1000
 summary = 1000
-recent_messages = 10000
+recent_messages = 8300
 current_message = 1000
 output_reserve = 300
-formatting = 584
+formatting = 884
 # The last messages of the channel, and the author's older ones on the topic.
 channel_messages = 50
 author_messages = 10
@@ -167,7 +173,10 @@ min_confidence = 0.7
 summary_every = 30
 per_member = 20
 per_server = 100
-max_recalled = 10
+max_recalled = 6
+# How often, in percent, it also gets memories that have nothing to do with the
+# conversation. The higher it is, the more it brings up by itself.
+unrelated_percent = 15
 # Messages are deleted after this many days. 0 keeps them.
 retention_days = 30
 
@@ -177,8 +186,38 @@ user_cooldown = "5s"
 request_timeout = "90s"
 # The least time between two times it joins in without being asked.
 spontaneous_cooldown = "10m"
+# Take as long as someone who types, and sometimes send two short messages
+# instead of one.
+human_timing = true
 
-# For all servers together. 0 turns a limit off. Days and months are in UTC.
+# When the character lives, and when it writes without being asked: to wish a
+# happy birthday, to ask how something went, to welcome someone back, or because
+# it has been quiet.
+[chatbot.initiative]
+# Its time zone, like Europe/Berlin.
+timezone = "UTC"
+# The most messages a day in a server, from 0 to 5. Admins can change it with
+# /ai settings, unless it's 0.
+per_day = 2
+# It never starts to write between these hours.
+quiet_from = 22
+quiet_until = 9
+# How long nobody writes before it starts a conversation. "0s" turns it off.
+starter_after = "24h"
+
+# When it sleeps, in the time zone above. It doesn't use the model then, and only
+# mumbles or dreams. It also gets tired the more of a limit below is used up, and
+# sleeps until the next morning once all of it is.
+[chatbot.sleep]
+enabled = true
+bedtime = "23:00"
+wake_up = "07:30"
+# How much later on Friday and Saturday nights, and how much it varies each day.
+weekend_shift = "1h"
+variation = "30m"
+
+# For all servers together. 0 turns a limit off. Days and months start when it
+# gets up, or at midnight if it doesn't sleep.
 [chatbot.limits]
 daily_requests = 500
 monthly_requests = 5000
@@ -186,6 +225,8 @@ daily_tokens = 1_000_000
 monthly_tokens = 10_000_000
 daily_cost_usd = 1.0
 monthly_cost_usd = 10.0
+# Answers each member gets in direct messages.
+daily_direct = 10
 
 # provider is runpod, openai (any service with OpenAI's chat completions),
 # ollama or mock. The API key is read from the environment variable

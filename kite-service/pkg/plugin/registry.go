@@ -72,3 +72,21 @@ func (r *Registry) EventTypesForResources(resources []string) []ws.EventType {
 
 	return types
 }
+
+// DirectMessagesForResources is whether any of the "plugin_id:resource_id"
+// pairs is an event the plugin also gets from DMs.
+func (r *Registry) DirectMessagesForResources(resources []string) bool {
+	for _, resource := range resources {
+		pluginID, resourceID, _ := strings.Cut(resource, ":")
+		plugin := r.plugins[pluginID]
+		if plugin == nil {
+			continue
+		}
+		for _, event := range plugin.Events() {
+			if event.ID == resourceID && event.DirectMessages {
+				return true
+			}
+		}
+	}
+	return false
+}

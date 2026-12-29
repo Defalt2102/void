@@ -121,6 +121,12 @@ var moods = []struct {
 	{"shy", []string{"um,", "um…", "e-eh", "blush", "thank you", "you're too kind", "ähm", "danke", "verlegen", "rot werd"}},
 	{"sleepy", []string{"good night", "sleep", "tired", "yawn", "gute nacht", "schlaf", "müde", "gähn"}},
 	{"excited", []string{"yay", "congrat", "amazing", "you did it", "can't wait", "juhu", "glückwunsch", "geschafft", "unglaublich"}},
+	{"surprised", []string{"eh?!", "what?!", "huh?!", "wow", "wait,", "no way", "was?!", "echt?!"}},
+	{"pouty", []string{"hmph", "not fair", "unfair", "pout", "hmpf", "gemein"}},
+	{"love", []string{"love you", "adore", "my heart", "hab dich lieb", "mama"}},
+	{"animals", []string{"kitty", "kitten", "puppy", "bunny", "meow", "katze", "hündchen", "häschen"}},
+	{"food", []string{"cookie", "cake", "tea", "snack", "yum", "keks", "kuchen", "lecker"}},
+	{"working", []string{"dust", "sweep", "cleaning", "tidy", "putze", "aufräum"}},
 	{"playful", []string{"hehe", "tease", "suspicious", "scandal", "guild rules", "hihi", "verdächtig", "frech"}},
 	{"thinking", []string{"hmm", "maybe", "i wonder", "not sure", "vielleicht", "ich frage mich", "nicht sicher"}},
 }
@@ -138,6 +144,40 @@ func mood(reply string) string {
 		}
 	}
 	return "happy"
+}
+
+// kaomojiIdeas picks a few from different moods, so the model uses more than
+// the ones it knows by heart.
+func (p *Personality) kaomojiIdeas(n int, recent []string) []string {
+	var lists [][]string
+	for _, list := range p.Kaomojis {
+		list = slices.DeleteFunc(slices.Clone(list), func(k string) bool { return slices.Contains(recent, k) })
+		rand.Shuffle(len(list), func(a, b int) { list[a], list[b] = list[b], list[a] })
+		lists = append(lists, list)
+	}
+	rand.Shuffle(len(lists), func(a, b int) { lists[a], lists[b] = lists[b], lists[a] })
+	var res []string
+	for round := 0; len(res) < n; round++ {
+		found := false
+		for _, list := range lists {
+			if round < len(list) && len(res) < n {
+				res, found = append(res, list[round]), true
+			}
+		}
+		if !found {
+			break
+		}
+	}
+	return res
+}
+
+// kaomoji picks any for a mood.
+func (p *Personality) kaomoji(mood string) string {
+	list := p.Kaomojis[mood]
+	if len(list) == 0 {
+		return ""
+	}
+	return list[rand.IntN(len(list))]
 }
 
 // decorate adds a fitting kaomoji to a reply that came without one, as models

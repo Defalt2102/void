@@ -26,16 +26,20 @@ type request struct {
 	msg        Message
 	referenced *discord.Message
 	// direct is set if it mentions the chatbot or replies to it.
-	direct    bool
+	direct bool
+	// pointed is set for direct messages in servers. Each gets its own reply,
+	// so it's clear what is answered.
+	pointed   bool
 	uninvited bool
 	optedOut  bool
 }
 
 // batch are messages that get one answer together.
 type batch struct {
-	// userID is who asked. It's zero for messages in AI channels that don't
-	// address the chatbot, which are answered together.
-	userID   discord.UserID
+	// userID is who wrote them. Different people never share an answer.
+	userID discord.UserID
+	// single is set if it only answers one message.
+	single   bool
 	requests []request
 	due      time.Time
 	latest   time.Time
@@ -67,20 +71,20 @@ func (i *instance) enqueue(c plugin.Context, r request, cooldown time.Duration) 
 		go i.work(c, channelID, q)
 	}
 
-	var userID discord.UserID
-	if r.direct {
-		userID = r.msg.AuthorID
-	}
+	userID := r.msg.AuthorID
 	now := i.p.now()
 	debounce := i.p.cfg.Behavior.Debounce
 
-	n := slices.IndexFunc(q.batches, func(b *batch) bool { return b.userID == userID })
+	n := -1
+	if !r.pointed {
+		n = slices.IndexFunc(q.batches, func(b *batch) bool { return b.userID == userID && !b.single })
+	}
 	if n < 0 {
 		if len(q.batches) >= maxQueuedBatches {
 			q.batches = q.batches[1:]
 		}
 		n = len(q.batches)
-		q.batches = append(q.batches, &batch{userID: userID, latest: now.Add(maxDebounce * debounce)})
+		q.batches = append(q.batches, &batch{userID: userID, single: r.pointed, latest: now.Add(maxDebounce * debounce)})
 	}
 	b := q.batches[n]
 	b.requests = append(b.requests, r)

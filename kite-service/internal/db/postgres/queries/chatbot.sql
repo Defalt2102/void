@@ -83,8 +83,8 @@ SELECT * FROM chatbot_memories WHERE app_id = $1 AND guild_id = $2 AND user_id =
 ORDER BY updated_at DESC, id;
 
 -- name: SaveChatbotMemory :exec
-INSERT INTO chatbot_memories (app_id, id, guild_id, user_id, channel_id, message_id, content, explicit, confidence, relevance, created_at, updated_at)
-SELECT @app_id::text, @id::text, @guild_id::text, @user_id::text, @channel_id::text, @message_id::bigint, @content::text, @explicit::boolean, @confidence::float8, @relevance::float8, @created_at::timestamp, @updated_at::timestamp
+INSERT INTO chatbot_memories (app_id, id, guild_id, user_id, channel_id, message_id, content, explicit, confidence, relevance, created_at, updated_at, expires_at)
+SELECT @app_id::text, @id::text, @guild_id::text, @user_id::text, @channel_id::text, @message_id::bigint, @content::text, @explicit::boolean, @confidence::float8, @relevance::float8, @created_at::timestamp, @updated_at::timestamp, sqlc.narg(expires_at)::timestamp
 WHERE NOT EXISTS (SELECT 1 FROM chatbot_opt_outs o WHERE o.app_id = @app_id AND o.user_id = @user_id)
 ON CONFLICT (app_id, id) DO UPDATE SET
     channel_id = EXCLUDED.channel_id,
@@ -93,7 +93,11 @@ ON CONFLICT (app_id, id) DO UPDATE SET
     explicit = EXCLUDED.explicit,
     confidence = EXCLUDED.confidence,
     relevance = EXCLUDED.relevance,
-    updated_at = EXCLUDED.updated_at;
+    updated_at = EXCLUDED.updated_at,
+    expires_at = EXCLUDED.expires_at;
+
+-- name: DeleteExpiredChatbotMemories :exec
+DELETE FROM chatbot_memories WHERE app_id = $1 AND expires_at <= $2;
 
 -- name: DeleteChatbotMemory :exec
 DELETE FROM chatbot_memories WHERE app_id = $1 AND guild_id = $2 AND user_id = $3 AND id = $4;
@@ -147,3 +151,75 @@ SELECT
     COALESCE(AVG(latency_ms) FILTER (WHERE status = 'ok'), 0)::float8 AS avg_latency_ms
 FROM chatbot_usage
 WHERE created_at >= @since AND (@app_id::text = '' OR (app_id = @app_id AND guild_id = @guild_id));
+
+-- name: GetChatbotState :one
+SELECT state FROM chatbot_guilds WHERE app_id = $1 AND guild_id = $2;
+
+-- name: SetChatbotState :exec
+UPDATE chatbot_guilds SET state = $3 WHERE app_id = $1 AND guild_id = $2;
+
+-- name: GetChatbotPerson :one
+SELECT * FROM chatbot_people WHERE app_id = $1 AND guild_id = $2 AND user_id = $3;
+
+-- name: GetChatbotBirthdays :many
+SELECT * FROM chatbot_people WHERE app_id = $1 AND guild_id = $2 AND birthday_month > 0 ORDER BY user_id;
+
+-- name: SaveChatbotPerson :exec
+INSERT INTO chatbot_people (app_id, guild_id, user_id, name, replies, days, last_seen, away_since,
+    birthday_month, birthday_day, birthday_channel_id, birthday_dm, birthday_message_id, birthday_wished_year)
+SELECT @app_id::text, @guild_id::text, @user_id::text, @name::text, @replies::integer, @days::integer, @last_seen::timestamp, sqlc.narg(away_since)::timestamp,
+    @birthday_month::integer, @birthday_day::integer, @birthday_channel_id::text, @birthday_dm::boolean, @birthday_message_id::bigint, @birthday_wished_year::integer
+WHERE NOT EXISTS (SELECT 1 FROM chatbot_opt_outs o WHERE o.app_id = @app_id AND o.user_id = @user_id)
+ON CONFLICT (app_id, guild_id, user_id) DO UPDATE SET
+    name = EXCLUDED.name,
+    replies = EXCLUDED.replies,
+    days = EXCLUDED.days,
+    last_seen = EXCLUDED.last_seen,
+    away_since = EXCLUDED.away_since,
+    birthday_month = EXCLUDED.birthday_month,
+    birthday_day = EXCLUDED.birthday_day,
+    birthday_channel_id = EXCLUDED.birthday_channel_id,
+    birthday_dm = EXCLUDED.birthday_dm,
+    birthday_message_id = EXCLUDED.birthday_message_id,
+    birthday_wished_year = EXCLUDED.birthday_wished_year;
+
+-- name: ClearChatbotBirthdaysFromMessages :exec
+UPDATE chatbot_people SET birthday_month = 0, birthday_day = 0, birthday_channel_id = '', birthday_dm = FALSE, birthday_message_id = 0
+WHERE app_id = $1 AND birthday_message_id = ANY(@ids::bigint[]);
+
+-- name: DeleteChatbotUserPeople :exec
+DELETE FROM chatbot_people WHERE app_id = $1 AND user_id = $2;
+
+-- name: DeleteChatbotGuildPeople :exec
+DELETE FROM chatbot_people WHERE app_id = $1 AND guild_id = $2;
+
+-- name: GetChatbotPlans :many
+SELECT * FROM chatbot_plans WHERE app_id = @app_id AND guild_id = @guild_id AND (@user_id::text = '' OR user_id = @user_id) ORDER BY due_at, id;
+
+-- name: SaveChatbotPlan :exec
+INSERT INTO chatbot_plans (app_id, id, guild_id, user_id, channel_id, dm, message_id, about, due_at)
+SELECT @app_id::text, @id::text, @guild_id::text, @user_id::text, @channel_id::text, @dm::boolean, @message_id::bigint, @about::text, @due_at::timestamp
+WHERE NOT EXISTS (SELECT 1 FROM chatbot_opt_outs o WHERE o.app_id = @app_id AND o.user_id = @user_id)
+ON CONFLICT (app_id, id) DO UPDATE SET
+    channel_id = EXCLUDED.channel_id,
+    dm = EXCLUDED.dm,
+    message_id = EXCLUDED.message_id,
+    about = EXCLUDED.about,
+    due_at = EXCLUDED.due_at;
+
+-- name: DeleteChatbotPlan :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND id = $2;
+
+-- name: DeleteChatbotPlansFromMessages :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND message_id = ANY(@ids::bigint[]);
+
+-- name: DeleteChatbotUserPlans :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND user_id = $2;
+
+-- name: DeleteChatbotGuildPlans :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND guild_id = $2;
+
+-- name: CountChatbotDirectReplies :one
+-- By channel, as that stays when someone deletes their data.
+SELECT COUNT(*) FROM chatbot_usage
+WHERE app_id = $1 AND channel_id = $2 AND guild_id = '' AND purpose = 'chat' AND status = 'ok' AND created_at >= $3;

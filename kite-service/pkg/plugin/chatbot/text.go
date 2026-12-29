@@ -114,6 +114,7 @@ func plainContent(msg *discord.Message) string {
 	})
 	s = roleMentionPattern.ReplaceAllString(s, "@role")
 	s = customEmojiPattern.ReplaceAllString(s, ":$1:")
+	s = linkPattern.ReplaceAllStringFunc(s, describeLink)
 
 	if n := len(msg.Attachments); n > 0 {
 		var files []string

@@ -1,8 +1,7 @@
 services:
   postgres:
     image: postgres
-    ports:
-      - "${PG_HOST_PORT:-5432}:5432"
+    restart: always
     volumes:
       - kite-local-postgres:/var/lib/postgresql/data
     environment:
@@ -11,6 +10,11 @@ services:
       PGUSER: postgres
       PGDATA: /var/lib/postgresql/data/pgdata
       POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+      interval: 3s
+      timeout: 30s
+      retries: 3
 
   minio:
     image: pgsty/silo
@@ -24,13 +28,28 @@ services:
     volumes:
       - kite-local-minio:/data
 
-  nirn-proxy:
-    image: ghcr.io/germanoeich/nirn-proxy:main
+  kite:
+    image: voidlink:latest
+    env_file: ./kite-service/.env
+    restart: always
     ports:
-      - "8888:8080"
+      - "8080:8080"
     environment:
-      - ENABLE_METRICS=false
-      - REQUEST_TIMEOUT=10000
+      - KITE_API__HOST=0.0.0.0
+      - KITE_DATABASE__POSTGRES__HOST=postgres
+      - KITE_DATABASE__POSTGRES__USER=postgres
+      - KITE_DATABASE__POSTGRES__DB_NAME=kite
+      - KITE_DATABASE__S3__ENDPOINT=minio:9000
+      - KITE_DATABASE__S3__ACCESS_KEY_ID=kite
+      - KITE_DATABASE__S3__SECRET_ACCESS_KEY=1234567890
+      - KITE_DATABASE__S3__SECURE=false
+      - KITE_APP__PUBLIC_BASE_URL=https://nuggetguild.com
+      - KITE_API__PUBLIC_BASE_URL=https://nuggetguild.com
+    volumes:
+      - ./kite.toml:/root/kite.toml
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   kite-local-postgres:

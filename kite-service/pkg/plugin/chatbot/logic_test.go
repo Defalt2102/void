@@ -158,9 +158,10 @@ func TestKaomojis(t *testing.T) {
 
 func TestDecorate(t *testing.T) {
 	p := nuggette(t)
+	sleepy := p.Kaomojis["sleepy"]
 	for range 30 {
-		res := p.decorate("Good night, sleep well", "night", "", []string{"(´-ω-`)", "(￣o￣) zzZZ"})
-		assert.Equal(t, "Good night, sleep well (∪｡∪)｡｡｡zzZ", res, "fits the mood and doesn't repeat")
+		res := p.decorate("Good night, sleep well", "night", "", sleepy[1:])
+		assert.Equal(t, "Good night, sleep well "+sleepy[0], res, "fits the mood and doesn't repeat")
 	}
 	assert.Equal(t, "Hi (＾▽＾)", p.decorate("Hi (＾▽＾)", "", KaomojisAlways, nil))
 	assert.Equal(t, "Hi", p.decorate("Hi", "", KaomojisModel, nil))

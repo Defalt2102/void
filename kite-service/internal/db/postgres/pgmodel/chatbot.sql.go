@@ -11,6 +11,21 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const clearChatbotBirthdaysFromMessages = `-- name: ClearChatbotBirthdaysFromMessages :exec
+UPDATE chatbot_people SET birthday_month = 0, birthday_day = 0, birthday_channel_id = '', birthday_dm = FALSE, birthday_message_id = 0
+WHERE app_id = $1 AND birthday_message_id = ANY($2::bigint[])
+`
+
+type ClearChatbotBirthdaysFromMessagesParams struct {
+	AppID string
+	Ids   []int64
+}
+
+func (q *Queries) ClearChatbotBirthdaysFromMessages(ctx context.Context, arg ClearChatbotBirthdaysFromMessagesParams) error {
+	_, err := q.db.Exec(ctx, clearChatbotBirthdaysFromMessages, arg.AppID, arg.Ids)
+	return err
+}
+
 const clearChatbotChannel = `-- name: ClearChatbotChannel :exec
 INSERT INTO chatbot_channels (app_id, guild_id, channel_id, summary_until, cleared_until)
 VALUES ($1, $2, $3, $4, $4)
@@ -67,6 +82,25 @@ type ClearChatbotUserUsageParams struct {
 func (q *Queries) ClearChatbotUserUsage(ctx context.Context, arg ClearChatbotUserUsageParams) error {
 	_, err := q.db.Exec(ctx, clearChatbotUserUsage, arg.AppID, arg.UserID)
 	return err
+}
+
+const countChatbotDirectReplies = `-- name: CountChatbotDirectReplies :one
+SELECT COUNT(*) FROM chatbot_usage
+WHERE app_id = $1 AND channel_id = $2 AND guild_id = '' AND purpose = 'chat' AND status = 'ok' AND created_at >= $3
+`
+
+type CountChatbotDirectRepliesParams struct {
+	AppID     string
+	ChannelID string
+	CreatedAt pgtype.Timestamp
+}
+
+// By channel, as that stays when someone deletes their data.
+func (q *Queries) CountChatbotDirectReplies(ctx context.Context, arg CountChatbotDirectRepliesParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countChatbotDirectReplies, arg.AppID, arg.ChannelID, arg.CreatedAt)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
 }
 
 const createChatbotOptOut = `-- name: CreateChatbotOptOut :exec
@@ -154,6 +188,34 @@ func (q *Queries) DeleteChatbotGuildMessages(ctx context.Context, arg DeleteChat
 	return err
 }
 
+const deleteChatbotGuildPeople = `-- name: DeleteChatbotGuildPeople :exec
+DELETE FROM chatbot_people WHERE app_id = $1 AND guild_id = $2
+`
+
+type DeleteChatbotGuildPeopleParams struct {
+	AppID   string
+	GuildID string
+}
+
+func (q *Queries) DeleteChatbotGuildPeople(ctx context.Context, arg DeleteChatbotGuildPeopleParams) error {
+	_, err := q.db.Exec(ctx, deleteChatbotGuildPeople, arg.AppID, arg.GuildID)
+	return err
+}
+
+const deleteChatbotGuildPlans = `-- name: DeleteChatbotGuildPlans :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND guild_id = $2
+`
+
+type DeleteChatbotGuildPlansParams struct {
+	AppID   string
+	GuildID string
+}
+
+func (q *Queries) DeleteChatbotGuildPlans(ctx context.Context, arg DeleteChatbotGuildPlansParams) error {
+	_, err := q.db.Exec(ctx, deleteChatbotGuildPlans, arg.AppID, arg.GuildID)
+	return err
+}
+
 const deleteChatbotMemoriesFromMessages = `-- name: DeleteChatbotMemoriesFromMessages :exec
 DELETE FROM chatbot_memories WHERE app_id = $1 AND NOT explicit AND message_id = ANY($2::bigint[])
 `
@@ -231,6 +293,34 @@ func (q *Queries) DeleteChatbotOptOut(ctx context.Context, arg DeleteChatbotOptO
 	return err
 }
 
+const deleteChatbotPlan = `-- name: DeleteChatbotPlan :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND id = $2
+`
+
+type DeleteChatbotPlanParams struct {
+	AppID string
+	ID    string
+}
+
+func (q *Queries) DeleteChatbotPlan(ctx context.Context, arg DeleteChatbotPlanParams) error {
+	_, err := q.db.Exec(ctx, deleteChatbotPlan, arg.AppID, arg.ID)
+	return err
+}
+
+const deleteChatbotPlansFromMessages = `-- name: DeleteChatbotPlansFromMessages :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND message_id = ANY($2::bigint[])
+`
+
+type DeleteChatbotPlansFromMessagesParams struct {
+	AppID string
+	Ids   []int64
+}
+
+func (q *Queries) DeleteChatbotPlansFromMessages(ctx context.Context, arg DeleteChatbotPlansFromMessagesParams) error {
+	_, err := q.db.Exec(ctx, deleteChatbotPlansFromMessages, arg.AppID, arg.Ids)
+	return err
+}
+
 const deleteChatbotUserMemories = `-- name: DeleteChatbotUserMemories :exec
 DELETE FROM chatbot_memories m WHERE m.app_id = $1 AND (
     m.user_id = $2
@@ -262,6 +352,48 @@ type DeleteChatbotUserMessagesParams struct {
 
 func (q *Queries) DeleteChatbotUserMessages(ctx context.Context, arg DeleteChatbotUserMessagesParams) error {
 	_, err := q.db.Exec(ctx, deleteChatbotUserMessages, arg.AppID, arg.UserID)
+	return err
+}
+
+const deleteChatbotUserPeople = `-- name: DeleteChatbotUserPeople :exec
+DELETE FROM chatbot_people WHERE app_id = $1 AND user_id = $2
+`
+
+type DeleteChatbotUserPeopleParams struct {
+	AppID  string
+	UserID string
+}
+
+func (q *Queries) DeleteChatbotUserPeople(ctx context.Context, arg DeleteChatbotUserPeopleParams) error {
+	_, err := q.db.Exec(ctx, deleteChatbotUserPeople, arg.AppID, arg.UserID)
+	return err
+}
+
+const deleteChatbotUserPlans = `-- name: DeleteChatbotUserPlans :exec
+DELETE FROM chatbot_plans WHERE app_id = $1 AND user_id = $2
+`
+
+type DeleteChatbotUserPlansParams struct {
+	AppID  string
+	UserID string
+}
+
+func (q *Queries) DeleteChatbotUserPlans(ctx context.Context, arg DeleteChatbotUserPlansParams) error {
+	_, err := q.db.Exec(ctx, deleteChatbotUserPlans, arg.AppID, arg.UserID)
+	return err
+}
+
+const deleteExpiredChatbotMemories = `-- name: DeleteExpiredChatbotMemories :exec
+DELETE FROM chatbot_memories WHERE app_id = $1 AND expires_at <= $2
+`
+
+type DeleteExpiredChatbotMemoriesParams struct {
+	AppID     string
+	ExpiresAt pgtype.Timestamp
+}
+
+func (q *Queries) DeleteExpiredChatbotMemories(ctx context.Context, arg DeleteExpiredChatbotMemoriesParams) error {
+	_, err := q.db.Exec(ctx, deleteExpiredChatbotMemories, arg.AppID, arg.ExpiresAt)
 	return err
 }
 
@@ -356,6 +488,50 @@ func (q *Queries) GetChatbotAuthorMessages(ctx context.Context, arg GetChatbotAu
 	return items, nil
 }
 
+const getChatbotBirthdays = `-- name: GetChatbotBirthdays :many
+SELECT app_id, guild_id, user_id, name, replies, days, last_seen, away_since, birthday_month, birthday_day, birthday_channel_id, birthday_dm, birthday_message_id, birthday_wished_year FROM chatbot_people WHERE app_id = $1 AND guild_id = $2 AND birthday_month > 0 ORDER BY user_id
+`
+
+type GetChatbotBirthdaysParams struct {
+	AppID   string
+	GuildID string
+}
+
+func (q *Queries) GetChatbotBirthdays(ctx context.Context, arg GetChatbotBirthdaysParams) ([]ChatbotPerson, error) {
+	rows, err := q.db.Query(ctx, getChatbotBirthdays, arg.AppID, arg.GuildID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ChatbotPerson
+	for rows.Next() {
+		var i ChatbotPerson
+		if err := rows.Scan(
+			&i.AppID,
+			&i.GuildID,
+			&i.UserID,
+			&i.Name,
+			&i.Replies,
+			&i.Days,
+			&i.LastSeen,
+			&i.AwaySince,
+			&i.BirthdayMonth,
+			&i.BirthdayDay,
+			&i.BirthdayChannelID,
+			&i.BirthdayDm,
+			&i.BirthdayMessageID,
+			&i.BirthdayWishedYear,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getChatbotChannel = `-- name: GetChatbotChannel :one
 SELECT app_id, channel_id, guild_id, settings, tracked, summary, summary_until, cleared_until FROM chatbot_channels WHERE app_id = $1 AND guild_id = $2 AND channel_id = $3
 `
@@ -421,7 +597,7 @@ func (q *Queries) GetChatbotChannels(ctx context.Context, arg GetChatbotChannels
 }
 
 const getChatbotGuild = `-- name: GetChatbotGuild :one
-SELECT app_id, guild_id, settings FROM chatbot_guilds WHERE app_id = $1 AND guild_id = $2
+SELECT app_id, guild_id, settings, state FROM chatbot_guilds WHERE app_id = $1 AND guild_id = $2
 `
 
 type GetChatbotGuildParams struct {
@@ -432,12 +608,17 @@ type GetChatbotGuildParams struct {
 func (q *Queries) GetChatbotGuild(ctx context.Context, arg GetChatbotGuildParams) (ChatbotGuild, error) {
 	row := q.db.QueryRow(ctx, getChatbotGuild, arg.AppID, arg.GuildID)
 	var i ChatbotGuild
-	err := row.Scan(&i.AppID, &i.GuildID, &i.Settings)
+	err := row.Scan(
+		&i.AppID,
+		&i.GuildID,
+		&i.Settings,
+		&i.State,
+	)
 	return i, err
 }
 
 const getChatbotMemories = `-- name: GetChatbotMemories :many
-SELECT app_id, id, guild_id, user_id, channel_id, message_id, content, explicit, confidence, relevance, created_at, updated_at FROM chatbot_memories WHERE app_id = $1 AND guild_id = $2 AND user_id = $3
+SELECT app_id, id, guild_id, user_id, channel_id, message_id, content, explicit, confidence, relevance, created_at, updated_at, expires_at FROM chatbot_memories WHERE app_id = $1 AND guild_id = $2 AND user_id = $3
 ORDER BY updated_at DESC, id
 `
 
@@ -469,6 +650,7 @@ func (q *Queries) GetChatbotMemories(ctx context.Context, arg GetChatbotMemories
 			&i.Relevance,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.ExpiresAt,
 		); err != nil {
 			return nil, err
 		}
@@ -573,6 +755,94 @@ func (q *Queries) GetChatbotOptedOut(ctx context.Context, arg GetChatbotOptedOut
 	return exists, err
 }
 
+const getChatbotPerson = `-- name: GetChatbotPerson :one
+SELECT app_id, guild_id, user_id, name, replies, days, last_seen, away_since, birthday_month, birthday_day, birthday_channel_id, birthday_dm, birthday_message_id, birthday_wished_year FROM chatbot_people WHERE app_id = $1 AND guild_id = $2 AND user_id = $3
+`
+
+type GetChatbotPersonParams struct {
+	AppID   string
+	GuildID string
+	UserID  string
+}
+
+func (q *Queries) GetChatbotPerson(ctx context.Context, arg GetChatbotPersonParams) (ChatbotPerson, error) {
+	row := q.db.QueryRow(ctx, getChatbotPerson, arg.AppID, arg.GuildID, arg.UserID)
+	var i ChatbotPerson
+	err := row.Scan(
+		&i.AppID,
+		&i.GuildID,
+		&i.UserID,
+		&i.Name,
+		&i.Replies,
+		&i.Days,
+		&i.LastSeen,
+		&i.AwaySince,
+		&i.BirthdayMonth,
+		&i.BirthdayDay,
+		&i.BirthdayChannelID,
+		&i.BirthdayDm,
+		&i.BirthdayMessageID,
+		&i.BirthdayWishedYear,
+	)
+	return i, err
+}
+
+const getChatbotPlans = `-- name: GetChatbotPlans :many
+SELECT app_id, id, guild_id, user_id, channel_id, dm, message_id, about, due_at FROM chatbot_plans WHERE app_id = $1 AND guild_id = $2 AND ($3::text = '' OR user_id = $3) ORDER BY due_at, id
+`
+
+type GetChatbotPlansParams struct {
+	AppID   string
+	GuildID string
+	UserID  string
+}
+
+func (q *Queries) GetChatbotPlans(ctx context.Context, arg GetChatbotPlansParams) ([]ChatbotPlan, error) {
+	rows, err := q.db.Query(ctx, getChatbotPlans, arg.AppID, arg.GuildID, arg.UserID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ChatbotPlan
+	for rows.Next() {
+		var i ChatbotPlan
+		if err := rows.Scan(
+			&i.AppID,
+			&i.ID,
+			&i.GuildID,
+			&i.UserID,
+			&i.ChannelID,
+			&i.Dm,
+			&i.MessageID,
+			&i.About,
+			&i.DueAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const getChatbotState = `-- name: GetChatbotState :one
+SELECT state FROM chatbot_guilds WHERE app_id = $1 AND guild_id = $2
+`
+
+type GetChatbotStateParams struct {
+	AppID   string
+	GuildID string
+}
+
+func (q *Queries) GetChatbotState(ctx context.Context, arg GetChatbotStateParams) ([]byte, error) {
+	row := q.db.QueryRow(ctx, getChatbotState, arg.AppID, arg.GuildID)
+	var state []byte
+	err := row.Scan(&state)
+	return state, err
+}
+
 const getChatbotUsage = `-- name: GetChatbotUsage :one
 SELECT
     COUNT(*) AS requests,
@@ -615,8 +885,8 @@ func (q *Queries) GetChatbotUsage(ctx context.Context, arg GetChatbotUsageParams
 }
 
 const saveChatbotMemory = `-- name: SaveChatbotMemory :exec
-INSERT INTO chatbot_memories (app_id, id, guild_id, user_id, channel_id, message_id, content, explicit, confidence, relevance, created_at, updated_at)
-SELECT $1::text, $2::text, $3::text, $4::text, $5::text, $6::bigint, $7::text, $8::boolean, $9::float8, $10::float8, $11::timestamp, $12::timestamp
+INSERT INTO chatbot_memories (app_id, id, guild_id, user_id, channel_id, message_id, content, explicit, confidence, relevance, created_at, updated_at, expires_at)
+SELECT $1::text, $2::text, $3::text, $4::text, $5::text, $6::bigint, $7::text, $8::boolean, $9::float8, $10::float8, $11::timestamp, $12::timestamp, $13::timestamp
 WHERE NOT EXISTS (SELECT 1 FROM chatbot_opt_outs o WHERE o.app_id = $1 AND o.user_id = $4)
 ON CONFLICT (app_id, id) DO UPDATE SET
     channel_id = EXCLUDED.channel_id,
@@ -625,7 +895,8 @@ ON CONFLICT (app_id, id) DO UPDATE SET
     explicit = EXCLUDED.explicit,
     confidence = EXCLUDED.confidence,
     relevance = EXCLUDED.relevance,
-    updated_at = EXCLUDED.updated_at
+    updated_at = EXCLUDED.updated_at,
+    expires_at = EXCLUDED.expires_at
 `
 
 type SaveChatbotMemoryParams struct {
@@ -641,6 +912,7 @@ type SaveChatbotMemoryParams struct {
 	Relevance  float64
 	CreatedAt  pgtype.Timestamp
 	UpdatedAt  pgtype.Timestamp
+	ExpiresAt  pgtype.Timestamp
 }
 
 func (q *Queries) SaveChatbotMemory(ctx context.Context, arg SaveChatbotMemoryParams) error {
@@ -657,6 +929,7 @@ func (q *Queries) SaveChatbotMemory(ctx context.Context, arg SaveChatbotMemoryPa
 		arg.Relevance,
 		arg.CreatedAt,
 		arg.UpdatedAt,
+		arg.ExpiresAt,
 	)
 	return err
 }
@@ -694,6 +967,102 @@ func (q *Queries) SaveChatbotMessage(ctx context.Context, arg SaveChatbotMessage
 		arg.Content,
 		arg.ReplyToID,
 		arg.CreatedAt,
+	)
+	return err
+}
+
+const saveChatbotPerson = `-- name: SaveChatbotPerson :exec
+INSERT INTO chatbot_people (app_id, guild_id, user_id, name, replies, days, last_seen, away_since,
+    birthday_month, birthday_day, birthday_channel_id, birthday_dm, birthday_message_id, birthday_wished_year)
+SELECT $1::text, $2::text, $3::text, $4::text, $5::integer, $6::integer, $7::timestamp, $8::timestamp,
+    $9::integer, $10::integer, $11::text, $12::boolean, $13::bigint, $14::integer
+WHERE NOT EXISTS (SELECT 1 FROM chatbot_opt_outs o WHERE o.app_id = $1 AND o.user_id = $3)
+ON CONFLICT (app_id, guild_id, user_id) DO UPDATE SET
+    name = EXCLUDED.name,
+    replies = EXCLUDED.replies,
+    days = EXCLUDED.days,
+    last_seen = EXCLUDED.last_seen,
+    away_since = EXCLUDED.away_since,
+    birthday_month = EXCLUDED.birthday_month,
+    birthday_day = EXCLUDED.birthday_day,
+    birthday_channel_id = EXCLUDED.birthday_channel_id,
+    birthday_dm = EXCLUDED.birthday_dm,
+    birthday_message_id = EXCLUDED.birthday_message_id,
+    birthday_wished_year = EXCLUDED.birthday_wished_year
+`
+
+type SaveChatbotPersonParams struct {
+	AppID              string
+	GuildID            string
+	UserID             string
+	Name               string
+	Replies            int32
+	Days               int32
+	LastSeen           pgtype.Timestamp
+	AwaySince          pgtype.Timestamp
+	BirthdayMonth      int32
+	BirthdayDay        int32
+	BirthdayChannelID  string
+	BirthdayDm         bool
+	BirthdayMessageID  int64
+	BirthdayWishedYear int32
+}
+
+func (q *Queries) SaveChatbotPerson(ctx context.Context, arg SaveChatbotPersonParams) error {
+	_, err := q.db.Exec(ctx, saveChatbotPerson,
+		arg.AppID,
+		arg.GuildID,
+		arg.UserID,
+		arg.Name,
+		arg.Replies,
+		arg.Days,
+		arg.LastSeen,
+		arg.AwaySince,
+		arg.BirthdayMonth,
+		arg.BirthdayDay,
+		arg.BirthdayChannelID,
+		arg.BirthdayDm,
+		arg.BirthdayMessageID,
+		arg.BirthdayWishedYear,
+	)
+	return err
+}
+
+const saveChatbotPlan = `-- name: SaveChatbotPlan :exec
+INSERT INTO chatbot_plans (app_id, id, guild_id, user_id, channel_id, dm, message_id, about, due_at)
+SELECT $1::text, $2::text, $3::text, $4::text, $5::text, $6::boolean, $7::bigint, $8::text, $9::timestamp
+WHERE NOT EXISTS (SELECT 1 FROM chatbot_opt_outs o WHERE o.app_id = $1 AND o.user_id = $4)
+ON CONFLICT (app_id, id) DO UPDATE SET
+    channel_id = EXCLUDED.channel_id,
+    dm = EXCLUDED.dm,
+    message_id = EXCLUDED.message_id,
+    about = EXCLUDED.about,
+    due_at = EXCLUDED.due_at
+`
+
+type SaveChatbotPlanParams struct {
+	AppID     string
+	ID        string
+	GuildID   string
+	UserID    string
+	ChannelID string
+	Dm        bool
+	MessageID int64
+	About     string
+	DueAt     pgtype.Timestamp
+}
+
+func (q *Queries) SaveChatbotPlan(ctx context.Context, arg SaveChatbotPlanParams) error {
+	_, err := q.db.Exec(ctx, saveChatbotPlan,
+		arg.AppID,
+		arg.ID,
+		arg.GuildID,
+		arg.UserID,
+		arg.ChannelID,
+		arg.Dm,
+		arg.MessageID,
+		arg.About,
+		arg.DueAt,
 	)
 	return err
 }
@@ -757,6 +1126,21 @@ type SetChatbotGuildParams struct {
 
 func (q *Queries) SetChatbotGuild(ctx context.Context, arg SetChatbotGuildParams) error {
 	_, err := q.db.Exec(ctx, setChatbotGuild, arg.AppID, arg.GuildID, arg.Settings)
+	return err
+}
+
+const setChatbotState = `-- name: SetChatbotState :exec
+UPDATE chatbot_guilds SET state = $3 WHERE app_id = $1 AND guild_id = $2
+`
+
+type SetChatbotStateParams struct {
+	AppID   string
+	GuildID string
+	State   []byte
+}
+
+func (q *Queries) SetChatbotState(ctx context.Context, arg SetChatbotStateParams) error {
+	_, err := q.db.Exec(ctx, setChatbotState, arg.AppID, arg.GuildID, arg.State)
 	return err
 }
 

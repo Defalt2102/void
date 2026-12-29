@@ -191,6 +191,15 @@ func TestIntentsForRequirements(t *testing.T) {
 			want:  gateway.IntentGuilds | gateway.IntentGuildMessages | gateway.IntentMessageContent,
 		},
 		{
+			name: "plugins that read DMs add direct messages",
+			reqs: model.AppGatewayRequirements{
+				PluginEventTypes:     []ws.EventType{"MESSAGE_CREATE"},
+				PluginDirectMessages: true,
+			},
+			flags: allPrivilegedFlags,
+			want:  gateway.IntentGuilds | gateway.IntentGuildMessages | gateway.IntentMessageContent | gateway.IntentDirectMessages,
+		},
+		{
 			// Transitional: MESSAGE_DELETE drives message_instances cleanup,
 			// and that needs the guild messages intent.
 			name: "message instances keep guild messages on",

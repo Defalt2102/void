@@ -21,7 +21,9 @@ type pluginInstance struct {
 	instance plugin.PluginInstance
 	env      Env
 
-	eventTypes   map[ws.EventType]bool
+	eventTypes map[ws.EventType]bool
+	// dmEventTypes are the ones the plugin also gets from DMs.
+	dmEventTypes map[ws.EventType]bool
 	commandNames map[string]bool
 }
 
@@ -38,6 +40,7 @@ func newPluginInstance(
 		env:      env,
 
 		eventTypes:   computeEventTypes(plugin, model.EnabledResourceIDs),
+		dmEventTypes: computeDMEventTypes(plugin, model.EnabledResourceIDs),
 		commandNames: computeCommandNames(plugin, model.EnabledResourceIDs),
 	}
 }
@@ -45,6 +48,7 @@ func newPluginInstance(
 func (p *pluginInstance) Update(ctx context.Context, model *model.PluginInstance) error {
 	p.model = model
 	p.eventTypes = computeEventTypes(p.plugin, model.EnabledResourceIDs)
+	p.dmEventTypes = computeDMEventTypes(p.plugin, model.EnabledResourceIDs)
 	p.commandNames = computeCommandNames(p.plugin, model.EnabledResourceIDs)
 	return p.instance.Update(ctx, model.Config)
 }
@@ -97,16 +101,16 @@ func (p *pluginInstance) WantsEvent(event gateway.Event) bool {
 		return true
 	}
 
-	// Plugins were written for servers. DMs only arrive when the app has a
-	// direct message listener, and are meant for that listener.
-	if isDirectMessageEvent(event) {
-		return false
-	}
-
 	// Derived events like guildevent.MessageDelete can have the type of the
 	// Discord event they come from, which plugins already get.
 	if _, ok := event.(guildevent.Event); ok {
 		return false
+	}
+
+	// Most plugins were written for servers, so they only get DMs if they ask
+	// for them. Others arrive for the app's direct message listeners.
+	if isDirectMessageEvent(event) {
+		return p.dmEventTypes[event.EventType()]
 	}
 
 	return p.eventTypes[event.EventType()]
@@ -155,6 +159,16 @@ func computeEventTypes(pl plugin.Plugin, enabledResourceIDs []string) map[ws.Eve
 	types := make(map[ws.EventType]bool)
 	for _, event := range pl.Events() {
 		types[event.Type.DiscordEventType()] = slices.Contains(enabledResourceIDs, event.ID)
+	}
+	return types
+}
+
+func computeDMEventTypes(pl plugin.Plugin, enabledResourceIDs []string) map[ws.EventType]bool {
+	types := make(map[ws.EventType]bool)
+	for _, event := range pl.Events() {
+		if event.DirectMessages && slices.Contains(enabledResourceIDs, event.ID) {
+			types[event.Type.DiscordEventType()] = true
+		}
 	}
 	return types
 }

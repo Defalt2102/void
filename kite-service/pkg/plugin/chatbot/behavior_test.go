@@ -123,8 +123,9 @@ func TestSpontaneous(t *testing.T) {
 
 func TestQueue(t *testing.T) {
 	testBot(t, "debounce", func(t *testing.T, b *bot) {
+		b.store.channels[general] = Channel{ID: general, GuildID: guildID, Settings: ChannelSettings{Mode: ChannelModeAll}}
 		for _, s := range []string{"one", "two", "three"} {
-			b.send(mention(b.message(general, timo, s)))
+			b.send(b.message(general, timo, s))
 			time.Sleep(time.Second)
 		}
 		wait()
@@ -134,8 +135,9 @@ func TestQueue(t *testing.T) {
 		assert.Contains(t, last[len(last)-1].Content, "three")
 	})
 	testBot(t, "debounce ends for people who keep writing", func(t *testing.T, b *bot) {
+		b.store.channels[general] = Channel{ID: general, GuildID: guildID, Settings: ChannelSettings{Mode: ChannelModeAll}}
 		for range 30 {
-			b.send(mention(b.message(general, timo, "more")))
+			b.send(b.message(general, timo, "more"))
 			time.Sleep(time.Second)
 		}
 		assert.NotEmpty(t, b.sent())

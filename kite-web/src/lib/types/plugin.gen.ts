@@ -43,6 +43,11 @@ export interface Event {
   source: EventSource;
   type: EventType;
   description: string;
+  /**
+   * DirectMessages is set if the plugin also gets the event from DMs, where
+   * it has no server. It's for message events only.
+   */
+  direct_messages?: boolean;
 }
 export type EventSource = string;
 export const EventSourceDiscord: EventSource = "discord";

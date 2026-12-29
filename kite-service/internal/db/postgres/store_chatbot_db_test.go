@@ -133,6 +133,18 @@ INSERT INTO apps (id, name, owner_user_id, creator_user_id, discord_token, disco
 	assert.Equal(t, []string{}, memories(mia), "what was learned from a message goes with it")
 	assert.Equal(t, []string{"lore1", "lore2"}, memories(0))
 
+	passing := memory("passing", mia, 0, false)
+	passing.ExpiresAt = now.Add(time.Hour)
+	require.NoError(t, c.SaveChatbotMemory(ctx, a, passing))
+	kept, err := c.ChatbotMemories(ctx, a, guild, mia)
+	require.NoError(t, err)
+	assert.Equal(t, []chatbot.Memory{passing}, kept)
+	require.NoError(t, c.DeleteExpiredChatbotMemories(ctx, a, now))
+	assert.Equal(t, []string{"passing"}, memories(mia))
+	require.NoError(t, c.DeleteExpiredChatbotMemories(ctx, a, passing.ExpiresAt))
+	assert.Equal(t, []string{}, memories(mia))
+	assert.Equal(t, []string{"lore1", "lore2"}, memories(0), "others stay")
+
 	// Usage.
 	id, err := c.StartChatbotUsage(ctx, a, chatbot.Usage{GuildID: guild, UserID: timo, Status: "pending", InputTokens: 900, CostUSD: 1, CreatedAt: now})
 	require.NoError(t, err)
@@ -148,6 +160,19 @@ INSERT INTO apps (id, name, owner_user_id, creator_user_id, discord_token, disco
 	totals, err = c.ChatbotUsage(ctx, "", 0, now.Add(time.Minute))
 	require.NoError(t, err)
 	assert.Equal(t, chatbot.UsageTotals{}, totals)
+
+	for n, u := range []chatbot.Usage{
+		{ChannelID: channel, UserID: timo, Purpose: "chat", Status: "ok"}, {ChannelID: channel, UserID: timo, Purpose: "chat", Status: "ok"},
+		{ChannelID: channel, Purpose: "chat", Status: "failed"}, {ChannelID: channel, Purpose: "memory", Status: "ok"},
+		{ChannelID: otherChannel, Purpose: "chat", Status: "ok"}, {ChannelID: channel, GuildID: guild, Purpose: "chat", Status: "ok"},
+	} {
+		u.CreatedAt = now.Add(time.Duration(n) * time.Millisecond)
+		_, err := c.StartChatbotUsage(ctx, a, u)
+		require.NoError(t, err)
+	}
+	direct, err := c.ChatbotDirectReplies(ctx, a, channel, now)
+	require.NoError(t, err)
+	assert.Equal(t, 2, direct)
 
 	// Opting out and deleting a member's data.
 	require.NoError(t, c.SaveChatbotMessage(ctx, a, message(6, mia)))
@@ -172,6 +197,62 @@ INSERT INTO apps (id, name, owner_user_id, creator_user_id, discord_token, disco
 	require.NoError(t, c.SaveChatbotMessage(ctx, a, message(7, timo)))
 	assert.Equal(t, []discord.MessageID{7, 6}, ids(a))
 
+	// Mood, people and plans.
+	state := chatbot.GuildState{Mood: 0.5, MoodAt: now, InitiativeDay: "2026-12-29", Initiatives: 1}
+	require.NoError(t, c.SetChatbotState(ctx, a, guild, state))
+	require.NoError(t, c.SetChatbotGuild(ctx, a, guild, settings))
+	gotState, err := c.ChatbotState(ctx, a, guild)
+	require.NoError(t, err)
+	assert.Equal(t, state, gotState, "changing settings keeps it")
+	empty, err := c.ChatbotState(ctx, a, otherGuild)
+	require.NoError(t, err)
+	assert.Equal(t, chatbot.GuildState{}, empty)
+
+	person := func(id discord.UserID, from discord.MessageID) chatbot.Person {
+		return chatbot.Person{GuildID: guild, UserID: id, Name: "Name", Replies: 3, Days: 2, LastSeen: now, AwaySince: now.Add(-time.Hour),
+			Birthday: chatbot.Birthday{Month: 5, Day: 3, ChannelID: channel, DM: true, MessageID: from, WishedYear: 2025}}
+	}
+	plan := func(id string, user discord.UserID, from discord.MessageID) chatbot.Plan {
+		return chatbot.Plan{ID: id, GuildID: guild, UserID: user, ChannelID: channel, DM: true, MessageID: from, About: "the exam", DueAt: now}
+	}
+	people := func() int {
+		list, err := c.ChatbotBirthdays(ctx, a, guild)
+		require.NoError(t, err)
+		return len(list)
+	}
+	plans := func(user discord.UserID) int {
+		list, err := c.ChatbotPlans(ctx, a, guild, user)
+		require.NoError(t, err)
+		return len(list)
+	}
+	nobody, err := c.ChatbotPerson(ctx, a, guild, timo)
+	require.NoError(t, err)
+	assert.Nil(t, nobody)
+	for n, id := range []discord.UserID{timo, mia} {
+		require.NoError(t, c.SaveChatbotPerson(ctx, a, person(id, discord.MessageID(50+n))))
+		require.NoError(t, c.SaveChatbotPlan(ctx, a, plan(id.String(), id, discord.MessageID(50+n))))
+	}
+	known, err := c.ChatbotPerson(ctx, a, guild, timo)
+	require.NoError(t, err)
+	assert.Equal(t, person(timo, 50), *known)
+	stored2, err := c.ChatbotPlans(ctx, a, guild, timo)
+	require.NoError(t, err)
+	assert.Equal(t, []chatbot.Plan{plan("20", timo, 50)}, stored2)
+	assert.Equal(t, 2, plans(0))
+	assert.Equal(t, 2, people())
+	require.NoError(t, c.DeleteChatbotMessages(ctx, a, []discord.MessageID{50}))
+	assert.Equal(t, 1, plans(0), "they go with the message")
+	assert.Equal(t, 1, people())
+	require.NoError(t, c.SetChatbotOptedOut(ctx, a, mia, true))
+	require.NoError(t, c.DeleteChatbotUserData(ctx, a, mia))
+	require.NoError(t, c.SaveChatbotPerson(ctx, a, person(mia, 60)))
+	require.NoError(t, c.SaveChatbotPlan(ctx, a, plan("x", mia, 60)))
+	assert.Zero(t, plans(0)+people(), "nothing about someone who opted out")
+	require.NoError(t, c.SaveChatbotPerson(ctx, a, person(timo, 61)))
+	require.NoError(t, c.SaveChatbotPlan(ctx, a, plan("y", timo, 61)))
+	require.NoError(t, c.DeleteChatbotPlan(ctx, b, "y"))
+	assert.Equal(t, 1, plans(timo), "apps are separate")
+
 	// Clearing, retention and reset.
 	require.NoError(t, c.ClearChatbotChannel(ctx, a, guild, channel, 6))
 	assert.Equal(t, []discord.MessageID{7}, ids(a))
@@ -188,4 +269,5 @@ INSERT INTO apps (id, name, owner_user_id, creator_user_id, discord_token, disco
 	require.NoError(t, err)
 	assert.False(t, got.Enabled)
 	assert.Equal(t, []string{}, memories(0))
+	assert.Zero(t, plans(0)+people())
 }

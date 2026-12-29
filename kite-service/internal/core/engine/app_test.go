@@ -409,3 +409,20 @@ func TestPluginsIgnoreDirectMessages(t *testing.T) {
 		}
 	}
 }
+
+// A plugin that asks for them gets DMs, but not twice for derived events.
+func TestPluginsCanGetDirectMessages(t *testing.T) {
+	p := &pluginInstance{
+		eventTypes:   map[ws.EventType]bool{"MESSAGE_CREATE": true, "MESSAGE_UPDATE": true},
+		dmEventTypes: map[ws.EventType]bool{"MESSAGE_CREATE": true},
+	}
+	if !p.WantsEvent(&gateway.MessageCreateEvent{}) {
+		t.Error("the plugin doesn't get the DM it asked for")
+	}
+	if p.WantsEvent(&gateway.MessageUpdateEvent{}) {
+		t.Error("the plugin gets a DM event it didn't ask for")
+	}
+	if p.WantsEvent(&guildevent.MessageEdit{}) {
+		t.Error("the plugin gets a derived event")
+	}
+}

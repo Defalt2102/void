@@ -77,6 +77,8 @@ func (c *Client) ResetChatbotGuild(ctx context.Context, appID string, guildID di
 			q.DeleteChatbotGuildChannels(ctx, pgmodel.DeleteChatbotGuildChannelsParams{AppID: appID, GuildID: guild}),
 			q.DeleteChatbotGuildMessages(ctx, pgmodel.DeleteChatbotGuildMessagesParams{AppID: appID, GuildID: guild}),
 			q.DeleteChatbotGuildMemories(ctx, pgmodel.DeleteChatbotGuildMemoriesParams{AppID: appID, GuildID: guild}),
+			q.DeleteChatbotGuildPeople(ctx, pgmodel.DeleteChatbotGuildPeopleParams{AppID: appID, GuildID: guild}),
+			q.DeleteChatbotGuildPlans(ctx, pgmodel.DeleteChatbotGuildPlansParams{AppID: appID, GuildID: guild}),
 		)
 	})
 }
@@ -162,6 +164,8 @@ func (c *Client) DeleteChatbotMessages(ctx context.Context, appID string, ids []
 	return c.chatbotTx(ctx, func(q *pgmodel.Queries) error {
 		return errors.Join(
 			q.DeleteChatbotMemoriesFromMessages(ctx, pgmodel.DeleteChatbotMemoriesFromMessagesParams{AppID: appID, Ids: list}),
+			q.DeleteChatbotPlansFromMessages(ctx, pgmodel.DeleteChatbotPlansFromMessagesParams{AppID: appID, Ids: list}),
+			q.ClearChatbotBirthdaysFromMessages(ctx, pgmodel.ClearChatbotBirthdaysFromMessagesParams{AppID: appID, Ids: list}),
 			q.DeleteChatbotMessages(ctx, pgmodel.DeleteChatbotMessagesParams{AppID: appID, Ids: list}),
 		)
 	})
@@ -226,7 +230,12 @@ func (c *Client) SaveChatbotMemory(ctx context.Context, appID string, memory cha
 		Relevance:  memory.Relevance,
 		CreatedAt:  timestamp(memory.CreatedAt),
 		UpdatedAt:  timestamp(memory.UpdatedAt),
+		ExpiresAt:  pgtype.Timestamp{Time: memory.ExpiresAt.UTC(), Valid: !memory.ExpiresAt.IsZero()},
 	})
+}
+
+func (c *Client) DeleteExpiredChatbotMemories(ctx context.Context, appID string, now time.Time) error {
+	return c.Q.DeleteExpiredChatbotMemories(ctx, pgmodel.DeleteExpiredChatbotMemoriesParams{AppID: appID, ExpiresAt: timestamp(now)})
 }
 
 func (c *Client) DeleteChatbotMemory(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID, id string) error {
@@ -243,6 +252,8 @@ func (c *Client) DeleteChatbotUserData(ctx context.Context, appID string, userID
 			q.DeleteChatbotUserMemories(ctx, pgmodel.DeleteChatbotUserMemoriesParams{AppID: appID, UserID: user}),
 			q.ClearChatbotUserSummaries(ctx, pgmodel.ClearChatbotUserSummariesParams{AppID: appID, UserID: user}),
 			q.DeleteChatbotUserMessages(ctx, pgmodel.DeleteChatbotUserMessagesParams{AppID: appID, UserID: user}),
+			q.DeleteChatbotUserPeople(ctx, pgmodel.DeleteChatbotUserPeopleParams{AppID: appID, UserID: user}),
+			q.DeleteChatbotUserPlans(ctx, pgmodel.DeleteChatbotUserPlansParams{AppID: appID, UserID: user}),
 			q.ClearChatbotUserUsage(ctx, pgmodel.ClearChatbotUserUsageParams{AppID: appID, UserID: user}),
 		)
 	})
@@ -286,6 +297,13 @@ func (c *Client) FinishChatbotUsage(ctx context.Context, id int64, usage chatbot
 	})
 }
 
+func (c *Client) ChatbotDirectReplies(ctx context.Context, appID string, channelID discord.ChannelID, since time.Time) (int, error) {
+	n, err := c.Q.CountChatbotDirectReplies(ctx, pgmodel.CountChatbotDirectRepliesParams{
+		AppID: appID, ChannelID: formatSnowflake(channelID), CreatedAt: timestamp(since),
+	})
+	return int(n), err
+}
+
 func (c *Client) ChatbotUsage(ctx context.Context, appID string, guildID discord.GuildID, since time.Time) (chatbot.UsageTotals, error) {
 	row, err := c.Q.GetChatbotUsage(ctx, pgmodel.GetChatbotUsageParams{
 		AppID: appID, GuildID: formatSnowflake(guildID), Since: timestamp(since),
@@ -301,6 +319,132 @@ func (c *Client) ChatbotUsage(ctx context.Context, appID string, guildID discord
 		CostUSD:      row.CostUsd,
 		AvgLatency:   time.Duration(row.AvgLatencyMs * float64(time.Millisecond)),
 	}, nil
+}
+
+func (c *Client) ChatbotState(ctx context.Context, appID string, guildID discord.GuildID) (chatbot.GuildState, error) {
+	var res chatbot.GuildState
+	raw, err := c.Q.GetChatbotState(ctx, pgmodel.GetChatbotStateParams{AppID: appID, GuildID: formatSnowflake(guildID)})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return res, nil
+	} else if err != nil {
+		return res, err
+	}
+	return res, json.Unmarshal(raw, &res)
+}
+
+func (c *Client) SetChatbotState(ctx context.Context, appID string, guildID discord.GuildID, state chatbot.GuildState) error {
+	raw, err := json.Marshal(state)
+	if err != nil {
+		return err
+	}
+	return c.Q.SetChatbotState(ctx, pgmodel.SetChatbotStateParams{AppID: appID, GuildID: formatSnowflake(guildID), State: raw})
+}
+
+func (c *Client) ChatbotPerson(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID) (*chatbot.Person, error) {
+	row, err := c.Q.GetChatbotPerson(ctx, pgmodel.GetChatbotPersonParams{
+		AppID: appID, GuildID: formatSnowflake(guildID), UserID: formatSnowflake(userID),
+	})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, nil
+	} else if err != nil {
+		return nil, err
+	}
+	person, err := rowToChatbotPerson(row)
+	return &person, err
+}
+
+func (c *Client) SaveChatbotPerson(ctx context.Context, appID string, p chatbot.Person) error {
+	return c.Q.SaveChatbotPerson(ctx, pgmodel.SaveChatbotPersonParams{
+		AppID:              appID,
+		GuildID:            formatSnowflake(p.GuildID),
+		UserID:             formatSnowflake(p.UserID),
+		Name:               p.Name,
+		Replies:            int32(p.Replies),
+		Days:               int32(p.Days),
+		LastSeen:           timestamp(p.LastSeen),
+		AwaySince:          pgtype.Timestamp{Time: p.AwaySince.UTC(), Valid: !p.AwaySince.IsZero()},
+		BirthdayMonth:      int32(p.Birthday.Month),
+		BirthdayDay:        int32(p.Birthday.Day),
+		BirthdayChannelID:  formatSnowflake(p.Birthday.ChannelID),
+		BirthdayDm:         p.Birthday.DM,
+		BirthdayMessageID:  int64(p.Birthday.MessageID),
+		BirthdayWishedYear: int32(p.Birthday.WishedYear),
+	})
+}
+
+func (c *Client) ChatbotBirthdays(ctx context.Context, appID string, guildID discord.GuildID) ([]chatbot.Person, error) {
+	rows, err := c.Q.GetChatbotBirthdays(ctx, pgmodel.GetChatbotBirthdaysParams{AppID: appID, GuildID: formatSnowflake(guildID)})
+	if err != nil {
+		return nil, err
+	}
+	return decodeAll(rows, rowToChatbotPerson)
+}
+
+func (c *Client) ChatbotPlans(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID) ([]chatbot.Plan, error) {
+	rows, err := c.Q.GetChatbotPlans(ctx, pgmodel.GetChatbotPlansParams{
+		AppID: appID, GuildID: formatSnowflake(guildID), UserID: formatSnowflake(userID),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return decodeAll(rows, rowToChatbotPlan)
+}
+
+func (c *Client) SaveChatbotPlan(ctx context.Context, appID string, p chatbot.Plan) error {
+	return c.Q.SaveChatbotPlan(ctx, pgmodel.SaveChatbotPlanParams{
+		AppID:     appID,
+		ID:        p.ID,
+		GuildID:   formatSnowflake(p.GuildID),
+		UserID:    formatSnowflake(p.UserID),
+		ChannelID: formatSnowflake(p.ChannelID),
+		Dm:        p.DM,
+		MessageID: int64(p.MessageID),
+		About:     p.About,
+		DueAt:     timestamp(p.DueAt),
+	})
+}
+
+func (c *Client) DeleteChatbotPlan(ctx context.Context, appID string, id string) error {
+	return c.Q.DeleteChatbotPlan(ctx, pgmodel.DeleteChatbotPlanParams{AppID: appID, ID: id})
+}
+
+func rowToChatbotPerson(row pgmodel.ChatbotPerson) (chatbot.Person, error) {
+	guildID, err1 := parseSnowflake[discord.GuildID](row.GuildID)
+	userID, err2 := parseSnowflake[discord.UserID](row.UserID)
+	channelID, err3 := parseSnowflake[discord.ChannelID](row.BirthdayChannelID)
+	return chatbot.Person{
+		GuildID:   guildID,
+		UserID:    userID,
+		Name:      row.Name,
+		Replies:   int(row.Replies),
+		Days:      int(row.Days),
+		LastSeen:  row.LastSeen.Time,
+		AwaySince: row.AwaySince.Time,
+		Birthday: chatbot.Birthday{
+			Month:      time.Month(row.BirthdayMonth),
+			Day:        int(row.BirthdayDay),
+			ChannelID:  channelID,
+			DM:         row.BirthdayDm,
+			MessageID:  discord.MessageID(row.BirthdayMessageID),
+			WishedYear: int(row.BirthdayWishedYear),
+		},
+	}, errors.Join(err1, err2, err3)
+}
+
+func rowToChatbotPlan(row pgmodel.ChatbotPlan) (chatbot.Plan, error) {
+	guildID, err1 := parseSnowflake[discord.GuildID](row.GuildID)
+	userID, err2 := parseSnowflake[discord.UserID](row.UserID)
+	channelID, err3 := parseSnowflake[discord.ChannelID](row.ChannelID)
+	return chatbot.Plan{
+		ID:        row.ID,
+		GuildID:   guildID,
+		UserID:    userID,
+		ChannelID: channelID,
+		DM:        row.Dm,
+		MessageID: discord.MessageID(row.MessageID),
+		About:     row.About,
+		DueAt:     row.DueAt.Time,
+	}, errors.Join(err1, err2, err3)
 }
 
 func rowToChatbotChannel(row pgmodel.ChatbotChannel) (chatbot.Channel, error) {
@@ -350,5 +494,6 @@ func rowToChatbotMemory(row pgmodel.ChatbotMemory) (chatbot.Memory, error) {
 		Relevance:  row.Relevance,
 		CreatedAt:  row.CreatedAt.Time,
 		UpdatedAt:  row.UpdatedAt.Time,
+		ExpiresAt:  row.ExpiresAt.Time,
 	}, errors.Join(err1, err2, err3)
 }

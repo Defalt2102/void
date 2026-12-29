@@ -45,10 +45,10 @@ func testConfig() Config {
 		Models:       map[string]ModelConfig{"test": {Provider: llm.KindMock}, "other": {Provider: llm.KindMock}},
 		Generation:   GenerationConfig{Temperature: 0.85, TopP: 0.92, TopK: 50, RepetitionPenalty: 1.05, MaxTokens: 300},
 		Context: ContextConfig{
-			Budget: 16384, System: 1500, ServerLore: 1000, PersonalMemory: 1000, Summary: 1000, RecentMessages: 10000,
-			CurrentMessage: 1000, OutputReserve: 300, Formatting: 584, ChannelMessages: 50, AuthorMessages: 10,
+			Budget: 16384, System: 2900, ServerLore: 1000, PersonalMemory: 1000, Summary: 1000, RecentMessages: 8300,
+			CurrentMessage: 1000, OutputReserve: 300, Formatting: 884, ChannelMessages: 50, AuthorMessages: 10,
 		},
-		Memory:   MemoryConfig{Learn: true, MinConfidence: 0.7, SummaryEvery: 30, PerMember: 20, PerServer: 100, MaxRecalled: 10, RetentionDays: 30},
+		Memory:   MemoryConfig{Learn: true, MinConfidence: 0.7, SummaryEvery: 30, PerMember: 20, PerServer: 100, MaxRecalled: 10, UnrelatedPercent: 100, RetentionDays: 30},
 		Behavior: BehaviorConfig{Debounce: 2 * time.Second, UserCooldown: 5 * time.Second, RequestTimeout: 90 * time.Second, SpontaneousCooldown: 10 * time.Minute},
 	}
 }
@@ -62,6 +62,9 @@ type memStore struct {
 	memories []Memory
 	optOuts  map[discord.UserID]bool
 	usage    []Usage
+	states   map[discord.GuildID]GuildState
+	people   map[discord.UserID]Person
+	plans    []Plan
 }
 
 func newMemStore() *memStore {
@@ -69,6 +72,8 @@ func newMemStore() *memStore {
 		guilds:   map[discord.GuildID]GuildSettings{},
 		channels: map[discord.ChannelID]Channel{},
 		optOuts:  map[discord.UserID]bool{},
+		states:   map[discord.GuildID]GuildState{},
+		people:   map[discord.UserID]Person{},
 	}
 }
 
@@ -241,6 +246,8 @@ func (s *memStore) DeleteChatbotUserData(_ context.Context, _ string, user disco
 	defer s.lock()()
 	s.messages = slices.DeleteFunc(s.messages, func(m Message) bool { return m.AuthorID == user })
 	s.memories = slices.DeleteFunc(s.memories, func(m Memory) bool { return m.UserID == user })
+	delete(s.people, user)
+	s.plans = slices.DeleteFunc(s.plans, func(p Plan) bool { return p.UserID == user })
 	return nil
 }
 
@@ -292,6 +299,17 @@ type fakeDiscord struct {
 	typing  int
 	history []discord.Message
 	replies []api.InteractionResponseData
+	reacted map[discord.MessageID]string
+}
+
+func (d *fakeDiscord) CreateMessageReaction(_ context.Context, _ discord.ChannelID, id discord.MessageID, emoji discord.APIEmoji) error {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if d.reacted == nil {
+		d.reacted = make(map[discord.MessageID]string)
+	}
+	d.reacted[id] = string(emoji)
+	return nil
 }
 
 func (d *fakeDiscord) Guild(context.Context, discord.GuildID) (*discord.Guild, error) {
@@ -512,4 +530,86 @@ func (b *bot) ai(user discord.UserID, channel discord.ChannelID, name string, op
 	require.Empty(b.t, reply.AllowedMentions.Parse)
 	require.LessOrEqual(b.t, len([]rune(reply.Content.Val)), maxMessageLength)
 	return reply.Content.Val
+}
+
+func (s *memStore) ChatbotDirectReplies(_ context.Context, _ string, id discord.ChannelID, since time.Time) (int, error) {
+	defer s.lock()()
+	n := 0
+	for _, u := range s.usage {
+		if u.ChannelID == id && !u.GuildID.IsValid() && u.Purpose == purposeChat && u.Status == usageOK && !u.CreatedAt.Before(since) {
+			n++
+		}
+	}
+	return n, nil
+}
+
+func (s *memStore) DeleteExpiredChatbotMemories(_ context.Context, _ string, now time.Time) error {
+	defer s.lock()()
+	s.memories = slices.DeleteFunc(s.memories, func(m Memory) bool { return m.expired(now) })
+	return nil
+}
+
+func (s *memStore) ChatbotState(_ context.Context, _ string, id discord.GuildID) (GuildState, error) {
+	defer s.lock()()
+	return s.states[id], nil
+}
+
+func (s *memStore) SetChatbotState(_ context.Context, _ string, id discord.GuildID, state GuildState) error {
+	defer s.lock()()
+	s.states[id] = state
+	return nil
+}
+
+func (s *memStore) ChatbotPerson(_ context.Context, _ string, _ discord.GuildID, id discord.UserID) (*Person, error) {
+	defer s.lock()()
+	if p, ok := s.people[id]; ok {
+		return &p, nil
+	}
+	return nil, nil
+}
+
+func (s *memStore) SaveChatbotPerson(_ context.Context, _ string, p Person) error {
+	defer s.lock()()
+	if !s.optOuts[p.UserID] {
+		s.people[p.UserID] = p
+	}
+	return nil
+}
+
+func (s *memStore) ChatbotBirthdays(context.Context, string, discord.GuildID) ([]Person, error) {
+	defer s.lock()()
+	var res []Person
+	for _, p := range s.people {
+		if p.Birthday.known() {
+			res = append(res, p)
+		}
+	}
+	slices.SortFunc(res, func(a, b Person) int { return cmp.Compare(a.UserID, b.UserID) })
+	return res, nil
+}
+
+func (s *memStore) ChatbotPlans(_ context.Context, _ string, _ discord.GuildID, user discord.UserID) ([]Plan, error) {
+	defer s.lock()()
+	var res []Plan
+	for _, p := range s.plans {
+		if !user.IsValid() || p.UserID == user {
+			res = append(res, p)
+		}
+	}
+	slices.SortFunc(res, func(a, b Plan) int { return a.DueAt.Compare(b.DueAt) })
+	return res, nil
+}
+
+func (s *memStore) SaveChatbotPlan(_ context.Context, _ string, plan Plan) error {
+	defer s.lock()()
+	if !s.optOuts[plan.UserID] {
+		s.plans = append(slices.DeleteFunc(s.plans, func(p Plan) bool { return p.ID == plan.ID }), plan)
+	}
+	return nil
+}
+
+func (s *memStore) DeleteChatbotPlan(_ context.Context, _ string, id string) error {
+	defer s.lock()()
+	s.plans = slices.DeleteFunc(s.plans, func(p Plan) bool { return p.ID == id })
+	return nil
 }

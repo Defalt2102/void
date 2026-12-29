@@ -138,3 +138,7 @@ When a change adds or changes something users notice (a block, a placeholder, an
 - Update or add the page in `kite-docs/docs` that covers it, like the block's reference page, `reference/event.md` or `reference/expressions.md`.
 - Add an entry at the top of `kite-web/src/lib/changelog.ts`, dated the day it ships, linking to that page with `${env.NEXT_PUBLIC_DOCS_LINK}`.
 - Link docs pages as `${env.NEXT_PUBLIC_DOCS_LINK}/path`, never with a hard-coded address. The docs are served at `/docs` of the website.
+
+## 12. Project notes
+
+`nugget-guild/NOTES.md` has what earlier sessions built and decided: the project setup, the Nugget Guild's IDs, Nuggette's style, the import bundles in `nugget-guild/bundles/`, known limits and open items. Read it before working on Voidlink features or the Nugget Guild's flows, and keep it up to date when something it covers changes.

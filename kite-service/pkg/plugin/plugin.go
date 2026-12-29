@@ -40,6 +40,9 @@ type Event struct {
 	Source      EventSource `json:"source"`
 	Type        EventType   `json:"type"`
 	Description string      `json:"description"`
+	// DirectMessages is set if the plugin also gets the event from DMs, where
+	// it has no server. It's for message events only.
+	DirectMessages bool `json:"direct_messages,omitempty"`
 }
 
 type EventSource string

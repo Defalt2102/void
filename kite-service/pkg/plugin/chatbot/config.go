@@ -7,7 +7,9 @@ import (
 	"slices"
 	"strings"
 	"time"
+	_ "time/tzdata" // The image has no time zones.
 
+	"github.com/diamondburned/arikawa/v3/discord"
 	"github.com/kitecloud/kite/kite-service/pkg/plugin/chatbot/llm"
 )
 
@@ -21,6 +23,11 @@ type Config struct {
 	// servers it answers in. Everyone else would spend the host's money.
 	AppIDs   []string `toml:"app_ids"`
 	GuildIDs []string `toml:"guild_ids"`
+	// DirectMessages lets members of those servers also chat with it in DMs.
+	DirectMessages bool `toml:"direct_messages"`
+	// MamaID is the user the character sees as its Mama. Only she hears
+	// everything it remembers. It's an ID, as anyone can take a name.
+	MamaID string `toml:"mama_id"`
 
 	// Model is the default, one of the names in Models.
 	Model           string                 `toml:"model"`
@@ -31,6 +38,8 @@ type Config struct {
 	Context    ContextConfig    `toml:"context"`
 	Memory     MemoryConfig     `toml:"memory"`
 	Behavior   BehaviorConfig   `toml:"behavior"`
+	Initiative InitiativeConfig `toml:"initiative"`
+	Sleep      SleepConfig      `toml:"sleep"`
 	Limits     LimitsConfig     `toml:"limits"`
 }
 
@@ -88,8 +97,11 @@ type MemoryConfig struct {
 	PerMember     int     `toml:"per_member"`
 	PerServer     int     `toml:"per_server"`
 	// MaxRecalled is how many memories a prompt has at most.
-	MaxRecalled   int `toml:"max_recalled"`
-	RetentionDays int `toml:"retention_days"`
+	MaxRecalled int `toml:"max_recalled"`
+	// UnrelatedPercent is how often a prompt has memories that have nothing to
+	// do with the conversation. Models bring up what they're given.
+	UnrelatedPercent int `toml:"unrelated_percent"`
+	RetentionDays    int `toml:"retention_days"`
 }
 
 type BehaviorConfig struct {
@@ -97,6 +109,38 @@ type BehaviorConfig struct {
 	UserCooldown        time.Duration `toml:"user_cooldown"`
 	RequestTimeout      time.Duration `toml:"request_timeout"`
 	SpontaneousCooldown time.Duration `toml:"spontaneous_cooldown"`
+	// HumanTiming makes it take as long as someone who types, and sometimes
+	// send two short messages instead of one.
+	HumanTiming bool `toml:"human_timing"`
+}
+
+// InitiativeConfig is about when the character lives, and when it writes
+// without being asked.
+type InitiativeConfig struct {
+	// Timezone is where it lives, like Europe/Berlin.
+	Timezone string `toml:"timezone"`
+	// PerDay is the most messages a day it writes by itself in a server, which
+	// admins can change. With 0, nobody can.
+	PerDay int `toml:"per_day"`
+	// It never starts to write from hour QuietFrom to hour QuietUntil.
+	QuietFrom  int `toml:"quiet_from"`
+	QuietUntil int `toml:"quiet_until"`
+	// StarterAfter is how long it's quiet before it starts a conversation. 0
+	// turns that off.
+	StarterAfter time.Duration `toml:"starter_after"`
+}
+
+// SleepConfig is when the character sleeps, in Initiative.Timezone. It also
+// sleeps when a limit is used up, and doesn't use the model then.
+type SleepConfig struct {
+	Enabled bool `toml:"enabled"`
+	// Bedtime and WakeUp are like 23:00.
+	Bedtime string `toml:"bedtime"`
+	WakeUp  string `toml:"wake_up"`
+	// WeekendShift is how much later both are on Friday and Saturday nights,
+	// and Variation how much they differ from day to day.
+	WeekendShift time.Duration `toml:"weekend_shift"`
+	Variation    time.Duration `toml:"variation"`
 }
 
 // LimitsConfig are limits of the whole host, as all servers use its API keys.
@@ -108,6 +152,8 @@ type LimitsConfig struct {
 	MonthlyTokens   int64   `toml:"monthly_tokens"`
 	DailyCostUSD    float64 `toml:"daily_cost_usd"`
 	MonthlyCostUSD  float64 `toml:"monthly_cost_usd"`
+	// DailyDirect is how many answers each member gets in DMs.
+	DailyDirect int `toml:"daily_direct"`
 }
 
 func (c Config) Validate() error {
@@ -135,6 +181,20 @@ func (c Config) Validate() error {
 	check(c.Memory.PerMember > 0 && c.Memory.PerServer > 0, "memory: per_member and per_server have to be more than 0")
 	check(c.Behavior.Debounce >= 0 && c.Behavior.UserCooldown >= 0, "behavior: times can't be negative")
 	check(c.Behavior.RequestTimeout > 0, "behavior.request_timeout has to be more than 0")
+	_, err := time.LoadLocation(c.Initiative.Timezone)
+	check(err == nil, "initiative.timezone %q isn't a time zone", c.Initiative.Timezone)
+	check(c.Initiative.PerDay >= 0 && c.Initiative.PerDay <= maxInitiatives, "initiative.per_day has to be between 0 and %d", maxInitiatives)
+	hour := func(h int) bool { return h >= 0 && h <= 23 }
+	check(hour(c.Initiative.QuietFrom) && hour(c.Initiative.QuietUntil), "initiative: quiet_from and quiet_until have to be hours from 0 to 23")
+	if c.Sleep.Enabled {
+		bed, err1 := parseClock(c.Sleep.Bedtime)
+		wake, err2 := parseClock(c.Sleep.WakeUp)
+		check(err1 == nil && err2 == nil, "sleep: bedtime and wake_up have to be times like 23:00")
+		check(c.Sleep.WeekendShift >= 0 && c.Sleep.WeekendShift <= 4*time.Hour && c.Sleep.Variation >= 0 && c.Sleep.Variation <= 2*time.Hour,
+			"sleep: weekend_shift can be up to 4h, and variation up to 2h")
+		night := (wake - bed + 24*time.Hour) % (24 * time.Hour)
+		check(wake < 12*time.Hour && night >= 3*time.Hour && night <= 14*time.Hour, "sleep: it has to get up before noon, after 3 to 14 hours")
+	}
 	return errors.Join(errs...)
 }
 
@@ -198,6 +258,19 @@ func splitList(list []string) []string {
 		}
 	}
 	return res
+}
+
+// mamaID is zero without one.
+func (c Config) mamaID() discord.UserID {
+	id, err := discord.ParseSnowflake(strings.TrimSpace(c.MamaID))
+	if err != nil {
+		return 0
+	}
+	return discord.UserID(id)
+}
+
+func (c Config) isMama(userID discord.UserID) bool {
+	return userID.IsValid() && userID == c.mamaID()
 }
 
 func (c Config) allowsApp(appID string) bool     { return slices.Contains(c.AppIDs, appID) }

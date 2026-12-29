@@ -154,6 +154,9 @@ type AppGatewayRequirements struct {
 	// PluginEventTypes are the Discord event types the app's enabled plugin
 	// instances subscribe to.
 	PluginEventTypes []ws.EventType
+	// PluginDirectMessages reports whether any of those plugins also gets
+	// messages from DMs.
+	PluginDirectMessages bool
 	// HasMessageInstances reports whether the app has sent messages that Voidlink
 	// still tracks. Those rows are cleaned up in response to MESSAGE_DELETE,
 	// which requires the guild messages intent.
@@ -236,7 +239,7 @@ func (r AppGatewayRequirements) NeedsGuildMessages() bool {
 // NeedsDirectMessages reports whether the app consumes messages sent to the
 // bot in DMs.
 func (r AppGatewayRequirements) NeedsDirectMessages() bool {
-	if r.WaitsForMessages {
+	if r.WaitsForMessages || r.PluginDirectMessages {
 		return true
 	}
 

@@ -40,6 +40,8 @@ type Memory struct {
 	Relevance float64
 	CreatedAt time.Time
 	UpdatedAt time.Time
+	// ExpiresAt is when it's forgotten. It's zero for lasting ones.
+	ExpiresAt time.Time
 }
 
 // GuildSettings are set with /ai. Fields that are nil or empty use the config.
@@ -49,6 +51,59 @@ type GuildSettings struct {
 	CooldownSeconds *int   `json:"cooldown_seconds,omitempty"`
 	Learn           *bool  `json:"learn,omitempty"`
 	Kaomojis        string `json:"kaomojis,omitempty"`
+	// Initiative is how many messages a day it may write by itself.
+	Initiative *int `json:"initiative,omitempty"`
+}
+
+// GuildState is what changes by itself while the character lives in a server.
+type GuildState struct {
+	// Mood is from -1, sad, to 1, happy, at the time of MoodAt.
+	Mood   float64   `json:"mood,omitempty"`
+	MoodAt time.Time `json:"mood_at,omitzero"`
+	// Initiatives is how many messages it wrote by itself on InitiativeDay.
+	InitiativeDay  string    `json:"initiative_day,omitempty"`
+	Initiatives    int       `json:"initiatives,omitempty"`
+	LastInitiative time.Time `json:"last_initiative,omitzero"`
+	LastStarter    time.Time `json:"last_starter,omitzero"`
+}
+
+// Person is how well the character knows a member of a server.
+type Person struct {
+	GuildID discord.GuildID
+	UserID  discord.UserID
+	Name    string
+	// Replies is how often it answered them, Days on how many days they wrote.
+	Replies  int
+	Days     int
+	LastSeen time.Time
+	// AwaySince is when they were last seen before a long absence. It's zero
+	// once it welcomed them back.
+	AwaySince time.Time
+	Birthday  Birthday
+}
+
+// Birthday has no year, as that's nobody's business.
+type Birthday struct {
+	Month time.Month
+	Day   int
+	// ChannelID and DM are where they told it, as not everyone may know it.
+	ChannelID discord.ChannelID
+	DM        bool
+	MessageID discord.MessageID
+	// WishedYear is the last year it congratulated them.
+	WishedYear int
+}
+
+// Plan is something it wants to ask a member about later.
+type Plan struct {
+	ID        string
+	GuildID   discord.GuildID
+	UserID    discord.UserID
+	ChannelID discord.ChannelID
+	DM        bool
+	MessageID discord.MessageID
+	About     string
+	DueAt     time.Time
 }
 
 type ChannelSettings struct {
@@ -157,14 +212,32 @@ type Store interface {
 	SaveChatbotMemory(ctx context.Context, appID string, memory Memory) error
 	DeleteChatbotMemory(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID, id string) error
 
-	// DeleteChatbotUserData deletes the member's messages and memories, the
-	// replies to them, and the summaries of channels they wrote in.
+	// The state is empty for a server without settings, and isn't saved there.
+	ChatbotState(ctx context.Context, appID string, guildID discord.GuildID) (GuildState, error)
+	SetChatbotState(ctx context.Context, appID string, guildID discord.GuildID, state GuildState) error
+	// ChatbotPerson returns nil for someone it doesn't know yet.
+	ChatbotPerson(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID) (*Person, error)
+	SaveChatbotPerson(ctx context.Context, appID string, person Person) error
+	// ChatbotBirthdays returns everyone whose birthday is known.
+	ChatbotBirthdays(ctx context.Context, appID string, guildID discord.GuildID) ([]Person, error)
+	// ChatbotPlans returns the plans for a member, or for everyone for a zero
+	// userID, with the first due first.
+	ChatbotPlans(ctx context.Context, appID string, guildID discord.GuildID, userID discord.UserID) ([]Plan, error)
+	SaveChatbotPlan(ctx context.Context, appID string, plan Plan) error
+	DeleteChatbotPlan(ctx context.Context, appID string, id string) error
+
+	DeleteExpiredChatbotMemories(ctx context.Context, appID string, now time.Time) error
+
+	// DeleteChatbotUserData deletes all that's known about the member, their
+	// messages, the replies to them, and the summaries of channels they wrote in.
 	DeleteChatbotUserData(ctx context.Context, appID string, userID discord.UserID) error
 	ChatbotOptedOut(ctx context.Context, appID string, userID discord.UserID) (bool, error)
 	SetChatbotOptedOut(ctx context.Context, appID string, userID discord.UserID, optedOut bool) error
 
 	StartChatbotUsage(ctx context.Context, appID string, usage Usage) (int64, error)
 	FinishChatbotUsage(ctx context.Context, id int64, usage Usage) error
+	// ChatbotDirectReplies counts the answers in a direct message channel.
+	ChatbotDirectReplies(ctx context.Context, appID string, channelID discord.ChannelID, since time.Time) (int, error)
 	// ChatbotUsage sums up the requests since a time, of all apps and servers
 	// for an empty appID.
 	ChatbotUsage(ctx context.Context, appID string, guildID discord.GuildID, since time.Time) (UsageTotals, error)

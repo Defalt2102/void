@@ -42,7 +42,7 @@ func TestCommandDefinition(t *testing.T) {
 	}
 	handled := slices.Concat(slices.Collect(maps.Keys(adminCommands)), slices.Collect(maps.Keys(memberCommands)))
 	assert.ElementsMatch(t, handled, names)
-	assert.ElementsMatch(t, []string{"enable", "disable", "status", "settings", "usage", "reset", "personality", "remember", "forget", "memories", "clearcontext", "model"}, names)
+	assert.ElementsMatch(t, []string{"enable", "disable", "status", "settings", "say", "usage", "reset", "personality", "remember", "forget", "memories", "clearcontext", "model"}, names)
 	assert.Contains(t, p.ResourceIDs(), "cmd_ai")
 	assert.Contains(t, p.ResourceIDs(), "event_message_create")
 }

@@ -282,12 +282,13 @@ func (g *Gateway) appRequirements(ctx context.Context) (model.AppGatewayRequirem
 	}
 
 	return model.AppGatewayRequirements{
-		EventListenerTypes:  row.EventListenerTypes,
-		PluginEventTypes:    g.pluginRegistry.EventTypesForResources(row.PluginResources),
-		HasMessageInstances: row.HasMessageInstances,
-		UsesVoice:           row.UsesVoice,
-		WaitsForMessages:    row.WaitsForMessages,
-		WaitsForReactions:   row.WaitsForReactions,
+		EventListenerTypes:   row.EventListenerTypes,
+		PluginEventTypes:     g.pluginRegistry.EventTypesForResources(row.PluginResources),
+		HasMessageInstances:  row.HasMessageInstances,
+		PluginDirectMessages: g.pluginRegistry.DirectMessagesForResources(row.PluginResources),
+		UsesVoice:            row.UsesVoice,
+		WaitsForMessages:     row.WaitsForMessages,
+		WaitsForReactions:    row.WaitsForReactions,
 
 		WaitsInChannelsForMessages:  row.WaitsInChannelsForMessages,
 		WaitsInChannelsForReactions: row.WaitsInChannelsForReactions,

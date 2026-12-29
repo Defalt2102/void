@@ -28,14 +28,24 @@ type Plugin struct {
 	// limitsMu is held while a request is checked against the limits and
 	// counted, so two at once can't both take the last one.
 	limitsMu sync.Mutex
+	// exhaustedUntil is set when a request didn't fit in a limit anymore.
+	exhaustedUntil time.Time
 	// slots limits how many requests run at once.
 	slots chan struct{}
 	now   func() time.Time
+	// location is the time zone the character lives in.
+	location *time.Location
 }
 
 func NewPlugin(cfg Config, store Store) *Plugin {
 	cfg.AppIDs, cfg.GuildIDs = splitList(cfg.AppIDs), splitList(cfg.GuildIDs)
+	location, err := time.LoadLocation(cfg.Initiative.Timezone)
+	if err != nil {
+		// Validate reports it.
+		location = time.UTC
+	}
 	return &Plugin{
+		location:    location,
 		cfg:         cfg,
 		store:       store,
 		models:      loadModels(cfg),
@@ -64,22 +74,25 @@ func (p *Plugin) Config() plugin.Config { return plugin.Config{} }
 func (p *Plugin) Events() []plugin.Event {
 	return []plugin.Event{
 		{
-			ID:          "event_message_create",
-			Source:      plugin.EventSourceDiscord,
-			Type:        plugin.EventTypeMessageCreate,
-			Description: "Answer mentions, replies and messages in AI channels",
+			ID:             "event_message_create",
+			Source:         plugin.EventSourceDiscord,
+			Type:           plugin.EventTypeMessageCreate,
+			Description:    "Answer mentions, replies and messages in AI channels",
+			DirectMessages: p.cfg.DirectMessages,
 		},
 		{
-			ID:          "event_message_update",
-			Source:      plugin.EventSourceDiscord,
-			Type:        plugin.EventTypeMessageUpdate,
-			Description: "Update remembered messages when they're edited",
+			ID:             "event_message_update",
+			Source:         plugin.EventSourceDiscord,
+			Type:           plugin.EventTypeMessageUpdate,
+			Description:    "Update remembered messages when they're edited",
+			DirectMessages: p.cfg.DirectMessages,
 		},
 		{
-			ID:          "event_message_delete",
-			Source:      plugin.EventSourceDiscord,
-			Type:        plugin.EventTypeMessageDelete,
-			Description: "Forget messages when they're deleted",
+			ID:             "event_message_delete",
+			Source:         plugin.EventSourceDiscord,
+			Type:           plugin.EventTypeMessageDelete,
+			Description:    "Forget messages when they're deleted",
+			DirectMessages: p.cfg.DirectMessages,
 		},
 		{
 			ID:          "event_message_delete_bulk",
@@ -107,7 +120,11 @@ func (p *Plugin) Instance(ctx context.Context, appID string, config plugin.Confi
 }
 
 // errLimit is returned instead of sending a request over a limit.
-type errLimit struct{ name string }
+type errLimit struct {
+	name string
+	// until is when it's over.
+	until time.Time
+}
 
 func (e *errLimit) Error() string { return "the " + e.name + " limit is reached" }
 
@@ -119,6 +136,8 @@ func (e *errNotReady) Error() string { return e.reason }
 const (
 	purposeChat   = "chat"
 	purposeMemory = "memory"
+	// Messages it writes by itself.
+	purposeInitiative = "initiative"
 
 	usagePending = "pending"
 	usageOK      = "ok"
@@ -215,29 +234,19 @@ func (p *Plugin) reserve(ctx context.Context, appID string, usage Usage) (int64,
 	p.limitsMu.Lock()
 	defer p.limitsMu.Unlock()
 
-	day, month := periods(usage.CreatedAt)
-	l := p.cfg.Limits
 	tokens := int64(usage.InputTokens + usage.OutputTokens)
-	for _, period := range []struct {
-		name             string
-		since            time.Time
-		requests, tokens int64
-		cost             float64
-	}{
-		{"daily", day, l.DailyRequests, l.DailyTokens, l.DailyCostUSD},
-		{"monthly", month, l.MonthlyRequests, l.MonthlyTokens, l.MonthlyCostUSD},
-	} {
+	for _, period := range p.limitPeriods(usage.CreatedAt) {
 		used, err := p.store.ChatbotUsage(ctx, "", 0, period.since)
 		if err != nil {
 			return 0, fmt.Errorf("failed to get chatbot usage: %w", err)
 		}
 		switch {
 		case period.requests > 0 && used.Requests+1 > period.requests:
-			return 0, &errLimit{name: period.name + " request"}
+			return 0, &errLimit{name: period.name + " request", until: period.until}
 		case period.tokens > 0 && used.InputTokens+used.OutputTokens+tokens > period.tokens:
-			return 0, &errLimit{name: period.name + " token"}
+			return 0, &errLimit{name: period.name + " token", until: period.until}
 		case period.cost > 0 && usage.CostUSD > 0 && used.CostUSD+usage.CostUSD > period.cost:
-			return 0, &errLimit{name: period.name + " cost"}
+			return 0, &errLimit{name: period.name + " cost", until: period.until}
 		}
 	}
 
@@ -246,12 +255,6 @@ func (p *Plugin) reserve(ctx context.Context, appID string, usage Usage) (int64,
 		return 0, fmt.Errorf("failed to store chatbot usage: %w", err)
 	}
 	return id, nil
-}
-
-func periods(now time.Time) (day, month time.Time) {
-	now = now.UTC()
-	return time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC),
-		time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, time.UTC)
 }
 
 func (p *Plugin) usageBase(guildID discord.GuildID, channelID discord.ChannelID, userID discord.UserID, purpose, model string) Usage {
