@@ -67,7 +67,7 @@ services:
       POSTGRES_DB: kite
       PGUSER: postgres
       PGDATA: /var/lib/postgresql/data/pgdata
-      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 3s
@@ -78,11 +78,12 @@ services:
     image: pgsty/silo
     command: server --console-address ":9001" /data
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      # Only from this computer.
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     environment:
       MINIO_ROOT_USER: kite
-      MINIO_ROOT_PASSWORD: 1234567890
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:?Set it in .env}
     volumes:
       - kite-local-minio:/data
 
@@ -95,10 +96,11 @@ services:
       - KITE_API__HOST=0.0.0.0
       - KITE_DATABASE__POSTGRES__HOST=postgres
       - KITE_DATABASE__POSTGRES__USER=postgres
+      - KITE_DATABASE__POSTGRES__PASSWORD=${POSTGRES_PASSWORD}
       - KITE_DATABASE__POSTGRES__DB_NAME=kite
       - KITE_DATABASE__S3__ENDPOINT=minio:9000
       - KITE_DATABASE__S3__ACCESS_KEY_ID=kite
-      - KITE_DATABASE__S3__SECRET_ACCESS_KEY=1234567890
+      - KITE_DATABASE__S3__SECRET_ACCESS_KEY=${MINIO_PASSWORD}
       - KITE_DATABASE__S3__SECURE=false
       - KITE_APP__PUBLIC_BASE_URL=http://localhost:8080
       - KITE_API__PUBLIC_BASE_URL=http://localhost:8080
@@ -112,6 +114,8 @@ volumes:
   kite-local-postgres:
   kite-local-minio:
 ```
+
+Create a file called `.env` next to it with a long random `POSTGRES_PASSWORD` and `MINIO_PASSWORD`, without special characters.
 
 Run the file using `docker-compose up`. It will automatically mount the `kite.toml` file into the container. You should not configure postgres in your config file as it's using the postgres instance from the container.
 

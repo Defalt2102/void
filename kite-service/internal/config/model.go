@@ -180,10 +180,12 @@ type DiscordConfig struct {
 }
 
 type EngineConfig struct {
-	MaxStackDepth int    `toml:"max_stack_depth"`
-	MaxOperations int    `toml:"max_operations"`
-	MaxCredits    int    `toml:"max_credits"`
-	HTTPProxyURL  string `toml:"http_proxy_url"`
+	MaxStackDepth int `toml:"max_stack_depth"`
+	MaxOperations int `toml:"max_operations"`
+	MaxCredits    int `toml:"max_credits"`
+	// HTTPProxyURL is an egress proxy for the requests of flows, which has to
+	// refuse private addresses. Without one, Voidlink refuses them itself.
+	HTTPProxyURL string `toml:"http_proxy_url"`
 
 	// PopulateInterval controls how often the engine polls for changed
 	// commands, event listeners, and plugin instances. This is the delay

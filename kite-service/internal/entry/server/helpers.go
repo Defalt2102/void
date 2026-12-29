@@ -52,8 +52,8 @@ func patchDiscordProxyURL(cfg *config.Config) {
 // MaxIdleConns has to move with it. Leaving the total at its default of 100
 // while allowing more per host just means one host can starve the pool.
 //
-// Note this transport is shared with the engine's outbound HTTP client when no
-// proxy is configured, so flow HTTP requests draw from the same pool.
+// The engine's outbound HTTP client has a copy of this transport, see
+// publicTransport.
 func configureHTTPTransport(cfg *config.Config) {
 	transport, ok := http.DefaultTransport.(*http.Transport)
 	if !ok {
@@ -129,11 +129,14 @@ func warnUnverifiedPaddleWebhook(cfg *config.Config) {
 // any caller that reaches the client without a deadline.
 const engineHTTPTimeout = 30 * time.Second
 
+// engineHTTPClient is for requests to URLs users give, like those of the HTTP
+// request block. It can't reach the internal network, where the database is. An
+// egress proxy has to refuse that itself.
 func engineHTTPClient(cfg *config.Config) *http.Client {
 	client := &http.Client{Timeout: engineHTTPTimeout}
 
 	if cfg.Engine.HTTPProxyURL == "" {
-		warnNoEgressProxy()
+		client.Transport = publicTransport()
 		return client
 	}
 
@@ -146,22 +149,6 @@ func engineHTTPClient(cfg *config.Config) *http.Client {
 	slog.Info("Using HTTP proxy for Engine", "url", cfg.Engine.HTTPProxyURL)
 	client.Transport = &http.Transport{Proxy: http.ProxyURL(proxyURL)}
 	return client
-}
-
-// warnNoEgressProxy reports that flow requests leave the host unfiltered.
-//
-// The URL of an action_http_request node is authored by the tenant and is not
-// validated anywhere, so without an egress proxy the engine will resolve and
-// fetch whatever it is given -- including loopback, RFC1918, and cloud metadata
-// endpoints -- and hand the response body back into the flow where it can be
-// printed into a Discord channel.
-func warnNoEgressProxy() {
-	slog.Warn(
-		"No HTTP proxy configured for the engine: outbound flow requests go " +
-			"direct, so tenant-authored URLs can reach the host's internal " +
-			"network. Set engine.http_proxy_url to an egress proxy that " +
-			"rejects internal address ranges.",
-	)
 }
 
 // flowAIDecisions is the decision model that checks Flow AI prompts, or nil

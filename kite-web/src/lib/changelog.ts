@@ -17,6 +17,11 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-29",
+    title: "HTTP requests can't reach private networks anymore",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/reference/blocks/actions/action_http_request`,
+  },
+  {
+    date: "2026-12-29",
     title: "New apps are approved by an admin",
     description:
       "An admin of Voidlink now approves new apps before they can run. You can set your app up in the meantime, and it starts by itself once it's approved. Apps you already have keep running. If an admin disables an app, its owner sees why, and admins can send you messages that show up in Voidlink.",

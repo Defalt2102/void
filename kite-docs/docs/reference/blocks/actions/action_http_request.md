@@ -18,3 +18,7 @@ Don't paste API keys into the block. Store them as [secrets](../../secrets.md) a
 To try the request before you save the flow, open `Configure request` and click `Send test request`. It sends only this block, so enter a value for each placeholder it uses, like `{{user.id}}`. Secrets are filled in for you and hidden in the response. Test requests don't cost credits.
 
 <NodeInfoExplorer type="action_http_request" />
+
+## Private addresses
+
+Requests only work with addresses on the internet. Voidlink refuses ones to private networks, like `localhost` or `192.168.1.1`, also when a domain or redirect leads there.
