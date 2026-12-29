@@ -87,7 +87,7 @@ Stats (number | what it counts | source | date checked):
 - 79,314 | users | same endpoint | 2026-11-02
 - 198,504 | commands and event listeners | same endpoint | 2026-11-02
 - 23,098,351 | flow runs last month | same endpoint | 2026-11-02
-- 236 | Marketplace templates, 20 by Voidlink and 216 from the community | GET https://api.nuggetguild.com/v1/bundles | 2026-12-05
+- 236 | Marketplace templates, 20 by Voidlink (18 without Counting and Starboard, removed on 2026-12-29) and 216 from the community | GET https://api.nuggetguild.com/v1/bundles | 2026-12-05
 - 334 | GitHub stars | github.com/merlinfuchs/kite | 2026-11-02
 - 2024 | year Voidlink started | first commit 2024-01-10 | 2026-11-02
 - Most added templates: Moderation 482, Ask AI 432, Server Info 260, Welcomer 257, Giveaways 235 | install_count from /v1/bundles | 2026-11-02

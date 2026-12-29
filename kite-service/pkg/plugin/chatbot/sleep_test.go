@@ -20,9 +20,9 @@ func sleepConfig() Config {
 	return cfg
 }
 
-func until(clock string) {
+func (b *bot) until(clock string) {
 	target, _ := time.Parse("2006-01-02 15:04", clock)
-	time.Sleep(time.Until(target))
+	b.sleep(time.Until(target))
 }
 
 func TestNights(t *testing.T) {
@@ -70,20 +70,20 @@ func TestSleepingLines(t *testing.T) {
 
 func TestSleepsAtNight(t *testing.T) {
 	testBotWith(t, "without the model", sleepConfig(), func(t *testing.T, b *bot) {
-		until("2026-12-29 22:35")
+		b.until("2026-12-29 22:35")
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		require.Len(t, b.model.requests, 1)
 		assert.Contains(t, prompts(b.model.requests[0]), "almost your bedtime")
 
-		until("2026-12-30 02:00")
+		b.until("2026-12-30 02:00")
 		p := nuggette(t)
 		talk := func(s string) bool {
 			return slices.ContainsFunc(p.Sleep.Talk, func(line string) bool { return p.escapeKaomojis(line) == s })
 		}
 		for range 3 {
 			b.send(mention(b.message(general, timo, "wake up!")))
-			time.Sleep(20 * time.Second)
+			b.sleep(20 * time.Second)
 		}
 		sent := b.sent()[1:]
 		require.Len(t, sent, 3)
@@ -93,7 +93,7 @@ func TestSleepsAtNight(t *testing.T) {
 		}
 		for range 5 {
 			b.send(mention(b.message(general, timo, "wake up!!!")))
-			time.Sleep(20 * time.Second)
+			b.sleep(20 * time.Second)
 		}
 		require.Len(t, b.sent(), 5, "one embed, then quiet")
 		embed := b.discord.sent[4].Embeds
@@ -105,24 +105,24 @@ func TestSleepsAtNight(t *testing.T) {
 		assert.Len(t, b.model.requests, 1)
 		assert.Contains(t, b.ai(mia, general, "status", nil), "Asleep")
 
-		until("2026-12-30 08:05")
+		b.until("2026-12-30 08:05")
 		b.send(mention(b.message(general, timo, "good morning")))
-		wait()
+		b.wait()
 		assert.Len(t, b.model.requests, 2, "it's up again")
 		assert.Contains(t, prompts(b.model.requests[1]), "wake up!", "and saw what they wrote")
 	})
 	testBotWith(t, "in AI channels", sleepConfig(), func(t *testing.T, b *bot) {
 		b.store.channels[general] = Channel{ID: general, GuildID: guildID, Settings: ChannelSettings{Mode: ChannelModeAll}}
-		until("2026-12-30 02:00")
+		b.until("2026-12-30 02:00")
 		for range 10 {
 			b.send(b.message(general, timo, "chatting"))
 			b.send(b.message(general, mia, "yes"))
-			time.Sleep(30 * time.Second)
+			b.sleep(30 * time.Second)
 		}
 		assert.Len(t, b.sent(), 1, "it doesn't disturb people who talk to each other")
 	})
 	testBotWith(t, "not when someone needs help", sleepConfig(), func(t *testing.T, b *bot) {
-		until("2026-12-30 02:00")
+		b.until("2026-12-30 02:00")
 		b.send(mention(b.message(general, timo, "I want to die")))
 		require.Len(t, b.sent(), 1)
 		assert.Contains(t, b.sent()[0], "findahelpline.com")
@@ -132,11 +132,11 @@ func TestSleepsAtNight(t *testing.T) {
 	testBotWith(t, "doesn't write by itself", cfg, func(t *testing.T, b *bot) {
 		startedLife(b)
 		b.store.people[timo] = Person{GuildID: guildID, UserID: timo, Name: "Timo"}
-		until("2026-12-30 00:00")
+		b.until("2026-12-30 00:00")
 		b.store.plans = []Plan{{ID: "a", GuildID: guildID, UserID: timo, ChannelID: general, About: "the exam", DueAt: b.i.p.now()}}
-		until("2026-12-30 07:00")
+		b.until("2026-12-30 07:00")
 		assert.Empty(t, b.sent())
-		until("2026-12-30 08:20")
+		b.until("2026-12-30 08:20")
 		assert.Len(t, b.sent(), 1)
 	})
 }
@@ -155,7 +155,7 @@ func TestGetsTired(t *testing.T) {
 		}{{0.5, ""}, {0.65, "little"}, {0.85, "very"}, {0.95, "almost"}} {
 			spend(b, c.cost)
 			b.send(mention(b.message(general, timo, "hi")))
-			wait()
+			b.wait()
 			require.Len(t, b.model.requests, n+1)
 			for _, name := range []string{"little", "very", "almost"} {
 				assert.Equal(t, name == c.tired, strings.Contains(prompts(b.model.requests[n]), p.Tired[name]), "%v %s", c.cost, name)
@@ -163,12 +163,12 @@ func TestGetsTired(t *testing.T) {
 		}
 		spend(b, 1)
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		assert.Len(t, b.model.requests, 4, "it fell asleep")
 		assert.Len(t, b.sent(), 5)
-		until("2026-12-30 08:05")
+		b.until("2026-12-30 08:05")
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		assert.Len(t, b.model.requests, 5, "and is fresh the next morning")
 		assert.Contains(t, b.ai(mia, general, "status", nil), "Energy left")
 	})
@@ -179,7 +179,7 @@ func TestGetsTired(t *testing.T) {
 		spend(b, 0.9) // An answer can cost 0.3.
 		for range 2 {
 			b.send(mention(b.message(general, timo, "hi")))
-			wait()
+			b.wait()
 		}
 		assert.Empty(t, b.model.requests)
 		require.Len(t, b.sent(), 2)
@@ -199,7 +199,7 @@ func TestDirectLimit(t *testing.T) {
 	testBotWith(t, "ten answers a day for each member", cfg, func(t *testing.T, b *bot) {
 		for range 14 {
 			b.send(dm(b, timo, "hi"))
-			wait()
+			b.wait()
 		}
 		assert.Len(t, b.model.requests, 10)
 		assert.NotContains(t, prompts(b.model.requests[8]), "last private message")
@@ -208,11 +208,11 @@ func TestDirectLimit(t *testing.T) {
 		assert.Contains(t, b.sent()[10], "tomorrow")
 		b.send(dm(b, mia, "hi"))
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		assert.Len(t, b.model.requests, 12, "others and the server aren't affected")
-		until("2026-12-30 09:00")
+		b.until("2026-12-30 09:00")
 		b.send(dm(b, timo, "hi"))
-		wait()
+		b.wait()
 		assert.Len(t, b.model.requests, 13)
 	})
 }

@@ -50,7 +50,7 @@ func TestSay(t *testing.T) {
 		assert.NotContains(t, prompt, "don't tell anyone")
 
 		b.send(b.dm(timoDM, timo, "oh hi!"))
-		wait()
+		b.wait()
 		require.Len(t, b.model.requests, 2)
 		assert.Contains(t, prompts(b.model.requests[1]), "Mama told me to say hi", "it knows what it wrote")
 	})
@@ -62,7 +62,7 @@ func TestSay(t *testing.T) {
 		b.model.err = &llm.Error{Kind: llm.ErrorResponse, Message: "status 500"}
 		assert.Contains(t, say(b, mia, timo), "nothing was sent")
 		b.model.err = nil
-		time.Sleep(14 * time.Hour)
+		b.sleep(14 * time.Hour)
 		assert.Contains(t, say(b, mia, timo), "asleep")
 		assert.Empty(t, b.sent())
 	})

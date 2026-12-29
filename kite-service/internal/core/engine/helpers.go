@@ -58,6 +58,9 @@ type Env struct {
 	// Waits knows which apps have flows that wait for a message or reaction.
 	// Without it, those flows only time out.
 	Waits *WaitTracker
+
+	// running is set by NewEngine. Without it, flows aren't counted.
+	running *runningFlows
 }
 
 type entityLinks struct {
@@ -267,6 +270,10 @@ func (s Env) executeFlowEvent(
 	links entityLinks,
 	state *flow.FlowContextState,
 ) {
+	if !s.running.start() {
+		return
+	}
+	defer s.running.done()
 	defer s.recoverPanic(appID, links)
 
 	var botID discord.UserID

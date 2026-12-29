@@ -46,10 +46,10 @@ func TestMood(t *testing.T) {
 	testBot(t, "changes with how it's treated", func(t *testing.T, b *bot) {
 		b.send(mention(b.message(general, timo, "good girl, headpats")))
 		b.send(b.message(general, timo, "thank you mia"))
-		wait()
+		b.wait()
 		assert.InDelta(t, kindMood, b.store.states[guildID].Mood, 0.01, "only what's said to it counts")
 		b.send(mention(b.message(general, mia, "hi")))
-		wait()
+		b.wait()
 		assert.Contains(t, prompts(b.model.requests[1]), "someone was kind to you")
 		assert.NotContains(t, prompts(b.model.requests[1]), "kind to you, user301")
 	})
@@ -70,7 +70,7 @@ func TestTimeOfDay(t *testing.T) {
 	cfg.Initiative.Timezone = "America/Los_Angeles"
 	testBotWith(t, "where it lives", cfg, func(t *testing.T, b *bot) {
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		text := prompts(b.model.requests[0])
 		assert.Contains(t, text, "Tuesday, 29 December 2026, 04:00")
 		assert.Contains(t, text, p.Times["night"])
@@ -92,18 +92,18 @@ func TestBonds(t *testing.T) {
 	testBotWith(t, "grow with each answer", cfg, func(t *testing.T, b *bot) {
 		b.send(mention(b.message(general, timo, "hi")))
 		b.send(mention(b.message(general, mia, "hi")))
-		wait()
+		b.wait()
 		assert.Contains(t, prompts(b.model.requests[0]), "You hardly know user301")
 		assert.Contains(t, prompts(b.model.requests[1]), "user302 is one of your favorite people", "Mama always is")
 		assert.Equal(t, 1, b.store.people[timo].Replies)
 		assert.Equal(t, 1, b.store.people[timo].Days)
-		time.Sleep(24 * time.Hour)
+		b.sleep(24 * time.Hour)
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		assert.Equal(t, 2, b.store.people[timo].Days)
 		b.store.optOuts[timo] = true
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		assert.Equal(t, 2, b.store.people[timo].Replies, "nothing is kept about them anymore")
 	})
 }
@@ -112,22 +112,22 @@ func TestMissedPeople(t *testing.T) {
 	testBotWith(t, "welcomed once", lifeConfig(), func(t *testing.T, b *bot) {
 		startedLife(b)
 		b.store.people[timo] = Person{GuildID: guildID, UserID: timo, Name: "Timo", Replies: 30, Days: 4, LastSeen: b.i.p.now()}
-		time.Sleep(8 * 24 * time.Hour)
+		b.sleep(8 * 24 * time.Hour)
 		b.send(b.message(general, timo, "hey everyone"))
-		wait()
+		b.wait()
 		require.Len(t, b.sent(), 1, "it's glad without being asked")
 		assert.Contains(t, prompts(b.model.requests[0]), "is back after 8 days")
 		assert.Equal(t, 1, b.store.states[guildID].Initiatives, "but it counts")
 		b.send(mention(b.message(general, timo, "missed you too")))
-		wait()
+		b.wait()
 		assert.NotContains(t, prompts(b.model.requests[1]), "is back after")
 	})
 	testBotWith(t, "strangers aren't", lifeConfig(), func(t *testing.T, b *bot) {
 		startedLife(b)
 		b.store.people[timo] = Person{GuildID: guildID, UserID: timo, Replies: 1, Days: 1, LastSeen: b.i.p.now()}
-		time.Sleep(8 * 24 * time.Hour)
+		b.sleep(8 * 24 * time.Hour)
 		b.send(b.message(general, timo, "hey everyone"))
-		wait()
+		b.wait()
 		assert.Empty(t, b.sent())
 	})
 }
@@ -137,7 +137,7 @@ func TestWordlessAnswers(t *testing.T) {
 		b.model.reply = "[react: 😂]"
 		e := mention(b.message(general, timo, "haha"))
 		b.send(e)
-		wait()
+		b.wait()
 		assert.Empty(t, b.sent())
 		assert.Equal(t, "😂", b.discord.reacted[e.ID])
 		assert.Equal(t, 1, b.store.people[timo].Replies)
@@ -145,7 +145,7 @@ func TestWordlessAnswers(t *testing.T) {
 	testBot(t, "questions get words", func(t *testing.T, b *bot) {
 		b.model.reply = "[react: 😂]"
 		b.send(mention(b.message(general, timo, "are you there?")))
-		wait()
+		b.wait()
 		assert.Len(t, b.sent(), 1)
 	})
 }
@@ -165,10 +165,10 @@ func TestHumanTiming(t *testing.T) {
 	testBotWith(t, "takes a moment", cfg, func(t *testing.T, b *bot) {
 		b.model.reply = strings.Repeat("a", 60) + " (＾▽＾)"
 		b.send(mention(b.message(general, timo, "hi")))
-		time.Sleep(4 * time.Second)
+		b.sleep(4 * time.Second)
 		assert.Empty(t, b.sent(), "still typing")
 		assert.Positive(t, b.discord.typing)
-		wait()
+		b.wait()
 		assert.Len(t, b.sent(), 1)
 	})
 }
@@ -201,23 +201,23 @@ func TestFollowUp(t *testing.T) {
 		b.model.reply = "Good luck~ [ask: 2026-12-31 | how the exam went]"
 		e := mention(b.message(general, timo, "I have an exam on thursday"))
 		b.send(e)
-		wait()
+		b.wait()
 		assert.NotContains(t, b.sent()[0], "ask")
 		require.Len(t, b.store.plans, 1)
 		assert.Contains(t, b.ai(timo, general, "memories", nil), "how the exam went", "they can see it")
 		assert.NotContains(t, b.ai(mia, general, "memories", nil), "exam")
 
 		b.model.reply = "How did it go?"
-		time.Sleep(48 * time.Hour) // The 31st, 12:01
+		b.sleep(48 * time.Hour) // The 31st, 12:01
 		require.Len(t, b.sent(), 1, "not before")
-		time.Sleep(10 * time.Hour)
+		b.sleep(10 * time.Hour)
 		require.Len(t, b.sent(), 2)
 		sent := b.discord.sent[1]
 		assert.Equal(t, e.ID, sent.Reference.MessageID)
 		assert.Equal(t, []discord.UserID{timo}, sent.AllowedMentions.Users, "only they are pinged")
 		assert.Empty(t, sent.AllowedMentions.Parse)
 		assert.Contains(t, prompts(b.model.requests[1]), "I have an exam on thursday")
-		time.Sleep(72 * time.Hour)
+		b.sleep(72 * time.Hour)
 		assert.Len(t, b.sent(), 2)
 		assert.Empty(t, b.store.plans)
 	})
@@ -226,7 +226,7 @@ func TestFollowUp(t *testing.T) {
 		b.store.people[timo] = Person{GuildID: guildID, UserID: timo, Name: "Timo"}
 		b.store.plans = []Plan{{ID: "a", GuildID: guildID, UserID: timo, ChannelID: general, About: "the exam", DueAt: b.i.p.now()}}
 		b.model.reply = "[skip]"
-		time.Sleep(3 * time.Hour)
+		b.sleep(3 * time.Hour)
 		assert.Len(t, b.model.requests, 1)
 		assert.Empty(t, b.sent())
 		assert.Empty(t, b.store.plans)
@@ -240,9 +240,9 @@ func TestFollowUp(t *testing.T) {
 		assert.Empty(t, b.store.plans)
 		b.store.people[timo] = Person{GuildID: guildID, UserID: timo, Name: "Timo"}
 		b.store.plans = []Plan{{ID: "a", GuildID: guildID, UserID: timo, ChannelID: general, About: "the exam", DueAt: b.i.p.now().Add(11 * time.Hour)}}
-		time.Sleep(20 * time.Hour) // 08:00
+		b.sleep(20 * time.Hour) // 08:00
 		assert.Empty(t, b.sent())
-		time.Sleep(2 * time.Hour)
+		b.sleep(2 * time.Hour)
 		assert.Len(t, b.sent(), 1)
 	})
 	testBotWith(t, "can be forgotten", lifeConfig(), func(t *testing.T, b *bot) {
@@ -262,10 +262,10 @@ func TestBirthdays(t *testing.T) {
 		startedLife(b)
 		b.model.reply = "Noted~ [birthday: 12-31]"
 		b.send(mention(b.message(general, timo, "my birthday is on new year's eve")))
-		wait()
+		b.wait()
 		require.True(t, b.store.people[timo].Birthday.known())
 		b.model.reply = "Happy birthday!"
-		time.Sleep(4 * 24 * time.Hour)
+		b.sleep(4 * 24 * time.Hour)
 		require.Len(t, b.sent(), 2)
 		assert.True(t, strings.HasPrefix(b.sent()[1], "<@301> Happy birthday!"), b.sent()[1])
 		assert.Equal(t, []discord.UserID{timo}, b.discord.sent[1].AllowedMentions.Users)
@@ -276,7 +276,7 @@ func TestBirthdays(t *testing.T) {
 		b.store.people[timo] = Person{GuildID: guildID, UserID: timo, Name: "Timo", Birthday: day(general)}
 		b.store.people[mia] = Person{GuildID: guildID, UserID: mia, Name: "Mia", Birthday: day(random)}
 		b.store.people[ownerID] = Person{GuildID: guildID, UserID: ownerID, Name: "Owner", Birthday: day(private)}
-		time.Sleep(9 * time.Hour)
+		b.sleep(9 * time.Hour)
 		require.Len(t, b.model.requests, 2)
 		text := prompts(b.model.requests[0]) + prompts(b.model.requests[1])
 		assert.Contains(t, text, "birthday of Timo and Mia!")
@@ -295,16 +295,16 @@ func TestStartsTalking(t *testing.T) {
 	cfg.Initiative.StarterAfter = 24 * time.Hour
 	testBotWith(t, "after a quiet day, and waits for an answer", cfg, func(t *testing.T, b *bot) {
 		startedLife(b)
-		time.Sleep(23 * time.Hour)
+		b.sleep(23 * time.Hour)
 		assert.Empty(t, b.sent())
-		time.Sleep(6 * 24 * time.Hour)
+		b.sleep(6 * 24 * time.Hour)
 		assert.Len(t, b.sent(), 1, "it doesn't talk to itself")
 		assert.Nil(t, b.discord.sent[0].Reference)
 	})
 	testBotWith(t, "can be turned off", cfg, func(t *testing.T, b *bot) {
 		assert.Contains(t, b.ai(mia, general, "settings", map[string]any{"initiative": 0}), "by itself:** 0 a day")
 		startedLife(b)
-		time.Sleep(7 * 24 * time.Hour)
+		b.sleep(7 * 24 * time.Hour)
 		assert.Empty(t, b.sent())
 	})
 }
@@ -316,12 +316,12 @@ func TestInitiativeLimit(t *testing.T) {
 		for _, id := range []string{"a", "b", "c", "d"} {
 			b.store.plans = append(b.store.plans, Plan{ID: id, GuildID: guildID, UserID: timo, ChannelID: general, About: "exam " + id, DueAt: b.i.p.now()})
 		}
-		time.Sleep(time.Hour)
+		b.sleep(time.Hour)
 		assert.Len(t, b.sent(), 1)
-		time.Sleep(8 * time.Hour)
+		b.sleep(8 * time.Hour)
 		assert.Len(t, b.sent(), 2)
 		assert.Contains(t, b.ai(mia, general, "status", nil), "2 of 2")
-		time.Sleep(6 * time.Hour)
+		b.sleep(6 * time.Hour)
 		assert.Len(t, b.sent(), 2, "that's all for the day")
 	})
 	testBotWith(t, "a failed one isn't tried over and over", lifeConfig(), func(t *testing.T, b *bot) {
@@ -329,10 +329,10 @@ func TestInitiativeLimit(t *testing.T) {
 		b.store.people[timo] = Person{GuildID: guildID, UserID: timo, Name: "Timo"}
 		b.store.plans = []Plan{{ID: "a", GuildID: guildID, UserID: timo, ChannelID: general, About: "exam", DueAt: b.i.p.now()}}
 		b.model.err = assert.AnError
-		time.Sleep(2 * time.Hour)
+		b.sleep(2 * time.Hour)
 		assert.LessOrEqual(t, len(b.model.requests), 4)
 		b.model.err = nil
-		time.Sleep(time.Hour)
+		b.sleep(time.Hour)
 		assert.Len(t, b.sent(), 1, "it still asks once it works")
 	})
 }

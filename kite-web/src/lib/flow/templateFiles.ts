@@ -2,7 +2,6 @@ import { loadTemplate, Template, TemplateFile } from "./templates";
 import afk from "../templates/afk.json";
 import aiAutomod from "../templates/ai-automod.json";
 import askAi from "../templates/ask-ai.json";
-import counting from "../templates/counting.json";
 import economy from "../templates/economy.json";
 import erlc from "../templates/erlc.json";
 import flagTranslator from "../templates/flag-translator.json";
@@ -14,7 +13,6 @@ import modmail from "../templates/modmail.json";
 import reminders from "../templates/reminders.json";
 import robloxRanking from "../templates/roblox-ranking.json";
 import serverInfo from "../templates/server-info.json";
-import starboard from "../templates/starboard.json";
 import stickyMessage from "../templates/sticky-message.json";
 import suggestions from "../templates/suggestions.json";
 import verification from "../templates/verification.json";
@@ -30,12 +28,10 @@ export const templateFiles: unknown[] = [
   welcomer,
   verification,
   suggestions,
-  starboard,
   leveling,
   economy,
   serverInfo,
   modmail,
-  counting,
   erlc,
   robloxRanking,
   afk,

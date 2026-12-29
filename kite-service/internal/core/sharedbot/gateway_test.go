@@ -19,7 +19,7 @@ func TestIntents(t *testing.T) {
 	}
 
 	all := Intents(model.Intents(gateway.IntentMessageContent | gateway.IntentGuildMembers))
-	if !all.Has(gateway.IntentMessageContent | gateway.IntentGuildMembers | gateway.IntentGuildMessageReactions) {
-		t.Errorf("intents with grants = %d, want content, members and the reactions of Starboard", all)
+	if !all.Has(gateway.IntentMessageContent | gateway.IntentGuildMembers) {
+		t.Errorf("intents with grants = %d, want content and members", all)
 	}
 }

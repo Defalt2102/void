@@ -3,6 +3,7 @@ package engine
 import (
 	"context"
 	"log/slog"
+	"runtime/debug"
 	"slices"
 
 	"github.com/diamondburned/arikawa/v3/discord"
@@ -117,6 +118,20 @@ func (p *pluginInstance) WantsEvent(event gateway.Event) bool {
 }
 
 func (p *pluginInstance) HandleEvent(ctx context.Context, session *state.State, event gateway.Event) {
+	// It runs in its own goroutine, where a panic would stop the service.
+	defer func() {
+		if r := recover(); r != nil {
+			slog.Error(
+				"Recovered from panic in plugin",
+				slog.String("app_id", p.model.AppID),
+				slog.String("plugin_id", p.model.PluginID),
+				slog.String("event_type", string(event.EventType())),
+				slog.Any("error", r),
+				slog.String("stack", string(debug.Stack())),
+			)
+		}
+	}()
+
 	var err error
 
 	switch e := event.(type) {

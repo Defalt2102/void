@@ -266,16 +266,12 @@ func (q *Queries) DeleteChatbotMessages(ctx context.Context, arg DeleteChatbotMe
 }
 
 const deleteChatbotMessagesBefore = `-- name: DeleteChatbotMessagesBefore :exec
-DELETE FROM chatbot_messages WHERE app_id = $1 AND created_at < $2
+DELETE FROM chatbot_messages WHERE created_at < $1
 `
 
-type DeleteChatbotMessagesBeforeParams struct {
-	AppID     string
-	CreatedAt pgtype.Timestamp
-}
-
-func (q *Queries) DeleteChatbotMessagesBefore(ctx context.Context, arg DeleteChatbotMessagesBeforeParams) error {
-	_, err := q.db.Exec(ctx, deleteChatbotMessagesBefore, arg.AppID, arg.CreatedAt)
+// Of all apps, also ones that don't have the chatbot anymore.
+func (q *Queries) DeleteChatbotMessagesBefore(ctx context.Context, createdAt pgtype.Timestamp) error {
+	_, err := q.db.Exec(ctx, deleteChatbotMessagesBefore, createdAt)
 	return err
 }
 
@@ -384,16 +380,11 @@ func (q *Queries) DeleteChatbotUserPlans(ctx context.Context, arg DeleteChatbotU
 }
 
 const deleteExpiredChatbotMemories = `-- name: DeleteExpiredChatbotMemories :exec
-DELETE FROM chatbot_memories WHERE app_id = $1 AND expires_at <= $2
+DELETE FROM chatbot_memories WHERE expires_at <= $1
 `
 
-type DeleteExpiredChatbotMemoriesParams struct {
-	AppID     string
-	ExpiresAt pgtype.Timestamp
-}
-
-func (q *Queries) DeleteExpiredChatbotMemories(ctx context.Context, arg DeleteExpiredChatbotMemoriesParams) error {
-	_, err := q.db.Exec(ctx, deleteExpiredChatbotMemories, arg.AppID, arg.ExpiresAt)
+func (q *Queries) DeleteExpiredChatbotMemories(ctx context.Context, expiresAt pgtype.Timestamp) error {
+	_, err := q.db.Exec(ctx, deleteExpiredChatbotMemories, expiresAt)
 	return err
 }
 
