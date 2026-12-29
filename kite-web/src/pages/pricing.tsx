@@ -7,10 +7,8 @@ import PlanCompareSection from "@/components/home/PlanCompareSection";
 import CreditCalculator from "@/components/home/CreditCalculator";
 import {
   customStatus,
-  PersonaMockup,
   ProfileMockup,
   rotatingStatuses,
-  ServerProfileMockup,
   StatusMockup,
 } from "@/components/home/ProfileMockups";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,7 +29,6 @@ import {
 import { CalculatorTemplate } from "@/lib/creditCalculator";
 import { getCalculatorTemplates } from "@/lib/creditCalculatorTemplates";
 import { faqJsonLd } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import { fetchBundles, fetchPlans, Plans, withApiData } from "@/lib/apiData";
 import { templateFromBundle } from "@/lib/flow/templates";
 import { GetStaticProps } from "next";
@@ -99,39 +96,22 @@ function fixedCredits(block: BlockDefinition) {
 
 const profileFeatures = [
   {
-    plan: "Free",
     title: "Custom status",
     description:
-      "On every plan, your bot can show your own status and activity instead of the default one, like Watching #support.",
+      "Your bot can show your own status and activity instead of the default one, like Watching #support.",
     mockup: <StatusMockup statuses={[customStatus]} />,
   },
   {
-    plan: "Plus and up",
     title: "Rotating status",
     description:
       "Your bot rotates through up to 10 statuses every minute, and flows can change its status with the Set status block.",
     mockup: <StatusMockup statuses={rotatingStatuses} />,
   },
   {
-    plan: "Plus and up",
     title: "Animated avatar and banner",
     description:
       "Your bot's avatar and banner can be animated GIFs or WebPs. Change them in the settings of your bot.",
     mockup: <ProfileMockup />,
-  },
-  {
-    plan: "Premium and up",
-    title: "Profile per server",
-    description:
-      "Your bot can have another nickname, avatar, banner, About Me, and name style in each server. Set them on the Servers page or from a flow with the Edit server profile block.",
-    mockup: <ServerProfileMockup />,
-  },
-  {
-    plan: "Premium and up",
-    title: "Send message as",
-    description:
-      "The Send message as block sends a single message with another name and avatar, like the user who ran a command or a character in a roleplay. Your bot keeps its own name and avatar everywhere else.",
-    mockup: <PersonaMockup />,
   },
 ];
 
@@ -144,47 +124,28 @@ export default function PricingPage({
     {
       question: "Is Voidlink free?",
       answer:
-        "Yes. Every bot starts on the free plan, with 24/7 hosting, 10,000 credits per month, and up to 100 servers. You don't need a credit card, and the free plan has no time limit. Paid plans raise the limits, but you don't need one to run a bot.",
-    },
-    {
-      question: "Do I pay per bot or per account?",
-      answer:
-        "Per bot. A paid plan belongs to one bot, and the prices are per bot and month. Your other bots stay on the free plan.",
+        "Yes. Every bot starts on the free plan, with 24/7 hosting, 999,999 credits per month, and up to 100 servers. You don't need a credit card, and the free plan has no time limit. There are no paid plans.",
     },
     {
       question: "How many bots can I create?",
       answer:
-        "You can create up to 10 bots with one account. Each bot has its own plan, credits and limits.",
+        "You can create up to 10 bots with one account. Each bot has its own credits and limits.",
     },
     {
       question: "What happens when my bot runs out of credits?",
       answer:
-        "The dashboard shows when your bot will run out of credits at its current rate, and warns you once it has used 80% of them. If it uses all of them, it stays online, but its commands and events pause and anyone who uses it is told why. Your bot also sends you a direct message at 80% and when it pauses. It runs again by itself when the next month begins, or a few minutes after you upgrade.",
-    },
-    {
-      question: "Can my bot have more than 1,000,000 credits?",
-      answer:
-        "Yes. On Voidlink Ultimate, you can add extra credits 1,000,000 at a time, for $5 a month each, up to 10,000,000 extra a month. Add them on the Plans page in the dashboard, under Extra credits.",
+        "The dashboard shows when your bot will run out of credits at its current rate, and warns you once it has used 80% of them. If it uses all of them, it stays online, but its commands and events pause and anyone who uses it is told why. Your bot also sends you a direct message at 80% and when it pauses. It runs again by itself when the next month begins.",
     },
     {
       question: "Does Voidlink have AI features?",
-      answer: `Yes. Flow AI, the AI assistant in the editor, builds and changes flows from a description. The free plan includes 2 prompts per bot each month, and they don't use credits. Your bot can also use AI blocks, like Ask AI to answer questions or AI Check to answer yes or no questions, which cost credits.`,
-    },
-    {
-      question: "Can my bot send messages with a different name and avatar?",
-      answer:
-        "Every bot has its own name, avatar, and banner on every plan. Voidlink Premium and Voidlink Ultimate add the Send message as block, which sends a single message with another name and avatar, like the name and avatar of the user who ran a command or of a character in a roleplay. Your bot's own profile doesn't change. The message goes through a webhook your bot creates in the channel, so it needs the Manage Webhooks permission there.",
-    },
-    {
-      question: "Can I cancel or get a refund?",
-      answer: `You can cancel any time, and your bot keeps its plan until the end of the period you paid for. You can get a full refund of the first payment of a subscription within 14 days, once per bot, by writing to ${env.NEXT_PUBLIC_CONTACT_EMAIL}. Renewals and plan changes aren't refunded.`,
+      answer: `Yes. Your bot can use AI blocks, like Ask AI to answer questions or AI Check to answer yes or no questions, which cost credits. You can also build your bot from Claude or ChatGPT with Voidlink's MCP server.`,
     },
   ];
 
   return (
     <HomeLayout
-      title="Pricing: free Discord bot maker plans"
-      description="Voidlink's pricing: make a Discord bot for free with 10,000 credits per month, up to 100 servers and 15 commands per bot. No credit card. Compare the free and paid plans and the credit costs."
+      title="Pricing: a free Discord bot maker"
+      description="Voidlink's pricing: make a Discord bot for free with 999,999 credits per month, up to 100 servers and 250 commands per bot. No credit card and no paid plans. See the limits and the credit costs."
       jsonLd={[faqJsonLd(faqs)]}
     >
       <HomePricingSection
@@ -195,8 +156,7 @@ export default function PricingPage({
             <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
               Voidlink is a free Discord bot maker. Every bot starts on the free
               plan and is hosted 24/7 with your own name, avatar and status.
-              Paid plans raise the limits of a single bot when it needs more,
-              and you can cancel any time.
+              There are no paid plans.
             </p>
           </div>
         }
@@ -210,9 +170,7 @@ export default function PricingPage({
         <p className="text-lg text-muted-foreground mt-4 text-center">
           Every time a block in a command or event listener runs, your bot uses
           the credits below. When a bot has used all of its credits, its
-          commands and events pause until the next month begins. Prompts to Flow
-          AI don&apos;t use credits. Each plan includes a number of them per
-          month.
+          commands and events pause until the next month begins.
         </p>
         <table className="w-full mt-10 text-left">
           <thead>
@@ -268,23 +226,12 @@ function ProfileFeaturesSection() {
         Status and profile features
       </h2>
       <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto text-center">
-        Every bot has its own name, avatar, banner and status on every plan.
-        Paid plans change how it shows up in Discord beyond that.
+        Every bot has its own name, avatar, banner and status on the free plan.
       </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 mt-10">
-        {profileFeatures.map((feature, i) => (
-          <Card
-            key={feature.title}
-            className={cn(
-              "bg-muted/50 flex flex-col",
-              i < 3 ? "lg:col-span-2" : "lg:col-span-3",
-              i === profileFeatures.length - 1 && "md:col-span-2"
-            )}
-          >
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        {profileFeatures.map((feature) => (
+          <Card key={feature.title} className="bg-muted/50 flex flex-col">
             <CardHeader>
-              <div className="text-sm font-medium text-primary">
-                {feature.plan}
-              </div>
               <CardTitle className="text-xl">{feature.title}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col gap-6 text-muted-foreground">

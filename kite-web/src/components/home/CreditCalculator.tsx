@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "../ui/select";
 
-const freeCredits = 10000;
+const freeCredits = 999999;
 // Above this share of the free credits a busy month could use them up.
 const closeShare = 0.6;
 
@@ -191,12 +191,8 @@ export default function CreditCalculator({
         <p className="text-sm mt-3">
           {level === "over" ? (
             <>
-              <span className="font-medium">More than the free plan.</span> Paid
-              plans include more credits. See the{" "}
-              <a href="#pricing" className="underline">
-                plans above
-              </a>
-              .
+              <span className="font-medium">More than the free plan.</span> Your
+              bot would use up its credits and pause until the next month.
             </>
           ) : level === "close" ? (
             <>

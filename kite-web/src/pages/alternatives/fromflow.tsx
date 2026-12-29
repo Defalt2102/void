@@ -16,7 +16,7 @@ const content: ComparisonPageContent = {
   lastChecked: "December 2026",
   heading: "A free FromFlow alternative",
   intro:
-    "FromFlow has a 3-day trial and then costs $4.99 a month. Voidlink has a free plan that doesn't run out. Both let you build a Discord bot in a visual editor, with an AI assistant that can draft commands for you. Voidlink is also open source.",
+    "FromFlow has a 3-day trial and then costs $4.99 a month. Voidlink has a free plan that doesn't run out. Both let you build a Discord bot in a visual editor. On Voidlink, Claude or ChatGPT can build commands for you too. Voidlink is also open source.",
   chooseKite: [
     "You want a free plan with no time limit",
     "You don't want to add a card to get started",
@@ -25,7 +25,7 @@ const content: ComparisonPageContent = {
   chooseCompetitor: [
     "You want ready-made apps like tickets, giveaways, and music",
     "You'd rather pay once for lifetime access",
-    "You need more than 15 commands per bot and are fine with paying",
+    "You need more than 250 commands per bot and are fine with paying",
   ],
   rows: [
     {
@@ -45,17 +45,17 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Build with AI",
-      kite: "Yes",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "Yes",
     },
     {
       feature: "Commands per bot",
-      kite: "15 free, up to 100 on paid plans",
+      kite: "250 free",
       competitor: "Unlimited on Pro",
     },
     {
       feature: "Ready-made features",
-      kite: "100+ templates, including leveling and economy",
+      kite: "15+ templates, including leveling and economy",
       competitor: "Apps for tickets, leveling, music and more",
     },
   ],

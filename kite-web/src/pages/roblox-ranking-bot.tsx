@@ -75,9 +75,9 @@ const content: LandingPageContent = {
             "Give the bot your group's name and avatar, and send replies as embeds in your colors.",
         },
         {
-          title: "Let Flow AI build it",
+          title: "Let AI build it",
           description:
-            "Describe the command you want, like a /verify command that gives verified members the Member role in the group, and Flow AI, the AI assistant that builds your bot, adds the blocks for it.",
+            "Describe the command you want, like a /verify command that gives verified members the Member role in the group, and Claude or ChatGPT builds it when you connect them to Voidlink.",
         },
       ],
     },
@@ -86,7 +86,7 @@ const content: LandingPageContent = {
     {
       question: "Is the ranking bot free?",
       answer:
-        "Yes. You can build and host your ranking bot on Voidlink for free. Looking up a member with Bloxlink and changing their role cost 1 credit each, out of 10,000 free credits a month.",
+        "Yes. You can build and host your ranking bot on Voidlink for free. Looking up a member with Bloxlink and changing their role cost 1 credit each, out of 999,999 free credits a month.",
     },
     {
       question: "Do I need to give the bot my Roblox cookie?",

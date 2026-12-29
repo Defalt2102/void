@@ -37,7 +37,13 @@ function planLimits(plan: BillingPlan) {
     `${number(plan.feature_usage_credits_per_month)} credits a month`,
     `up to ${number(plan.feature_max_guilds)} servers per bot`,
     `${number(plan.feature_max_collaborators)} collaborators`,
-    `${number(plan.feature_max_ai_prompts_per_month)} Flow AI prompts a month`,
+    ...(plan.feature_max_ai_prompts_per_month > 0
+      ? [
+          `${number(
+            plan.feature_max_ai_prompts_per_month
+          )} Flow AI prompts a month`,
+        ]
+      : []),
   ].join(", ");
 }
 
@@ -65,8 +71,6 @@ export function llmsTxt(data: LlmsTxtData) {
     lines.push(
       "",
       `As of ${today}, ${number(stats.users)} users have made ${number(
-        stats.apps
-      )} bots with ${number(
         stats.commands + stats.event_listeners
       )} commands and event listeners. They ran ${number(
         stats.executions_last_month
@@ -118,7 +122,6 @@ export function llmsTxt(data: LlmsTxtData) {
     )}. Also scheduled tasks and webhooks from other websites.`,
     "- Stored variables keep points, counts, and settings for each member or server between runs.",
     "- The Leveling template adds XP for chatting, level-up messages, a reward role, /rank, and /leaderboard. The Economy template adds coins with /daily, /work, /pay, and /richest.",
-    "- Flow AI, the AI assistant in the editor, builds and changes commands from a description.",
     "- AI blocks: Ask AI, Search the Web, AI Check, AI Choice, AI Score, and AI Translate.",
     "- Integrations with ER:LC, Roblox, Roblox Open Cloud, Bloxlink, and Cookie API. The Roblox Ranking template ranks Roblox group members from Discord.",
     `- An MCP server at ${site}/api/mcp, to build and change bots from Claude, ChatGPT, Codex, Cursor, or VS Code.`
@@ -190,14 +193,14 @@ export function llmsTxt(data: LlmsTxtData) {
     "",
     "## Pages",
     "",
-    `- [Features](${site}/features): Every block, what's free, and what each plan adds.`,
+    `- [Features](${site}/features): Every block and what the free plan includes.`,
     `- [What's new](${site}/changelog): Dated changes to Voidlink, newest first.`,
-    `- [Pricing](${site}/pricing): Every plan and what each block costs in credits.`,
+    `- [Pricing](${site}/pricing): What the free plan includes and what each block costs in credits.`,
     `- [Marketplace](${site}/marketplace): Templates to add to a bot.`,
     `- [Free Discord bot hosting](${site}/discord-bot-hosting): How Voidlink hosts bots 24/7.`,
     `- [Discord leveling bot](${site}/discord-leveling-bot): XP, levels, reward roles, /rank, and /leaderboard from the Leveling template.`,
     `- [Roblox ranking bot](${site}/roblox-ranking-bot): /setrank, /getrank, and /joingroup for a Roblox group from the Roblox Ranking template.`,
-    `- [AI Discord bot maker](${site}/ai-discord-bot-maker): Building a bot with Flow AI.`,
+    `- [AI Discord bot maker](${site}/ai-discord-bot-maker): Building a bot by describing it to Claude or ChatGPT.`,
     `- [Discord MCP server](${site}/discord-mcp-server): Building a bot from Claude, ChatGPT, and other AI apps.`,
     `- [How to make a Discord bot](${site}/guides/how-to-make-a-discord-bot): A step by step guide.`,
     `- [Voidlink compared to other bot makers](${site}/alternatives): BotGhost, inventor.bot, BotWiz, Bot Designer for Discord, SCNX, FromFlow, and VibeBot, with their free limits and the date they were checked.`,

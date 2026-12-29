@@ -82,7 +82,7 @@ const content: LandingPageContent = {
     {
       question: "Is the leveling bot free?",
       answer:
-        "Yes. A message that earns XP costs 2 of your 10,000 free credits per month. Messages within a minute of a member's last XP cost none.",
+        "Yes. A message that earns XP costs 2 of your 999,999 free credits per month. Messages within a minute of a member's last XP cost none.",
     },
     {
       question: "Does the bot need the Message Content Intent?",

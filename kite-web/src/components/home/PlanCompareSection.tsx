@@ -19,11 +19,13 @@ export default function PlanCompareSection({ initial }: { initial: Plans }) {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold">
-              Compare the plans
+              {plans.length > 1 ? "Compare the plans" : "What's included"}
             </h2>
             <p className="text-muted-foreground mt-2">
-              Every limit of every plan. All plans keep your bot online 24/7
-              with your own name, avatar and status.
+              {plans.length > 1
+                ? "Every limit of every plan. All plans keep"
+                : "Every limit of the free plan. It keeps"}{" "}
+              your bot online 24/7 with your own name, avatar and status.
             </p>
           </div>
           {plansHaveYearly(plans) && (

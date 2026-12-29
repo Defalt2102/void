@@ -43,8 +43,7 @@ export default function HomePricingSection({
       <h2 className="text-3xl md:text-4xl font-bold text-center">Pricing</h2>
       <p className="text-xl text-muted-foreground text-center mt-4 max-w-2xl mx-auto">
         Every bot starts on the free plan, which keeps it online 24/7 with your
-        own name, avatar and status. Upgrade a single bot when it needs higher
-        limits, and cancel any time.
+        own name, avatar and status.
       </p>
     </>
   );
@@ -111,7 +110,7 @@ export default function HomePricingSection({
           href="/pricing#compare"
           className="text-sm font-medium text-primary hover:underline"
         >
-          Compare all limits
+          See all limits
         </Link>
       </div>
     </section>

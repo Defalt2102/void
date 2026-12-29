@@ -31,12 +31,12 @@ const content: ComparisonPageContent = {
   rows: [
     {
       feature: "Servers per bot",
-      kite: "100 free, more on paid plans",
+      kite: "100 free",
       competitor: "1, extra servers cost extra on paid plans",
     },
     {
       feature: "Custom commands (free)",
-      kite: "15",
+      kite: "250",
       competitor: "10 triggers",
     },
     {
@@ -56,7 +56,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Ready-made modules",
-      kite: "100+ templates, including leveling and economy",
+      kite: "15+ templates, including leveling and economy",
       competitor: "Many",
     },
     {

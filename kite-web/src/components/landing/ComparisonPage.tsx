@@ -164,7 +164,7 @@ export default function ComparisonPage({
             {
               title: "Build your commands",
               description:
-                "Add a template, build commands from blocks, or describe them to Flow AI. They show up in Discord when you save them.",
+                "Add a template, build commands from blocks, or describe them to Claude or ChatGPT. They show up in Discord when you save them.",
             },
           ].map((step, i) => (
             <li key={step.title} className="text-center">

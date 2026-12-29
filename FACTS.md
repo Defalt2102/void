@@ -27,48 +27,39 @@ Features (feature | what it means for the user | free or paid):
 - Test tab in the editor | run a flow as if someone used it and see every block, without sending or changing anything | free, costs no credits
 - Slash commands, User and Message commands, buttons, select menus, and modals | members use the bot like any other Discord bot | free
 - Event listeners for messages, new members, reactions, boosts, and more | the bot reacts without a command | free
-- Scheduled tasks | run a flow on a schedule | free, every 5 minutes at most, every minute on Voidlink Premium
+- Scheduled tasks | run a flow on a schedule | free, every 10 seconds at most
 - Webhooks | start a flow from another website or service | free
 - Message templates | design embeds, buttons, and select menus and see them as Discord shows them | free
 - Stored variables | keep points, counts, and settings per member or server, up to 64 KB per value | free
 - Marketplace templates | add a ready-made bot, like moderation or giveaways, then change it | free
 - Share and list your own templates | anyone with the link can add it, and listed ones show in the Marketplace | free
-- Flow AI, opened with the Ask AI button in the editor | describe a command and it adds and connects the blocks | free, 2 prompts a month, more on paid plans
+- Flow AI, opened with the Ask AI button in the editor | describe a command and it adds and connects the blocks | not on the free plan, so don't advertise it. Point to the MCP server instead
 - AI blocks (Ask AI, Search the Web, AI Check, AI Choice, AI Score, AI Translate) | the bot answers questions and sorts messages | free, paid in credits
 - HTTP Request and Discord API Request blocks | call any API | free
 - Run JavaScript block | a short piece of JavaScript for logic that would take many blocks, up to 4,000 characters and 25 ms, can read from and change things in Discord, use ER:LC and Cookie API and stored variables, use the AI blocks, and send requests to other websites | free, 3 credits a run, plus 1 for each change in Discord, each call of ER:LC or Cookie API, and each change or list of a stored variable, 3 for each request to another website, and what the AI blocks cost for each AI call
 - Integrations: ER:LC, Roblox, Roblox Open Cloud, Bloxlink, and Cookie API | ready blocks for ER:LC private servers, Roblox users, ranking in Roblox groups, Bloxlink verification, and Cookie API | free, ER:LC needs your server key, Roblox Open Cloud and Bloxlink need your API key
-- Collaborators | others edit the same bot with you | free, 3 including you, more on paid plans
+- Collaborators | others edit the same bot with you | free, 5 including you
 - MCP server at https://nuggetguild.com/api/mcp | build and change the bot from Claude, ChatGPT, Codex, Cursor, or VS Code | free
 - Custom status | your own status instead of "Powered by nuggetguild.com" | free
-- Rotating status and the Set status block | up to 10 statuses that change every minute | Voidlink Plus and up
-- Animated avatar and banner | GIF or animated WebP profile | Voidlink Plus and up
-- Play audio in voice channels | upload a sound and the bot plays it | Voidlink Plus and up
-- Profile per server | another nickname, avatar, banner, About Me, and name style in each server. The name style is a font, an effect, and colors. Servers show the font. The profile also shows the effect and colors | Voidlink Premium and up
-- Send message as | one message with another name and avatar, like the user who ran the command | Voidlink Premium and up
-- Priority support | Voidlink Premium and up
+- Rotating status and the Set status block | up to 10 statuses that change every minute | free
+- Animated avatar and banner | GIF or animated WebP profile | free
+- Play audio in voice channels | upload a sound and the bot plays it | not on the free plan
+- Profile per server | another nickname, avatar, banner, About Me, and name style in each server. The name style is a font, an effect, and colors. Servers show the font. The profile also shows the effect and colors | not on the free plan
+- Send message as | one message with another name and avatar, like the user who ran the command | not on the free plan
 
 Free plan (called Basic in the API and on the plan cards):
-- 15 commands, 10 event listeners, 25 stored variables, and 25 message templates.
+- 250 commands, 50 event listeners, 250 stored variables, and 2,500 message templates.
 - Only enabled commands and event listeners count toward their limits, on every plan. An app can have 3 times each limit including disabled ones (`limit.TotalFactor` in kite-service). Scheduled tasks and webhooks work the same.
-- 10,000 credits per month.
+- 999,999 credits per month.
 - Up to 100 servers per bot.
-- 3 collaborators including you, 10 secrets, 5 scheduled tasks every 5 minutes at most, and 5 webhooks.
-- 2 Flow AI prompts per month.
+- 5 collaborators including you, unlimited secrets, 50 scheduled tasks every 10 seconds at most, and 50 webhooks.
+- No Flow AI prompts.
 - Online 24/7, whether the bot is used or not. Voidlink never turns a bot off for inactivity.
 - Shows "🌀 Powered by nuggetguild.com" as status until you set your own. Never say "no branding". Say the status can be replaced for free.
 - No time limit and no credit card.
-- Up to 10 apps per account, each with its own plan, credits, and limits. Set by max_apps_per_user in default.toml, which prod doesn't override.
+- Up to 10 apps per account, each with its own credits and limits. Set by max_apps_per_user in default.toml, which prod doesn't override.
 
-Paid plans (monthly, yearly), read from https://api.nuggetguild.com/v1/billing/plans on 2026-11-02. That endpoint is the source of truth. Plans in kite-service/internal/config/default.toml don't reach production, which uses /opt/kite/kite.toml:
-- Plus: $2.99, $29.99. 50 commands, 15 event listeners, 50 variables, 50 message templates. 30,000 credits. 250 servers. 5 collaborators. 10 Flow AI prompts. Rotating status, animated profile, and voice audio.
-- Premium: $5.99, $59.99. 100 commands, 25 event listeners, 100 variables, 100 message templates. 100,000 credits. 1,000 servers. 10 collaborators. 25 Flow AI prompts. 10 scheduled tasks every minute at most, and 10 webhooks. Adds profile per server, Send message as, and priority support. Marked popular.
-- Ultimate: $14.99, $149.99. 100 commands, 50 event listeners, 200 variables, 200 message templates. 1,000,000 credits. 2,500 servers. 25 collaborators. 100 Flow AI prompts. 15 scheduled tasks and 15 webhooks.
-- Extra credits: Voidlink Ultimate can add 1,000,000 credits a month at a time, for $5 a month or $50 a year each, up to 10,000,000 extra. Set on the Plans page under Extra credits, charged prorated right away, and credited back prorated when lowered. Only for subscriptions on Paddle, also moved ones before their first Paddle payment. They end on a switch to a plan without them. Set in `[billing.credit_addon]` of kite.toml.
-- Yearly costs 10 times the monthly price, so 2 months are free.
-- A plan belongs to one app, and prices are per app and month. Your other apps stay on the free plan.
-- Prices are in USD and include tax. New subscriptions are paid through Paddle as merchant of record. Older ones stay with Lemon Squeezy until their owner clicks `Move to Paddle` on the Plans page, which keeps the plan and the date of the next payment and costs nothing. A moved subscription can't switch plans until that next payment, as Paddle would charge the new plan in full. Support switches it sooner on request. Whoever pays for one also gets a DM from the app's bot, or the Voidlink bot, with a `Move to Paddle` button that opens the same checkout without logging in. It asks them to move by December 31, 2026. Those who haven't moved get reminders with the same button. Lemon Squeezy shuts down on March 31, 2027. A cancelled plan on Paddle that hasn't ended yet can be resumed with `Resume plan` on the Plans page, which renews it on the date it would have ended.
-- A sale takes a percent off the first year of yearly plans, with a code that checkout applies itself. While it runs, the site has a strip above the navbar, and the pricing and Plans pages show the sale price. Monthly subscribers who switch to yearly get the percent refunded by email, as a switch can't take a code. It's set in `[billing.sale]` of kite.toml. Black Week 2026 is 30% off with BLACKWEEK2026 until November 30.
+There are no paid plans, extra credits, or sales on nuggetguild.com. Basic is the only plan. The code for paid plans is still there, and whoever hosts Voidlink sets plans in `[[billing.plans]]` of kite.toml. The limits above were read from https://nuggetguild.com/v1/billing/plans on 2026-12-29, which is the source of truth. The plans in default.toml are only the defaults for self-hosting.
 Trial, refunds, cancellation:
 - No trial. The free plan has no time limit.
 - Full refund of the first payment of a subscription within 14 days, once per app, by email to contact@nuggetguild.com. No refunds of renewals or plan changes. Payments charged by mistake, like twice, are always refunded.
@@ -80,31 +71,27 @@ Credits:
 - Conditions, loops, and getting servers, channels, members, messages, and stored variables are free.
 - AI blocks, HTTP requests, and the Run JavaScript block cost more. The pricing page lists every cost, generated from the block definitions.
 - Being online costs nothing. Flow AI prompts don't use credits.
-- Out of credits: the bot stays online, its commands and events pause, and members who use it are told why. It warns at 80%, DMs the owner at 80% and 100%, and runs again when the month ends or a few minutes after an upgrade or adding extra credits.
+- Out of credits: the bot stays online, its commands and events pause, and members who use it are told why. It warns at 80%, DMs the owner at 80% and 100%, and runs again when the month ends.
 
 Stats (number | what it counts | source | date checked):
-- 72,685 | bots made | GET https://api.nuggetguild.com/v1/stats apps, shown floored on the homepage | 2026-11-02
-- 79,314 | users | same endpoint | 2026-11-02
-- 198,504 | commands and event listeners | same endpoint | 2026-11-02
-- 23,098,351 | flow runs last month | same endpoint | 2026-11-02
-- 236 | Marketplace templates, 20 by Voidlink (18 without Counting and Starboard, removed on 2026-12-29) and 216 from the community | GET https://api.nuggetguild.com/v1/bundles | 2026-12-05
+- Don't show how many bots were made. Live numbers are at https://nuggetguild.com/v1/stats.
+- 15+ | Marketplace templates, all by Voidlink. Exact count at https://nuggetguild.com/v1/bundles | 2026-12-29
 - 334 | GitHub stars | github.com/merlinfuchs/kite | 2026-11-02
 - 2024 | year Voidlink started | first commit 2024-01-10 | 2026-11-02
-- Most added templates: Moderation 482, Ask AI 432, Server Info 260, Welcomer 257, Giveaways 235 | install_count from /v1/bundles | 2026-11-02
 
 Main page action: "Get started for free", to /apps. Marketplace pages lead with adding a template. /pricing leads with the plan cards.
 
 Exact names of things users see:
-- Dashboard sidebar: Dashboard, Upgrade (Plan on a paid plan), Settings, Logs, Servers, Emojis, Commands, Event listeners, Scheduled tasks, Webhooks, Message templates, Marketplace, Your templates, Stored variables, Secrets, Integrations.
+- Dashboard sidebar: Dashboard, Plan, Settings, Logs, Servers, Emojis, Commands, Event listeners, Scheduled tasks, Webhooks, Message templates, Marketplace, Your templates, Stored variables, Secrets, Integrations.
 - Command types: Slash command, User command, and Message command. User and Message commands show in the Apps menu when someone right-clicks a user or message. Discord calls them context menu commands.
 - Editor: flow, block, and the Ask AI button, which opens Flow AI. Ask AI is also the name of a block and a template.
 - Block names as in kite-web/src/lib/blocks titles, like Send message, Ban member, Ask AI, Search the Web, AI Check, HTTP Request, Edit server profile, Send message as, Set status.
 - Integrations: Discord, ER:LC, Roblox, Roblox Open Cloud, Bloxlink, Cookie API.
 - Badges: Template creator (listed, then 10, 100 or 1,000 users), Star creator (5, 20 or 50 stars), Early creator, Early supporter, Voidlink Plus/Premium/Ultimate subscriber, Contributor and Staff on creator pages and in the account menu. Staff pick on templates.
-- Plans: Basic, Plus, Premium, and Ultimate. Basic is the free plan.
+- Plans: Basic, the free plan. It's the only one.
 - The two ways to set up an app: Quick setup and Custom setup. Quick setup adds the Voidlink bot and turns on templates, without a bot of your own. Custom setup uses a custom bot and has the editor. Use these names wherever people choose between the two, like the create dialog and marketing pages, so a page doesn't have to explain them each time.
-- The two bots an app can run on: the Voidlink bot and a custom bot. The Voidlink bot is Voidlink's own bot, which runs official templates in one server without a bot of your own. A custom bot is the user's own bot from the Discord Developer Portal, with its own name, avatar, and the editor. Apps on the Voidlink bot can give it their own name, avatar, banner, and About Me in their server for free. Animated ones need Plus, and name styles Premium. Apps on the Voidlink bot can't be used with MCP or API tokens. They can switch to Custom setup in their settings and keep their templates, stored variables, logs, and plan, the Voidlink bot stays in the server. Whoever switches becomes the app's owner, and others need to be added as collaborators again, except whoever pays for its plan. Adding the Voidlink bot is off on nuggetguild.com until it launches.
-- The plan page in the dashboard is titled Plans, and its sidebar link says Upgrade, or Plan on a paid plan. There's no Premium page.
+- The two bots an app can run on: the Voidlink bot and a custom bot. The Voidlink bot is Voidlink's own bot, which runs official templates in one server without a bot of your own. A custom bot is the user's own bot from the Discord Developer Portal, with its own name, avatar, and the editor. Apps on the Voidlink bot can give it their own name, avatar, banner, and About Me in their server for free. Name styles aren't on the free plan. Apps on the Voidlink bot can't be used with MCP or API tokens. They can switch to Custom setup in their settings and keep their templates, stored variables, logs, and plan, the Voidlink bot stays in the server. Whoever switches becomes the app's owner, and others need to be added as collaborators again, except whoever pays for its plan. Adding the Voidlink bot is off on nuggetguild.com until it launches.
+- The plan page in the dashboard is titled Plans, and its sidebar link says Plan, or Upgrade if there's a paid plan to upgrade to. There's no Premium page.
 - Pages: /pricing, /marketplace, /alternatives, /guides, /tools, /refund. Docs at nuggetguild.com/docs. The dashboard is nuggetguild.com/apps.
 - Discord permissions by Discord's names: Administrator, Manage Server, Manage Roles, Manage Webhooks, Ban Members.
 
@@ -127,12 +114,10 @@ Words to never use:
 
 Project-specific rules:
 - "app" in the dashboard, the docs, and anything about building or managing it, because that's what Discord calls it. "bot" or "Discord bot" on the marketing site, in page titles, meta descriptions, headings, and FAQ answers, because that's what people search for and ask AI about. Where a page needs both, connect them once: "Each app is your own Discord bot."
-- The AI in the editor is Flow AI. On the marketing site, in titles and meta descriptions, and on its first mention on a page, describe it with the words people search for: "Flow AI, the AI assistant that builds your bot" or "AI Discord bot builder". Say "the Ask AI button" only for the button itself.
+- Flow AI, the AI in the editor, isn't part of the free plan. Don't mention it on the marketing site. For building with AI, say people can connect Claude or ChatGPT to Voidlink.
 - Flow.ai is an unrelated chatbot company. Never use "Flow AI" alone in page titles, meta descriptions, or headings. Pair it with Voidlink, like "Voidlink's Flow AI", or lead with the search words, like "AI Discord bot maker".
 - The free plan is Basic. Say "the free plan" in sentences and FAQ answers, and "Basic" only where plans are listed by name, like plan cards, tables, and badges. Mention both once where it isn't obvious: "Basic, the free plan".
-- Say "Voidlink Plus", "Voidlink Premium", and "Voidlink Ultimate" in sentences. Plain "Plus" only in badges and card headings.
-- "Plus and up" or "Premium and up" for features of more than one plan.
-- Name a locked feature with the cheapest plan that has it.
+- Don't mention paid plans, prices, or upgrading, except to say there are none.
 - "Online 24/7" and "always online" are fine. Don't add a credits caveat to them.
 - Feature words are common nouns, lowercase in sentences: stored variables, message templates, event listeners, scheduled tasks, webhooks, secrets, credits, flows, blocks, and templates. Capitalize only names: Voidlink and its plans, Flow AI, Quick setup and Custom setup, the Marketplace, integrations like Cookie API and ER:LC, and Discord's own names like Server Members Intent.
 - A UI label is written as it appears, in sentence case, and marked as something to click: backticks in the docs, bold on the site. "Open **Stored variables** in the sidebar." Block names work the same way: "add a Send message block".

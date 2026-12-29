@@ -61,13 +61,13 @@ const extras = [
     icon: CoinsIcon,
     title: "1 credit per block",
     description:
-      "Each Cookie API block costs 1 of your 10,000 free credits a month when it runs.",
+      "Each Cookie API block costs 1 of your 999,999 free credits a month when it runs.",
   },
   {
     icon: SparklesIcon,
     title: "Let AI build it",
     description:
-      "Describe the command you want, like a /close command that saves a transcript, and Flow AI builds it.",
+      "Describe the command you want, like a /close command that saves a transcript, and Claude or ChatGPT builds it when you connect them to Voidlink.",
   },
 ];
 
@@ -80,7 +80,7 @@ const faqs: FAQProps[] = [
   {
     question: "What does it cost on Voidlink?",
     answer:
-      "Building and hosting your bot on Voidlink is free. Each Cookie API block costs 1 of your 10,000 free credits per month when it runs.",
+      "Building and hosting your bot on Voidlink is free. Each Cookie API block costs 1 of your 999,999 free credits per month when it runs.",
   },
   {
     question: "Why does the transcript block send my bot's token?",

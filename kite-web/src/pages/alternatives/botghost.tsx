@@ -11,19 +11,18 @@ import {
 const content: ComparisonPageContent = {
   title: "Free BotGhost alternative",
   description:
-    "Looking for a BotGhost alternative? Voidlink is a free, open source Discord bot maker with up to 100 servers, 15 commands, and up to 10 bots online on the free plan, and no inactivity rule.",
+    "Looking for a BotGhost alternative? Voidlink is a free, open source Discord bot maker with up to 100 servers, 250 commands, and up to 10 bots online on the free plan, and no inactivity rule.",
   competitor: "BotGhost",
   lastChecked: "December 2026",
   heading: "A free BotGhost alternative",
   intro:
-    "Voidlink's free plan gives each bot 100 servers and 15 commands, and keeps up to 10 bots online. You can also replace Voidlink's status with your own for free. BotGhost's free plan allows 5 servers and 3 commands, with one bot online at a time. Both let you build a Discord bot by connecting blocks. Voidlink is also open source.",
+    "Voidlink's free plan gives each bot 100 servers and 250 commands, and keeps up to 10 bots online. You can also replace Voidlink's status with your own for free. BotGhost's free plan allows 5 servers and 3 commands, with one bot online at a time. Both let you build a Discord bot by connecting blocks. Voidlink is also open source.",
   chooseKite: [
     "You need more than 5 servers or 3 commands without paying",
     "You want more than one bot online on the free plan",
     "You want your own status without paying to remove branding",
     "Your bot should stay online even when nobody uses it for a week",
     "You want to change how a ready-made feature works without paying",
-    "You want a cheaper paid plan",
     "You want a tool that is open source",
   ],
   chooseCompetitor: [
@@ -39,12 +38,12 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Custom commands (free)",
-      kite: "15",
+      kite: "250",
       competitor: "3",
     },
     {
       feature: "Event listeners (free)",
-      kite: "10",
+      kite: "50",
       competitor: "3",
     },
     {
@@ -70,12 +69,12 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Paid plan for one bot",
-      kite: "From $2.99 a month",
+      kite: "None, everything is on the free plan",
       competitor: "$12.50 a month, or $75 a year",
     },
     {
       feature: "Ready-made features",
-      kite: "100+ templates, including leveling and economy",
+      kite: "15+ templates, including leveling and economy",
       competitor:
         "35+ modules and a marketplace. 11 of them are free and don't count toward the limits.",
     },
@@ -100,12 +99,12 @@ const content: ComparisonPageContent = {
     {
       title: "Higher free limits",
       description:
-        "BotGhost's free plan allows 5 servers, 3 custom commands, and 3 custom events per bot, with one bot online at a time. Voidlink's free plan allows 100 servers, 15 commands, and 10 event listeners per bot, and up to 10 bots online.",
+        "BotGhost's free plan allows 5 servers, 3 custom commands, and 3 custom events per bot, with one bot online at a time. Voidlink's free plan allows 100 servers, 250 commands, and 50 event listeners per bot, and up to 10 bots online.",
     },
     {
       title: "Change any template for free",
       description:
-        "On BotGhost's free plan you can look at a module's blocks, but changing them needs Premium. A Voidlink template adds normal commands to your bot, and you can change every block for free. Those commands count toward your 15 commands and 10 event listeners.",
+        "On BotGhost's free plan you can look at a module's blocks, but changing them needs Premium. A Voidlink template adds normal commands to your bot, and you can change every block for free. Those commands count toward your 250 commands and 50 event listeners.",
     },
     {
       title: "No inactivity rule",
@@ -113,9 +112,9 @@ const content: ComparisonPageContent = {
         "BotGhost switches a free bot off after 7 days without activity, until you start it again. Chat messages in your server don't count as activity. Voidlink keeps your bot online whether it's used or not.",
     },
     {
-      title: "Cheaper when you need more",
+      title: "No paid plans",
       description:
-        "BotGhost Premium costs $12.50 a month for one bot, or $75 a year. Voidlink Plus costs $2.99 a month and Voidlink Premium $5.99 a month, each for one bot.",
+        "BotGhost Premium costs $12.50 a month for one bot, or $75 a year. Voidlink has one plan, and it's free.",
     },
     aiBuilderPoint,
     openSourcePoint,

@@ -165,7 +165,7 @@ export default function MakeADiscordBotWithClaudePage() {
           {
             question: "Can I make a Discord bot with Claude for free?",
             answer:
-              "Yes. The free plan of Claude can add one custom connector, which is enough for Voidlink. Voidlink hosts the bot for free, and the free plan has 10,000 credits a month for running its commands.",
+              "Yes. The free plan of Claude can add one custom connector, which is enough for Voidlink. Voidlink hosts the bot for free, and the free plan has 999,999 credits a month for running its commands.",
           },
           {
             question: "Does Claude write code for my bot?",
@@ -185,7 +185,7 @@ export default function MakeADiscordBotWithClaudePage() {
           {
             question: "Does it use my Claude usage limits?",
             answer:
-              "Yes. Claude uses its own model to build your bot, so the chat counts toward your Claude limits like any other. It doesn't use your Flow AI prompts or credits.",
+              "Yes. Claude uses its own model to build your bot, so the chat counts toward your Claude limits like any other. It doesn't use your credits.",
           },
         ],
         children: (

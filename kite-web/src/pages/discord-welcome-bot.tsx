@@ -80,7 +80,7 @@ const content: LandingPageContent = {
     {
       question: "Is the welcome bot free?",
       answer:
-        "Yes. You can build and host your welcome bot on Voidlink for free. Each welcome message costs 1 of your 10,000 free credits per month.",
+        "Yes. You can build and host your welcome bot on Voidlink for free. Each welcome message costs 1 of your 999,999 free credits per month.",
     },
     {
       question: "Why doesn't my bot see new members?",

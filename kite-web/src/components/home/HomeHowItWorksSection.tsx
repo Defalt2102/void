@@ -15,7 +15,7 @@ const steps = [
   {
     title: "Build your commands",
     description:
-      "Connect blocks in the editor, add a template from the Marketplace, or describe a command to Flow AI. Save it and it shows up in Discord.",
+      "Connect blocks in the editor, add a template from the Marketplace, or describe a command to Claude or ChatGPT. Save it and it shows up in Discord.",
   },
 ];
 

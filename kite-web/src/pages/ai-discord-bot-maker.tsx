@@ -8,13 +8,13 @@ import env from "@/lib/env/client";
 const content: LandingPageContent = {
   title: "AI Discord bot maker: describe your bot and AI builds it",
   description:
-    "Make a Discord bot by describing it. Flow AI, the AI assistant in Voidlink's editor, builds the commands, or connect Claude or ChatGPT to build the whole bot. Free hosting, no code.",
+    "Make a Discord bot by describing it. Connect Claude or ChatGPT to Voidlink and it builds the commands and events for you. Free hosting, no code.",
   heading: "Describe your Discord bot and AI builds it",
   intro:
-    "Tell Flow AI, the AI assistant in Voidlink's editor, what a command should do and it adds the blocks for you. Claude and ChatGPT can build whole bots when you connect them to Voidlink. Whatever they build runs on Voidlink 24/7, and you can open every flow and change it yourself.",
+    "Connect Claude or ChatGPT to Voidlink and describe what your bot should do. They can build whole bots. Whatever they build runs on Voidlink 24/7, and you can open every flow and change it yourself.",
   secondaryAction: {
     label: "Read the AI guide",
-    href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/flow-ai`,
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/mcp`,
   },
   showcase: {
     flow: banFlow,
@@ -24,14 +24,8 @@ const content: LandingPageContent = {
   sections: [
     {
       heading: "Build with the AI you already use",
-      body: "Flow AI works in the editor without any setup. Claude, ChatGPT, and coding agents like Claude Code, Codex, and Cursor connect through Voidlink's MCP server and use their own model.",
+      body: "Claude, ChatGPT, and coding agents like Claude Code, Codex, and Cursor connect through Voidlink's MCP server and use their own model.",
       points: [
-        {
-          title: "Voidlink's Flow AI in the editor",
-          description:
-            "Open a command, click Ask AI, and describe what it should do. Flow AI adds and connects the blocks, and you check the changes before saving.",
-          href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/flow-ai`,
-        },
         {
           title: "Claude",
           description:
@@ -96,7 +90,7 @@ const content: LandingPageContent = {
         {
           title: "Templates",
           description:
-            "Start from verification, modmail, or giveaways in the Marketplace and ask Flow AI to change them for your server.",
+            "Start from verification, modmail, or giveaways in the Marketplace and ask the AI to change them for your server.",
           href: "/marketplace",
         },
       ],
@@ -106,12 +100,12 @@ const content: LandingPageContent = {
     {
       question: "Can AI make a Discord bot for me?",
       answer:
-        "Yes. Describe what the bot should do and Flow AI builds the command in the editor. Claude and ChatGPT can build whole bots with several commands and events when you connect them to Voidlink.",
+        "Yes. Connect Claude or ChatGPT to Voidlink and describe what the bot should do. They can build whole bots with several commands and events.",
     },
     {
       question: "Is the AI Discord bot maker free?",
       answer:
-        "Yes. Voidlink hosts your bot for free. The free plan includes 2 Flow AI prompts per bot each month, and connecting Claude or ChatGPT doesn't use them, because they use their own model.",
+        "Yes. Voidlink hosts your bot for free. Connecting Claude or ChatGPT to it is free too, and they use their own model.",
     },
     {
       question: "Do I need to know how to code?",
@@ -119,9 +113,9 @@ const content: LandingPageContent = {
         "No. The AI builds flows of blocks like Ban member or Send message, and you can read and change them in the editor without code.",
     },
     {
-      question: "What's the difference between Flow AI and Claude or ChatGPT?",
+      question: "What can Claude and ChatGPT do in Voidlink?",
       answer:
-        "Flow AI changes the flow you have open in the editor. Claude and ChatGPT connect through Voidlink's MCP server. They can create several commands, events, and messages in one go, look at your logs, and add templates.",
+        "They connect through Voidlink's MCP server. They can create several commands, events, and messages in one go, look at your logs, and add templates.",
     },
     freeFaq,
   ],

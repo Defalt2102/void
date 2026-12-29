@@ -13,14 +13,9 @@ import { BlockDefinition } from "@/lib/blocks/types";
 import env from "@/lib/env/client";
 import { discordEventTypes } from "@/lib/flow/eventTypes";
 import { faqJsonLd } from "@/lib/seo";
-import { cn } from "@/lib/utils";
+import { cn, formatInterval } from "@/lib/utils";
 import { BillingPlan } from "@/lib/types/wire.gen";
-import {
-  fetchBundles,
-  fetchPlans,
-  fetchStats,
-  withApiData,
-} from "@/lib/apiData";
+import { fetchBundles, fetchPlans, withApiData } from "@/lib/apiData";
 import {
   ArrowRightIcon,
   BotMessageSquareIcon,
@@ -45,7 +40,6 @@ import {
   ServerIcon,
   ShieldIcon,
   SirenIcon,
-  SparklesIcon,
   SplitIcon,
   SquareSlashIcon,
   TicketIcon,
@@ -148,34 +142,37 @@ interface Props {
       installs: number;
     }[];
   } | null;
-  bots: number | null;
   // The limits of the free plan, or null when the page is built without the
   // plans.
   free: {
     servers: number;
     credits: number;
     collaborators: number;
-    aiPrompts: number;
-    scheduleMinutes: number;
+    scheduleSeconds: number;
     // The cheapest plan that runs scheduled tasks more often.
-    fasterSchedule: { plan: string; minutes: number } | null;
+    fasterSchedule: { plan: string; seconds: number } | null;
   } | null;
 }
 
 // The blocks come from their definitions, so the page lists every block the
 // editor has without adding them to the page's bundle.
 export const getStaticProps: GetStaticProps<Props> = async () => {
-  const [bundles, plans, stats] = await Promise.all([
-    fetchBundles(),
-    fetchPlans(),
-    fetchStats(),
-  ]);
+  const [bundles, plans] = await Promise.all([fetchBundles(), fetchPlans()]);
 
+  const freePlan = (plans ?? []).find((p) => p?.default);
+  // The export is built without the plans. Set status is the only block with
+  // premium_feature that the free plan of nuggetguild.com has.
+  const inFreePlan = (block: BlockDefinition) => {
+    if (!block.premium_feature) return true;
+    if (!freePlan) return block.premium_feature === "rotating_status";
+    const key = `feature_${block.premium_feature}` as keyof BillingPlan;
+    return freePlan[key] === true;
+  };
   const paidPlans = (plans ?? [])
-    .flatMap((p) => (p && !p.hidden ? [p] : []))
+    .flatMap((p) => (p && !p.hidden && !p.default ? [p] : []))
     .sort((a, b) => a.price - b.price);
   const planFor = (block: BlockDefinition) => {
-    if (!block.premium_feature) return null;
+    if (!block.premium_feature || inFreePlan(block)) return null;
     const key = `feature_${block.premium_feature}` as keyof BillingPlan;
     const plan = paidPlans.find((p) => p[key] === true);
     if (!plan) return null;
@@ -184,7 +181,6 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
       : `${plan.title} and up`;
   };
 
-  const freePlan = (plans ?? []).find((p) => p?.default);
   const fasterSchedule =
     freePlan &&
     paidPlans.find(
@@ -197,13 +193,11 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
         servers: freePlan.feature_max_guilds,
         credits: freePlan.feature_usage_credits_per_month,
         collaborators: freePlan.feature_max_collaborators,
-        aiPrompts: freePlan.feature_max_ai_prompts_per_month,
-        scheduleMinutes: freePlan.feature_min_schedule_interval_seconds / 60,
+        scheduleSeconds: freePlan.feature_min_schedule_interval_seconds,
         fasterSchedule: fasterSchedule
           ? {
               plan: fasterSchedule.title,
-              minutes:
-                fasterSchedule.feature_min_schedule_interval_seconds / 60,
+              seconds: fasterSchedule.feature_min_schedule_interval_seconds,
             }
           : null,
       }
@@ -250,9 +244,8 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
     blockCount: listed.length,
     eventCount: discordEventTypes.length,
     categories,
-    paidBlocks: listed.filter((b) => b.premium_feature).map((b) => b.title),
+    paidBlocks: listed.filter((b) => !inFreePlan(b)).map((b) => b.title),
     templates,
-    bots: stats?.apps ?? null,
     free,
   });
 };
@@ -275,22 +268,16 @@ function list(items: string[]) {
   return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 }
 
-// Rounds down like the homepage, so the number never claims more than is true.
-function floorThousands(value: number) {
-  return `${(Math.floor(value / 1000) * 1000).toLocaleString("en-US")}+`;
-}
-
 export default function FeaturesPage({
   blockCount,
   eventCount,
   categories,
   paidBlocks,
   templates,
-  bots,
   free,
 }: Props) {
-  const minutes = (n: number) =>
-    n === 1 ? "every minute" : `every ${n} minutes`;
+  const every = (seconds: number) =>
+    seconds === 60 ? "every minute" : `every ${formatInterval(seconds)}`;
 
   const sections: {
     heading: string;
@@ -327,12 +314,12 @@ export default function FeaturesPage({
           description:
             "Run a flow on a schedule, like a daily reminder." +
             (free
-              ? ` The free plan runs them ${minutes(
-                  free.scheduleMinutes
+              ? ` The free plan runs them ${every(
+                  free.scheduleSeconds
                 )} at most${
                   free.fasterSchedule
-                    ? `, and Voidlink ${free.fasterSchedule.plan} ${minutes(
-                        free.fasterSchedule.minutes
+                    ? `, and Voidlink ${free.fasterSchedule.plan} ${every(
+                        free.fasterSchedule.seconds
                       )}`
                     : ""
                 }.`
@@ -406,16 +393,6 @@ export default function FeaturesPage({
       heading: "AI that builds your bot, and AI your bot can use",
       points: [
         {
-          title: "Flow AI",
-          icon: SparklesIcon,
-          description:
-            "Describe a command and Flow AI, the AI assistant in the editor, adds and connects the blocks." +
-            (free
-              ? ` The free plan includes ${free.aiPrompts} prompts a month.`
-              : ""),
-          href: "/ai-discord-bot-maker",
-        },
-        {
           title: "AI blocks",
           icon: BrainIcon,
           description:
@@ -465,7 +442,7 @@ export default function FeaturesPage({
     },
     {
       heading: "Hosted 24/7 with your bot's own name and status",
-      more: { label: "Compare every plan", href: "/pricing" },
+      more: { label: "See the free plan", href: "/pricing" },
       visual: (
         <div className="max-w-sm mx-auto">
           <ProfileMockup statuses={[customStatus]} />
@@ -491,10 +468,10 @@ export default function FeaturesPage({
             'Replace the default "Powered by nuggetguild.com" status with your own on every plan.',
         },
         {
-          title: "More on paid plans",
+          title: "Rotating status and animated avatar",
           icon: UserRoundIcon,
           description:
-            "Voidlink Plus adds a rotating status, an animated avatar, and voice audio. Voidlink Premium adds a profile per server.",
+            "Rotate through up to 10 statuses, and give your bot an animated avatar and banner. Both are part of the free plan.",
         },
         {
           title: "Collaborators",
@@ -525,7 +502,7 @@ export default function FeaturesPage({
     {
       question: "Can I make a ticket bot with Voidlink?",
       answer:
-        "Yes. The Marketplace has ticket templates from the community. The Modmail template by Voidlink lets members DM your bot to reach your staff.",
+        "Yes. Build a button that creates a channel for each ticket. Or add the Modmail template, which lets members DM your bot to reach your staff.",
     },
     {
       question: "Which features are free?",
@@ -550,7 +527,6 @@ export default function FeaturesPage({
     { value: blockCount.toString(), label: "blocks" },
     { value: eventCount.toString(), label: "Discord events" },
     templates && { value: templates.count.toString(), label: "templates" },
-    bots && { value: floorThousands(bots), label: "bots built" },
   ].filter((p) => !!p);
 
   return (
@@ -558,7 +534,7 @@ export default function FeaturesPage({
       title="Voidlink features: every block of the free Discord bot maker"
       description={`Voidlink has ${blockCount} blocks for Discord bot commands and events, with conditions, loops, stored variables, AI, and ${
         templates ? `${templates.count} ` : ""
-      }templates. See what's free and what each plan adds.`}
+      }templates. See what the free plan includes.`}
       jsonLd={[faqJsonLd(faqs)]}
     >
       <section className="container max-w-4xl py-16 md:py-24 text-center">
@@ -587,7 +563,7 @@ export default function FeaturesPage({
       </section>
 
       <section className="border-y bg-muted/30">
-        <div className="container grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 py-10">
+        <div className="container grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8 py-10">
           {proof.map((item) => (
             <div key={item.label} className="text-center">
               <div

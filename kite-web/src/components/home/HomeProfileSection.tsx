@@ -1,15 +1,11 @@
 import { CheckIcon } from "lucide-react";
 import Link from "next/link";
-import {
-  PersonaMockup,
-  ProfileMockup,
-  rotatingStatuses,
-} from "./ProfileMockups";
+import { ProfileMockup, rotatingStatuses } from "./ProfileMockups";
 
 const points = [
   "Set your own status and activity for free, like Watching #support.",
-  "Rotate through statuses and give your bot an animated avatar and banner with Voidlink Plus.",
-  "Give it a profile per server and send messages with another name and avatar, like the user who ran a command, with Voidlink Premium.",
+  "Rotate through up to 10 statuses, or change the status from a flow.",
+  "Give your bot an animated avatar and banner.",
 ];
 
 export default function HomeProfileSection() {
@@ -33,7 +29,7 @@ export default function HomeProfileSection() {
             ))}
           </ul>
           <p className="mt-6 text-muted-foreground">
-            See what each plan includes on the{" "}
+            See everything the free plan includes on the{" "}
             <Link href="/pricing" className="text-primary hover:underline">
               pricing page
             </Link>
@@ -41,13 +37,8 @@ export default function HomeProfileSection() {
           </p>
         </div>
 
-        <div className="mx-auto w-full max-w-lg space-y-4">
-          <div className="max-w-xs">
-            <ProfileMockup statuses={rotatingStatuses} />
-          </div>
-          <div className="ml-auto max-w-sm">
-            <PersonaMockup />
-          </div>
+        <div className="mx-auto w-full max-w-xs">
+          <ProfileMockup statuses={rotatingStatuses} />
         </div>
       </div>
     </section>

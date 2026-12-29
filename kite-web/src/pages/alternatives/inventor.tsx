@@ -21,7 +21,6 @@ const content: ComparisonPageContent = {
     "You want more than 2 bots for free",
     "Your bot should be in more than 15 servers without paying",
     "You want your own status without paying",
-    "You want AI built into the editor",
     "You want a tool that is open source",
   ],
   chooseCompetitor: [
@@ -41,7 +40,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Commands and events (free)",
-      kite: "15 commands and 10 event listeners",
+      kite: "250 commands and 50 event listeners",
       competitor: "15 combined",
     },
     {
@@ -61,7 +60,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Build with AI",
-      kite: "Built into the editor",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "With your own AI agent",
     },
     {
@@ -76,7 +75,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "Ready-made features",
-      kite: "100+ templates, including leveling and economy",
+      kite: "15+ templates, including leveling and economy",
       competitor: "Plugins",
     },
   ],
@@ -89,7 +88,7 @@ const content: ComparisonPageContent = {
     {
       title: "Higher free limits",
       description:
-        "inventor.bot's free plan allows 15 servers per bot and 15 commands and events combined. Voidlink's free plan allows 100 servers, 15 commands and 10 event listeners.",
+        "inventor.bot's free plan allows 15 servers per bot and 15 commands and events combined. Voidlink's free plan allows 100 servers, 250 commands and 50 event listeners.",
     },
     {
       title: "No ad in your status",

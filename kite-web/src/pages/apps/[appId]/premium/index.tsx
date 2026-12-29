@@ -18,7 +18,7 @@ export default function AppPremiumPage() {
       <div>
         <h1 className="text-lg font-semibold md:text-2xl mb-1">Plans</h1>
         <p className="text-muted-foreground text-sm">
-          Pick a plan for your app and manage its subscription.{" "}
+          See what your app&apos;s plan includes and manage its subscription.{" "}
           <a
             href={`${env.NEXT_PUBLIC_DOCS_LINK}/reference/premium`}
             target="_blank"

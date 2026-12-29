@@ -558,15 +558,21 @@ export default function FlowNodeEditor({
           <div className="space-y-3 flex-auto">
             {hasPremiumFeature === false && (
               <div className="text-sm text-muted-foreground bg-muted rounded p-3">
-                This block requires{" "}
-                <Link
-                  href={`/apps/${appId}/premium`}
-                  target="_blank"
-                  className="text-primary hover:underline"
-                >
-                  {premiumPlan ? `Voidlink ${premiumPlan.title}` : "a paid plan"}
-                </Link>{" "}
-                and fails without it.
+                {premiumPlan ? (
+                  <>
+                    This block requires{" "}
+                    <Link
+                      href={`/apps/${appId}/premium`}
+                      target="_blank"
+                      className="text-primary hover:underline"
+                    >
+                      Voidlink {premiumPlan.title}
+                    </Link>{" "}
+                    and fails without it.
+                  </>
+                ) : (
+                  "Your plan doesn't include this block, so it fails."
+                )}
               </div>
             )}
             {!readOnly &&

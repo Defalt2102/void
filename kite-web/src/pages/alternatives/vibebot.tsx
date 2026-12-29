@@ -11,7 +11,7 @@ const content: ComparisonPageContent = {
   lastChecked: "December 2026",
   heading: "A free VibeBot alternative",
   intro:
-    "On VibeBot, your own bot with your own name and avatar costs $5 a month, or $10 with the AI builder. Its 3-day trial turns into the $10 plan. On Voidlink your own bot is free. Both let you make a Discord bot by describing what it should do. VibeBot's AI writes code for your bot. Voidlink's Flow AI builds blocks you can see and change.",
+    "On VibeBot, your own bot with your own name and avatar costs $5 a month, or $10 with the AI builder. Its 3-day trial turns into the $10 plan. On Voidlink your own bot is free. Both let you make a Discord bot by describing what it should do. VibeBot's AI writes code for your bot. On Voidlink, you connect Claude or ChatGPT, and they build blocks you can see and change.",
   chooseKite: [
     "You want your own bot without paying",
     "You don't want to add a card to get started",
@@ -46,7 +46,7 @@ const content: ComparisonPageContent = {
     },
     {
       feature: "AI builder (free)",
-      kite: "Yes, with a monthly limit",
+      kite: "From Claude or ChatGPT, with the MCP server",
       competitor: "No, Pro only ($10/month)",
     },
     {
@@ -74,7 +74,7 @@ const content: ComparisonPageContent = {
     {
       title: "See every step",
       description:
-        "When Flow AI builds a command, you get connected blocks you can read and change. You don't need to read code to know what your bot does.",
+        "When Claude or ChatGPT builds a command on Voidlink, you get connected blocks you can read and change. You don't need to read code to know what your bot does.",
     },
     {
       title: "Up to 10 free bots",

@@ -588,8 +588,8 @@ function creatorKey(template: Template) {
     : template.author.kind;
 }
 
-// BuildYourOwnCard has the shape of a template card, with what the user
-// would type for the AI where the cards have a command.
+// BuildYourOwnCard has the shape of a template card, with a prompt to
+// open the editor where the cards have a command.
 function BuildYourOwnCard({ href }: { href: LinkProps["href"] }) {
   return (
     <Link
@@ -602,15 +602,15 @@ function BuildYourOwnCard({ href }: { href: LinkProps["href"] }) {
         </div>
         <div>
           <div className="font-semibold">Build your own</div>
-          <div className="text-xs text-muted-foreground">With Flow AI</div>
+          <div className="text-xs text-muted-foreground">In the editor</div>
         </div>
       </div>
       <div className="text-sm text-muted-foreground line-clamp-2">
-        Not here? Describe the command you need and the AI builds it for you.
+        Not here? Build the command you need by connecting blocks.
       </div>
       <div className="mt-auto rounded-md bg-muted/60 px-3 py-2 text-sm flex items-center gap-2 min-w-0">
         <span className="text-xs text-muted-foreground truncate">
-          Describe your command…
+          Open the editor
         </span>
         <ArrowRightIcon className="ml-auto h-3.5 w-3.5 flex-none text-primary" />
       </div>
@@ -638,11 +638,10 @@ function NoMatches({
           : "No templates match"}
       </div>
       <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
-        Describe what you need and Flow AI builds it for you, or connect the
-        blocks yourself in the editor.
+        Build what you need in the editor by connecting blocks.
       </p>
       <Button className="mt-5" asChild>
-        <Link href={href}>Build it with AI</Link>
+        <Link href={href}>Build it yourself</Link>
       </Button>
     </div>
   );

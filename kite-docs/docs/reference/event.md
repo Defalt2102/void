@@ -23,7 +23,7 @@ With event listeners you can listen for events inside the Discord servers that y
 
 ## Restrictions
 
-- By default, your app is limited to 5 Discord events. Scheduled tasks and webhooks each have their own limit.
+- By default, your app is limited to 50 Discord events. Scheduled tasks and webhooks each have their own limit.
 - Voidlink will ignore messages that are sent by a bot.
 - Reaction events ignore reactions added or removed by your own app, so a flow that reacts to a message doesn't trigger itself. Reactions by other bots still fire the event.
 - Reaction events provide the emoji as `{{emoji}}`, with `{{emoji.id}}`, `{{emoji.name}}` and `{{emoji.mention}}`. `{{emoji.id}}` is empty for unicode emojis.
@@ -144,8 +144,8 @@ If Voidlink was down when a run was due, it catches up on the latest missed run 
 
 ### Restrictions
 
-- Scheduled tasks have their own limit, 5 by default.
-- By default, a schedule can run at most once every 5 minutes. Apps on Voidlink Premium or Voidlink Ultimate can run schedules once a minute, see [paid plans](./premium.md).
+- Scheduled tasks have their own limit, 50 on the [free plan](./premium.md).
+- A schedule can run at most once every 10 seconds.
 - Every run uses credits like any other flow, so frequent schedules add up quickly. The editor shows an estimate of the credits a schedule uses per month.
 
 ## Webhooks {#webhook-event-listeners}
@@ -189,7 +189,7 @@ The URL isn't part of the flow, so it isn't included when you export, share or d
 
 ### Restrictions
 
-- Webhooks have their own limit, 5 by default.
+- Webhooks have their own limit, 50 on the [free plan](./premium.md).
 - The body of a request can be up to 64 KB, and its headers and query parameters up to 16 KB together.
 - All webhook event listeners of an app share a limit of 10 requests per minute, with bursts of up to 60 at once. Requests above that are answered with status `429` and don't run the flow.
 - Requests are answered with status `404` while the event listener is disabled, and with `503` while your app is offline.
