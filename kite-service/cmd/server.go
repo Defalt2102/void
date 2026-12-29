@@ -1,7 +1,11 @@
 package cmd
 
 import (
+	"context"
 	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
 
 	"github.com/kitecloud/kite/kite-service/internal/config"
 	"github.com/kitecloud/kite/kite-service/internal/entry/server"
@@ -56,7 +60,13 @@ var serverCMD = cli.Command{
 					cfg.API.Port = ctx.Int("port")
 				}
 
-				return server.StartServer(ctx.Context, cfg)
+				// systemd stops the service with SIGTERM. A second signal
+				// stops it right away.
+				runCtx, stop := signal.NotifyContext(ctx.Context, syscall.SIGTERM, os.Interrupt)
+				defer stop()
+				context.AfterFunc(runCtx, stop)
+
+				return server.StartServer(runCtx, cfg)
 			},
 		},
 	},
