@@ -1,4 +1,4 @@
-import purpleLogo from "@/assets/logo/purple@1024.png";
+import purpleLogo from "@/assets/logo/purple@scalable.svg";
 import { Button } from "@/components/ui/button";
 import env from "@/lib/env/client";
 import Link from "next/link";

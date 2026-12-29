@@ -1,4 +1,4 @@
-import logo from "@/assets/logo/purple@1024.png";
+import logo from "@/assets/logo/purple@scalable.svg";
 import TemplateDiscordPreview from "./TemplateDiscordPreview";
 import TemplateIcon from "./TemplateIcon";
 import { StaffPickIcon } from "../badges/Badges";
