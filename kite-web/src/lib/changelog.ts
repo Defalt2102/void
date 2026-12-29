@@ -17,6 +17,12 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-29",
+    title:
+      "The AI chatbot deletes old messages and facts on time, even while it's off",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/chatbot#memory-and-privacy`,
+  },
+  {
+    date: "2026-12-29",
     title: "HTTP requests can't reach private networks anymore",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/reference/blocks/actions/action_http_request`,
   },

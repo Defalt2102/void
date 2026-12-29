@@ -114,7 +114,7 @@ Only you see the replies to these commands. Admins can't see what it remembers a
 
 ## Memory and privacy
 
-- **Conversations:** Once it took part in a channel, it keeps the channel's messages for 30 days. It reads the last 50 when it answers, along with the messages the current one replies to and up to 10 older ones of the same person on the topic.
+- **Conversations:** Once it took part in a channel, it keeps the channel's messages for 30 days. They're deleted after that even while it's turned off. It reads the last 50 when it answers, along with the messages the current one replies to and up to 10 older ones of the same person on the topic.
 - **Summary:** After every 30 new messages it updates a short summary of the channel, which is one more request to the model.
 - **Memories:** In the same request it notes facts members say about themselves, and lore of the server. It keeps up to 20 per member and 100 per server, and uses the 6 that fit best. Nobody can add facts about someone else.
 - **What it doesn't keep:** It removes email addresses, phone numbers, addresses, passwords and keys from messages before they're stored or sent to the model. It doesn't learn guesses, or facts about health, religion, politics, sexuality or money. This works with word lists, so it can miss something.

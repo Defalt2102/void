@@ -252,6 +252,7 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		planManager.Run(ctx)
 		usage.Run(ctx)
 		commandManager.Run(ctx)
+		go chatbot.RunCleanup(ctx, pg, cfg.Chatbot.Memory)
 		if chatbotPlugin != nil {
 			addChatbotToApps(ctx, pg, chatbotPlugin)
 		}

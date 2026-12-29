@@ -102,20 +102,23 @@ func TestLetsGoOfOldTalk(t *testing.T) {
 func TestForgets(t *testing.T) {
 	testBot(t, "memories that ran out", func(t *testing.T, b *bot) {
 		b.store.memories = []Memory{
-			{ID: "trip", GuildID: guildID, UserID: timo, Content: "Is visiting Rome", Confidence: 1, Relevance: 1, ExpiresAt: b.i.p.now().Add(time.Hour)},
+			{ID: "trip", GuildID: guildID, UserID: timo, Content: "Is visiting Rome", Confidence: 1, Relevance: 1, ExpiresAt: b.i.p.now().Add(30 * time.Minute)},
 			{ID: "cat", GuildID: guildID, UserID: timo, Content: "Has a cat named Mochi", Confidence: 1, Relevance: 1},
 		}
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		assert.Contains(t, prompts(b.model.requests[0]), "Is visiting Rome")
-		time.Sleep(2 * time.Hour)
+		b.sleep(40 * time.Minute)
+		require.Len(t, b.store.memories, 2, "the cleanup is once an hour")
+		assert.NotContains(t, b.ai(timo, general, "memories", nil), "Rome")
+		b.sleep(2 * time.Hour)
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		assert.NotContains(t, prompts(b.model.requests[1]), "Is visiting Rome")
 		assert.Contains(t, prompts(b.model.requests[1]), "Mochi")
-		time.Sleep(25 * time.Hour)
+		b.sleep(25 * time.Hour)
 		b.send(mention(b.message(general, timo, "hi")))
-		wait()
+		b.wait()
 		require.Len(t, b.store.memories, 1)
 		assert.Equal(t, "cat", b.store.memories[0].ID)
 	})
@@ -124,7 +127,7 @@ func TestForgets(t *testing.T) {
 		b.model.digest = `{"summary": "They chat."}`
 		for range 3 {
 			b.send(mention(b.message(general, timo, "hi")))
-			wait()
+			b.wait()
 		}
 		assert.Len(t, b.model.digests, 1)
 		assert.Equal(t, "They chat.", b.store.channels[general].Summary)
