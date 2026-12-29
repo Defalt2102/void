@@ -33,6 +33,8 @@ services:
     image: voidlink:latest
     env_file: ./kite-service/.env
     restart: always
+    # Longer than shutdownTimeout in kite-service, which waits for running flows.
+    stop_grace_period: 30s
     ports:
       - "8080:8080"
     environment:

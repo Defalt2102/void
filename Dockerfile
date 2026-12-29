@@ -35,4 +35,4 @@ RUN apt-get install -y ca-certificates gnupg build-essential
 RUN apt-get install -y --no-install-recommends ffmpeg
 
 EXPOSE 8080
-CMD ./kite-service database migrate postgres up; ./kite-service server start
+CMD ./kite-service database migrate postgres up; exec ./kite-service server start
