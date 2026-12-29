@@ -81,7 +81,9 @@ export default function AppSettingsControls() {
             </div>
           </div>
           <Button
-            disabled={app?.enabled}
+            disabled={
+              app?.enabled || (!!app && app.review_status !== "approved")
+            }
             variant="secondary"
             onClick={toggleEnabled}
           >

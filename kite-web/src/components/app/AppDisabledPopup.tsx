@@ -19,7 +19,14 @@ export default function AppDisabledPopup() {
   let title = "App disabled";
   let description = `Your app is currently disabled: ${app.disabled_reason}`;
   let action: ReactNode = null;
-  if (app.token_invalid) {
+  if (app.review_status === "pending") {
+    title = "Waiting for approval";
+    description =
+      "An admin of Voidlink has to approve your app before it can run. You can set it up in the meantime, and it starts by itself once it's approved.";
+  } else if (app.review_status === "blocked") {
+    title = "Disabled by an admin";
+    description = `An admin of Voidlink disabled your app, and only an admin can start it again: ${app.disabled_reason}`;
+  } else if (app.token_invalid) {
     title = "Your bot token stopped working";
     description =
       "The token was probably reset in the Discord Developer Portal. Update it to start your bot again.";

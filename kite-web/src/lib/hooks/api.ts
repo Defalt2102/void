@@ -22,6 +22,8 @@ import {
   useBundleInstallsQuery,
   useOpenBundleReportsQuery,
   useUserBadgeGrantsQuery,
+  useAdminAppsQuery,
+  useAdminPopupsQuery,
   useUserBansQuery,
   usePendingBundleReviewsQuery,
   useAutoRejectedBundleReviewsQuery,
@@ -179,6 +181,14 @@ export function useAutoRejectedBundleReviews() {
 
 export function useOpenBundleReports() {
   return useResponseData(useOpenBundleReportsQuery());
+}
+
+export function useAdminPopups() {
+  return useResponseData(useAdminPopupsQuery());
+}
+
+export function useAdminApps() {
+  return useResponseData(useAdminAppsQuery());
 }
 
 export function useUserBans() {

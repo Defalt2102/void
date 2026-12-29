@@ -14,7 +14,9 @@ type SharedAppCreateOpts struct {
 	OwnerUserID    string
 	DiscordGuildID string
 	Ref            null.String
-	CreatedAt      time.Time
+	// ReviewStatus is approved if it's empty.
+	ReviewStatus model.AppReviewStatus
+	CreatedAt    time.Time
 }
 
 // SharedAppSwitchOpts move a shared app to the user's own bot.
@@ -79,6 +81,16 @@ type AppStore interface {
 	AppCredentials(ctx context.Context, id string) (*model.AppCredentials, error)
 	// AppDiscordUserInstallCount is null until the gateway first fetched it.
 	AppDiscordUserInstallCount(ctx context.Context, id string) (null.Int, error)
+	// AppsWithOwner are all apps for the admins, the ones waiting for approval
+	// first, then the newest.
+	AppsWithOwner(ctx context.Context) ([]*model.AppWithOwner, error)
+	// ApproveApp lets the app run and starts it, unless its owner is banned. It
+	// returns ErrNotFound if there's no such app or it's approved already.
+	ApproveApp(ctx context.Context, id string, now time.Time) (*model.App, error)
+	// BlockApp stops the app until an admin approves it again.
+	BlockApp(ctx context.Context, id string, reason string, now time.Time) (*model.App, error)
+	// CreateApp creates the app, approved if it has no review status. Only
+	// approved apps start enabled.
 	CreateApp(ctx context.Context, app *model.App) (*model.App, error)
 	UpdateApp(ctx context.Context, opts AppUpdateOpts) (*model.App, error)
 	// DisableApp reports whether the app was enabled before.

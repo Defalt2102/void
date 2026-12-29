@@ -14,6 +14,7 @@ import (
 
 	"github.com/diamondburned/arikawa/v3/discord"
 	"github.com/kitecloud/kite/kite-service/internal/api/handler"
+	apphandler "github.com/kitecloud/kite/kite-service/internal/api/handler/app"
 	"github.com/kitecloud/kite/kite-service/internal/core/sharedbot"
 	"github.com/kitecloud/kite/kite-service/internal/model"
 	"github.com/kitecloud/kite/kite-service/internal/store"
@@ -31,6 +32,8 @@ type InstallConfig struct {
 	// ClientSecret is the OAuth2 secret of the Voidlink bot's application.
 	ClientSecret   string
 	MaxAppsPerUser int
+	// Review decides whether new apps wait for an admin.
+	Review apphandler.ReviewConfig
 }
 
 // setupCookie keeps what the setup page in the dashboard should start with,
@@ -223,9 +226,13 @@ func (h *AuthHandler) sharedApp(ctx context.Context, user *model.User, guildID s
 			OwnerUserID:    user.ID,
 			DiscordGuildID: guildID,
 			Ref:            ref,
+			ReviewStatus:   h.install.Review.NewAppStatus(user.ID),
 			CreatedAt:      now,
 		})
 		created = err == nil
+		if created && app.ReviewStatus == model.AppReviewStatusPending {
+			h.install.Review.Notifier.AppPending(app)
+		}
 		if errors.Is(err, store.ErrAlreadyExists) {
 			// Someone else set the server up at the same time.
 			app, err = h.appStore.SharedAppByGuild(ctx, guildID)

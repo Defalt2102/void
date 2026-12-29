@@ -93,9 +93,9 @@ export default function UserMenu({
           )}
           {user?.is_admin && (
             <DropdownMenuItem className="gap-2 cursor-pointer" asChild>
-              <Link href="/admin/reviews">
+              <Link href="/admin/apps">
                 <ClipboardCheckIcon className="size-4" />
-                Marketplace reviews
+                Admin panel
               </Link>
             </DropdownMenuItem>
           )}

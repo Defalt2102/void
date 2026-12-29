@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"time"
 
 	"github.com/kitecloud/kite/kite-service/internal/model"
 )
@@ -37,4 +38,15 @@ type UserStore interface {
 	// RevokeUserBadge takes the badge away again. It returns ErrNotFound if
 	// the user doesn't have it.
 	RevokeUserBadge(ctx context.Context, userID string, kind model.UserBadgeKind) error
+	// UserPopups returns all popups, newest first, with who they're for.
+	UserPopups(ctx context.Context) ([]*model.UserPopup, error)
+	CreateUserPopup(ctx context.Context, popup *model.UserPopup) error
+	// DeleteUserPopup returns ErrNotFound if there's no such popup.
+	DeleteUserPopup(ctx context.Context, id string) error
+	// UnreadUserPopups returns the popups the user hasn't closed yet, oldest
+	// first.
+	UnreadUserPopups(ctx context.Context, userID string) ([]*model.UserPopup, error)
+	// ReadUserPopup remembers that the user closed the popup. It does nothing
+	// if the popup isn't for them.
+	ReadUserPopup(ctx context.Context, id string, userID string, now time.Time) error
 }

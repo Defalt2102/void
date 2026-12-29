@@ -14,6 +14,7 @@ import queryClient from "@/lib/api/client";
 import AnalyticsProvider from "@/components/common/AnalyticsProvider";
 import KiteBanDialog from "@/components/common/KiteBanDialog";
 import OfflineToast from "@/components/common/OfflineToast";
+import UserPopupDialog from "@/components/common/UserPopupDialog";
 import { TemplateIconSvgsContext } from "@/components/app/TemplateIcon";
 import { listenForInstallPrompt } from "@/lib/hooks/installApp";
 
@@ -59,6 +60,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
             <AnalyticsProvider />
             <KiteBanDialog />
+            <UserPopupDialog />
           </TooltipProvider>
         </ThemeProvider>
       </QueryClientProvider>

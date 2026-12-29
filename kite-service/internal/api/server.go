@@ -38,8 +38,10 @@ type APIServerConfig struct {
 	UserLimits          config.UserLimitsConfig
 	Billing             BillingConfig
 	AssistantMaxRepairs int
-	// AdminUserIDs are the users who can review bundles for the marketplace.
+	// AdminUserIDs are the users who can review apps, and bundles for the marketplace.
 	AdminUserIDs []string
+	// RequireAppApproval makes new apps wait for an admin.
+	RequireAppApproval bool
 	// HTTPClient is for requests to URLs anyone can give, like the metadata
 	// documents of OAuth clients, so it should use the egress proxy.
 	HTTPClient *http.Client

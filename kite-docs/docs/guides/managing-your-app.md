@@ -35,3 +35,9 @@ The `Emojis` page lists your app's custom emojis. See [Emojis](../reference/emoj
 ## Installing Voidlink
 
 You can install the Voidlink dashboard like an app, so it opens in its own window and starts on your list of apps. In Chrome or Edge on a computer, click the install icon at the end of the address bar. You can also click your avatar in the dashboard and pick `Install Voidlink`, which shows in Chrome, Edge and Safari on iPhone and iPad. In Chrome on Android, open the menu and tap `Install app`. In Safari on iPhone or iPad, tap the share button and then `Add to Home Screen`.
+
+## Approval
+
+Whoever hosts Voidlink can decide that new apps have to be approved. Your app then shows `Waiting for approval`. You can already set it up, but it can't run or send messages yet. It starts by itself once an admin approves it.
+
+An admin can also disable an app. You see the reason in the dashboard, and only an admin can start the app again.

@@ -101,7 +101,63 @@ func (c *Client) AppCredentials(ctx context.Context, id string) (*model.AppCrede
 	}, nil
 }
 
+func (c *Client) AppsWithOwner(ctx context.Context) ([]*model.AppWithOwner, error) {
+	rows, err := c.Q.GetAppsWithOwner(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	res := make([]*model.AppWithOwner, len(rows))
+	for i, row := range rows {
+		app, err := rowToApp(row.App)
+		if err != nil {
+			return nil, err
+		}
+		res[i] = &model.AppWithOwner{App: app, Owner: rowToUser(row.User)}
+	}
+	return res, nil
+}
+
+func (c *Client) ApproveApp(ctx context.Context, id string, now time.Time) (*model.App, error) {
+	row, err := c.Q.ApproveApp(ctx, pgmodel.ApproveAppParams{
+		ID:                id,
+		OwnerBannedReason: model.AppDisabledReasonOwnerBanned,
+		UpdatedAt:         pgtype.Timestamp{Time: now.UTC(), Valid: true},
+	})
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, store.ErrNotFound
+		}
+		return nil, err
+	}
+	return rowToApp(row)
+}
+
+func (c *Client) BlockApp(ctx context.Context, id string, reason string, now time.Time) (*model.App, error) {
+	row, err := c.Q.BlockApp(ctx, pgmodel.BlockAppParams{
+		ID:             id,
+		DisabledReason: pgtype.Text{String: reason, Valid: true},
+		UpdatedAt:      pgtype.Timestamp{Time: now.UTC(), Valid: true},
+	})
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, store.ErrNotFound
+		}
+		return nil, err
+	}
+	return rowToApp(row)
+}
+
+// newAppReview is what a new app with the review status starts with.
+func newAppReview(status model.AppReviewStatus) (reviewStatus string, enabled bool, disabledReason pgtype.Text) {
+	if status == model.AppReviewStatusPending {
+		return string(status), false, pgtype.Text{String: model.AppDisabledReasonPending, Valid: true}
+	}
+	return string(model.AppReviewStatusApproved), true, pgtype.Text{}
+}
+
 func (c *Client) CreateApp(ctx context.Context, app *model.App) (*model.App, error) {
+	reviewStatus, enabled, disabledReason := newAppReview(app.ReviewStatus)
 	row, err := c.Q.CreateApp(ctx, pgmodel.CreateAppParams{
 		ID:   app.ID,
 		Name: app.Name,
@@ -123,6 +179,10 @@ func (c *Client) CreateApp(ctx context.Context, app *model.App) (*model.App, err
 		},
 		CreatedAt: pgtype.Timestamp{Time: app.CreatedAt.UTC(), Valid: true},
 		UpdatedAt: pgtype.Timestamp{Time: app.UpdatedAt.UTC(), Valid: true},
+
+		ReviewStatus:   reviewStatus,
+		Enabled:        enabled,
+		DisabledReason: disabledReason,
 	})
 	if err != nil {
 		// apps.discord_id is unique, so each bot can only be added once.
@@ -230,6 +290,7 @@ func (c *Client) SharedAppByGuild(ctx context.Context, guildID string) (*model.A
 }
 
 func (c *Client) CreateSharedApp(ctx context.Context, opts store.SharedAppCreateOpts) (*model.App, error) {
+	reviewStatus, enabled, disabledReason := newAppReview(opts.ReviewStatus)
 	row, err := c.Q.CreateSharedApp(ctx, pgmodel.CreateSharedAppParams{
 		ID:             opts.ID,
 		Name:           opts.Name,
@@ -237,6 +298,9 @@ func (c *Client) CreateSharedApp(ctx context.Context, opts store.SharedAppCreate
 		DiscordGuildID: pgtype.Text{String: opts.DiscordGuildID, Valid: true},
 		Ref:            pgtype.Text{String: opts.Ref.String, Valid: opts.Ref.Valid},
 		CreatedAt:      pgtype.Timestamp{Time: opts.CreatedAt.UTC(), Valid: true},
+		ReviewStatus:   reviewStatus,
+		Enabled:        enabled,
+		DisabledReason: disabledReason,
 	})
 	if err != nil {
 		// A server has at most one shared app.
@@ -482,6 +546,7 @@ func rowToApp(row pgmodel.App) (*model.App, error) {
 		Description:    null.NewString(row.Description.String, row.Description.Valid),
 		Enabled:        row.Enabled,
 		DisabledReason: null.NewString(row.DisabledReason.String, row.DisabledReason.Valid),
+		ReviewStatus:   model.AppReviewStatus(row.ReviewStatus),
 		OwnerUserID:    row.OwnerUserID,
 		CreatorUserID:  row.CreatorUserID,
 		DiscordToken:   row.DiscordToken.String,

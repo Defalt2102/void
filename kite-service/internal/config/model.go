@@ -127,9 +127,12 @@ type APIConfig struct {
 
 type AppConfig struct {
 	PublicBaseURL string `toml:"public_base_url" validate:"required"`
-	// AdminUserIDs are the Voidlink user IDs of who can review bundles for the
-	// marketplace.
+	// AdminUserIDs are the Voidlink user IDs of who can manage everyone's apps,
+	// ban users and review bundles for the marketplace.
 	AdminUserIDs []string `toml:"admin_user_ids"`
+	// RequireAppApproval makes new apps wait until an admin approves them. The
+	// admins' own apps don't have to.
+	RequireAppApproval bool `toml:"require_app_approval"`
 }
 
 type EncryptionConfig struct {

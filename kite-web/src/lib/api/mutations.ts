@@ -153,6 +153,13 @@ import {
   UserBadgeGrantCreateRequest,
   UserBadgeGrantCreateResponse,
   UserBadgeGrantDeleteResponse,
+  AdminAppApproveResponse,
+  AdminPopupCreateRequest,
+  AdminPopupCreateResponse,
+  AdminPopupDeleteResponse,
+  UserPopupReadResponse,
+  AdminAppBlockResponse,
+  AdminAppRemoveResponse,
   UserBanCreateRequest,
   UserBanCreateResponse,
   UserBanDeleteResponse,
@@ -925,6 +932,109 @@ export function useUserBadgeGrantDeleteMutation() {
   });
 }
 
+// useUserPopupReadMutation remembers that the user closed a popup.
+export function useUserPopupReadMutation() {
+  return useMutation({
+    mutationFn: (popupId: string) =>
+      apiRequest<UserPopupReadResponse>(
+        `/v1/users/@me/popups/${popupId}/read`,
+        {
+          method: "POST",
+        }
+      ),
+  });
+}
+
+// useAdminPopupCreateMutation shows a message to a user or everyone.
+export function useAdminPopupCreateMutation() {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: (req: AdminPopupCreateRequest) =>
+      apiRequest<AdminPopupCreateResponse>(`/v1/admin/popups`, {
+        method: "POST",
+        body: JSON.stringify(req),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["admin", "popups"] });
+      client.invalidateQueries({ queryKey: ["users", "@me", "popups"] });
+    },
+  });
+}
+
+export function useAdminPopupDeleteMutation() {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: (popupId: string) =>
+      apiRequest<AdminPopupDeleteResponse>(`/v1/admin/popups/${popupId}`, {
+        method: "DELETE",
+      }),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["admin", "popups"] });
+    },
+  });
+}
+
+// useAdminAppApproveMutation lets an app run and starts it.
+export function useAdminAppApproveMutation() {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: (appId: string) =>
+      apiRequest<AdminAppApproveResponse>(`/v1/admin/apps/${appId}/approval`, {
+        method: "POST",
+      }),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["admin", "apps"] });
+      client.invalidateQueries({ queryKey: ["apps"] });
+    },
+  });
+}
+
+// useAdminAppBlockMutation stops an app until an admin approves it.
+export function useAdminAppBlockMutation() {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ appId, reason }: { appId: string; reason: string }) =>
+      apiRequest<AdminAppBlockResponse>(`/v1/admin/apps/${appId}/block`, {
+        method: "POST",
+        body: JSON.stringify({ reason }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["admin", "apps"] });
+      client.invalidateQueries({ queryKey: ["apps"] });
+    },
+  });
+}
+
+// useAdminAppRemoveMutation deletes anyone's app for good.
+export function useAdminAppRemoveMutation() {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ appId, reason }: { appId: string; reason: string }) =>
+      apiRequest<AdminAppRemoveResponse>(`/v1/admin/apps/${appId}/removal`, {
+        method: "POST",
+        body: JSON.stringify({ reason }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["admin", "apps"] });
+      client.invalidateQueries({ queryKey: ["apps"] });
+    },
+  });
+}
+
 // useUserBanCreateMutation bans a user from a feature. A ban from the
 // marketplace or Voidlink rejects what they have in review, and one from Voidlink
 // stops their apps.
@@ -948,6 +1058,7 @@ export function useUserBanCreateMutation() {
         exact: true,
       });
       client.invalidateQueries({ queryKey: ["admin", "user-bans"] });
+      client.invalidateQueries({ queryKey: ["admin", "apps"] });
     },
   });
 }
@@ -963,6 +1074,7 @@ export function useUserBanDeleteMutation() {
       ),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["admin", "user-bans"] });
+      client.invalidateQueries({ queryKey: ["admin", "apps"] });
     },
   });
 }

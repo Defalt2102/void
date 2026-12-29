@@ -22,6 +22,13 @@ ORDER BY a.created_at DESC;
 -- name: CountAppsByOwner :one
 SELECT COUNT(*) FROM apps WHERE owner_user_id = $1;
 
+-- name: GetAppsWithOwner :many
+SELECT sqlc.embed(apps), sqlc.embed(users)
+FROM apps
+JOIN users ON users.id = apps.owner_user_id
+ORDER BY apps.review_status = 'pending' DESC, apps.created_at DESC;
+
+-- Apps that aren't approved yet start disabled.
 -- name: CreateApp :one
 INSERT INTO apps (
     id,
@@ -34,21 +41,55 @@ INSERT INTO apps (
     discord_verify_key,
     discord_avatar,
     created_at,
-    updated_at
+    updated_at,
+    review_status,
+    enabled,
+    disabled_reason
 ) VALUES (
-    $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11
+    @id, @name, @description, @owner_user_id, @creator_user_id, @discord_token, @discord_id,
+    @discord_verify_key, @discord_avatar, @created_at, @updated_at,
+    @review_status, @enabled, @disabled_reason
 ) RETURNING *;
 
+-- Starts the app, unless Voidlink banned its owner. Unbanning them starts it
+-- then. A failed commands deploy is tried again, like when the user starts it.
+-- name: ApproveApp :one
+UPDATE apps SET
+    review_status = 'approved',
+    enabled = NOT EXISTS (SELECT 1 FROM user_bans WHERE user_bans.user_id = apps.owner_user_id AND user_bans.feature = 'kite'),
+    disabled_reason = CASE
+        WHEN EXISTS (SELECT 1 FROM user_bans WHERE user_bans.user_id = apps.owner_user_id AND user_bans.feature = 'kite')
+        THEN sqlc.arg(owner_banned_reason)::text
+    END,
+    updated_at = @updated_at,
+    commands_deploy_at = CASE
+        WHEN commands_deploy_error IS NOT NULL THEN COALESCE(commands_deploy_at, @updated_at)
+        ELSE commands_deploy_at
+    END
+WHERE id = @id AND review_status <> 'approved'
+RETURNING *;
+
+-- name: BlockApp :one
+UPDATE apps SET
+    review_status = 'blocked',
+    enabled = FALSE,
+    disabled_reason = @disabled_reason,
+    updated_at = @updated_at
+WHERE id = @id
+RETURNING *;
+
+-- Only approved apps can be started, also when an admin blocks the app at the
+-- same time, and others keep why they're stopped.
 -- name: UpdateApp :one
 UPDATE apps SET
-    name = $2,
-    description = $3,
-    discord_token = $4,
-    discord_status = $5,
-    enabled = $6,
-    disabled_reason = $7,
-    updated_at = $8
-WHERE id = $1 RETURNING *;
+    name = @name,
+    description = @description,
+    discord_token = @discord_token,
+    discord_status = @discord_status,
+    enabled = sqlc.arg(enabled)::boolean AND review_status = 'approved',
+    disabled_reason = CASE WHEN review_status = 'approved' THEN sqlc.narg(disabled_reason) ELSE disabled_reason END,
+    updated_at = @updated_at
+WHERE id = @id RETURNING *;
 
 -- Idempotent: disabling an already-disabled app is a no-op rather than a write
 -- that bumps updated_at, which several polls use as their cursor.
@@ -104,9 +145,13 @@ INSERT INTO apps (
     discord_guild_id,
     ref,
     created_at,
-    updated_at
+    updated_at,
+    review_status,
+    enabled,
+    disabled_reason
 ) VALUES (
-    @id, @name, @owner_user_id, @owner_user_id, 'shared', @discord_guild_id, @ref, @created_at, @created_at
+    @id, @name, @owner_user_id, @owner_user_id, 'shared', @discord_guild_id, @ref, @created_at, @created_at,
+    @review_status, @enabled, @disabled_reason
 ) RETURNING *;
 
 -- Starts the shared app of the server again if it was stopped for the reason,
@@ -160,8 +205,8 @@ UPDATE apps SET
     discord_avatar = sqlc.narg(discord_avatar),
     name = @name,
     description = @description,
-    enabled = TRUE,
-    disabled_reason = NULL,
+    enabled = review_status = 'approved',
+    disabled_reason = CASE WHEN review_status = 'approved' THEN NULL ELSE disabled_reason END,
     commands_deployed_hash = NULL,
     commands_deploy_at = @updated_at,
     updated_at = @updated_at

@@ -6,7 +6,7 @@ import { useRouter } from "next/router";
 import { ReactNode } from "react";
 import AdminNav from "./AdminNav";
 
-// AdminPage is a page where admins moderate the marketplace. Its content is
+// AdminPage is a page where admins moderate Voidlink. Its content is
 // only rendered for them, others are sent to log in or told they can't see it.
 export default function AdminPage({
   title,

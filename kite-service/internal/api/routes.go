@@ -36,6 +36,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/user"
 	userbadge "github.com/kitecloud/kite/kite-service/internal/api/handler/user_badge"
 	userban "github.com/kitecloud/kite/kite-service/internal/api/handler/user_ban"
+	userpopup "github.com/kitecloud/kite/kite-service/internal/api/handler/user_popup"
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/variable"
 	"github.com/kitecloud/kite/kite-service/internal/api/session"
 	corebilling "github.com/kitecloud/kite/kite-service/internal/core/billing"
@@ -147,6 +148,12 @@ func (s *APIServer) RegisterRoutes(
 	// The user's own bundles are only visible to them.
 	v1Group.AllowAPIToken().Get("/bundles/{bundleID}", handler.Typed(bundleHandler.HandleBundleGet), sessionManager.OptionalSession)
 
+	appReview := app.ReviewConfig{
+		RequireApproval: s.config.RequireAppApproval,
+		AdminUserIDs:    s.config.AdminUserIDs,
+		Notifier:        notifier,
+	}
+
 	// Auth routes
 	authHandler := auth.NewAuthHandler(auth.AuthHandlerConfig{
 		SecureCookies:       s.config.SecureCookies,
@@ -158,6 +165,7 @@ func (s *APIServer) RegisterRoutes(
 		Bot:            s.config.SharedBot,
 		ClientSecret:   s.config.SharedBotClientSecret,
 		MaxAppsPerUser: s.config.UserLimits.MaxAppsPerUser,
+		Review:         appReview,
 	})
 
 	authGroup := v1Group.Group("/auth")
@@ -172,6 +180,9 @@ func (s *APIServer) RegisterRoutes(
 
 	usersGroup := v1Group.Group("/users", sessionManager.RequireSession)
 	usersGroup.Get("/{userID}", handler.Typed(userHandler.HandlerUserGet))
+	userPopupHandler := userpopup.NewUserPopupHandler(userStore)
+	usersGroup.Get("/@me/popups", handler.Typed(userPopupHandler.HandleUserPopupList))
+	usersGroup.Post("/@me/popups/{popupID}/read", handler.Typed(userPopupHandler.HandleUserPopupRead))
 
 	// API token routes. They don't allow API tokens, like every group without
 	// AllowAPIToken, so a leaked token can't make more.
@@ -240,6 +251,7 @@ func (s *APIServer) RegisterRoutes(
 		s.config.UserLimits.MaxAppsPerUser,
 		tokenCrypt,
 		appStateManager,
+		appReview,
 	)
 
 	appsGroup := v1Group.Group("/apps",
@@ -514,10 +526,12 @@ func (s *APIServer) RegisterRoutes(
 	// them needs a login.
 	messageGroup.AllowSharedApp().Post("/instances",
 		handler.TypedWithBody(messageHandler.HandleMessageInstanceCreate),
+		app.RequireApprovedApp,
 		handler.RateLimitByUser(10, time.Minute),
 	)
 	messageGroup.DenyAPIToken().AllowSharedApp().Put("/instances/{instanceID}",
 		handler.Typed(messageHandler.HandleMessageInstanceUpdate),
+		app.RequireApprovedApp,
 		handler.RateLimitByUser(30, time.Minute),
 	)
 	messageGroup.DenyAPIToken().AllowSharedApp().Delete("/instances/{instanceID}",
@@ -591,10 +605,20 @@ func (s *APIServer) RegisterRoutes(
 	adminGroup.Post("/bundles/{bundleID}/staff-pick", handler.Typed(bundleReviewHandler.HandleBundleStaffPick))
 	adminGroup.Delete("/bundles/{bundleID}/staff-pick", handler.Typed(bundleReviewHandler.HandleBundleStaffPickDelete))
 
+	adminGroup.Get("/apps", handler.Typed(appHandler.HandleAdminAppList))
+	adminGroup.Get("/apps/{appID}/entities", handler.Typed(appHandler.HandleAdminAppEntityList))
+	adminGroup.Post("/apps/{appID}/approval", handler.Typed(appHandler.HandleAdminAppApprove))
+	adminGroup.Post("/apps/{appID}/block", handler.TypedWithBody(appHandler.HandleAdminAppBlock))
+	adminGroup.Post("/apps/{appID}/removal", handler.TypedWithBody(appHandler.HandleAdminAppRemove))
+
 	userBanHandler := userban.NewUserBanHandler(userStore, notifier)
 	adminGroup.Get("/user-bans", handler.Typed(userBanHandler.HandleUserBanList))
 	adminGroup.Post("/user-bans", handler.TypedWithBody(userBanHandler.HandleUserBanCreate))
 	adminGroup.Delete("/user-bans/{userID}/{feature}", handler.Typed(userBanHandler.HandleUserBanDelete))
+
+	adminGroup.Get("/popups", handler.Typed(userPopupHandler.HandleAdminPopupList))
+	adminGroup.Post("/popups", handler.TypedWithBody(userPopupHandler.HandleAdminPopupCreate))
+	adminGroup.Delete("/popups/{popupID}", handler.Typed(userPopupHandler.HandleAdminPopupDelete))
 
 	userBadgeHandler := userbadge.NewUserBadgeHandler(userStore)
 	adminGroup.Get("/user-badges", handler.Typed(userBadgeHandler.HandleUserBadgeGrantList))
@@ -672,6 +696,7 @@ func (s *APIServer) RegisterRoutes(
 
 	appGroup.AllowAPITokenWithoutScope().Post("/discord-api",
 		handler.TypedWithBody(discordAPIHandler.HandleDiscordAPIRequest),
+		app.RequireApprovedApp,
 		handler.RateLimitByUser(30, time.Minute),
 	)
 }

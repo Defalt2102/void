@@ -23,6 +23,9 @@ import {
   AutoRejectedBundleReviewListResponse,
   PendingBundleReview,
   UserBadgeGrantListResponse,
+  AdminAppListResponse,
+  AdminPopupListResponse,
+  UserPopupListResponse,
   UserBanListResponse,
   EventListenerGetResponse,
   EventListenerListResponse,
@@ -304,6 +307,43 @@ export function useOpenBundleReportsQuery() {
     queryKey: ["admin", "bundle-reports"],
     queryFn: () =>
       apiRequest<OpenBundleReportListResponse>(`/v1/admin/bundle-reports`),
+  });
+}
+
+// useUserPopupsQuery are the messages from the admins the user hasn't closed
+// yet.
+export function useUserPopupsQuery(enabled: boolean) {
+  return useQuery({
+    queryKey: ["users", "@me", "popups"],
+    queryFn: () => apiRequest<UserPopupListResponse>(`/v1/users/@me/popups`),
+    enabled,
+    refetchInterval: 5 * 60_000,
+  });
+}
+
+// useAdminPopupsQuery are all popups, which only admins can see.
+export function useAdminPopupsQuery() {
+  return useQuery({
+    queryKey: ["admin", "popups"],
+    queryFn: () => apiRequest<AdminPopupListResponse>(`/v1/admin/popups`),
+  });
+}
+
+// useAdminAppsQuery are everyone's apps, which only admins can see.
+export function useAdminAppsQuery() {
+  return useQuery({
+    queryKey: ["admin", "apps"],
+    queryFn: () => apiRequest<AdminAppListResponse>(`/v1/admin/apps`),
+  });
+}
+
+// useAdminAppEntitiesQuery are the names of what's in anyone's app.
+export function useAdminAppEntitiesQuery(appId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["admin", "apps", appId, "entities"],
+    queryFn: () =>
+      apiRequest<AppEntityListResponse>(`/v1/admin/apps/${appId}/entities`),
+    enabled,
   });
 }
 

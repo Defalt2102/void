@@ -279,6 +279,7 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		UserLimits:            cfg.UserLimits,
 		AssistantMaxRepairs:   cfg.Assistant.MaxRepairs,
 		AdminUserIDs:          cfg.App.AdminUserIDs,
+		RequireAppApproval:    cfg.App.RequireAppApproval,
 		HTTPClient:            httpClient,
 		SharedBot:             sharedBot,
 		SharedBotClientSecret: cmp.Or(cfg.SharedBot.ClientSecret, cfg.Discord.ClientSecret),

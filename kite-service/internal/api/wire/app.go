@@ -17,6 +17,9 @@ type App struct {
 	Description    null.String `json:"description"`
 	Enabled        bool        `json:"enabled"`
 	DisabledReason null.String `json:"disabled_reason"`
+	// ReviewStatus is "approved", "pending" while an admin has to approve the
+	// app, or "blocked" when an admin stopped it. Only approved apps can run.
+	ReviewStatus string `json:"review_status"`
 	// DiscordID is empty for apps on the Voidlink bot, which have no bot of
 	// their own.
 	DiscordID string `json:"discord_id"`
@@ -212,6 +215,7 @@ func AppToWire(app *model.App) *App {
 		Description:    app.Description,
 		Enabled:        app.Enabled,
 		DisabledReason: app.DisabledReason,
+		ReviewStatus:   string(app.ReviewStatus),
 		DiscordID:      app.DiscordID,
 		AvatarURL:      appAvatarURL(app),
 		DiscordStatus:  status,

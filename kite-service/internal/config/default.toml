@@ -9,6 +9,10 @@ strict_cookies = true
 
 [app]
 public_base_url = "http://localhost:3000"
+# The Voidlink user IDs of the admins.
+admin_user_ids = []
+# New apps only run once an admin approves them.
+require_app_approval = false
 
 [user_limits]
 max_apps_per_user = 10

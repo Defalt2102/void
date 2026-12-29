@@ -50,6 +50,7 @@ type App struct {
 	DiscordGuildID          pgtype.Text
 	Ref                     pgtype.Text
 	DiscordAvatar           pgtype.Text
+	ReviewStatus            string
 }
 
 type AppIntegration struct {
@@ -559,6 +560,21 @@ type UserBan struct {
 	Reason         string
 	BannedByUserID pgtype.Text
 	CreatedAt      pgtype.Timestamp
+}
+
+type UserPopup struct {
+	ID              string
+	Title           string
+	Content         string
+	UserID          pgtype.Text
+	CreatedByUserID pgtype.Text
+	CreatedAt       pgtype.Timestamp
+}
+
+type UserPopupRead struct {
+	PopupID string
+	UserID  string
+	ReadAt  pgtype.Timestamp
 }
 
 type Variable struct {

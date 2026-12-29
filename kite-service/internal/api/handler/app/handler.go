@@ -25,6 +25,7 @@ type AppHandler struct {
 	tokenCrypt *util.SymmetricCrypt
 	// appStateManager reaches the Voidlink bot for apps on it.
 	appStateManager store.AppStateManager
+	review          ReviewConfig
 }
 
 func NewAppHandler(
@@ -33,6 +34,7 @@ func NewAppHandler(
 	maxAppsPerUser int,
 	tokenCrypt *util.SymmetricCrypt,
 	appStateManager store.AppStateManager,
+	review ReviewConfig,
 ) *AppHandler {
 	return &AppHandler{
 		appStore:       appStore,
@@ -41,6 +43,7 @@ func NewAppHandler(
 		tokenCrypt:     tokenCrypt,
 
 		appStateManager: appStateManager,
+		review:          review,
 	}
 }
 
@@ -103,7 +106,7 @@ func (h *AppHandler) HandleAppCreate(c *handler.Context, req wire.AppCreateReque
 		ID:               util.UniqueID(),
 		Name:             appInfo.Name,
 		Description:      appInfo.Description,
-		Enabled:          true,
+		ReviewStatus:     h.review.NewAppStatus(c.Session.UserID),
 		OwnerUserID:      c.Session.UserID,
 		CreatorUserID:    c.Session.UserID,
 		DiscordToken:     encryptedToken,
@@ -125,11 +128,18 @@ func (h *AppHandler) HandleAppCreate(c *handler.Context, req wire.AppCreateReque
 		return nil, fmt.Errorf("failed to create app: %w", err)
 	}
 
+	if app.ReviewStatus == model.AppReviewStatusPending {
+		h.review.Notifier.AppPending(app)
+	}
+
 	return wire.AppToWire(app), nil
 }
 
 func (h *AppHandler) HandleAppUpdate(c *handler.Context, req wire.AppUpdateRequest) (*wire.AppUpdateResponse, error) {
 	if req.Enabled && !c.App.Enabled {
+		if err := checkApproved(c.App); err != nil {
+			return nil, err
+		}
 		if err := h.checkOwnerNotBanned(c); err != nil {
 			return nil, err
 		}
@@ -251,6 +261,9 @@ func (h *AppHandler) HandleAppSwitchToCustom(c *handler.Context, req wire.AppSwi
 	if c.SharedAppMember == nil {
 		return nil, handler.ErrForbidden("kite_bot_missing", "Add the Voidlink bot to your server again to switch this app.")
 	}
+	if err := checkApproved(c.App); err != nil {
+		return nil, err
+	}
 	// So a banned owner can't get the app running again through someone else.
 	if err := h.checkOwnerNotBanned(c); err != nil {
 		return nil, err
@@ -344,7 +357,8 @@ func (h *AppHandler) HandleAppTokenUpdate(c *handler.Context, req wire.AppTokenU
 		Description:   c.App.Description,
 		DiscordToken:  encryptedToken,
 		DiscordStatus: c.App.DiscordStatus,
-		// A new token starts the app and resets why it was stopped.
+		// A new token starts the app and resets why it was stopped, unless the
+		// admins don't let it run.
 		Enabled:        true,
 		DisabledReason: null.String{},
 		UpdatedAt:      time.Now().UTC(),
@@ -382,15 +396,22 @@ func (h *AppHandler) HandleAppDelete(c *handler.Context) (*wire.AppDeleteRespons
 		return nil, handler.ErrForbidden("missing_permissions", "You don't have permissions to delete this app")
 	}
 
+	if err := h.deleteApp(c); err != nil {
+		return nil, err
+	}
+
+	return &wire.AppDeleteResponse{}, nil
+}
+
+func (h *AppHandler) deleteApp(c *handler.Context) error {
 	if c.App.IsShared() {
 		h.removeSharedCommands(c)
 	}
 
 	if err := h.appStore.DeleteApp(c.Context(), c.App.ID); err != nil {
-		return nil, fmt.Errorf("failed to delete app: %w", err)
+		return fmt.Errorf("failed to delete app: %w", err)
 	}
-
-	return &wire.AppDeleteResponse{}, nil
+	return nil
 }
 
 // removeSharedCommands removes the commands of an app on the Voidlink bot from its

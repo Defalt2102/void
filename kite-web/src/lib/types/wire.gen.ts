@@ -5,6 +5,40 @@ import { ConfigValues as PluginConfigValues, Metadata as PluginMetadata, Config 
 interface Empty {}
 
 //////////
+// source: admin_app.go
+
+/**
+ * AdminApp is anyone's app with its owner, for the admins.
+ */
+export interface AdminApp {
+  app: App;
+  owner?: User;
+}
+export type AdminAppListResponse = (AdminApp | undefined)[];
+export type AdminAppApproveResponse = App;
+/**
+ * AdminAppBlockRequest stops an app until an admin approves it again.
+ */
+export interface AdminAppBlockRequest {
+  /**
+   * Reason is shown to the owner.
+   */
+  reason: string;
+}
+export type AdminAppBlockResponse = App;
+/**
+ * AdminAppRemoveRequest deletes an app and everything in it for good.
+ */
+export interface AdminAppRemoveRequest {
+  /**
+   * Reason is sent to the owner.
+   */
+  reason: string;
+}
+export interface AdminAppRemoveResponse {
+}
+
+//////////
 // source: api_token.go
 
 /**
@@ -79,6 +113,11 @@ export interface App {
   description: null | string;
   enabled: boolean;
   disabled_reason: null | string;
+  /**
+   * ReviewStatus is "approved", "pending" while an admin has to approve the
+   * app, or "blocked" when an admin stopped it. Only approved apps can run.
+   */
+  review_status: string;
   /**
    * DiscordID is empty for apps on the Voidlink bot, which have no bot of
    * their own.
@@ -2114,6 +2153,56 @@ export interface UserBanCreateRequest {
 }
 export type UserBanCreateResponse = UserBan;
 export interface UserBanDeleteResponse {
+}
+
+//////////
+// source: user_popup.go
+
+/**
+ * UserPopup is a message from the admins that the user hasn't closed yet.
+ */
+export interface UserPopup {
+  id: string;
+  title: string;
+  content: string;
+  created_at: string /* RFC3339 */;
+}
+export type UserPopupListResponse = (UserPopup | undefined)[];
+export interface UserPopupReadResponse {
+}
+/**
+ * AdminPopup is a popup with who it's for, for the admins.
+ */
+export interface AdminPopup {
+  id: string;
+  title: string;
+  content: string;
+  /**
+   * UserID is who it's for, null for everyone.
+   */
+  user_id: null | string;
+  user_display_name: string;
+  user_discord_username: string;
+  /**
+   * Reads is how many users closed it.
+   */
+  reads: number /* int */;
+  created_at: string /* RFC3339 */;
+}
+export type AdminPopupListResponse = (AdminPopup | undefined)[];
+export interface AdminPopupCreateRequest {
+  title: string;
+  content: string;
+  /**
+   * Everyone sends it to all users. Otherwise Recipient is the Discord ID or
+   * username of who gets it.
+   */
+  everyone: boolean;
+  recipient?: string;
+}
+export interface AdminPopupCreateResponse {
+}
+export interface AdminPopupDeleteResponse {
 }
 
 //////////

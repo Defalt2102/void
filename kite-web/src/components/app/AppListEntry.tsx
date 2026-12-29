@@ -33,7 +33,13 @@ export default function AppListEntry({ app }: { app: App }) {
                 variant={app.token_invalid ? "destructive" : "secondary"}
                 className="whitespace-nowrap"
               >
-                {app.token_invalid ? "Token invalid" : "Stopped"}
+                {app.review_status === "pending"
+                  ? "Waiting for approval"
+                  : app.review_status === "blocked"
+                    ? "Disabled by an admin"
+                    : app.token_invalid
+                      ? "Token invalid"
+                      : "Stopped"}
               </Badge>
             )}
             {app.enabled && app.no_credits && (

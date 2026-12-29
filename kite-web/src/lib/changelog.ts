@@ -17,6 +17,13 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-29",
+    title: "New apps are approved by an admin",
+    description:
+      "An admin of Voidlink now approves new apps before they can run. You can set your app up in the meantime, and it starts by itself once it's approved. Apps you already have keep running. If an admin disables an app, its owner sees why, and admins can send you messages that show up in Voidlink.",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/managing-your-app#approval`,
+  },
+  {
+    date: "2026-12-29",
     title: "An AI chatbot if you host Voidlink yourself",
     description:
       "If you host Voidlink yourself, you can add a character that chats with your members, like Nuggette, the maid of the Nugget Guild. It answers mentions, replies and AI channels, remembers members and the lore of the server, and lets everyone see and delete what it knows about them. It works with Runpod, services with an API like OpenAI's, and Ollama, and it's off until you set it up.",

@@ -15,8 +15,10 @@ type App struct {
 	Description    null.String
 	Enabled        bool
 	DisabledReason null.String
-	OwnerUserID    string
-	CreatorUserID  string
+	// ReviewStatus is whether the admins let the app run.
+	ReviewStatus  AppReviewStatus
+	OwnerUserID   string
+	CreatorUserID string
 	// DiscordToken and DiscordID are the app's own bot, empty for shared apps.
 	DiscordToken  string
 	DiscordID     string
@@ -58,6 +60,25 @@ type App struct {
 	// CreditNoticesEnabled is whether the owner gets a DM from the bot when
 	// the app used 80% or all of its credits for the month.
 	CreditNoticesEnabled bool
+}
+
+// AppReviewStatus is whether the admins let an app run. Only approved apps can
+// be enabled.
+type AppReviewStatus string
+
+const (
+	// AppReviewStatusPending apps wait for an admin to approve them.
+	AppReviewStatusPending  AppReviewStatus = "pending"
+	AppReviewStatusApproved AppReviewStatus = "approved"
+	// AppReviewStatusBlocked apps were stopped by an admin, and only an admin
+	// can start them again.
+	AppReviewStatusBlocked AppReviewStatus = "blocked"
+)
+
+// AppWithOwner is an app with the user it belongs to, for the admins.
+type AppWithOwner struct {
+	App   *App
+	Owner *User
 }
 
 // AppBotType is whose bot an app runs on.
@@ -126,6 +147,10 @@ const AppDisabledReasonSharedBotRemoved = "The Voidlink bot was removed from thi
 // AppDisabledReasonOwnerBanned is the reason the apps of a user Voidlink banned
 // are stopped. Unbanning them starts the apps stopped for this reason again.
 const AppDisabledReasonOwnerBanned = "Voidlink banned the owner of this app"
+
+// AppDisabledReasonPending is the reason an app is disabled until an admin
+// approves it.
+const AppDisabledReasonPending = "An admin of Voidlink has to approve this app before it can run"
 
 // HasInvalidToken reports whether the app was disabled because Discord doesn't
 // accept its token.

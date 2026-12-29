@@ -3,13 +3,15 @@ import { useRouter } from "next/router";
 import { cn } from "@/lib/utils";
 
 const pages = [
+  { href: "/admin/apps", label: "Apps" },
   { href: "/admin/reviews", label: "Reviews" },
   { href: "/admin/reports", label: "Reports" },
+  { href: "/admin/popups", label: "Popups" },
   { href: "/admin/bans", label: "Bans" },
   { href: "/admin/badges", label: "Badges" },
 ];
 
-// AdminNav switches between the pages where admins moderate the marketplace.
+// AdminNav switches between the pages where admins moderate Voidlink.
 export default function AdminNav() {
   const router = useRouter();
 
