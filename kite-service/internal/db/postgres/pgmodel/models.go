@@ -198,6 +198,72 @@ type BundleVersion struct {
 	Notes     string
 }
 
+type ChatbotChannel struct {
+	AppID        string
+	ChannelID    string
+	GuildID      string
+	Settings     []byte
+	Tracked      bool
+	Summary      string
+	SummaryUntil int64
+	ClearedUntil int64
+}
+
+type ChatbotGuild struct {
+	AppID    string
+	GuildID  string
+	Settings []byte
+}
+
+type ChatbotMemory struct {
+	AppID      string
+	ID         string
+	GuildID    string
+	UserID     string
+	ChannelID  string
+	MessageID  int64
+	Content    string
+	Explicit   bool
+	Confidence float64
+	Relevance  float64
+	CreatedAt  pgtype.Timestamp
+	UpdatedAt  pgtype.Timestamp
+}
+
+type ChatbotMessage struct {
+	AppID      string
+	ID         int64
+	GuildID    string
+	ChannelID  string
+	AuthorID   string
+	AuthorName string
+	FromSelf   bool
+	Content    string
+	ReplyToID  int64
+	CreatedAt  pgtype.Timestamp
+}
+
+type ChatbotOptOut struct {
+	AppID  string
+	UserID string
+}
+
+type ChatbotUsage struct {
+	ID           int64
+	AppID        string
+	GuildID      string
+	ChannelID    string
+	UserID       string
+	Purpose      string
+	Model        string
+	Status       string
+	InputTokens  int64
+	OutputTokens int64
+	CostUsd      float64
+	LatencyMs    int64
+	CreatedAt    pgtype.Timestamp
+}
+
 type Collaborator struct {
 	UserID    string
 	AppID     string

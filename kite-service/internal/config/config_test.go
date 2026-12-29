@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/go-playground/validator/v10"
+	"github.com/kitecloud/kite/kite-service/pkg/plugin/chatbot"
 
 	tomlparser "github.com/knadh/koanf/parsers/toml"
 	"github.com/knadh/koanf/providers/rawbytes"
@@ -207,5 +208,44 @@ func TestBillingSaleWithoutCode(t *testing.T) {
 	}
 	if err := validator.New(validator.WithRequiredStructEnabled()).Struct(BillingSaleConfig{Code: "BW"}); err == nil {
 		t.Error("a sale with a code but no percent or end should fail validation")
+	}
+}
+
+// The chatbot is off, sends nothing and spends nothing until it's set up.
+func TestDefaultChatbot(t *testing.T) {
+	cfg := unmarshalDefaults(t).Chatbot
+	if cfg.Enabled || cfg.LiveRequests || len(cfg.AppIDs) != 0 || len(cfg.GuildIDs) != 0 {
+		t.Errorf("the chatbot isn't off by default: %+v", cfg)
+	}
+	if err := cfg.Validate(); err != nil {
+		t.Errorf("the default chatbot config isn't valid: %v", err)
+	}
+	if cfg.Behavior.Debounce != 2*time.Second || cfg.Behavior.UserCooldown != 5*time.Second {
+		t.Errorf("unexpected chatbot times: %+v", cfg.Behavior)
+	}
+	if m := cfg.Models[cfg.Model]; m.APIKeyEnv != "RUNPOD_API_KEY" || m.InputPrice >= 0 || m.OutputPrice >= 0 {
+		t.Errorf("unexpected default chatbot model: %+v", m)
+	}
+}
+
+func TestChatbotFromEnv(t *testing.T) {
+	t.Setenv("KITE_CHATBOT__ENABLED", "true")
+	t.Setenv("KITE_CHATBOT__APP_IDS", "a,b")
+	t.Setenv("KITE_CHATBOT__MODELS__COGITO__INPUT_PRICE", "0.5")
+	t.Setenv("KITE_CHATBOT__LIMITS__DAILY_COST_USD", "2.5")
+	k, err := loadBase(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cfg Config
+	if err := k.UnmarshalWithConf("", &cfg, koanf.UnmarshalConf{Tag: "toml"}); err != nil {
+		t.Fatal(err)
+	}
+	c := cfg.Chatbot
+	if !c.Enabled || !slices.Equal(chatbot.NewPlugin(c, nil).AppIDs(), []string{"a", "b"}) || c.Limits.DailyCostUSD != 2.5 {
+		t.Errorf("the environment isn't used: %+v", c)
+	}
+	if m := c.Models["cogito"]; m.InputPrice != 0.5 || m.OutputPrice != -1 || m.Provider != "runpod" {
+		t.Errorf("unexpected model: %+v", m)
 	}
 }

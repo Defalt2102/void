@@ -16,6 +16,13 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-29",
+    title: "An AI chatbot if you host Voidlink yourself",
+    description:
+      "If you host Voidlink yourself, you can add a character that chats with your members, like Nuggette, the maid of the Nugget Guild. It answers mentions, replies and AI channels, remembers members and the lore of the server, and lets everyone see and delete what it knows about them. It works with Runpod, services with an API like OpenAI's, and Ollama, and it's off until you set it up.",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/chatbot`,
+  },
+  {
     date: "2026-12-24",
     title: "The docs are part of Voidlink",
     description:

@@ -7,6 +7,7 @@ import (
 
 	"github.com/go-playground/validator/v10"
 	"github.com/kitecloud/kite/kite-service/internal/model"
+	"github.com/kitecloud/kite/kite-service/pkg/plugin/chatbot"
 )
 
 type Config struct {
@@ -25,6 +26,7 @@ type Config struct {
 	Billing    BillingConfig    `toml:"billing"`
 	Encryption EncryptionConfig `toml:"encryption"`
 	HTTP       HTTPConfig       `toml:"http"`
+	Chatbot    chatbot.Config   `toml:"chatbot"`
 	Debug      DebugConfig      `toml:"debug"`
 	// Voidlink's own registration at the services of integrations, by
 	// integration ID, like [integrations.erlc].
@@ -44,6 +46,11 @@ func (cfg *Config) Validate() error {
 	validate := validator.New(validator.WithRequiredStructEnabled())
 	if err := validate.Struct(cfg); err != nil {
 		return err
+	}
+	if cfg.Chatbot.Enabled {
+		if err := cfg.Chatbot.Validate(); err != nil {
+			return err
+		}
 	}
 	return cfg.Billing.validate(time.Now())
 }

@@ -52,6 +52,9 @@ type EventType string
 
 const (
 	EventTypeMessageCreate         EventType = "message_create"
+	EventTypeMessageUpdate         EventType = "message_update"
+	EventTypeMessageDelete         EventType = "message_delete"
+	EventTypeMessageDeleteBulk     EventType = "message_delete_bulk"
 	EventTypeMessageReactionAdd    EventType = "message_reaction_add"
 	EventTypeMessageReactionRemove EventType = "message_reaction_remove"
 )

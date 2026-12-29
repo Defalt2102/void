@@ -54,3 +54,7 @@ Use `/starboard enable` to set it up. By default only members with the `Administ
 Each server has one starboard, running `/starboard enable` again replaces its settings. Use `/starboard disable` to turn it off.
 
 When a message reaches the threshold, the bot posts its text, author and a `Go to Message` button in the starboard channel. More reactions update the count on that post. Removing reactions doesn't lower the count, and attachments aren't copied.
+
+## AI chatbot
+
+Lets a character with its own personality and memory chat with your members. Only people who host Voidlink themselves can set it up, see [AI chatbot](../guides/chatbot.md).

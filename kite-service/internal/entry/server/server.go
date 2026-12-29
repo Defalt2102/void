@@ -31,6 +31,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/pkg/flow"
 	"github.com/kitecloud/kite/kite-service/pkg/js"
 	"github.com/kitecloud/kite/kite-service/pkg/plugin"
+	"github.com/kitecloud/kite/kite-service/pkg/plugin/chatbot"
 	"github.com/kitecloud/kite/kite-service/pkg/plugin/counting"
 	"github.com/kitecloud/kite/kite-service/pkg/plugin/starboard"
 	"github.com/kitecloud/kite/kite-service/pkg/provider"
@@ -135,6 +136,11 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		counting.NewCountingPlugin(),
 		starboard.NewStarboardPlugin(),
 	)
+	var chatbotPlugin *chatbot.Plugin
+	if cfg.Chatbot.Enabled {
+		chatbotPlugin = chatbot.NewPlugin(cfg.Chatbot, pg)
+		pluginRegistry.Register(chatbotPlugin)
+	}
 
 	planManager := plan.NewPlanManager(pg, pg, pg, pg, plan.PlansFromConfig(cfg.Billing.Plans), plan.PlanManagerConfig{
 		DiscordBotToken:      cfg.Discord.BotToken,
@@ -246,6 +252,9 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		planManager.Run(ctx)
 		usage.Run(ctx)
 		commandManager.Run(ctx)
+		if chatbotPlugin != nil {
+			addChatbotToApps(ctx, pg, chatbotPlugin)
+		}
 
 		if cfg.OpenAI.APIKey != "" && cfg.Prescreen.Model != "" {
 			go prescreen.New(&openaiClient, cfg.Prescreen.Model, pg, notifier).Run(ctx)

@@ -117,3 +117,109 @@ feature_max_scheduled_event_listeners = 5
 feature_min_schedule_interval_seconds = 300
 feature_max_webhook_event_listeners = 5
 feature_max_ai_prompts_per_month = 2
+
+# The AI chatbot, a character that talks with the members of a server. See
+# kite-docs/docs/guides/chatbot.md for how to set it up.
+[chatbot]
+enabled = false
+# Nothing is sent to a model, and nothing can cost money, until this is true.
+live_requests = false
+# Which apps get the chatbot, and in which servers it answers. Everyone in
+# them uses your API key, so nothing is allowed unless it's listed.
+app_ids = []
+guild_ids = []
+# The model servers use unless an admin picks another one from chatbot.models.
+model = "cogito"
+# A copy of pkg/plugin/chatbot/nuggette.toml with your changes. Empty uses the
+# built-in one.
+personality_file = ""
+
+[chatbot.generation]
+# Only the parameters a model's service supports are sent.
+temperature = 0.85
+top_p = 0.92
+top_k = 50
+repetition_penalty = 1.05
+max_tokens = 300
+reasoning = false
+
+# How many tokens each part of a prompt can have. Tokens are estimated, a bit
+# too high rather than too low.
+[chatbot.context]
+budget = 16384
+system = 1500
+server_lore = 1000
+personal_memory = 1000
+summary = 1000
+recent_messages = 10000
+current_message = 1000
+output_reserve = 300
+formatting = 584
+# The last messages of the channel, and the author's older ones on the topic.
+channel_messages = 50
+author_messages = 10
+
+[chatbot.memory]
+# Remember facts by itself, in the request that updates a channel's summary.
+learn = true
+min_confidence = 0.7
+# Update the summary after this many new messages, which is one more request.
+summary_every = 30
+per_member = 20
+per_server = 100
+max_recalled = 10
+# Messages are deleted after this many days. 0 keeps them.
+retention_days = 30
+
+[chatbot.behavior]
+debounce = "2s"
+user_cooldown = "5s"
+request_timeout = "90s"
+# The least time between two times it joins in without being asked.
+spontaneous_cooldown = "10m"
+
+# For all servers together. 0 turns a limit off. Days and months are in UTC.
+[chatbot.limits]
+daily_requests = 500
+monthly_requests = 5000
+daily_tokens = 1_000_000
+monthly_tokens = 10_000_000
+daily_cost_usd = 1.0
+monthly_cost_usd = 10.0
+
+# provider is runpod, openai (any service with OpenAI's chat completions),
+# ollama or mock. The API key is read from the environment variable
+# api_key_env names. Prices are in USD per million tokens, and a model isn't
+# used while they're negative.
+[chatbot.models.cogito]
+provider = "runpod"
+base_url = "https://api.runpod.ai/v2/deep-cogito-v2-llama-70b"
+api_key_env = "RUNPOD_API_KEY"
+# prompt is what Runpod's public endpoints document. messages sends the chat as
+# it is, and vllm also supports repetition_penalty and stream.
+input_format = "prompt"
+# sync uses /runsync, async uses /run. Both poll /status if it takes longer.
+mode = "sync"
+stream = false
+# What Runpod says this model costs is contradictory, so look it up and set it.
+input_price = -1
+output_price = -1
+
+# [chatbot.models.ollama]
+# provider = "ollama"
+# base_url = "http://localhost:11434"
+# model = "llama3.3:70b"
+# stream = true
+
+# [chatbot.models.other]
+# provider = "openai"
+# base_url = "https://api.example.com/v1"
+# model = "..."
+# api_key_env = "OTHER_API_KEY"
+# stream = true
+# input_price = -1
+# output_price = -1
+
+# Answers with a fixed text and sends nothing, to try the chatbot out.
+[chatbot.models.mock]
+provider = "mock"

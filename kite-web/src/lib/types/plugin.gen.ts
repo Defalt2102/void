@@ -48,6 +48,9 @@ export type EventSource = string;
 export const EventSourceDiscord: EventSource = "discord";
 export type EventType = string;
 export const EventTypeMessageCreate: EventType = "message_create";
+export const EventTypeMessageUpdate: EventType = "message_update";
+export const EventTypeMessageDelete: EventType = "message_delete";
+export const EventTypeMessageDeleteBulk: EventType = "message_delete_bulk";
 export const EventTypeMessageReactionAdd: EventType = "message_reaction_add";
 export const EventTypeMessageReactionRemove: EventType = "message_reaction_remove";
 export interface Command {
