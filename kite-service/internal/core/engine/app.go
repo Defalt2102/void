@@ -567,6 +567,18 @@ func (a *App) claimTimer(resumePoint *model.ResumePoint, session *state.State, r
 		return nil, false
 	}
 
+	// Before the timer is deleted, so a shutdown can't lose its flow. A timer
+	// that's kept resumes after the restart.
+	if !a.env.running.start() {
+		return nil, false
+	}
+	claimed := false
+	defer func() {
+		if !claimed {
+			a.env.running.done()
+		}
+	}()
+
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 
@@ -584,7 +596,9 @@ func (a *App) claimTimer(resumePoint *model.ResumePoint, session *state.State, r
 		return nil, false
 	}
 
+	claimed = true
 	return func() {
+		defer a.env.running.done()
 		a.env.executeFlowAfterSleep(
 			context.Background(),
 			a.id,

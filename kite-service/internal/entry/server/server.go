@@ -37,6 +37,12 @@ import (
 	"github.com/openai/openai-go/v2/option"
 )
 
+// shutdownTimeout is how long a shutdown waits for running flows and API
+// requests. It's shorter than flow.Timeout, as every bot of the process is
+// offline until the restart.
+const shutdownTimeout = 15 * time.Second
+
+// StartServer runs the server until c is done, and then shuts it down.
 func StartServer(c context.Context, cfg *config.Config) error {
 	patchDiscordProxyURL(cfg)
 
@@ -201,11 +207,12 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		if err := sharedGateway.Run(ctx); err != nil {
 			return fmt.Errorf("failed to start the Voidlink bot: %w", err)
 		}
-		engine.RunScheduler(ctx, sharedGateway)
+		engine.RunScheduler(c, sharedGateway)
 		js.Warm(ctx, time.Minute)
 
 		// The API, command deploys and other jobs run in the clusters.
 		<-c.Done()
+		shutdownEngine(engine)
 		return nil
 	}
 
@@ -226,7 +233,7 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		AppBaseURL:             cfg.App.PublicBaseURL,
 	})
 	gateway.Run(ctx)
-	engine.RunScheduler(ctx, gateway)
+	engine.RunScheduler(c, gateway)
 
 	// After the gateways have reconnected, which is when the server is
 	// busiest after a deploy.
@@ -297,10 +304,26 @@ func StartServer(c context.Context, cfg *config.Config) error {
 		notifier,
 	)
 	address := fmt.Sprintf("%s:%d", cfg.API.Host, cfg.API.Port)
-	if err := apiServer.Serve(ctx, address); err != nil {
+	engineDone := make(chan struct{})
+	go func() {
+		defer close(engineDone)
+		<-c.Done()
+		shutdownEngine(engine)
+	}()
+
+	// At the same time as the engine, as webhook requests wait for flows.
+	if err := apiServer.Serve(c, address, shutdownTimeout); err != nil {
 		slog.With("error", err).Error("Failed to start API server")
 		return fmt.Errorf("failed to start API server: %w", err)
 	}
 
+	<-engineDone
 	return nil
+}
+
+func shutdownEngine(engine *engine.Engine) {
+	slog.Info("Shutting down, waiting for running flows")
+	ctx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+	defer cancel()
+	engine.Shutdown(ctx)
 }

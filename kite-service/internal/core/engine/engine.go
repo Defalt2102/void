@@ -33,6 +33,9 @@ type Engine struct {
 	// scheduled listeners are all gone are pruned by the scheduler.
 	scheduledAppsMu sync.Mutex
 	scheduledApps   map[string]*App
+
+	// schedulers are the goroutines of RunScheduler.
+	schedulers sync.WaitGroup
 }
 
 // Env is what the engine runs flows with, for test runs.
@@ -52,6 +55,8 @@ func NewEngine(
 	if env.Waits == nil && env.ResumePointStore != nil {
 		env.Waits = NewWaitTracker(env.ResumePointStore)
 	}
+
+	env.running = newRunningFlows()
 
 	return &Engine{
 		env:           env,
@@ -91,6 +96,24 @@ func (e *Engine) Run(ctx context.Context) {
 			}
 		}
 	}()
+}
+
+// Shutdown waits for the running flows until ctx is done, and starts no new
+// ones. The context of RunScheduler has to be done before.
+func (e *Engine) Shutdown(ctx context.Context) {
+	schedulersDone := make(chan struct{})
+	go func() {
+		e.schedulers.Wait()
+		close(schedulersDone)
+	}()
+	select {
+	case <-schedulersDone:
+	case <-ctx.Done():
+	}
+
+	if left := e.env.running.stop(ctx); left != 0 {
+		slog.Warn("Shutting down while flows still run", slog.Int("flows", left))
+	}
 }
 
 // populate loads entities changed since the last successful poll.
@@ -411,6 +434,10 @@ func (e *Engine) scheduledEventListeners() []*EventListener {
 
 // HandleEvent blocks until the event is handled by the corresponding app.
 func (e *Engine) HandleEvent(appID string, session *state.State, event gateway.Event) {
+	if e.env.running.isStopping() {
+		return
+	}
+
 	lockStart := time.Now()
 	e.RLock()
 	app := e.apps[appID]

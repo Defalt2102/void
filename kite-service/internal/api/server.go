@@ -152,7 +152,9 @@ func NewAPIServer(
 	return s
 }
 
-func (s *APIServer) Serve(ctx context.Context, address string) error {
+// Serve blocks until ctx is done and the open requests are answered, for up to
+// shutdownTimeout.
+func (s *APIServer) Serve(ctx context.Context, address string, shutdownTimeout time.Duration) error {
 	appHandler := cors.New(cors.Options{
 		AllowedOrigins:   []string{s.config.AppPublicBaseURL},
 		AllowCredentials: true,
@@ -188,17 +190,19 @@ func (s *APIServer) Serve(ctx context.Context, address string) error {
 	}
 
 	slog.With("address", address).Info("Starting API server")
-	if err := s.server.ListenAndServe(); err != nil {
+	serveErr := make(chan error, 1)
+	go func() { serveErr <- s.server.ListenAndServe() }()
+
+	select {
+	case err := <-serveErr:
 		return err
+	case <-ctx.Done():
 	}
 
-	return nil
-}
-
-func (s *APIServer) Shutdown(ctx context.Context) error {
-	if err := s.server.Shutdown(ctx); err != nil {
-		return err
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+	defer cancel()
+	if err := s.server.Shutdown(shutdownCtx); err != nil {
+		slog.With("error", err).Warn("Shutting down while API requests are still open")
 	}
-
 	return nil
 }
