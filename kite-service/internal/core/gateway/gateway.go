@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"math/rand/v2"
 	"net/http"
 	"sync"
 	"sync/atomic"
@@ -124,24 +125,14 @@ func (g *Gateway) currentApp() *model.App {
 // ctx is cancelled the connection was replaced or closed on purpose, so its
 // errors don't disable the app.
 func (g *Gateway) startGateway(session *state.State, ctx context.Context) {
-	intents, err := g.computeIntents(ctx, session)
+	intents, err := g.computeIntentsWithRetry(ctx, session)
 	if ctx.Err() != nil {
 		return
 	}
 	if err != nil {
-		var httpErr *httputil.HTTPError
-		if errors.As(err, &httpErr) && httpErr.Status == http.StatusUnauthorized {
-			g.createLogEntry(model.LogLevelError, model.AppDisabledReasonInvalidToken)
-			g.disableApp(model.AppDisabledReasonInvalidToken)
-			return
-		}
-
-		g.createLogEntry(model.LogLevelError, fmt.Sprintf("Failed to get app intents: %v", err))
-		slog.Error(
-			"Failed to get app intents",
-			slog.String("app_id", g.appID),
-			slog.String("error", err.Error()),
-		)
+		// Only an invalid token gets here, everything else is retried.
+		g.createLogEntry(model.LogLevelError, model.AppDisabledReasonInvalidToken)
+		g.disableApp(model.AppDisabledReasonInvalidToken)
 		return
 	}
 
@@ -238,6 +229,48 @@ func connectErrorReason(err error) string {
 		}
 	}
 	return fmt.Sprintf("Failed to connect to gateway: %v", err)
+}
+
+const (
+	intentsRetryMin = 5 * time.Second
+	intentsRetryMax = 5 * time.Minute
+)
+
+// computeIntentsWithRetry is computeIntents for a new connection. It retries
+// until ctx is done, as nothing else reconnects the app after an outage of
+// Discord. An invalid token is returned right away.
+func (g *Gateway) computeIntentsWithRetry(ctx context.Context, session *state.State) (gateway.Intents, error) {
+	delay := intentsRetryMin
+	for attempt := 1; ; attempt++ {
+		intents, err := g.computeIntents(ctx, session)
+		if err == nil || isUnauthorized(err) || ctx.Err() != nil {
+			return intents, err
+		}
+
+		// Only once, or a long outage would fill the app's logs.
+		if attempt == 1 {
+			g.createLogEntry(model.LogLevelError, fmt.Sprintf("Failed to get app intents, trying again: %v", err))
+		}
+		slog.Error(
+			"Failed to get app intents, trying again",
+			slog.String("app_id", g.appID),
+			slog.Int("attempt", attempt),
+			slog.String("error", err.Error()),
+		)
+
+		// Spread out, as an outage hits every app at once.
+		select {
+		case <-ctx.Done():
+			return 0, ctx.Err()
+		case <-time.After(delay + rand.N(delay)):
+		}
+		delay = min(delay*2, intentsRetryMax)
+	}
+}
+
+func isUnauthorized(err error) bool {
+	var httpErr *httputil.HTTPError
+	return errors.As(err, &httpErr) && httpErr.Status == http.StatusUnauthorized
 }
 
 // computeIntents derives the intent set this app should identify with.
