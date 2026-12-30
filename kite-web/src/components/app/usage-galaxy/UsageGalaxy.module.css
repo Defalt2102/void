@@ -56,7 +56,7 @@
 }
 
 /* The block around it. The sidebar changes its width, so it stacks by its own
-   width instead of the screen's. */
+   width instead of the screen's. Stacked, the galaxy comes before the facts. */
 .block {
   container-type: inline-size;
 }
@@ -74,12 +74,27 @@
   .layout {
     padding: 28px;
   }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
 }
 @container (min-width: 800px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    align-items: center;
-    gap: 40px;
+    grid-template-rows: 1fr 1fr;
+    gap: 24px 40px;
     padding: 32px;
+  }
+  .numbers {
+    align-self: end;
+  }
+  .facts {
+    display: block;
+    align-self: start;
+  }
+  .dial {
+    grid-area: 1 / 2 / span 2;
   }
 }

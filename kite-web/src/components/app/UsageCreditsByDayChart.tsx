@@ -62,7 +62,7 @@ export default function UsageCreditsByDayChart() {
       className={cn("site-card overflow-hidden", styles.block)}
     >
       <div className={styles.layout}>
-        <div className="min-w-0">
+        <div className={cn("min-w-0", styles.numbers)}>
           <h2
             id="usage-title"
             className="flex items-center gap-2 text-[15px] font-semibold"
@@ -84,7 +84,7 @@ export default function UsageCreditsByDayChart() {
             </p>
           ) : !ready ? (
             // About as high as the numbers, so little jumps.
-            <div aria-busy className="h-[270px]" />
+            <div aria-busy className="h-[140px]" />
           ) : (
             <>
               <p className="site-title mt-3 text-5xl">{formatNumber(used)}</p>
@@ -136,32 +136,36 @@ export default function UsageCreditsByDayChart() {
                   <ArrowRightIcon className="size-3.5" />
                 </PlansLink>
               )}
-
-              {busiest === null ? (
-                <p className="mt-6 max-w-xs text-sm text-muted-foreground">
-                  No credits used yet this month. Days light up once your bot
-                  runs.
-                </p>
-              ) : (
-                <>
-                  <dl className="mt-6 max-w-sm text-sm">
-                    <Fact name="Busiest day" day={days[busiest]} star />
-                    {quietest !== null && (
-                      <Fact name="Quietest day" day={days[quietest]} />
-                    )}
-                  </dl>
-                  <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-                    The further out a day glows, the more credits it used. The
-                    outer ring is {formatNumber(scaleMax(days))}, the inner one{" "}
-                    {formatNumber(scaleMax(days) / 2)}.
-                    {forecast && " Faint dots are what's expected."}
-                  </p>
-                </>
-              )}
             </>
           )}
         </div>
         <UsageGalaxy days={failed ? undefined : days} className={styles.dial} />
+        {!failed && !ready && <div className="h-[150px]" />}
+        {ready && (
+          <div className={cn("min-w-0", styles.facts)}>
+            {busiest === null ? (
+              <p className="max-w-xs text-sm text-muted-foreground">
+                No credits used yet this month. Days light up once your bot
+                runs.
+              </p>
+            ) : (
+              <>
+                <dl className="max-w-sm text-sm">
+                  <Fact name="Busiest day" day={days[busiest]} star />
+                  {quietest !== null && (
+                    <Fact name="Quietest day" day={days[quietest]} />
+                  )}
+                </dl>
+                <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+                  The further out a day glows, the more credits it used. The
+                  outer ring is {formatNumber(scaleMax(days))}, the inner one{" "}
+                  {formatNumber(scaleMax(days) / 2)}.
+                  {forecast && " Faint dots are what's expected."}
+                </p>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
       {ready && (

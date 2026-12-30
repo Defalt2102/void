@@ -21,7 +21,7 @@ export default function AppOverviewHead() {
           <h1 className="site-title text-2xl [overflow-wrap:anywhere] sm:text-3xl">
             {app ? app.name : <Placeholder className="h-6 w-48" />}
           </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
             <StatusChip appId={app?.id} />
             {installs.length > 0 && (
               <span title="Approximate counts from Discord, updated daily">

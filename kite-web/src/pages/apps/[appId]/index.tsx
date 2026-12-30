@@ -49,12 +49,12 @@ function CustomBotDashboard() {
 
   return (
     <div className={cn(styles.page, "space-y-4 md:space-y-6")}>
-      <AppSetupChecklist />
       <AppOverviewHead />
+      <AppSetupChecklist />
       <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
         <AppResourceCard
           title="Commands"
-          count={entityCounts?.command || 0}
+          count={entityCounts && (entityCounts.command || 0)}
           limit={features?.max_commands}
           actionTitle="Manage commands"
           actionHref={{
@@ -64,7 +64,7 @@ function CustomBotDashboard() {
         />
         <AppResourceCard
           title="Event listeners"
-          count={entityCounts?.event_listener || 0}
+          count={entityCounts && (entityCounts.event_listener || 0)}
           actionTitle="Manage events"
           actionHref={{
             pathname: "/apps/[appId]/events",
@@ -73,7 +73,7 @@ function CustomBotDashboard() {
         />
         <AppResourceCard
           title="Messages"
-          count={entityCounts?.message || 0}
+          count={entityCounts && (entityCounts.message || 0)}
           limit={features?.max_messages}
           actionTitle="Manage messages"
           actionHref={{
