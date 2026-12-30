@@ -231,9 +231,10 @@ export default function TermsOfServicePage() {
         Voidlink if you don&apos;t agree.
       </p>
       <p>
-        If you are a consumer, nothing in these terms takes away the protection
-        of the mandatory laws of the country you live in. If a part of these
-        terms is invalid, the rest stays valid.
+        German law applies, excluding the UN Convention on Contracts for the
+        International Sale of Goods. If you are a consumer, this doesn&apos;t
+        take away the protection of the mandatory laws of the country you live
+        in. If a part of these terms is invalid, the rest stays valid.
       </p>
 
       <h2 id="contact">10. Contact</h2>
