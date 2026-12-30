@@ -121,8 +121,36 @@ func (h *AppStateHandler) HandleStateUserUpdate(c *handler.Context, req wire.Sta
 		return nil, err
 	}
 
-	// So the dashboard shows the new avatar while the bot isn't running. The
-	// gateway would store it on the next USER_UPDATE too.
+	// The gateway would store it on the next USER_UPDATE too.
+	h.storeBotAvatar(c, user)
+
+	return wire.StateUserToWire(user), nil
+}
+
+// HandleStateUserPull reads the bot's user from Discord instead of the cache,
+// for an avatar or banner that was changed in the Developer Portal.
+func (h *AppStateHandler) HandleStateUserPull(c *handler.Context) (*wire.StateUserPullResponse, error) {
+	client, err := h.appStateManager.AppClient(c.Context(), c.App.ID)
+	if errors.Is(err, store.ErrNotFound) {
+		return nil, handler.ErrNotFound("app_not_running", "The app isn't running.")
+	}
+	if err != nil {
+		return nil, fmt.Errorf("failed to get app state: %w", err)
+	}
+
+	user, err := client.WithContext(c.Context()).Me()
+	if err != nil {
+		return nil, fmt.Errorf("failed to get bot user: %w", err)
+	}
+
+	h.storeBotAvatar(c, user)
+
+	return wire.StateUserToWire(user), nil
+}
+
+// storeBotAvatar stores the bot's avatar, so the dashboard shows it while the
+// bot isn't running.
+func (h *AppStateHandler) storeBotAvatar(c *handler.Context, user *discord.User) {
 	avatar := null.NewString(string(user.Avatar), user.Avatar != "")
 	if !c.App.IsShared() && c.App.DiscordAvatar != avatar {
 		if _, err := h.appStore.UpdateAppDiscordAvatar(c.Context(), c.App.ID, avatar); err != nil {
@@ -133,8 +161,6 @@ func (h *AppStateHandler) HandleStateUserUpdate(c *handler.Context, req wire.Sta
 			)
 		}
 	}
-
-	return wire.StateUserToWire(user), nil
 }
 
 func (h *AppStateHandler) HandleStateGuildList(c *handler.Context) (*wire.StateGuildListResponse, error) {

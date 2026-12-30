@@ -79,6 +79,7 @@ import {
   StateGuildProfileUpdateRequest,
   StateGuildProfileUpdateResponse,
   StateUserUpdateRequest,
+  StateUserPullResponse,
   StateUserUpdateResponse,
   SubscriptionManageResponse,
   SubscriptionPlanUpdateRequest,
@@ -1833,6 +1834,24 @@ export function useAppStateUserUpdateMutation(appId: string) {
           client.invalidateQueries({ queryKey: ["apps", appId], exact: true });
           client.invalidateQueries({ queryKey: ["apps"], exact: true });
         }
+      }
+    },
+  });
+}
+
+export function useAppStateUserPullMutation(appId: string) {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: () =>
+      apiRequest<StateUserPullResponse>(`/v1/apps/${appId}/state/user/pull`, {
+        method: "POST",
+      }),
+    onSuccess: (res) => {
+      if (res.success) {
+        client.setQueryData(["apps", appId, "state", "user"], res);
+        client.invalidateQueries({ queryKey: ["apps", appId], exact: true });
+        client.invalidateQueries({ queryKey: ["apps"], exact: true });
       }
     },
   });

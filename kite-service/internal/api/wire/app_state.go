@@ -98,6 +98,8 @@ func (req StateUserUpdateRequest) Validate() error {
 
 type StateUserUpdateResponse = StateUser
 
+type StateUserPullResponse = StateUser
+
 type Guild struct {
 	ID             string      `json:"id"`
 	Name           string      `json:"name"`
