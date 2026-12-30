@@ -35,6 +35,9 @@ import {
   CommandUpdateEnabledResponse,
   CommandUpdateRequest,
   CommandUpdateResponse,
+  PrototypeLoginRequest,
+  PrototypeLoginResponse,
+  PrototypeLogoutResponse,
   EventListenerCreateRequest,
   EventListenerCreateResponse,
   EventListenerDeleteResponse,
@@ -185,6 +188,37 @@ export function useAuthLogoutMutation() {
         queryKey: [],
       });
     },
+  });
+}
+
+// The /prototype page has its own login.
+export function usePrototypeLoginMutation() {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: (req: PrototypeLoginRequest) =>
+      apiRequest<PrototypeLoginResponse>(`/v1/prototype/login`, {
+        method: "POST",
+        body: JSON.stringify(req),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }),
+    onSuccess: (res) => {
+      if (res.success) client.invalidateQueries({ queryKey: ["prototype"] });
+    },
+  });
+}
+
+export function usePrototypeLogoutMutation() {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: () =>
+      apiRequest<PrototypeLogoutResponse>(`/v1/prototype/logout`, {
+        method: "POST",
+      }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ["prototype"] }),
   });
 }
 
