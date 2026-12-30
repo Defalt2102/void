@@ -1,0 +1,526 @@
+/* The look of the public site, shared with VoidSync: near-black violet, a
+   dotted canvas, and rounded blocks. HomeLayout puts .void-site on the page and
+   on <body>, so dialogs and menus get it too. The dashboard doesn't use it. */
+.void-site {
+  --background: 262 58% 96.3%;
+  --foreground: 260 50% 14.1%;
+  --card: 264 100% 99%;
+  --card-foreground: 260 50% 14.1%;
+  --popover: 264 100% 99%;
+  --popover-foreground: 260 50% 14.1%;
+  --primary: 269 61% 49.2%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 262 62% 92.9%;
+  --secondary-foreground: 260 50% 14.1%;
+  --muted: 262 62% 92.9%;
+  --muted-foreground: 261 20% 42%;
+  --accent: 262 62% 92.9%;
+  --accent-foreground: 260 50% 14.1%;
+  --destructive: 349 70% 41.4%;
+  --border: 262 47% 87.5%;
+  --input: 262 47% 87.5%;
+  --ring: 269 61% 49.2%;
+  --ember: 25 91% 34.5%;
+  --dot: 260 38% 79%;
+  /* lg 14px, md 12px, sm 10px */
+  --radius: 0.875rem;
+
+  --site-shadow: 0 1px 0 #fff inset, 0 18px 44px -16px #4b2a8a4d;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+
+  font-family: var(--font-body), sans-serif;
+}
+
+.dark .void-site {
+  --background: 260 52% 5.7%;
+  --foreground: 260 69% 94.9%;
+  --card: 259 41% 10.6%;
+  --card-foreground: 260 69% 94.9%;
+  --popover: 259 41% 10.6%;
+  --popover-foreground: 260 69% 94.9%;
+  --primary: 263 98% 76.5%;
+  --primary-foreground: 261 71% 11%;
+  --secondary: 259 38% 15.9%;
+  --secondary-foreground: 260 69% 94.9%;
+  --muted: 259 38% 15.9%;
+  --muted-foreground: 257 29% 70%;
+  --accent: 259 38% 15.9%;
+  --accent-foreground: 260 69% 94.9%;
+  --destructive: 352 75% 60%;
+  --border: 259 35% 21.6%;
+  --input: 259 35% 21.6%;
+  --ring: 263 98% 76.5%;
+  --ember: 30 100% 71%;
+  --dot: 260 28% 29%;
+
+  --site-shadow: 0 1px 0 #ffffff0d inset, 0 18px 50px -12px #000c;
+}
+
+.void-site ::selection {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* The canvas behind everything. */
+.site-canvas {
+  background-color: hsl(var(--background));
+  background-image: radial-gradient(
+    circle,
+    hsl(var(--dot) / 0.55) 1px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+}
+/* The dots around the pointer light up. HomeLayout moves it. */
+.site-lens {
+  position: absolute;
+  left: -170px;
+  top: -170px;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background-image: radial-gradient(
+    circle,
+    hsl(var(--primary) / 0.95) 1.3px,
+    transparent 1.9px
+  );
+  background-size: 28px 28px;
+  -webkit-mask: radial-gradient(closest-side, #000, transparent);
+  mask: radial-gradient(closest-side, #000, transparent);
+}
+.site-lens[data-on] {
+  opacity: 1;
+}
+
+/* Stars and nebula at the top of every page, like behind VoidSync's sign-in.
+   Painted once and then only moved. */
+.site-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(920px, 110vh);
+  overflow: hidden;
+  pointer-events: none;
+  background: hsl(var(--background));
+  -webkit-mask: linear-gradient(#000 55%, transparent);
+  mask: linear-gradient(#000 55%, transparent);
+}
+.site-sky i {
+  position: absolute;
+  inset: -25%;
+  --k: 0.16;
+}
+.dark .site-sky i {
+  --k: 0.3;
+}
+.site-sky i:nth-child(1) {
+  background: radial-gradient(
+      38% 34% at 30% 36%,
+      oklch(0.6 0.2 300 / var(--k)),
+      transparent
+    ),
+    radial-gradient(
+      22% 26% at 46% 50%,
+      oklch(0.72 0.15 345 / calc(var(--k) * 0.7)),
+      transparent
+    );
+  animation: site-drift 60s ease-in-out infinite alternate;
+}
+.site-sky i:nth-child(2) {
+  background: radial-gradient(
+      34% 40% at 72% 58%,
+      oklch(0.52 0.2 285 / var(--k)),
+      transparent
+    ),
+    radial-gradient(
+      18% 20% at 60% 40%,
+      oklch(0.68 0.16 275 / calc(var(--k) * 0.6)),
+      transparent
+    );
+  animation: site-drift 80s ease-in-out infinite alternate-reverse;
+}
+.site-sky i:nth-child(3) {
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(
+      1.2px 1.2px at 40px 60px,
+      hsl(var(--foreground)),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 190px 25px,
+      hsl(var(--foreground) / 0.7),
+      transparent
+    ),
+    radial-gradient(
+      1.6px 1.6px at 310px 170px,
+      hsl(var(--foreground)),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 120px 230px,
+      hsl(var(--foreground) / 0.6),
+      transparent
+    ),
+    radial-gradient(1.3px 1.3px at 420px 300px, hsl(var(--ember)), transparent),
+    radial-gradient(
+      1px 1px at 250px 330px,
+      hsl(var(--foreground) / 0.8),
+      transparent
+    ),
+    radial-gradient(
+      1.4px 1.4px at 70px 390px,
+      hsl(var(--foreground) / 0.8),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 380px 430px,
+      hsl(var(--foreground) / 0.6),
+      transparent
+    ),
+    radial-gradient(
+      1.2px 1.2px at 480px 110px,
+      hsl(var(--foreground) / 0.7),
+      transparent
+    );
+  background-size: 530px 470px;
+}
+.dark .site-sky i:nth-child(3) {
+  opacity: 0.9;
+}
+.site-sky[data-rest] i {
+  animation-play-state: paused;
+}
+@keyframes site-drift {
+  from {
+    transform: translate(-3%, -2%) rotate(-3deg);
+  }
+  to {
+    transform: translate(3%, 3%) rotate(4deg) scale(1.08);
+  }
+}
+
+/* Page and section titles. The font has a single weight. */
+.void-site .site-title {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* Buttons give way when pressed. Only on the site, see ui-btn in button.tsx. */
+.void-site .ui-btn {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s,
+    transform 0.35s var(--spring);
+}
+.void-site .ui-btn:active {
+  transform: scale(0.95);
+}
+
+/* A surface like a VoidSync block. :where, so utilities can change it. */
+:where(.site-card) {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  box-shadow: var(--site-shadow);
+  transition: border-color 0.25s, transform 0.5s var(--spring);
+}
+.site-card:hover {
+  border-color: color-mix(in srgb, hsl(var(--primary)) 42%, hsl(var(--border)));
+}
+/* A soft light that follows the pointer, see usePointerGlow. */
+.site-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    hsl(var(--primary) / 0.13),
+    transparent 70%
+  );
+}
+@media (hover: hover) {
+  .site-card:hover::before {
+    opacity: 1;
+  }
+  /* A card that is a link as a whole. */
+  .site-card-link:hover {
+    transform: translateY(-4px);
+  }
+}
+.site-card-link:active {
+  transform: scale(0.985);
+}
+
+/* Scroll reveals, see Reveal.tsx. The attribute is only there from when an
+   element is known to be below the screen until it has appeared. */
+[data-reveal]:not([data-stagger]),
+[data-reveal][data-stagger] > * {
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-reveal="wait"]:not([data-stagger]),
+[data-reveal="wait"][data-stagger] > * {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+}
+[data-stagger] > :nth-child(2) {
+  --i: 1;
+}
+[data-stagger] > :nth-child(3) {
+  --i: 2;
+}
+[data-stagger] > :nth-child(4) {
+  --i: 3;
+}
+[data-stagger] > :nth-child(5) {
+  --i: 4;
+}
+[data-stagger] > :nth-child(6) {
+  --i: 5;
+}
+[data-stagger] > :nth-child(n + 7) {
+  --i: 6;
+}
+
+/* The next page glides in after a click on a link, never on the first load. */
+.site-enter {
+  animation: site-enter 0.5s var(--ease);
+}
+@keyframes site-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes site-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+.site-pop {
+  animation: site-pop 0.55s var(--spring);
+}
+
+/* The black hole of VoidSync. Only transforms are animated. */
+.black-hole {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--d);
+  height: var(--d);
+}
+.black-hole i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+.black-hole .glow {
+  inset: -85%;
+  background: radial-gradient(
+    closest-side,
+    oklch(0.58 0.25 300 / 0.5),
+    oklch(0.58 0.25 300 / 0.14) 55%,
+    transparent
+  );
+}
+.black-hole .core {
+  inset: 0;
+  background: #000;
+  box-shadow: 0 0 0 calc(var(--d) * 0.03) oklch(0.85 0.1 300),
+    0 0 calc(var(--d) * 0.28) oklch(0.67 0.21 300);
+}
+.black-hole .halo {
+  inset: -24%;
+  opacity: 0.85;
+  background: conic-gradient(
+    from 200deg,
+    #ffb56b,
+    #ffe3c2,
+    oklch(0.7 0.19 300),
+    oklch(0.48 0.24 300),
+    #ffb56b
+  );
+  -webkit-mask: radial-gradient(
+    closest-side,
+    transparent 66%,
+    #000 72%,
+    #0006 88%,
+    transparent
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 66%,
+    #000 72%,
+    #0006 88%,
+    transparent
+  );
+  animation: black-hole-spin var(--spin, 9s) linear infinite reverse;
+}
+.black-hole .disk {
+  inset: -82%;
+  border-radius: 0;
+  transform: rotate(-16deg) scaleY(0.27);
+  clip-path: inset(-10% -10% 50%);
+}
+.black-hole .disk.front {
+  /* Overlaps the back half a little, or a seam shows. */
+  clip-path: inset(49.6% -10% -10%);
+}
+.black-hole .disk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    #fff2df,
+    #ffb56b 12%,
+    #d466c9 30%,
+    oklch(0.53 0.25 300) 48%,
+    #ffb56b 62%,
+    #ffe6c7 70%,
+    oklch(0.61 0.24 300) 86%,
+    #fff2df
+  );
+  -webkit-mask: radial-gradient(
+    closest-side,
+    transparent 45%,
+    #000 52%,
+    #000c 74%,
+    transparent 98%
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 45%,
+    #000 52%,
+    #000c 74%,
+    transparent 98%
+  );
+  animation: black-hole-spin var(--spin, 9s) linear infinite;
+}
+.black-hole[data-rest] .halo,
+.black-hole[data-rest] .disk::before {
+  animation-play-state: paused;
+}
+@keyframes black-hole-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* FlowDemo: the run travels down the line to the next block. */
+.flow-line {
+  position: relative;
+  width: 2px;
+  background: hsl(var(--border));
+}
+.flow-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--primary));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s linear;
+}
+.flow-line[data-on]::after {
+  transform: scaleY(1);
+}
+.flow-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: flow-typing 1s ease-in-out infinite;
+}
+.flow-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.flow-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes flow-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* The theme switch washes over the page from the button. */
+html[data-wash]::view-transition-old(root),
+html[data-wash]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-wash]::view-transition-new(root) {
+  animation: site-wash 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes site-wash {
+  from {
+    clip-path: circle(0 at var(--tx) var(--ty));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx) var(--ty));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .void-site *,
+  .void-site *::before,
+  .void-site *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+@media print {
+  [data-reveal],
+  [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

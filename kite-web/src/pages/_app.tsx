@@ -1,4 +1,5 @@
 import "@/styles/globals.css";
+import "@/styles/site.css";
 import "@/styles/shadow.css";
 import "@/styles/message-preview.css";
 import "@/styles/modal-preview.css";

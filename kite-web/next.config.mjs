@@ -1,3 +1,7 @@
+// The same default as in src/lib/env/client.tsx.
+const voidsyncLink =
+  process.env.NEXT_PUBLIC_VOIDSYNC_LINK ?? "https://voidsync.nuggetguild.com";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -58,6 +62,10 @@ const nextConfig = {
       },
     ],
     redirects: async () => [
+      // A short address for the sister project.
+      ...(voidsyncLink
+        ? [{ source: "/voidsync", destination: voidsyncLink, permanent: false }]
+        : []),
       {
         source: "/templates/:path*",
         destination: "/marketplace/:path*",
