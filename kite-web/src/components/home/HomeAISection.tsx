@@ -22,7 +22,7 @@ export default function HomeAISection() {
     <Section id="ai">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
-          <SectionHeading title="Describe it, and AI builds it">
+          <SectionHeading title="Build it from Claude or ChatGPT">
             Build your bot from the AI you already use. Tell it what your
             command should do in your own words.
           </SectionHeading>
@@ -79,6 +79,12 @@ function AIChat() {
       <SiteBlock
         title="Claude or ChatGPT"
         icon={SparklesIcon}
+        actions={
+          <span className="flex flex-none items-center gap-1.5 pr-2 text-xs text-muted-foreground">
+            <span className="h-2 w-2 rounded-full bg-green-500" />
+            Connected to Voidlink
+          </span>
+        }
         bodyClassName="space-y-4 p-5"
       >
         <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-primary-foreground">
