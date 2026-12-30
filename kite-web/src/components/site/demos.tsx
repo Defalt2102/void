@@ -1,21 +1,33 @@
 import {
+  AlarmClockIcon,
+  CalendarClockIcon,
+  CoinsIcon,
   Gamepad2Icon,
   GavelIcon,
   HandIcon,
+  HashIcon,
+  LanguagesIcon,
   LucideIcon,
+  MailIcon,
   MessageCircleReplyIcon,
   MessageSquarePlusIcon,
+  MessageSquareTextIcon,
+  MousePointerClickIcon,
   RadioIcon,
   ShieldIcon,
   SlashSquareIcon,
   SparklesIcon,
+  TicketIcon,
+  TimerIcon,
   TrophyIcon,
   UserPlusIcon,
   UserSearchIcon,
   UsersIcon,
   VariableIcon,
+  WebhookIcon,
 } from "lucide-react";
 import { ReactNode } from "react";
+import { Embed, Mention } from "./discord";
 
 export interface DemoStep {
   // The block's name in the editor, as in src/lib/blocks.
@@ -51,11 +63,7 @@ const reply = (detail: string): DemoStep => ({
   kind: "action",
 });
 
-const mention = (name: string) => (
-  <span className="rounded bg-[#5865f2]/15 px-0.5 font-medium text-[#4752c4] dark:bg-[#5865f2]/30 dark:text-[#c9cdfb]">
-    @{name}
-  </span>
-);
+const mention = (name: string) => <Mention>@{name}</Mention>;
 
 export const moderationDemo: Demo = {
   id: "moderation",
@@ -249,6 +257,184 @@ export const helloDemo: Demo = {
   page: "/guides/how-to-make-a-discord-bot",
 };
 
+const post = (detail: string): DemoStep => ({
+  title: "Create channel message",
+  detail,
+  icon: MessageSquarePlusIcon,
+  kind: "action",
+});
+
+const event = (detail: string): DemoStep => ({
+  title: "Listen for Event",
+  detail,
+  icon: RadioIcon,
+  kind: "entry",
+});
+
+export const economyDemo: Demo = {
+  id: "economy",
+  label: "Economy",
+  icon: CoinsIcon,
+  description: "Members collect coins every day, and the bot remembers them.",
+  command: "daily",
+  steps: [
+    {
+      title: "Command",
+      detail: "/daily",
+      icon: SlashSquareIcon,
+      kind: "entry",
+    },
+    {
+      title: "Set stored variable",
+      detail: "Add 100 coins",
+      icon: VariableIcon,
+      kind: "action",
+    },
+    reply("How many coins they have now"),
+  ],
+  reply: (
+    <>
+      You got <b>100</b> coins. You have <b>450</b> now, and you can get more in
+      a day.
+    </>
+  ),
+  template: "/marketplace/economy",
+};
+
+export const ticketDemo: Demo = {
+  id: "tickets",
+  label: "Tickets",
+  icon: TicketIcon,
+  description: "A button opens a private channel with your staff.",
+  event: "Alex clicked Open a ticket.",
+  steps: [
+    {
+      title: "Button",
+      detail: "Open a ticket",
+      icon: MousePointerClickIcon,
+      kind: "entry",
+    },
+    {
+      title: "Create channel",
+      detail: "For the member and your staff",
+      icon: HashIcon,
+      kind: "action",
+    },
+    post("In the new channel"),
+  ],
+  reply: <>Hi {mention("Alex")}, what can we help you with?</>,
+  template: "/marketplace/categories/support",
+};
+
+export const translateDemo: Demo = {
+  id: "translate",
+  label: "Flag translator",
+  icon: LanguagesIcon,
+  description: "React to a message with a flag to read it in that language.",
+  event: "Alex reacted with 🇬🇧.",
+  steps: [
+    event("A reaction is added"),
+    {
+      title: "Get channel message",
+      detail: "The message with the flag",
+      icon: MessageSquareTextIcon,
+      kind: "action",
+    },
+    {
+      title: "AI Translate",
+      detail: "Into the language of the flag",
+      icon: LanguagesIcon,
+      kind: "action",
+    },
+    post("The translation"),
+  ],
+  reply: (
+    <Embed footer="🇬🇧 Translated for Alex">
+      Good morning! Who wants to play later?
+    </Embed>
+  ),
+  template: "/marketplace/flag-translator",
+};
+
+export const reminderDemo: Demo = {
+  id: "reminders",
+  label: "Reminders",
+  icon: AlarmClockIcon,
+  description: "A flow can wait for minutes or days and then go on.",
+  command: "remind",
+  steps: [
+    {
+      title: "Command",
+      detail: "/remind in about",
+      icon: SlashSquareIcon,
+      kind: "entry",
+    },
+    reply("When the reminder comes"),
+    {
+      title: "Wait",
+      detail: "The time from the command",
+      icon: TimerIcon,
+      kind: "control",
+    },
+    {
+      title: "Send direct message",
+      detail: "The reminder",
+      icon: MailIcon,
+      kind: "action",
+    },
+  ],
+  reply: (
+    <>
+      ⏰ <b>Reminder</b> from 30 minutes ago: take the pizza out of the oven
+    </>
+  ),
+  template: "/marketplace/reminders",
+};
+
+export const scheduleDemo: Demo = {
+  id: "schedule",
+  label: "Scheduled message",
+  icon: CalendarClockIcon,
+  description: "Runs on a schedule, without anyone using a command.",
+  event: "It's 6 PM.",
+  steps: [
+    event("Every day at 6 PM"),
+    {
+      title: "Generate Random Value",
+      detail: "One of your questions",
+      icon: SparklesIcon,
+      kind: "action",
+    },
+    post("In #general"),
+  ],
+  reply: (
+    <Embed title="Question of the day" color="#f0b232">
+      Which game could you play forever?
+    </Embed>
+  ),
+  page: "/features#triggers",
+};
+
+export const webhookDemo: Demo = {
+  id: "webhook",
+  label: "Message from another website",
+  icon: WebhookIcon,
+  description: "Another website tells your bot that something happened.",
+  event: "Your store sent a new order.",
+  steps: [event("A webhook is called"), post("In #orders")],
+  reply: (
+    <Embed
+      title="🛍️ New order"
+      color="#248046"
+      fields={[
+        { name: "Item", value: "Sticker pack" },
+        { name: "Amount", value: "2" },
+      ]}
+    />
+  ),
+  page: "/features#triggers",
+};
+
 // The ones to choose from in DemoTabs, most wanted first.
 export const demos: Demo[] = [
   moderationDemo,
@@ -257,4 +443,14 @@ export const demos: Demo[] = [
   levelingDemo,
   erlcDemo,
   robloxDemo,
+];
+
+// More of them, for the showcase.
+export const moreDemos: Demo[] = [
+  economyDemo,
+  ticketDemo,
+  translateDemo,
+  reminderDemo,
+  scheduleDemo,
+  webhookDemo,
 ];

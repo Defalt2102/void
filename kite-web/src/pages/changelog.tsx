@@ -1,9 +1,11 @@
 import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
+import { PageHero, Section } from "@/components/site/Section";
 import { changelog, ChangelogEntry } from "@/lib/changelog";
 import { ArrowRightIcon, ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
+import { ReactNode } from "react";
 
 function formatDate(date: string, options: Intl.DateTimeFormatOptions) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -51,7 +53,7 @@ function MonthEntries({ entries }: { entries: ChangelogEntry[] }) {
         return (
           <li
             key={date}
-            className="border-t py-5 grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-x-6 gap-y-2"
+            className="border-t py-5 first:border-t-0 grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-x-6 gap-y-2"
           >
             <time
               dateTime={date}
@@ -89,6 +91,18 @@ function MonthEntries({ entries }: { entries: ChangelogEntry[] }) {
   );
 }
 
+// The month stays next to its changes while they scroll by.
+function MonthRow({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-x-8 gap-y-5 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <h2 className="site-title self-start text-2xl md:text-3xl lg:sticky lg:top-24">
+        {title}
+      </h2>
+      {children}
+    </div>
+  );
+}
+
 export default function ChangelogPage() {
   const months = groupBy(changelog, (e) =>
     formatDate(e.date, { month: "long", year: "numeric" })
@@ -102,41 +116,43 @@ export default function ChangelogPage() {
         { month: "long", day: "numeric", year: "numeric" }
       )}.`}
     >
-      <section className="container max-w-3xl py-16 md:py-24">
-        <h1 className="text-4xl md:text-5xl font-bold">
-          What&apos;s new in Voidlink
-        </h1>
-        <p className="text-xl text-muted-foreground mt-6">
-          New blocks, templates, and plan changes, newest first. Voidlink opened to
-          everyone in September 2024.
-        </p>
+      <PageHero
+        title={<>What&apos;s new in Voidlink</>}
+        intro="New blocks, templates, and improvements, newest first. Voidlink opened to everyone in September 2024."
+      />
 
+      <Section className="space-y-12 pt-0 sm:pt-0">
         {months.slice(0, openMonths).map(({ key: month, items }) => (
-          <div key={month} className="mt-14">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">{month}</h2>
-            <MonthEntries entries={items} />
-          </div>
+          <MonthRow key={month} title={month}>
+            <div className="site-card px-5 sm:px-7">
+              <MonthEntries entries={items} />
+            </div>
+          </MonthRow>
         ))}
 
-        <div className="mt-14 border-t">
-          {months.slice(openMonths).map(({ key: month, items }) => (
-            <details key={month} className="group border-b">
-              <summary className="flex items-center gap-3 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                <h2 className="text-xl font-bold">{month}</h2>
-                <span className="text-sm text-muted-foreground">
-                  {items.length} {items.length === 1 ? "change" : "changes"}
-                </span>
-                <ChevronDownIcon className="w-5 h-5 ml-auto text-muted-foreground transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="pb-4">
-                <MonthEntries entries={items} />
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
+        {months.length > openMonths && (
+          <MonthRow title="Earlier">
+            <div className="space-y-3">
+              {months.slice(openMonths).map(({ key: month, items }) => (
+                <details key={month} className="site-card group">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 rounded-[18px] px-5 py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-7 [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-lg font-semibold">{month}</h3>
+                    <span className="text-sm text-muted-foreground">
+                      {items.length} {items.length === 1 ? "change" : "changes"}
+                    </span>
+                    <ChevronDownIcon className="ml-auto h-5 w-5 text-muted-foreground transition-transform duration-500 [transition-timing-function:var(--spring)] group-open:rotate-180" />
+                  </summary>
+                  <div className="border-t px-5 sm:px-7">
+                    <MonthEntries entries={items} />
+                  </div>
+                </details>
+              ))}
+            </div>
+          </MonthRow>
+        )}
+      </Section>
 
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );

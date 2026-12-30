@@ -2,7 +2,6 @@ import { aiModelTiers } from "@/lib/flow/aiModels";
 import { CalculatorTemplate, suggestedActivity } from "@/lib/creditCalculator";
 import { cn, formatNumber } from "@/lib/utils";
 import { useState } from "react";
-import { Card } from "../ui/card";
 import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
 import {
@@ -47,8 +46,8 @@ export default function CreditCalculator({
   const level = share > 1 ? "over" : share > closeShare ? "close" : "within";
 
   return (
-    <Card className="mt-10 text-left overflow-hidden">
-      <div className="p-5 md:p-6 space-y-6">
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="site-card space-y-7 p-5 md:p-7">
         <div>
           <label
             htmlFor="calculator-members"
@@ -76,7 +75,7 @@ export default function CreditCalculator({
             Pick the templates you&apos;d use. Each shows the most one run
             costs.
           </p>
-          <div className="divide-y border rounded-md">
+          <div className="divide-y rounded-xl border">
             {templates.map((t) => {
               const checked = selected.includes(t.id);
               return (
@@ -165,27 +164,30 @@ export default function CreditCalculator({
         </div>
       </div>
 
-      <div className="bg-muted/50 border-t p-5 md:p-6">
+      {/* Stays in view while the inputs next to it change. */}
+      <div className="site-card p-5 md:p-6 lg:sticky lg:top-24">
         <div className="text-sm text-muted-foreground">
           Estimated credits a month
         </div>
-        <div className="flex items-baseline gap-2 mt-1">
-          <span className="text-4xl font-bold">{formatNumber(total)}</span>
-          <span className="text-muted-foreground">
+        <div className="mt-2">
+          <span className="site-title text-4xl tabular-nums">
+            {formatNumber(total)}
+          </span>
+          <span className="mt-1 block text-muted-foreground">
             of {formatNumber(freeCredits)} free
           </span>
         </div>
         <div className="h-2.5 rounded-full bg-secondary overflow-hidden mt-4">
           <div
             className={cn(
-              "h-full transition-all",
+              "h-full w-full origin-left rounded-full transition-transform duration-500 [transition-timing-function:var(--ease)]",
               {
                 over: "bg-destructive",
                 close: "bg-yellow-500",
                 within: "bg-primary",
               }[level]
             )}
-            style={{ width: `${Math.min(share, 1) * 100}%` }}
+            style={{ transform: `scaleX(${Math.min(share, 1)})` }}
           />
         </div>
         <p className="text-sm mt-3">
@@ -202,7 +204,7 @@ export default function CreditCalculator({
             </>
           ) : (
             <>
-              <span className="font-medium">
+              <span className="font-semibold">
                 Comfortably within the free plan.
               </span>{" "}
               {formatNumber(freeCredits - total)} credits are left for busier
@@ -216,7 +218,7 @@ export default function CreditCalculator({
           condition skips the messages it doesn&apos;t need.
         </p>
       </div>
-    </Card>
+    </div>
   );
 }
 

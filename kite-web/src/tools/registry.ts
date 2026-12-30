@@ -20,6 +20,8 @@ export interface Tool {
   // Classes for the background and icon color of the icon tile.
   color: string;
   href: string;
+  // Looks something on Discord up from its ID or link.
+  lookup?: boolean;
   // Tools on other sites, which open in a new tab.
   external?: boolean;
 }
@@ -51,6 +53,7 @@ export const kiteTools: Tool[] = [
     icon: SnowflakeIcon,
     color: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400",
     href: "/tools/snowflake-decoder",
+    lookup: true,
   },
   {
     id: "webhook-info",
@@ -68,6 +71,7 @@ export const kiteTools: Tool[] = [
     icon: UserSearchIcon,
     color: "bg-rose-500/15 text-rose-600 dark:text-rose-400",
     href: "/tools/user-lookup",
+    lookup: true,
   },
   {
     id: "invite-resolver",
@@ -77,6 +81,7 @@ export const kiteTools: Tool[] = [
     icon: FolderSearchIcon,
     color: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
     href: "/tools/invite-resolver",
+    lookup: true,
   },
   {
     id: "application-lookup",
@@ -86,6 +91,7 @@ export const kiteTools: Tool[] = [
     icon: FileSearchIcon,
     color: "bg-teal-500/15 text-teal-600 dark:text-teal-400",
     href: "/tools/application-lookup",
+    lookup: true,
   },
 ];
 

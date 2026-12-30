@@ -6,7 +6,21 @@ import {
   MessageMockup,
   VariableMockup,
 } from "@/components/home/HomeFeaturesSection";
-import { ProfileMockup, customStatus } from "@/components/home/ProfileMockups";
+import {
+  ProfileMockup,
+  rotatingStatuses,
+} from "@/components/home/ProfileMockups";
+import BlockList, { BlockCategory } from "@/components/site/BlockList";
+import { askAiDemo, scheduleDemo, welcomeDemo } from "@/components/site/demos";
+import FlowDemo from "@/components/site/FlowDemo";
+import PageNav from "@/components/site/PageNav";
+import Reveal from "@/components/site/Reveal";
+import {
+  ArrowLink,
+  PageHero,
+  Section,
+  SectionHeading,
+} from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { blockDefinitions } from "@/lib/blocks";
 import { BlockDefinition } from "@/lib/blocks/types";
@@ -52,14 +66,6 @@ import {
 import { GetStaticProps } from "next";
 import Link from "next/link";
 import { ReactNode } from "react";
-
-interface Block {
-  title: string;
-  description: string;
-  href: string;
-  // The cheapest plan that has the block, or null for every plan.
-  plan: string | null;
-}
 
 interface Point {
   title: string;
@@ -130,7 +136,7 @@ const starters: Point[] = [
 interface Props {
   blockCount: number;
   eventCount: number;
-  categories: { title: string; blocks: Block[] }[];
+  categories: BlockCategory[];
   paidBlocks: string[];
   templates: {
     count: number;
@@ -280,6 +286,9 @@ export default function FeaturesPage({
     seconds === 60 ? "every minute" : `every ${formatInterval(seconds)}`;
 
   const sections: {
+    // The anchor of the section, and its name in the page's own menu.
+    id: string;
+    label: string;
     heading: string;
     body?: string;
     points: Point[];
@@ -287,7 +296,10 @@ export default function FeaturesPage({
     more?: { label: string; href: string };
   }[] = [
     {
+      id: "triggers",
+      label: "Triggers",
       heading: "Start a flow from a command, a button, or an event",
+      visual: <FlowDemo demo={scheduleDemo} />,
       body: "Each command and event listener is a flow of blocks. It starts when one of these happens.",
       points: [
         {
@@ -334,6 +346,8 @@ export default function FeaturesPage({
       ],
     },
     {
+      id: "messages",
+      label: "Messages",
       heading: "Design messages and see them the way Discord shows them",
       body: "The message editor shows your message as it will look in Discord while you build it.",
       visual: <MessageMockup />,
@@ -359,6 +373,8 @@ export default function FeaturesPage({
       ],
     },
     {
+      id: "logic",
+      label: "Logic",
       heading: "Conditions, loops, and stored variables for the logic",
       visual: <VariableMockup />,
       body: "Conditions and loops cost no credits, and neither does getting servers, channels, members, messages, or stored variables.",
@@ -390,7 +406,10 @@ export default function FeaturesPage({
       ],
     },
     {
-      heading: "AI that builds your bot, and AI your bot can use",
+      id: "ai",
+      label: "AI",
+      heading: "AI your bot can use, and AI that can build it",
+      visual: <FlowDemo demo={askAiDemo} />,
       points: [
         {
           title: "AI blocks",
@@ -409,6 +428,8 @@ export default function FeaturesPage({
       ],
     },
     {
+      id: "integrations",
+      label: "Integrations",
       heading: "Blocks for ER:LC, Roblox, and other services",
       points: [
         {
@@ -441,11 +462,13 @@ export default function FeaturesPage({
       ],
     },
     {
+      id: "hosting",
+      label: "Hosting",
       heading: "Hosted 24/7 with your bot's own name and status",
-      more: { label: "See the free plan", href: "/pricing" },
+      more: { label: "Limits and credits", href: "/pricing" },
       visual: (
-        <div className="max-w-sm mx-auto">
-          <ProfileMockup statuses={[customStatus]} />
+        <div className="mx-auto max-w-sm">
+          <ProfileMockup statuses={rotatingStatuses} />
         </div>
       ),
       points: [
@@ -523,11 +546,13 @@ export default function FeaturesPage({
     },
   ];
 
-  const proof = [
-    { value: blockCount.toString(), label: "blocks" },
-    { value: eventCount.toString(), label: "Discord events" },
-    templates && { value: templates.count.toString(), label: "templates" },
-  ].filter((p) => !!p);
+  const nav = [
+    { id: "starters", label: "Popular bots" },
+    ...sections.slice(0, 4),
+    ...(templates ? [{ id: "templates", label: "Templates" }] : []),
+    ...sections.slice(4),
+    { id: "blocks", label: "All blocks" },
+  ].map(({ id, label }) => ({ id, label }));
 
   return (
     <HomeLayout
@@ -537,249 +562,238 @@ export default function FeaturesPage({
       }templates. See what the free plan includes.`}
       jsonLd={[faqJsonLd(faqs)]}
     >
-      <section className="container max-w-4xl py-16 md:py-24 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold">
-          What your Discord bot can do with Voidlink
-        </h1>
-        <p className="text-xl text-muted-foreground mt-6">
-          Voidlink has {blockCount} blocks that you connect into commands and event
-          listeners. They send messages, manage members and roles, use AI, and
-          keep data between runs. Your bot is online 24/7 on the free plan.
-        </p>
-        <div className="mt-8 flex flex-col md:flex-row justify-center gap-4">
-          <Button className="md:w-48" asChild>
-            <Link href="/apps">Get started for free</Link>
-          </Button>
-          <Button variant="outline" className="md:w-48" asChild>
-            <Link href="/marketplace">Browse templates</Link>
-          </Button>
-        </div>
-        <a
-          href="#blocks"
-          className="inline-block mt-6 text-sm text-muted-foreground underline hover:text-foreground"
-        >
-          Or jump to all {blockCount} blocks
-        </a>
-      </section>
+      <PageHero
+        title="What your Discord bot can do with Voidlink"
+        intro={`Voidlink has ${blockCount} blocks that you connect into commands and event listeners. They send messages, manage members and roles, use AI, and keep data between runs. Your bot is online 24/7.`}
+        actions={
+          <>
+            <Button asChild size="lg">
+              <Link href="/apps">Start building</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/showcase">See examples</Link>
+            </Button>
+          </>
+        }
+        aside={<FlowDemo demo={welcomeDemo} />}
+      />
 
-      <section className="border-y bg-muted/30">
-        <div className="container grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8 py-10">
-          {proof.map((item) => (
-            <div key={item.label} className="text-center">
-              <div
-                className="text-2xl sm:text-3xl md:text-4xl font-bold"
-                data-indexnow-ignore
-              >
-                {item.value}
-              </div>
-              <div className="text-sm md:text-base text-muted-foreground mt-1">
-                {item.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* The menu stays next to these sections and leaves with them. */}
+      <div>
+        <PageNav items={nav} />
 
-      <section className="container py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          Start with the bot you need
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 max-w-2xl">
-          Most people start with one of these. Each one links to a template you
-          can add in a few clicks, or a page that shows how to build it.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-          {starters.map((starter) => {
-            const Icon = starter.icon!;
-            return (
-              <Link
-                key={starter.title}
-                href={starter.href!}
-                className="group rounded-xl border bg-card p-5 hover:border-primary transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="font-semibold text-lg">{starter.title}</span>
-                  <ArrowRightIcon className="ml-auto h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                </div>
-                <p className="text-muted-foreground mt-3">
-                  {starter.description}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+        <Section id="starters">
+          <SectionHeading
+            title="Start with the bot you need"
+            action={<ArrowLink href="/marketplace">Browse templates</ArrowLink>}
+          >
+            Most people start with one of these. Each one links to a template
+            you can add in a few clicks, or a page that shows how to build it.
+          </SectionHeading>
+          <Reveal
+            stagger
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {starters.map((starter) => (
+              <LinkCard key={starter.title} point={starter} />
+            ))}
+          </Reveal>
+        </Section>
 
-      {sections.slice(0, 4).map((section) => (
-        <PointsSection key={section.heading} {...section} />
-      ))}
+        {sections.slice(0, 4).map((section, i) => (
+          <PointsSection key={section.id} {...section} flip={i % 2 === 1} />
+        ))}
 
-      {templates && (
-        <PointsSection
-          heading="Templates to start from instead of an empty bot"
-          body={`The Marketplace has ${templates.count} templates, ${
-            templates.official
-          } made by Voidlink and ${
-            templates.count - templates.official
-          } from the community. Adding one gives you normal commands and event listeners that you can change. These templates by Voidlink are added the most.`}
-          more={{
-            label: `Browse all ${templates.count} templates`,
-            href: "/marketplace",
-          }}
-          points={templates.top.map((t) => ({
-            title: t.name,
-            description: `${sentence(
-              t.description
-            )} Added ${t.installs.toLocaleString("en-US")} times.`,
-            href: `/marketplace/${t.id}`,
-          }))}
-        />
-      )}
-
-      {sections.slice(4).map((section) => (
-        <PointsSection key={section.heading} {...section} />
-      ))}
-
-      <section id="blocks" className="container py-12 md:py-16 scroll-mt-20">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          All {blockCount} blocks
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 max-w-2xl">
-          Every block of the editor, in the groups of its block list. Hover one
-          to see what it does, or click it for its page in the docs.
-        </p>
-        <div className="mt-10 columns-1 md:columns-2 lg:columns-3 gap-4">
-          {categories.map((category) => (
-            <div
-              key={category.title}
-              className="break-inside-avoid mb-4 rounded-xl border bg-card p-5"
+        {templates && (
+          <Section id="templates">
+            <SectionHeading
+              title="Templates to start from instead of an empty bot"
+              action={
+                <ArrowLink href="/marketplace">
+                  Browse all {templates.count} templates
+                </ArrowLink>
+              }
             >
-              <h3 className="font-semibold flex items-baseline justify-between gap-3">
-                {category.title}
-                <span className="text-sm font-normal text-muted-foreground">
-                  {category.blocks.length}
-                </span>
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {category.blocks.map((block) => (
-                  <li key={block.title}>
-                    <a
-                      href={block.href}
-                      title={block.description}
-                      className="inline-flex items-center gap-1.5 rounded-md border bg-muted/40 px-2 py-1 text-sm hover:border-primary hover:text-primary transition-colors"
-                    >
-                      {block.title}
-                      {/* The tooltip is only for the mouse. This way screen
-                          readers and crawlers get the description too. */}
-                      <span className="sr-only">: {block.description}</span>
-                      {block.plan && (
-                        <span className="text-xs font-medium text-primary">
-                          {block.plan}
-                        </span>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+              {templates.official < templates.count
+                ? `The Marketplace has ${templates.count} templates, ${
+                    templates.official
+                  } made by Voidlink and ${
+                    templates.count - templates.official
+                  } from the community.`
+                : `The Marketplace has ${templates.count} templates made by Voidlink.`}{" "}
+              Adding one gives you normal commands and event listeners that you
+              can change. These are added the most.
+            </SectionHeading>
+            <Reveal
+              stagger
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {templates.top.map((t) => (
+                <LinkCard
+                  key={t.id}
+                  point={{
+                    title: t.name,
+                    description: sentence(t.description),
+                    href: `/marketplace/${t.id}`,
+                  }}
+                />
+              ))}
+            </Reveal>
+          </Section>
+        )}
+
+        {sections.slice(4).map((section) => (
+          <PointsSection key={section.id} {...section} />
+        ))}
+
+        <Section id="blocks">
+          <SectionHeading title={`All ${blockCount} blocks`}>
+            Every block of the editor, in the groups of its block list. Search
+            for what you need, or click a block for its page in the docs.
+          </SectionHeading>
+          <BlockList categories={categories} />
+        </Section>
+      </div>
 
       <HomeFAQSection faqs={faqs} />
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );
 }
 
-// With a visual, the text goes on the left and the visual on the right, like
-// the landing pages.
+// A card that is a link as a whole.
+function LinkCard({ point }: { point: Point }) {
+  return (
+    <Link
+      href={point.href!}
+      className="site-card site-card-link group/card flex flex-col p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="flex items-center gap-3">
+        {point.icon && (
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-primary/10 text-primary">
+            <point.icon className="h-5 w-5" />
+          </span>
+        )}
+        <span className="font-semibold">{point.title}</span>
+        <ArrowRightIcon className="ml-auto h-4 w-4 flex-none text-muted-foreground transition-transform group-hover/card:translate-x-1 group-hover/card:text-primary" />
+      </span>
+      <span className="mt-3 text-sm text-muted-foreground">
+        {point.description}
+      </span>
+    </Link>
+  );
+}
+
+// With a visual, the points are a list next to it. Without one, they're cards.
 function PointsSection({
+  id,
   heading,
   body,
   points,
   visual,
   more,
+  flip,
 }: {
+  id: string;
   heading: string;
   body?: string;
   points: Point[];
   visual?: ReactNode;
   // A page that tells more, linked below the points.
   more?: { label: string; href: string };
+  // The visual goes on the left.
+  flip?: boolean;
 }) {
   const moreLink = more && (
-    <Link
-      href={more.href}
-      className="mt-6 inline-flex items-center gap-1 font-medium hover:text-primary transition-colors"
-    >
+    <ArrowLink href={more.href} className="mt-7">
       {more.label}
-      <ArrowRightIcon className="w-4 h-4" />
-    </Link>
+    </ArrowLink>
   );
-  const header = (
-    <>
-      <h2 className="text-3xl md:text-4xl font-bold">{heading}</h2>
-      {body && (
-        <p className="text-lg text-muted-foreground mt-4 max-w-2xl">{body}</p>
-      )}
-    </>
-  );
-  if (visual) {
-    return (
-      <section className="container py-12 md:py-16 grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 lg:gap-16 items-center">
-        <div>
-          {header}
-          <PointList points={points} className="sm:grid-cols-2" />
-          {moreLink}
-        </div>
-        <div className="w-full max-w-lg mx-auto">{visual}</div>
-      </section>
-    );
-  }
   return (
-    <section className="container py-12 md:py-16">
-      {header}
-      <PointList points={points} className="md:grid-cols-2 lg:grid-cols-3" />
-      {moreLink}
-    </section>
+    <Section id={id}>
+      <SectionHeading title={heading}>{body}</SectionHeading>
+      {visual ? (
+        <div
+          className={cn(
+            "grid grid-cols-1 items-center gap-10 lg:gap-14",
+            flip
+              ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+              : "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+          )}
+        >
+          <div>
+            <PointList points={points} />
+            {moreLink}
+          </div>
+          <Reveal
+            className={cn("mx-auto w-full max-w-lg", flip && "lg:order-first")}
+          >
+            {visual}
+          </Reveal>
+        </div>
+      ) : (
+        <>
+          <Reveal
+            stagger
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {points.map((point) =>
+              point.href ? (
+                <LinkCard key={point.title} point={point} />
+              ) : (
+                <div key={point.title} className="site-card p-5">
+                  <h3 className="flex items-center gap-3 font-semibold">
+                    {point.icon && (
+                      <span className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-primary/10 text-primary">
+                        <point.icon className="h-5 w-5" />
+                      </span>
+                    )}
+                    {point.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    {point.description}
+                  </p>
+                </div>
+              )
+            )}
+          </Reveal>
+          {moreLink}
+        </>
+      )}
+    </Section>
   );
 }
 
-function PointList({
-  points,
-  className,
-}: {
-  points: Point[];
-  className: string;
-}) {
+function PointList({ points }: { points: Point[] }) {
   return (
-    <ul className={cn("grid grid-cols-1 gap-x-10 mt-10", className)}>
+    <Reveal
+      as="ul"
+      stagger
+      className={cn(
+        "grid grid-cols-1 gap-x-8 gap-y-7",
+        points.length > 2 && "sm:grid-cols-2"
+      )}
+    >
       {points.map((point) => (
-        <li key={point.title} className="border-t py-5">
-          <h3 className="font-semibold text-lg flex items-center gap-3">
-            {point.icon && (
-              <point.icon className="h-5 w-5 flex-none text-primary" />
-            )}
-            {point.href ? (
-              <Link
-                href={point.href}
-                className="inline-flex items-center gap-1 hover:text-primary transition-colors"
-              >
-                {point.title}
-                <ArrowRightIcon className="w-4 h-4" />
-              </Link>
-            ) : (
-              point.title
-            )}
-          </h3>
-          <p className="text-muted-foreground mt-2">{point.description}</p>
+        <li key={point.title} className="flex gap-4">
+          {point.icon && (
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-primary/10 text-primary">
+              <point.icon className="h-5 w-5" />
+            </span>
+          )}
+          <div className="min-w-0">
+            <h3 className="pt-1.5 font-semibold leading-6">
+              {point.href ? (
+                <ArrowLink href={point.href}>{point.title}</ArrowLink>
+              ) : (
+                point.title
+              )}
+            </h3>
+            <p className="text-muted-foreground">{point.description}</p>
+          </div>
         </li>
       ))}
-    </ul>
+    </Reveal>
   );
 }

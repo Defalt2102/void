@@ -110,6 +110,12 @@ export default function FlowDemo({
 
         {/* The answer always takes its space, so nothing jumps. */}
         <div className="relative self-center">
+          <div
+            className={cn(
+              "absolute inset-0 rounded-lg border border-dashed transition-opacity duration-300",
+              done && "opacity-0"
+            )}
+          />
           <div className={cn(done ? "site-pop" : "opacity-0")}>
             <DiscordReplyMockup
               command={demo.command}
