@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils";
 import { SearchIcon, StoreIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { siteWidth } from "../site/Section";
 
 // MarketplaceBar is on every page of the public marketplace, so they feel
 // like one place: a link to it, its categories and a search that opens it.
@@ -25,6 +26,16 @@ export default function MarketplaceBar({
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
 
+  // On phones the highlighted category can be outside of the row.
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    const active = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (!nav || !active) return;
+    nav.scrollLeft =
+      active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+  }, [category]);
+
   const links = [
     { value: null, label: "All", href: "/marketplace" },
     ...templateCategories.map((c) => ({
@@ -35,26 +46,32 @@ export default function MarketplaceBar({
   ];
 
   return (
-    <div className="border-b bg-muted/30">
-      <div className="container max-w-5xl flex items-center gap-4 h-12">
+    <div className={cn(siteWidth, "pt-5")}>
+      <div className="flex h-12 items-center gap-3 rounded-2xl border bg-card pl-4 pr-1.5">
         <Link
           href="/marketplace"
-          className="flex-none flex items-center gap-2 font-semibold"
+          aria-label="Marketplace"
+          className="flex flex-none items-center gap-2 rounded-md text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <StoreIcon className="h-4 w-4 text-primary" />
-          Marketplace
+          <span className="hidden sm:inline">Marketplace</span>
         </Link>
         <div className="h-5 w-px bg-border flex-none" />
-        <nav className="flex-1 min-w-0 flex gap-1 overflow-x-auto [scrollbar-width:none]">
+        <nav
+          ref={navRef}
+          aria-label="Template categories"
+          className="no-scrollbar relative flex min-w-0 flex-1 gap-1 overflow-x-auto"
+        >
           {links.map((link) => (
             <Link
               key={link.label}
               href={link.href}
+              aria-current={category === link.value ? "page" : undefined}
               className={cn(
-                "flex-none px-2.5 py-1 rounded-md text-sm transition-colors",
+                "flex-none rounded-[10px] px-3 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                 category === link.value
-                  ? "bg-muted text-foreground font-medium"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-primary font-medium text-primary-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
               )}
             >
               {link.label}
@@ -65,7 +82,7 @@ export default function MarketplaceBar({
         {search && !searching && (
           <button
             onClick={() => setSearching(true)}
-            className="hidden md:flex flex-none h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="ui-btn hidden md:flex flex-none h-9 w-9 items-center justify-center rounded-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
             aria-label="Search templates"
           >
             <SearchIcon className="h-4 w-4" />
@@ -88,7 +105,7 @@ export default function MarketplaceBar({
               onChange={(e) => setQuery(e.target.value)}
               onBlur={() => !query.trim() && setSearching(false)}
               placeholder="Search templates"
-              className="h-8 pl-8 text-sm bg-background"
+              className="h-9 rounded-[10px] bg-background pl-8 text-sm"
               autoFocus
             />
           </form>

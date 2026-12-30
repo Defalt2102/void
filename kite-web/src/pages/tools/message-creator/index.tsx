@@ -4,6 +4,7 @@ import { SendIcon } from "lucide-react";
 import MessageEditorPreview from "@/components/message/MessageEditorPreview";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import WebhookExecuteDialog from "@/tools/message-creator/components/WebhookExecuteDialog";
+import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
 import MessagePreviewDrawer from "@/components/message/MessagePreviewDrawer";
 import { CurrentMessageStoreProvider } from "@/lib/message/state";
@@ -16,10 +17,10 @@ export default function MessageCreatorPage() {
           <div className="flex flex-col xl:w-7/12 pt-8 pb-24 xl:pb-8 space-y-8 h-full overflow-y-auto px-3 md:px-5 lg:px-10 no-scrollbar">
             <div className="flex flex-col space-y-5 md:flex-row md:space-y-0 justify-between">
               <div className="flex flex-col space-y-1.5">
-                <h1 className="text-2xl font-semibold leading-none tracking-tight">
+                <h1 className="site-title text-3xl md:text-4xl">
                   Message creator
                 </h1>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground">
                   Create good-looking Discord messages and send them through
                   webhooks!
                 </p>
@@ -39,10 +40,14 @@ export default function MessageCreatorPage() {
             <MessageEditor disableFlowEditor />
           </div>
           <div className="hidden xl:block py-5 w-5/12 h-full overflow-y-auto pr-5 no-scrollbar">
-            <MessageEditorPreview className="rounded-lg" />
+            <MessageEditorPreview className="rounded-[18px]" />
           </div>
 
           <MessagePreviewDrawer />
+        </div>
+        {/* On smaller screens the preview is at the bottom instead. */}
+        <div className="hidden xl:block">
+          <HomeFooter />
         </div>
       </CurrentMessageStoreProvider>
     </HomeLayout>

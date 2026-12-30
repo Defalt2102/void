@@ -1,4 +1,6 @@
 import { FAQProps } from "@/components/home/HomeFAQSections";
+import Reveal from "@/components/site/Reveal";
+import { SectionHeading } from "@/components/site/Section";
 import { ReactNode } from "react";
 
 // Explains a tool below it, which is also what search engines read.
@@ -10,15 +12,21 @@ export default function ToolArticle({
   faqs: FAQProps[];
 }) {
   return (
-    <div className="mt-16 prose dark:prose-invert text-foreground max-w-none prose-code:before:content-none prose-code:after:content-none">
-      {children}
-      <h2>Frequently asked questions</h2>
-      {faqs.map((faq) => (
-        <div key={faq.question}>
-          <h3>{faq.question}</h3>
-          <p>{faq.answer}</p>
-        </div>
-      ))}
-    </div>
+    <>
+      <div className="prose max-w-3xl text-foreground dark:prose-invert prose-headings:font-semibold prose-a:text-primary prose-code:before:content-none prose-code:after:content-none [&>:first-child]:mt-0">
+        {children}
+      </div>
+      <div className="mt-16 sm:mt-20">
+        <SectionHeading title="Frequently asked questions" />
+        <Reveal stagger className="grid gap-4 md:grid-cols-2">
+          {faqs.map((faq) => (
+            <div key={faq.question} className="site-card p-6">
+              <h3 className="font-semibold">{faq.question}</h3>
+              <p className="mt-2 text-muted-foreground">{faq.answer}</p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </>
   );
 }

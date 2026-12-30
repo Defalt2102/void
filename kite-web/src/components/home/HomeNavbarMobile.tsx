@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRightIcon, LogInIcon, MenuIcon, TagIcon } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  LogInIcon,
+  MenuIcon,
+  PlayIcon,
+  StoreIcon,
+} from "lucide-react";
 import logo from "@/assets/logo/purple@scalable.svg";
 import env from "@/lib/env/client";
 import { cn } from "@/lib/utils";
@@ -15,11 +21,18 @@ import {
 } from "../ui/sheet";
 import { User } from "@/lib/types/wire.gen";
 import { loginUrl } from "@/lib/api/client";
-import { navTools, productLinks } from "./navLinks";
+import { mainLinks, navTools, productLinks } from "./navLinks";
+import ThemeSwitch from "../common/ThemeSwitch";
+import VoidSyncLink from "../site/VoidSyncLink";
 import DiscordIcon from "../icons/DiscordIcon";
 
 const rowClass =
   "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground";
+
+const topLinks = [
+  { ...mainLinks.showcase, icon: PlayIcon },
+  { ...mainLinks.marketplace, icon: StoreIcon },
+];
 
 export default function HomeNavbarMobile({
   user,
@@ -46,8 +59,8 @@ export default function HomeNavbarMobile({
       >
         <SheetHeader className="border-b px-5 py-4 text-left">
           <SheetTitle className="flex items-center gap-2">
-            <img src={logo.src} className="h-6 w-6" alt="" />
-            Voidlink
+            <img src={logo.src} className="h-7 w-7" alt="" />
+            <span className="site-title text-[17px]">Voidlink</span>
           </SheetTitle>
           <SheetDescription className="sr-only">
             Site navigation
@@ -55,6 +68,17 @@ export default function HomeNavbarMobile({
         </SheetHeader>
 
         <nav className="flex-auto overflow-y-auto px-2 py-4 space-y-6">
+          <div className="flex flex-col">
+            {topLinks.map((link) => (
+              <SheetClose asChild key={link.href}>
+                <Link href={link.href} className={cn(rowClass, "text-base")}>
+                  <link.icon className="h-[18px] w-[18px] text-primary" />
+                  {link.title}
+                </Link>
+              </SheetClose>
+            ))}
+          </div>
+
           <Section title="Product">
             {productLinks.map((link) => (
               <SheetClose asChild key={link.href}>
@@ -64,12 +88,6 @@ export default function HomeNavbarMobile({
                 </Link>
               </SheetClose>
             ))}
-            <SheetClose asChild>
-              <Link href="/pricing" className={rowClass}>
-                <TagIcon className="h-4 w-4 text-primary" />
-                Pricing
-              </Link>
-            </SheetClose>
           </Section>
 
           <Section title="Tools">
@@ -129,7 +147,11 @@ export default function HomeNavbarMobile({
           </Section>
         </nav>
 
-        <div className="border-t p-4">
+        <div className="space-y-3 border-t p-4">
+          <div className="flex items-center gap-2">
+            <VoidSyncLink className="flex-1" />
+            <ThemeSwitch className="m-0 ml-auto h-9 w-9 flex-none text-muted-foreground [&_svg]:h-[18px] [&_svg]:w-[18px]" />
+          </div>
           {user ? (
             <Button className="w-full" asChild>
               <Link href="/apps">Open app</Link>
@@ -157,7 +179,7 @@ function Section({
 }) {
   return (
     <div>
-      <div className="px-3 pb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+      <div className="px-3 pb-1 text-[13px] font-medium text-muted-foreground">
         {title}
       </div>
       <div className="flex flex-col">{children}</div>

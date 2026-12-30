@@ -2,13 +2,19 @@ import LandingPage, {
   LandingPageContent,
 } from "@/components/landing/LandingPage";
 import { openSourcePoint } from "@/components/landing/copy";
-import { helloFlow } from "@/components/landing/flows";
+import { helloDemo } from "@/components/site/demos";
 import env from "@/lib/env/client";
+import {
+  ActivityIcon,
+  CoinsIcon,
+  ServerIcon,
+  UserRoundIcon,
+} from "lucide-react";
 
 const content: LandingPageContent = {
   title: "Free 24/7 Discord bot hosting",
   description:
-    "Host your Discord bot 24/7 for free with Voidlink. Build the bot in a visual editor and Voidlink runs it for you. No server, no code and no credit card needed.",
+    "Host your Discord bot 24/7 for free with Voidlink. Build the bot in a visual editor and Voidlink runs it for you. No server and no code needed.",
   heading: "Free 24/7 Discord bot hosting",
   intro:
     "Voidlink runs your Discord bot on its servers 24/7, for free. You build the bot in Voidlink's editor and add your bot token. You don't need a VPS or a computer that stays on.",
@@ -16,38 +22,33 @@ const content: LandingPageContent = {
     label: "Read the guide",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/getting-started`,
   },
-  showcase: {
-    flow: helloFlow,
-    command: "hello",
-    reply: "Hello @Alex!",
-  },
+  showcase: helloDemo,
   sections: [
     {
-      heading: "What the free plan includes",
+      heading: "What your bot gets",
       points: [
         {
+          icon: ActivityIcon,
           title: "24/7 uptime",
           description:
             "Your bot stays connected to Discord at all times. If the connection drops, Voidlink reconnects it for you.",
         },
         {
+          icon: CoinsIcon,
           title: "999,999 credits per month",
           description:
-            "Most actions, like sending a message, cost 1 credit. Conditions and loops are free. This is enough for most servers.",
+            "Most actions, like sending a message, cost 1 credit. Conditions and loops cost nothing. This is enough for most servers.",
         },
         {
+          icon: ServerIcon,
           title: "Up to 100 servers",
           description: "You can add your bot to up to 100 servers.",
         },
         {
+          icon: UserRoundIcon,
           title: "Your own name and avatar",
           description:
-            "Your bot is your own Discord application with your name and avatar. You can replace Voidlink's default status with your own for free.",
-        },
-        {
-          title: "No credit card",
-          description:
-            "You sign in with your Discord account. The free plan has no time limit.",
+            "Your bot is your own Discord application with your name and avatar. You can replace Voidlink's default status with your own.",
         },
         openSourcePoint,
       ],

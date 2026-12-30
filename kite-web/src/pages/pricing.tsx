@@ -5,13 +5,8 @@ import HomeLayout from "@/components/home/HomeLayout";
 import HomePricingSection from "@/components/home/HomePricingSection";
 import PlanCompareSection from "@/components/home/PlanCompareSection";
 import CreditCalculator from "@/components/home/CreditCalculator";
-import {
-  customStatus,
-  ProfileMockup,
-  rotatingStatuses,
-  StatusMockup,
-} from "@/components/home/ProfileMockups";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Reveal from "@/components/site/Reveal";
+import { PageHero, Section, SectionHeading } from "@/components/site/Section";
 import { aiChatCompletion } from "@/lib/blocks/aiChatCompletion";
 import { aiScore } from "@/lib/blocks/aiScore";
 import { aiTranslate, aiTranslateStepLength } from "@/lib/blocks/aiTranslate";
@@ -29,8 +24,10 @@ import {
 import { CalculatorTemplate } from "@/lib/creditCalculator";
 import { getCalculatorTemplates } from "@/lib/creditCalculatorTemplates";
 import { faqJsonLd } from "@/lib/seo";
-import { fetchBundles, fetchPlans, Plans, withApiData } from "@/lib/apiData";
-import { templateFromBundle } from "@/lib/flow/templates";
+import { fetchPlans, Plans, withApiData } from "@/lib/apiData";
+import { getTemplates } from "@/lib/flow/templateFiles";
+import { cn } from "@/lib/utils";
+import { CalculatorIcon, ChevronDownIcon } from "lucide-react";
 import { GetStaticProps } from "next";
 
 interface Props {
@@ -42,8 +39,7 @@ interface Props {
 // The credit costs come from the block definitions on the server, which keeps
 // them out of the page's bundle.
 export const getStaticProps: GetStaticProps<Props> = async () => {
-  const [bundles, plans] = await Promise.all([fetchBundles(), fetchPlans()]);
-  const official = (bundles ?? []).filter((b) => b.official);
+  const plans = await fetchPlans();
   const tierCredits = (kind: "chat" | "search") =>
     aiModelTiers.map((t) => `${t.credits[kind]} (${t.label})`).join(", ");
 
@@ -80,9 +76,8 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
         credits: tierCredits("chat"),
       },
     ],
-    calculatorTemplates: getCalculatorTemplates(
-      official.flatMap((b) => templateFromBundle(b) ?? [])
-    ),
+    // From the files, as the API doesn't have how often templates are used.
+    calculatorTemplates: getCalculatorTemplates(getTemplates()),
     plans,
   });
 };
@@ -93,27 +88,6 @@ function fixedCredits(block: BlockDefinition) {
   }
   return block.credits.toString();
 }
-
-const profileFeatures = [
-  {
-    title: "Custom status",
-    description:
-      "Your bot can show your own status and activity instead of the default one, like Watching #support.",
-    mockup: <StatusMockup statuses={[customStatus]} />,
-  },
-  {
-    title: "Rotating status",
-    description:
-      "Your bot rotates through up to 10 statuses every minute, and flows can change its status with the Set status block.",
-    mockup: <StatusMockup statuses={rotatingStatuses} />,
-  },
-  {
-    title: "Animated avatar and banner",
-    description:
-      "Your bot's avatar and banner can be animated GIFs or WebPs. Change them in the settings of your bot.",
-    mockup: <ProfileMockup />,
-  },
-];
 
 export default function PricingPage({
   creditCosts,
@@ -148,47 +122,49 @@ export default function PricingPage({
       description="Voidlink's pricing: make a Discord bot for free with 999,999 credits per month, up to 100 servers and 250 commands per bot. No credit card and no paid plans. See the limits and the credit costs."
       jsonLd={[faqJsonLd(faqs)]}
     >
-      <HomePricingSection
-        initial={plans}
-        header={
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold">Voidlink pricing</h1>
-            <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
-              Voidlink is a free Discord bot maker. Every bot starts on the free
-              plan and is hosted 24/7 with your own name, avatar and status.
-              There are no paid plans.
-            </p>
-          </div>
-        }
+      <PageHero
+        title="Limits and credits"
+        intro="Voidlink is free, and there are no paid plans. The limits below are the same for every bot."
       />
-      <ProfileFeaturesSection />
+      <HomePricingSection initial={plans} />
+      <PlanCompareSection initial={plans} />
 
-      <section className="container max-w-3xl py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center">
-          How credits work
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 text-center">
+      <Section id="credits" className="pt-0 sm:pt-0">
+        <SectionHeading title="How credits work">
           Every time a block in a command or event listener runs, your bot uses
           the credits below. When a bot has used all of its credits, its
           commands and events pause until the next month begins.
-        </p>
-        <table className="w-full mt-10 text-left">
-          <thead>
-            <tr className="border-b">
-              <th className="py-3 pr-4 font-semibold">Block</th>
-              <th className="py-3 font-semibold">Credits per run</th>
-            </tr>
-          </thead>
-          <tbody>
-            {creditCosts.map((cost) => (
-              <tr key={cost.name} className="border-b">
-                <td className="py-3 pr-4">{cost.name}</td>
-                <td className="py-3 text-muted-foreground">{cost.credits}</td>
+        </SectionHeading>
+        <Reveal className="site-card px-5 py-2 md:px-7">
+          <table className="w-full text-left">
+            <thead>
+              <tr className="border-b">
+                <th className="py-3 pr-4 font-semibold">Block</th>
+                <th className="py-3 text-right font-semibold">
+                  Credits per run
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="text-muted-foreground mt-6 text-center">
+            </thead>
+            <tbody>
+              {creditCosts.map((cost) => (
+                <tr key={cost.name} className="border-b last:border-0">
+                  <td className="py-3 pr-4">{cost.name}</td>
+                  <td
+                    className={cn(
+                      "py-3 text-right tabular-nums",
+                      cost.credits === "Free"
+                        ? "font-medium text-primary"
+                        : "text-muted-foreground"
+                    )}
+                  >
+                    {cost.credits}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+        <p className="mt-6 text-muted-foreground">
           Ask AI and Search the Web cost more with smarter models.{" "}
           <a
             href={`${env.NEXT_PUBLIC_DOCS_LINK}/reference/credit-system`}
@@ -197,50 +173,23 @@ export default function PricingPage({
             About credits
           </a>
         </p>
-      </section>
 
-      <section className="container max-w-3xl py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center">
-          Estimate your usage
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 text-center">
-          Pick what your bot will do and how big your server is to see if the
-          free plan is enough. The costs come from Voidlink&apos;s templates.
-        </p>
-        <CreditCalculator templates={calculatorTemplates} />
-      </section>
-
-      <PlanCompareSection initial={plans} />
+        {/* Folded away, since most servers never get near the limit. */}
+        <details id="calculator" className="group mt-6 scroll-mt-24">
+          <summary className="site-card flex cursor-pointer list-none items-center gap-3 p-5 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+            <CalculatorIcon className="h-5 w-5 flex-none text-primary" />
+            Estimate the credits your server would use
+            <ChevronDownIcon className="ml-auto h-5 w-5 flex-none text-muted-foreground transition-transform duration-300 group-open:rotate-180" />
+          </summary>
+          <div className="mt-5">
+            <CreditCalculator templates={calculatorTemplates} />
+          </div>
+        </details>
+      </Section>
 
       <HomeFAQSection faqs={faqs} />
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
-  );
-}
-
-function ProfileFeaturesSection() {
-  return (
-    <section className="container py-12 md:py-16">
-      <h2 className="text-3xl md:text-4xl font-bold text-center">
-        Status and profile features
-      </h2>
-      <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto text-center">
-        Every bot has its own name, avatar, banner and status on the free plan.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-        {profileFeatures.map((feature) => (
-          <Card key={feature.title} className="bg-muted/50 flex flex-col">
-            <CardHeader>
-              <CardTitle className="text-xl">{feature.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col gap-6 text-muted-foreground">
-              <p>{feature.description}</p>
-              <div className="mt-auto text-foreground">{feature.mockup}</div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </section>
   );
 }

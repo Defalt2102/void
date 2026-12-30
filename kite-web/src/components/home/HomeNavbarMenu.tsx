@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import env from "@/lib/env/client";
+import { useRouter } from "next/router";
 import { cn } from "@/lib/utils";
 import {
   NavigationMenu,
@@ -12,9 +12,10 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { ArrowRightIcon, ArrowUpRightIcon, LucideIcon } from "lucide-react";
-import { navTools, productLinks } from "./navLinks";
+import { mainLinks, navTools, productLinks } from "./navLinks";
 
-const triggerClass = "h-9 px-3 bg-transparent";
+const triggerClass =
+  "h-9 px-3 bg-transparent text-muted-foreground data-[state=open]:text-foreground";
 
 /**
  * Radix opens a menu on hover after a short delay, and a click on the trigger
@@ -87,6 +88,9 @@ export default function HomeNavbarMenu({ className }: { className?: string }) {
           </NavigationMenuContent>
         </NavigationMenuItem>
 
+        <MainLink {...mainLinks.showcase} />
+        <MainLink {...mainLinks.marketplace} />
+
         <NavigationMenuItem value="tools">
           <NavigationMenuTrigger
             className={triggerClass}
@@ -123,36 +127,46 @@ export default function HomeNavbarMenu({ className }: { className?: string }) {
           </NavigationMenuContent>
         </NavigationMenuItem>
 
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild>
-            <Link
-              href="/pricing"
-              className={cn(navigationMenuTriggerStyle(), triggerClass)}
-            >
-              Pricing
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild>
-            <a
-              href={env.NEXT_PUBLIC_DOCS_LINK}
-              target="_blank"
-              rel="noopener"
-              className={cn(
-                navigationMenuTriggerStyle(),
-                triggerClass,
-                "group/ext"
-              )}
-            >
-              Docs
-              <ArrowUpRightIcon className="ml-1 h-3.5 w-3.5 text-muted-foreground transition-transform group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5" />
-            </a>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
+        <MainLink {...mainLinks.docs} external />
       </NavigationMenuList>
     </NavigationMenu>
+  );
+}
+
+function MainLink({
+  title,
+  href,
+  external,
+}: {
+  title: string;
+  href: string;
+  external?: boolean;
+}) {
+  const { pathname } = useRouter();
+  const active = pathname.startsWith(href);
+
+  return (
+    <NavigationMenuItem>
+      <NavigationMenuLink asChild>
+        <Link
+          href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener" : undefined}
+          aria-current={active ? "page" : undefined}
+          className={cn(
+            navigationMenuTriggerStyle(),
+            triggerClass,
+            "group/ext",
+            active && "text-foreground"
+          )}
+        >
+          {title}
+          {external && (
+            <ArrowUpRightIcon className="ml-1 h-3.5 w-3.5 transition-transform group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5" />
+          )}
+        </Link>
+      </NavigationMenuLink>
+    </NavigationMenuItem>
   );
 }
 

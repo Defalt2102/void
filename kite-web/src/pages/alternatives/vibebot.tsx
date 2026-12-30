@@ -6,7 +6,7 @@ import { freeFaq, noCodeFaq, openSourcePoint } from "@/components/landing/copy";
 const content: ComparisonPageContent = {
   title: "Free VibeBot alternative",
   description:
-    "Looking for a VibeBot alternative? Voidlink is a free, open source Discord bot maker. Get your own bot with AI help and 24/7 hosting. No trial and no credit card.",
+    "Looking for a VibeBot alternative? Voidlink is a free, open source Discord bot maker. Get your own bot with AI help and 24/7 hosting.",
   competitor: "VibeBot",
   lastChecked: "December 2026",
   heading: "A free VibeBot alternative",

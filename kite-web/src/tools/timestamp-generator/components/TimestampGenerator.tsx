@@ -18,7 +18,8 @@ export default function TimestampGenerator() {
 
   useEffect(() => setUnix(Math.floor(Date.now() / 1000)), []);
 
-  if (unix === undefined) return null;
+  // As tall as the tool, so the page doesn't jump.
+  if (unix === undefined) return <div className="h-[1430px] sm:h-[700px]" />;
 
   return (
     <div className="space-y-8">

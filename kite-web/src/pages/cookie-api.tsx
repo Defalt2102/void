@@ -2,15 +2,22 @@ import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFAQSection, { FAQProps } from "@/components/home/HomeFAQSections";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
-import CookieApiPlayground from "@/components/landing/CookieApiPlayground";
-import ShowcaseVisual from "@/components/landing/ShowcaseVisual";
+import HeroActions, { Tags } from "@/components/landing/HeroActions";
+import Points from "@/components/landing/Points";
+import { StepList } from "@/components/landing/Steps";
 import { noCodeFaq } from "@/components/landing/copy";
-import { cookieApiTranscriptFlow } from "@/components/landing/flows";
-import { Button } from "@/components/ui/button";
+import {
+  cookieApiDemos,
+  transcriptDemo,
+} from "@/components/landing/landingDemos";
+import DemoTabs from "@/components/site/DemoTabs";
+import FlowDemo from "@/components/site/FlowDemo";
+import Reveal from "@/components/site/Reveal";
+import { PageHero, Section, SectionHeading } from "@/components/site/Section";
+import SiteBlock from "@/components/site/SiteBlock";
 import env from "@/lib/env/client";
 import { faqJsonLd } from "@/lib/seo";
 import { CoinsIcon, LockIcon, PlugIcon, SparklesIcon } from "lucide-react";
-import Link from "next/link";
 import { ReactNode } from "react";
 
 const blocks = [
@@ -61,7 +68,7 @@ const extras = [
     icon: CoinsIcon,
     title: "1 credit per block",
     description:
-      "Each Cookie API block costs 1 of your 999,999 free credits a month when it runs.",
+      "Each Cookie API block uses 1 credit when it runs, like most blocks.",
   },
   {
     icon: SparklesIcon,
@@ -107,7 +114,7 @@ function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener"
-      className="text-foreground underline decoration-primary underline-offset-4 hover:text-primary"
+      className="text-foreground underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
     >
       {children}
     </a>
@@ -121,116 +128,56 @@ export default function CookieAPIPage() {
       description="Use Cookie API in your own Discord bot without writing code. Save ticket transcripts, make welcome cards, verify members with a captcha, and link Minecraft accounts with Voidlink."
       jsonLd={[faqJsonLd(faqs)]}
     >
-      <section className="relative container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-16 md:py-24">
-        <div className="z-10 text-center lg:text-start">
-          <h1 className="text-4xl md:text-6xl font-bold">
-            Use{" "}
-            <span className="bg-gradient-to-r from-[#f9ad15] to-primary text-transparent bg-clip-text">
-              Cookie API
-            </span>{" "}
-            in your own Discord bot
-          </h1>
-          <p className="text-xl text-muted-foreground mt-6">
+      <PageHero
+        title="Use Cookie API in your own Discord bot"
+        intro={
+          <>
             <ExternalLink href={cookieApiUrl}>Cookie API</ExternalLink> makes
             ticket transcripts, welcome cards, captchas, and Minecraft
-            verification for Discord communities. Enable it in Voidlink with your
-            key, and they become blocks you add to your bot&apos;s commands. You
-            don&apos;t need any code.
-          </p>
-          <div className="mt-8 flex flex-col md:flex-row justify-center lg:justify-start gap-4">
-            <Button className="md:w-48" asChild>
-              <Link href="/apps">Get started for free</Link>
-            </Button>
-            <Button variant="outline" className="md:w-48" asChild>
-              <a href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/cookie-api`}>
-                Read the guide
-              </a>
-            </Button>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-muted-foreground">
-            <span>Blocks for</span>
-            {blocks.map((block) => (
-              <span
-                key={block}
-                className="rounded-md border bg-muted/50 px-2 py-0.5 font-medium text-foreground"
-              >
-                {block}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="z-10 min-w-0">
-          <ShowcaseVisual
-            showcase={{
-              flow: cookieApiTranscriptFlow,
-              command: "close",
-              reply:
-                "Transcript saved: https://www.cookie-api.com/transcripts/1/ticket-42.html",
-            }}
-          />
-        </div>
-
-        {/* Shadow effect */}
-        <div className="shadow"></div>
-      </section>
-
-      <section className="container grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 items-center py-16 md:py-24">
-        <div>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Set it up in two minutes
-          </h2>
-          <ol className="relative mt-8 space-y-8">
-            {/* Connects the numbers of the steps. */}
-            <div className="absolute left-5 top-5 bottom-5 border-l-2 border-dashed" />
-            {steps.map((step, i) => (
-              <li key={step.title} className="relative flex gap-4">
-                <div className="flex-none size-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                  {i + 1}
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold">{step.title}</h3>
-                  <p className="text-muted-foreground mt-1">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <EnableMockup />
-      </section>
-
-      <section className="container py-16 md:py-24">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold">See the blocks run</h2>
-          <p className="text-lg text-muted-foreground mt-4">
-            Pick an example to see the flow in Voidlink and what your bot replies in
-            Discord.
-          </p>
-        </div>
-        <div className="mt-12 max-w-5xl mx-auto">
-          <CookieApiPlayground />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-5xl mx-auto">
-          {extras.map((extra) => (
-            <div key={extra.title} className="flex gap-4">
-              <div className="flex-none size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                <extra.icon className="size-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold">{extra.title}</h3>
-                <p className="text-muted-foreground mt-1">
-                  {extra.description}
-                </p>
-              </div>
+            verification for Discord communities. Enable it in Voidlink with
+            your key, and they become blocks you add to your bot&apos;s
+            commands. You don&apos;t need any code.
+          </>
+        }
+        actions={
+          <>
+            <HeroActions
+              secondary={{
+                label: "Read the guide",
+                href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/cookie-api`,
+              }}
+            />
+            <div className="w-full [&>*]:mt-2">
+              <Tags label="Blocks for" tags={blocks} />
             </div>
-          ))}
+          </>
+        }
+        aside={<FlowDemo demo={transcriptDemo} />}
+      />
+
+      <Section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[2fr_3fr]">
+        <div>
+          <SectionHeading title="Set it up in two minutes" />
+          <StepList steps={steps} />
         </div>
-      </section>
+        <Reveal className="min-w-0">
+          <EnableMockup />
+        </Reveal>
+      </Section>
+
+      <Section>
+        <SectionHeading title="See the blocks run" center>
+          Pick an example to see the flow in Voidlink and what your bot replies
+          in Discord.
+        </SectionHeading>
+        <DemoTabs name="cookie-api" demos={cookieApiDemos} />
+        <div className="mt-10">
+          <Points points={extras} />
+        </div>
+      </Section>
 
       <HomeFAQSection faqs={faqs} />
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );
@@ -239,17 +186,9 @@ export default function CookieAPIPage() {
 // A simplified dialog that enables Cookie API in an app's integrations.
 function EnableMockup() {
   return (
-    <div className="min-w-0 rounded-xl border bg-card p-6 shadow-sm">
-      <div className="flex items-center gap-3">
-        <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-          <PlugIcon className="size-5" />
-        </div>
-        <div>
-          <div className="font-semibold">Enable Cookie API</div>
-          <div className="text-sm text-muted-foreground">
-            Transcripts, cards, QR codes, captchas and Minecraft verification
-          </div>
-        </div>
+    <SiteBlock title="Enable Cookie API" icon={PlugIcon} bodyClassName="p-6">
+      <div className="text-sm text-muted-foreground">
+        Transcripts, cards, QR codes, captchas and Minecraft verification
       </div>
       <div className="mt-6 flex justify-between text-sm">
         <span className="font-medium">API key</span>
@@ -262,19 +201,19 @@ function EnableMockup() {
           Where to find it
         </a>
       </div>
-      <div className="mt-1.5 rounded-md border bg-background px-3 py-2 text-sm text-muted-foreground tracking-widest">
+      <div className="mt-1.5 rounded-lg border bg-background px-3 py-2 text-sm text-muted-foreground tracking-widest">
         sk_••••••••••••••••
       </div>
-      <div className="mt-4 rounded-md bg-muted p-3 text-sm text-muted-foreground">
+      <div className="mt-4 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
         Its blocks send Cookie API the settings you fill in. Create transcript
         also sends your bot&apos;s token, which Cookie API uses to read the
         channel&apos;s messages.
       </div>
       <div className="mt-5 flex justify-end">
-        <div className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+        <div className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
           Enable
         </div>
       </div>
-    </div>
+    </SiteBlock>
   );
 }

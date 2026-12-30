@@ -1,12 +1,6 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import env from "@/lib/env/client";
-import { cn } from "@/lib/utils";
-import { ChevronDown } from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
+import { ArrowLink, Section, SectionHeading } from "../site/Section";
 
 export interface FAQProps {
   question: string;
@@ -67,46 +61,37 @@ export default function HomeFAQSection({
   className?: string;
 }) {
   return (
-    <section
-      id="faq"
-      className={cn("scroll-mt-16 container py-16 sm:py-24", className)}
-    >
-      <h2 className="text-3xl md:text-4xl font-bold mb-4">
-        Frequently asked questions
-      </h2>
+    <Section id="faq" className={className}>
+      <div className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading title="Frequently asked questions">
+            Still have questions?{" "}
+            <ArrowLink href={env.NEXT_PUBLIC_DISCORD_LINK}>
+              Join the Discord server
+            </ArrowLink>
+          </SectionHeading>
+        </div>
 
-      <Accordion type="single" collapsible className="w-full AccordionRoot">
-        {faqs.map(({ question, answer }: FAQProps) => (
-          <FAQItem key={question} question={question} answer={answer} />
-        ))}
-      </Accordion>
-
-      <h3 className="font-medium mt-4">
-        Still have questions?{" "}
-        <a
-          rel="noreferrer noopener"
-          href={env.NEXT_PUBLIC_DISCORD_LINK}
-          target="_blank"
-          className="text-primary transition-all border-primary hover:border-b-2"
-        >
-          Join the Discord server
-        </a>
-      </h3>
-    </section>
+        <div className="site-card divide-y self-start">
+          {faqs.map(({ question, answer }) => (
+            <FAQItem key={question} question={question} answer={answer} />
+          ))}
+        </div>
+      </div>
+    </Section>
   );
 }
 
 function FAQItem({ question, answer }: FAQProps) {
   return (
-    <details className="text-left border-b [&_svg]:open:-rotate-180">
-      <summary className="flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline cursor-pointer">
-        <div>{question}</div>
-        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
+    <details className="group/faq relative">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[18px] px-5 py-4 font-semibold outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <h3>{question}</h3>
+        <ChevronDownIcon className="h-4 w-4 flex-none text-muted-foreground transition-transform duration-500 [transition-timing-function:var(--spring)] group-open/faq:-rotate-180" />
       </summary>
-
-      <div className="overflow-hidden text-sm transition-all">
-        <p className="pb-4 pt-0">{answer}</p>
-      </div>
+      <p className="px-5 pb-5 text-muted-foreground duration-300 animate-in fade-in slide-in-from-top-2">
+        {answer}
+      </p>
     </details>
   );
 }

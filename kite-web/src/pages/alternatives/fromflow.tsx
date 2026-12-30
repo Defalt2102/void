@@ -11,7 +11,7 @@ import {
 const content: ComparisonPageContent = {
   title: "Free FromFlow alternative",
   description:
-    "Looking for a FromFlow alternative? Voidlink is a free, open source Discord bot maker with a visual editor, AI help and 24/7 hosting. No trial and no credit card.",
+    "Looking for a FromFlow alternative? Voidlink is a free, open source Discord bot maker with a visual editor, AI help and 24/7 hosting.",
   competitor: "FromFlow",
   lastChecked: "December 2026",
   heading: "A free FromFlow alternative",

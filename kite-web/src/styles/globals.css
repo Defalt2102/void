@@ -24,6 +24,8 @@
     --input: 250 25% 90%;
     --ring: 235 86% 65%;
     --radius: 0.75rem;
+    /* Warm highlights, like in VoidSync. */
+    --ember: 25 91% 34.5%;
 
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -63,6 +65,7 @@
     --border: 256 28% 15%;
     --input: 256 28% 15%;
     --ring: 235 86% 65%;
+    --ember: 30 100% 71%;
 
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;

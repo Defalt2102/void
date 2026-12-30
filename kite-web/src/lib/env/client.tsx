@@ -10,6 +10,11 @@ export const clientEnvSchema = z.object({
     .default("https://github.com/Defalt2102/void"),
   NEXT_PUBLIC_DISCORD_LINK: z.string().default("https://discord.gg"),
   NEXT_PUBLIC_CONTACT_EMAIL: z.string().default("contact@nuggetguild.com"),
+  // VoidSync, the sister project the site links to. Set it to an empty string
+  // to hide the links.
+  NEXT_PUBLIC_VOIDSYNC_LINK: z
+    .string()
+    .default("https://voidsync.nuggetguild.com"),
   // Analytics are only sent when set, since they need the /ops proxy in Caddy.
   NEXT_PUBLIC_OPENPANEL_CLIENT_ID: z.string().optional(),
   // Offers adding the Voidlink bot next to creating a custom bot. It needs the
@@ -31,6 +36,7 @@ export default clientEnvSchema.parse({
   NEXT_PUBLIC_GITHUB_LINK: process.env.NEXT_PUBLIC_GITHUB_LINK,
   NEXT_PUBLIC_DISCORD_LINK: process.env.NEXT_PUBLIC_DISCORD_LINK,
   NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+  NEXT_PUBLIC_VOIDSYNC_LINK: process.env.NEXT_PUBLIC_VOIDSYNC_LINK,
   NEXT_PUBLIC_OPENPANEL_CLIENT_ID: process.env.NEXT_PUBLIC_OPENPANEL_CLIENT_ID,
   NEXT_PUBLIC_KITE_BOT_ENABLED: process.env.NEXT_PUBLIC_KITE_BOT_ENABLED,
 });

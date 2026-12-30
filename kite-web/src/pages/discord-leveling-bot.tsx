@@ -2,7 +2,16 @@ import LandingPage, {
   LandingPageContent,
 } from "@/components/landing/LandingPage";
 import { noCodeFaq } from "@/components/landing/copy";
-import { levelingFlow } from "@/components/landing/flows";
+import { rankDemo } from "@/components/landing/landingDemos";
+import { levelingDemo } from "@/components/site/demos";
+import {
+  AwardIcon,
+  CoinsIcon,
+  MessagesSquareIcon,
+  PartyPopperIcon,
+  TrendingUpIcon,
+  TrophyIcon,
+} from "lucide-react";
 
 const content: LandingPageContent = {
   title: "Make a free Discord leveling bot",
@@ -15,41 +24,44 @@ const content: LandingPageContent = {
     label: "View the template",
     href: "/marketplace/leveling",
   },
-  showcase: {
-    flow: levelingFlow,
-    event: "Alex sent a message.",
-    reply: "🎉 @Alex reached level 3!",
-  },
+  showcase: levelingDemo,
   sections: [
     {
       heading: "What your leveling bot can do",
+      demo: rankDemo,
       points: [
         {
+          icon: MessagesSquareIcon,
           title: "XP for chatting",
           description:
             "Members get 15 to 25 XP for a message, at most once a minute, so spamming doesn't help.",
         },
         {
+          icon: TrendingUpIcon,
           title: "Levels that take longer",
           description:
             "Level 1 needs 100 XP, level 5 needs 2,500, and level 10 needs 10,000.",
         },
         {
+          icon: PartyPopperIcon,
           title: "Level-up messages",
           description:
             "The bot congratulates members in a channel you pick, or in the channel they chatted in.",
         },
         {
+          icon: TrophyIcon,
           title: "/rank and /leaderboard",
           description:
             "Members see their level and the XP they need for the next one. The leaderboard shows 10 members per page.",
         },
         {
+          icon: AwardIcon,
           title: "Reward roles",
           description:
             "Members get a role you pick when they reach a level you choose.",
         },
         {
+          icon: CoinsIcon,
           title: "Coins with the Economy template",
           description:
             "Add /daily, /work, /pay, and /richest with the Economy template. It works next to Leveling.",

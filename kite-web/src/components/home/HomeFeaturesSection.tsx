@@ -1,28 +1,46 @@
 import env from "@/lib/env/client";
-import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
+import Reveal from "../site/Reveal";
+import { ArrowLink, Section, SectionHeading } from "../site/Section";
 
 // Simplified versions of what they show, drawn with the site's colors like the
 // Ask AI panel. The features page shows some of them too.
 
+// The buttons answer a click like they would in Discord.
 export function MessageMockup() {
+  const [accepted, setAccepted] = useState(false);
+  const [ticket, setTicket] = useState(false);
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-sm text-sm">
+    <div className="rounded-xl border bg-card p-4 text-sm shadow-sm">
       <div className="rounded border-l-4 border-primary bg-muted px-3 py-2">
         <div className="font-semibold">📜 Server rules</div>
         <div className="mt-1 text-muted-foreground">
-          Be kind, keep it on topic and no spam. Click below to get access to
+          Be kind, keep it on topic, and no spam. Click below to get access to
           the server.
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <span className="rounded bg-green-600 px-3 py-1 text-xs font-medium text-white">
-          ✅ Accept rules
-        </span>
-        <span className="rounded bg-muted px-3 py-1 text-xs font-medium">
-          🎫 Open a ticket
-        </span>
+        <button
+          type="button"
+          aria-pressed={accepted}
+          onClick={() => setAccepted(!accepted)}
+          className="ui-btn rounded-lg bg-green-700 px-3 py-1.5 text-xs font-medium text-white outline-none hover:bg-green-800 focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span key={String(accepted)} className="inline-block site-pop">
+            {accepted ? "🎉 You're in" : "✅ Accept rules"}
+          </span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={ticket}
+          onClick={() => setTicket(!ticket)}
+          className="ui-btn rounded-lg bg-muted px-3 py-1.5 text-xs font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span key={String(ticket)} className="inline-block site-pop">
+            {ticket ? "📬 Ticket opened" : "🎫 Open a ticket"}
+          </span>
+        </button>
       </div>
     </div>
   );
@@ -93,7 +111,7 @@ function TemplateMockup() {
           </div>
           <Link
             href={t.href}
-            className="flex-none rounded-md border px-2.5 py-1 text-xs font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+            className="ui-btn flex-none rounded-lg border px-2.5 py-1 text-xs font-medium hover:border-primary hover:bg-accent"
           >
             Add
           </Link>
@@ -112,19 +130,19 @@ const features: {
   {
     title: "Message editor",
     description:
-      "Design messages with embeds, buttons and select menus, and see them the way Discord shows them.",
+      "Design messages with embeds, buttons, and select menus, and see them the way Discord shows them.",
     mockup: <MessageMockup />,
   },
   {
     title: "Stored variables",
     description:
-      "Keep points, counts and settings for each member or server, even across restarts.",
+      "Keep points, counts, and settings for each member or server, even across restarts.",
     mockup: <VariableMockup />,
   },
   {
     title: "Templates",
     description:
-      "Add one of 100+ ready-made bots from the Marketplace, then change it to fit your server.",
+      "Add one of 15+ ready-made bots from the Marketplace, then change it to fit your server.",
     href: "/marketplace",
     mockup: <TemplateMockup />,
   },
@@ -155,8 +173,9 @@ const extras: {
     description:
       "Call any HTTP API from a flow, or look up Roblox players with a ready block.",
     visual: (
-      <code className="rounded-md bg-muted px-2 py-1 text-xs">
-        GET /weather <span className="text-green-600">200</span>
+      <code className="truncate rounded-lg bg-muted px-2 py-1 text-xs">
+        GET /weather{" "}
+        <span className="text-green-700 dark:text-green-400">200</span>
       </code>
     ),
   },
@@ -168,7 +187,7 @@ const extras: {
         {["🦊", "🐼", "🐸"].map((emoji) => (
           <span
             key={emoji}
-            className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-background bg-muted text-sm"
+            className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-card bg-muted text-sm"
           >
             {emoji}
           </span>
@@ -181,80 +200,72 @@ const extras: {
     description: "See how Voidlink works, or host it on your own server.",
     href: env.NEXT_PUBLIC_GITHUB_LINK,
     visual: (
-      <code className="rounded-md bg-muted px-2 py-1 text-xs">
+      <code className="truncate rounded-lg bg-muted px-2 py-1 text-xs">
         {env.NEXT_PUBLIC_GITHUB_LINK.replace(/^https?:\/\//, "")}
       </code>
     ),
   },
 ];
 
+function FeatureTitle({ title, href }: { title: string; href?: string }) {
+  return (
+    <h3 className="text-lg font-semibold">
+      {href ? (
+        <ArrowLink href={href} className="text-foreground hover:text-primary">
+          {title}
+        </ArrowLink>
+      ) : (
+        title
+      )}
+    </h3>
+  );
+}
+
 export default function HomeFeaturesSection() {
   return (
-    <section id="features" className="scroll-mt-16 container py-16 sm:py-24">
-      <h2 className="text-3xl md:text-4xl font-bold">More than commands</h2>
-      <p className="text-lg md:text-xl text-muted-foreground mt-4 max-w-2xl">
-        Messages with buttons, data that sticks around and bots you can add in
-        one click, all on the free plan.
-      </p>
+    <Section id="features">
+      <SectionHeading
+        title="More than commands"
+        action={<ArrowLink href="/features">See every feature</ArrowLink>}
+      >
+        Messages with buttons, data that sticks around, and bots you can add in
+        one click.
+      </SectionHeading>
 
-      {/* The mockups, titles and descriptions each line up in a row. */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10 md:gap-y-0 mt-8 md:mt-12">
+      <Reveal stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {features.map((feature) => (
-          <div
-            key={feature.title}
-            className="grid md:row-span-3 md:grid-rows-subgrid"
-          >
-            <div className="[&>*]:h-full">{feature.mockup}</div>
-            <h3 className="text-lg font-semibold mt-5">
-              {feature.href ? (
-                <Link
-                  href={feature.href}
-                  className="inline-flex items-center gap-1 hover:text-primary transition-colors"
-                >
-                  {feature.title}
-                  <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-              ) : (
-                feature.title
-              )}
-            </h3>
-            <p className="text-muted-foreground mt-1">{feature.description}</p>
+          <div key={feature.title} className="site-card flex flex-col p-5">
+            {/* The mockups are as high as the highest, so the titles line up. */}
+            <div className="grid flex-1 [&>*]:bg-background [&>*]:shadow-none">
+              {feature.mockup}
+            </div>
+            <div className="mt-5 md:min-h-[6.75rem]">
+              <FeatureTitle title={feature.title} href={feature.href} />
+              <p className="mt-1 text-muted-foreground">
+                {feature.description}
+              </p>
+            </div>
           </div>
         ))}
-      </div>
+      </Reveal>
 
-      <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t pt-10">
+      <Reveal
+        stagger
+        className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      >
         {extras.map((extra) => (
-          <div key={extra.title}>
-            <div className="flex h-7 items-center">{extra.visual}</div>
-            <h3 className="mt-3 font-semibold">
-              {extra.href ? (
-                <a
-                  href={extra.href}
-                  target="_blank"
-                  className="inline-flex items-center gap-1 hover:text-primary transition-colors"
-                >
-                  {extra.title}
-                  <ArrowRightIcon className="w-4 h-4" />
-                </a>
-              ) : (
-                extra.title
-              )}
-            </h3>
+          <div
+            key={extra.title}
+            className="site-card overflow-hidden p-4 sm:p-5"
+          >
+            <div className="mb-4 flex h-7 items-center">{extra.visual}</div>
+            <FeatureTitle title={extra.title} href={extra.href} />
             <p className="mt-1 text-sm text-muted-foreground">
               {extra.description}
             </p>
           </div>
         ))}
-      </div>
-
-      <Link
-        href="/features"
-        className="mt-10 inline-flex items-center gap-1 font-medium hover:text-primary transition-colors"
-      >
-        See every feature and block
-        <ArrowRightIcon className="w-4 h-4" />
-      </Link>
-    </section>
+      </Reveal>
+    </Section>
   );
 }

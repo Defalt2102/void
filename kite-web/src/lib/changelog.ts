@@ -17,6 +17,13 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-30",
+    title: "A new look for the website",
+    description:
+      "The website now looks like VoidSync, our sister project, and links to it. The new showcase runs example bots block by block, and the search in the menu, or Ctrl K, finds every page and tool.",
+    href: "/showcase",
+  },
+  {
+    date: "2026-12-30",
     title: "Run a flow when the AI chatbot falls asleep or wakes up",
     description:
       "Two new events run a flow when the chatbot goes to sleep and when it's up again, like to change your bot's status while it sleeps.",

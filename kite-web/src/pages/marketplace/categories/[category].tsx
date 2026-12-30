@@ -3,6 +3,7 @@ import { TemplateList } from "@/components/app/TemplateList";
 import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
+import styles from "@/components/home/Marketplace.module.css";
 import MarketplaceBar from "@/components/home/MarketplaceBar";
 import { fetchBundles, withApiData } from "@/lib/apiData";
 import { templateIconSvgs } from "@/lib/flow/templateIconSvgs";
@@ -63,18 +64,22 @@ export default function CategoryPage({ category, bundles }: Props) {
       description={`${description} Free templates for Discord bots made with Voidlink.`}
     >
       <MarketplaceBar category={category} search={false} />
-      <TemplateList
-        templates={templates}
-        href={(t) => templatePath(t.id)}
-        buildHref="/apps"
-        rows={false}
-        hero={
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold">{title}</h1>
-            <p className="text-lg text-muted-foreground mt-2">{description}</p>
-          </div>
-        }
-      />
+      <div className={styles.market}>
+        <TemplateList
+          templates={templates}
+          href={(t) => templatePath(t.id)}
+          buildHref="/apps"
+          rows={false}
+          hero={
+            <div>
+              <h1 className="site-title text-4xl md:text-[3.4rem]">{title}</h1>
+              <p className="mt-5 max-w-2xl text-lg text-muted-foreground text-pretty md:text-xl">
+                {description}
+              </p>
+            </div>
+          }
+        />
+      </div>
       <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>

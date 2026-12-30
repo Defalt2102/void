@@ -9,12 +9,16 @@ import ConnectionMockup from "@/components/landing/ConnectionMockup";
 import MCPSessionMockup, {
   MCPSession,
 } from "@/components/landing/MCPSessionMockup";
-import ShowcaseVisual from "@/components/landing/ShowcaseVisual";
-import { welcomeFlow } from "@/components/landing/flows";
-import { Button } from "@/components/ui/button";
+import HeroActions, { Tags } from "@/components/landing/HeroActions";
+import Points from "@/components/landing/Points";
+import { StepList } from "@/components/landing/Steps";
+import { welcomeDemo } from "@/components/site/demos";
+import FlowDemo from "@/components/site/FlowDemo";
+import Reveal from "@/components/site/Reveal";
+import { PageHero, Section, SectionHeading } from "@/components/site/Section";
+import SiteBlock from "@/components/site/SiteBlock";
 import env from "@/lib/env/client";
 import { faqJsonLd } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import {
   CheckIcon,
   CodeIcon,
@@ -74,14 +78,12 @@ const steps = [
 const examples: {
   icon: ComponentType<{ className?: string }>;
   label: string;
-  color: string;
   prompt: string;
   description: string;
 }[] = [
   {
     icon: SparklesIcon,
     label: "Build",
-    color: "bg-primary/10 text-primary",
     prompt:
       "Add a /poll command with a question and up to four options, and buttons to vote.",
     description:
@@ -90,7 +92,6 @@ const examples: {
   {
     icon: WrenchIcon,
     label: "Fix",
-    color: "bg-rose-500/10 text-rose-500",
     prompt: "Why does my /ticket command fail? Check the logs and fix it.",
     description:
       "Reads your app's logs, finds the block that failed, and fixes its settings.",
@@ -98,7 +99,6 @@ const examples: {
   {
     icon: PencilLineIcon,
     label: "Change",
-    color: "bg-sky-500/10 text-sky-500",
     prompt: "Make all of my moderation commands log to #mod-log.",
     description:
       "Looks up your channels and changes every flow that needs it, in one go.",
@@ -106,7 +106,6 @@ const examples: {
   {
     icon: DiscordIcon,
     label: "Discord API",
-    color: "bg-[#5865f2]/10 text-[#5865f2]",
     prompt: "Create an #announcements channel that only @Staff can post in.",
     description:
       "With an API token, it sends the requests to Discord as your bot, for things that don't need a flow.",
@@ -117,7 +116,7 @@ const comparison = [
   {
     feature: "Hosting",
     code: "A server you pay for and keep running",
-    kite: "Free and 24/7 on Voidlink's servers",
+    kite: "24/7 on Voidlink's servers",
   },
   {
     feature: "Changes",
@@ -147,7 +146,7 @@ const extras = [
     icon: UserRoundIcon,
     title: "Your own bot",
     description:
-      "The bot is your own Discord application with your name and avatar. You can replace Voidlink's default status with your own for free.",
+      "The bot is your own Discord application with your name and avatar. You can replace Voidlink's default status with your own.",
   },
   {
     icon: CodeIcon,
@@ -222,157 +221,105 @@ export default function DiscordMCPServerPage() {
       description="Connect Claude, ChatGPT, Claude Code, or Codex to Voidlink's MCP server and let AI build the commands and events of your Discord bot. Voidlink hosts the bot for you."
       jsonLd={[faqJsonLd(faqs)]}
     >
-      <section className="relative container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-16 md:py-24">
-        <div className="z-10 text-center lg:text-start">
-          <h1 className="text-4xl md:text-6xl font-bold">
-            Build your Discord bot from{" "}
-            <span className="bg-gradient-to-r from-[#f9ad15] to-primary text-transparent bg-clip-text">
-              Claude
-            </span>{" "}
-            or{" "}
-            <span className="bg-gradient-to-r from-[#34d399] to-[#10a37f] text-transparent bg-clip-text">
-              ChatGPT
-            </span>
-          </h1>
-          <p className="text-xl text-muted-foreground mt-6">
-            Connect your AI client to Voidlink, describe what your bot should do,
-            and it builds the commands, event listeners, and messages. Voidlink runs
-            the bot 24/7 for free, so there&apos;s nothing to deploy or host.
-          </p>
-          <div className="mt-8 flex flex-col md:flex-row justify-center lg:justify-start gap-4">
-            <Button className="md:w-48" asChild>
-              <Link href="/apps">Get started for free</Link>
-            </Button>
-            <Button variant="outline" className="md:w-48" asChild>
-              <a href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/mcp`}>
-                Read the MCP guide
-              </a>
-            </Button>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-muted-foreground">
-            <span>Works with</span>
-            {clients.map((client) => (
-              <span
-                key={client}
-                className="rounded-md border bg-muted/50 px-2 py-0.5 font-medium text-foreground"
-              >
-                {client}
-              </span>
-            ))}
-            <span>and more</span>
-          </div>
-        </div>
-
-        <div className="z-10 min-w-0">
-          <MCPSessionMockup session={session} />
-          <div className="ml-auto mt-3 max-w-sm">
-            <div className="flex items-center gap-2 pl-6 pb-3 text-sm text-muted-foreground">
-              <div className="h-6 border-l-2 border-dashed" />
-              <DiscordIcon className="size-4 text-[#5865f2]" />A minute later,
-              in your server
-            </div>
-            <DiscordReplyMockup
-              event="Alex joined the server."
-              content="Welcome to the server, @Alex!"
+      <PageHero
+        title="Build your Discord bot from Claude or ChatGPT"
+        intro="Connect your AI client to Voidlink, describe what your bot should do, and it builds the commands, event listeners, and messages. Voidlink runs the bot 24/7, so there's nothing to deploy or host."
+        actions={
+          <>
+            <HeroActions
+              secondary={{
+                label: "Read the MCP guide",
+                href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/mcp`,
+              }}
             />
-          </div>
-        </div>
+            <div className="w-full [&>*]:mt-2">
+              <Tags label="Works with" tags={clients} />
+            </div>
+          </>
+        }
+        aside={
+          <>
+            <MCPSessionMockup session={session} />
+            <div className="ml-auto mt-3 max-w-sm">
+              <div className="flex items-center gap-2 pb-3 pl-6 text-sm text-muted-foreground">
+                <DiscordIcon className="size-4 text-[#5865f2]" />A minute later,
+                in your server
+              </div>
+              <DiscordReplyMockup
+                event="Alex joined the server."
+                content="Welcome to the server, @Alex!"
+              />
+            </div>
+          </>
+        }
+      />
 
-        {/* Shadow effect */}
-        <div className="shadow"></div>
-      </section>
-
-      <section
+      <Section
         id="setup"
-        className="container grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 items-center py-16 md:py-24 scroll-mt-16"
+        className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[2fr_3fr]"
       >
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Set it up in two minutes
-          </h2>
-          <ol className="relative mt-8 space-y-8">
-            {/* Connects the numbers of the steps. */}
-            <div className="absolute left-5 top-5 bottom-5 border-l-2 border-dashed" />
-            {steps.map((step, i) => (
-              <li key={step.title} className="relative flex gap-4">
-                <div className="flex-none size-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                  {i + 1}
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold">{step.title}</h3>
-                  <p className="text-muted-foreground mt-1">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <SectionHeading title="Set it up in two minutes" />
+          <StepList steps={steps} />
         </div>
-        <div className="min-w-0 rounded-xl border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 mb-3 font-semibold">
-            <PlugIcon className="size-4 text-primary" />
-            Connect your client
-          </div>
-          <MCPClientSetup
-            url={`${env.NEXT_PUBLIC_SITE_URL}/api/mcp`}
-            copy={copy}
-          />
-          <p className="mt-3 text-sm text-muted-foreground">
-            For clients that need a token, Voidlink shows their setup when you
-            create one under API tokens. New to this? Follow the guide for{" "}
-            <Link
-              href="/guides/make-a-discord-bot-with-claude"
-              className="text-primary hover:underline"
-            >
-              Claude
-            </Link>{" "}
-            or{" "}
-            <Link
-              href="/guides/make-a-discord-bot-with-chatgpt"
-              className="text-primary hover:underline"
-            >
-              ChatGPT
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section className="container py-16 md:py-24">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Ask for anything your bot should do
-          </h2>
-          <p className="text-lg text-muted-foreground mt-4">
-            The client sees your commands, logs, channels, and roles, and looks
-            up how each block works before it uses it.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 max-w-5xl mx-auto">
-          {examples.map((example) => (
-            <div
-              key={example.label}
-              className="rounded-xl border bg-card p-6 shadow-sm"
-            >
-              <div
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium",
-                  example.color
-                )}
+        <Reveal className="min-w-0">
+          <SiteBlock
+            title="Connect your client"
+            icon={PlugIcon}
+            bodyClassName="p-5"
+          >
+            <MCPClientSetup
+              url={`${env.NEXT_PUBLIC_SITE_URL}/api/mcp`}
+              copy={copy}
+            />
+            <p className="mt-4 border-t pt-4 text-sm text-muted-foreground">
+              For clients that need a token, Voidlink shows their setup when you
+              create one under API tokens. New to this? Follow the guide for{" "}
+              <Link
+                href="/guides/make-a-discord-bot-with-claude"
+                className="text-primary hover:underline"
               >
-                <example.icon className="size-4" />
+                Claude
+              </Link>{" "}
+              or{" "}
+              <Link
+                href="/guides/make-a-discord-bot-with-chatgpt"
+                className="text-primary hover:underline"
+              >
+                ChatGPT
+              </Link>
+              .
+            </p>
+          </SiteBlock>
+        </Reveal>
+      </Section>
+
+      <Section>
+        <SectionHeading title="Ask for anything your bot should do">
+          The client sees your commands, logs, channels, and roles, and looks up
+          how each block works before it uses it.
+        </SectionHeading>
+        <Reveal
+          as="ul"
+          stagger
+          className="grid grid-cols-1 gap-4 md:grid-cols-2"
+        >
+          {examples.map((example) => (
+            <li key={example.label} className="site-card p-6">
+              <h3 className="flex items-center gap-2.5 font-semibold">
+                <example.icon className="size-5 text-primary" />
                 {example.label}
-              </div>
-              <div className="mt-4 rounded-lg rounded-tl-sm bg-muted px-4 py-3 font-medium">
+              </h3>
+              <p className="mt-4 rounded-xl rounded-tl-sm bg-muted px-4 py-3 font-medium">
                 {example.prompt}
-              </div>
+              </p>
               <p className="mt-3 text-muted-foreground">
                 {example.description}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
-        <div className="mt-8 flex flex-col md:flex-row justify-center gap-4 md:gap-10 text-muted-foreground">
+        </Reveal>
+        <div className="mt-6 flex flex-col gap-3 text-muted-foreground md:flex-row md:gap-10">
           <div className="flex items-center gap-2">
             <HistoryIcon className="size-5 flex-none text-primary" />
             Every change is kept in the history, so you can restore it.
@@ -382,90 +329,67 @@ export default function DiscordMCPServerPage() {
             Uses your client&apos;s model, not your credits.
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="container py-16 md:py-24">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Why not have it write code?
-          </h2>
-          <p className="text-lg text-muted-foreground mt-4">
-            Claude Code and Codex can write a discord.js or discord.py bot too.
-            Then you need a server that runs it, and every change goes through
-            the code. On Voidlink, the client builds flows that Voidlink runs, and you
-            can open them in the editor and change them yourself.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 items-center">
-          <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
-            <div className="grid grid-cols-2 border-b bg-muted/50 text-sm font-semibold">
+      <Section>
+        <SectionHeading title="Why not have it write code?">
+          Claude Code and Codex can write a discord.js or discord.py bot too.
+          Then you need a server that runs it, and every change goes through the
+          code. On Voidlink, the client builds flows that Voidlink runs, and you
+          can open them in the editor and change them yourself.
+        </SectionHeading>
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+          <Reveal className="site-card overflow-hidden">
+            <div className="grid grid-cols-2 border-b font-semibold">
               <div className="px-5 py-3 text-muted-foreground">
                 A bot in code
               </div>
-              <div className="px-5 py-3 text-primary">Voidlink</div>
+              <div className="bg-primary/10 px-5 py-3 text-primary">
+                Voidlink
+              </div>
             </div>
             {comparison.map((row) => (
               <div key={row.feature} className="border-b last:border-b-0">
-                <div className="px-5 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <h3 className="px-5 pt-4 text-sm font-semibold">
                   {row.feature}
-                </div>
+                </h3>
                 <div className="grid grid-cols-2">
-                  <div className="flex gap-2 px-5 pt-2 pb-4 text-muted-foreground">
-                    <XIcon className="size-4 mt-1 flex-none text-rose-500" />
+                  <div className="flex gap-2 px-5 pb-4 pt-2 text-muted-foreground">
+                    <XIcon className="mt-1 size-4 flex-none" />
                     {row.code}
                   </div>
-                  <div className="flex gap-2 px-5 pt-2 pb-4 font-medium">
-                    <CheckIcon className="size-4 mt-1 flex-none text-emerald-500" />
+                  <div className="flex gap-2 px-5 pb-4 pt-2">
+                    <CheckIcon className="mt-1 size-4 flex-none text-primary" />
                     {row.kite}
                   </div>
                 </div>
               </div>
             ))}
-          </div>
-          <div className="min-w-0">
-            <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
-              <PencilLineIcon className="size-4 text-primary" />
-              What the client built, open in Voidlink&apos;s editor
-            </div>
-            <ShowcaseVisual
-              showcase={{
-                flow: welcomeFlow,
-                event: "Alex joined the server.",
-                reply: "Welcome to the server, @Alex!",
-              }}
-            />
-          </div>
+          </Reveal>
+          <Reveal className="min-w-0">
+            <FlowDemo demo={welcomeDemo} />
+            <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+              <PencilLineIcon className="size-4 flex-none text-primary" />
+              What the client built, as the blocks you see in Voidlink&apos;s
+              editor
+            </p>
+          </Reveal>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-          {extras.map((extra) => (
-            <div key={extra.title} className="flex gap-4">
-              <div className="flex-none size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                <extra.icon className="size-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold">{extra.title}</h3>
-                <p className="text-muted-foreground mt-1">
-                  {extra.description}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="mt-4">
+          <Points points={extras} />
         </div>
-      </section>
+      </Section>
 
-      <section className="container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-16 md:py-24">
+      <Section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            You decide what it can touch
-          </h2>
-          <p className="text-lg text-muted-foreground mt-4">
+          <SectionHeading title="You decide what it can touch">
             Each client has its own access, so it only gets what you give it.
             Disconnect it under API tokens and it loses access right away.
-          </p>
-          <ul className="mt-8 space-y-4">
+          </SectionHeading>
+          <ul className="space-y-4">
             {controls.map((control) => (
               <li key={control.title} className="flex gap-3">
-                <CheckIcon className="size-5 mt-0.5 flex-none text-primary" />
+                <CheckIcon className="mt-0.5 size-5 flex-none text-primary" />
                 <span>
                   <span className="font-semibold">{control.title}.</span>{" "}
                   <span className="text-muted-foreground">
@@ -476,11 +400,13 @@ export default function DiscordMCPServerPage() {
             ))}
           </ul>
         </div>
-        <ConnectionMockup client="Claude" origin="claude.ai" />
-      </section>
+        <Reveal className="min-w-0">
+          <ConnectionMockup client="Claude" origin="claude.ai" />
+        </Reveal>
+      </Section>
 
       <HomeFAQSection faqs={faqs} />
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );

@@ -13,7 +13,7 @@ export function ToolIcon({
   return (
     <div
       className={cn(
-        "flex-none rounded-lg flex items-center justify-center",
+        "flex-none rounded-xl flex items-center justify-center",
         tool.color,
         className ?? "w-10 h-10"
       )}
@@ -28,7 +28,8 @@ export default function ToolCard({ tool }: { tool: Tool }) {
     <Link
       href={tool.href}
       target={tool.external ? "_blank" : undefined}
-      className="flex gap-4 rounded-xl border bg-card p-5 transition-all hover:border-primary/50 hover:shadow-md"
+      rel={tool.external ? "noopener" : undefined}
+      className="site-card site-card-link flex gap-4 p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <ToolIcon tool={tool} className="w-12 h-12" />
       <div>

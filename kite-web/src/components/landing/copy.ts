@@ -1,13 +1,17 @@
 import { FAQProps } from "@/components/home/HomeFAQSections";
+import { CodeIcon, SparklesIcon } from "lucide-react";
+import { Point } from "./Points";
 
 // Copy that several landing pages share.
-export const openSourcePoint = {
+export const openSourcePoint: Point = {
+  icon: CodeIcon,
   title: "Open source",
   description:
     "Voidlink's code is on GitHub. You can see how your bot runs, or host Voidlink yourself.",
 };
 
-export const aiBuilderPoint = {
+export const aiBuilderPoint: Point = {
+  icon: SparklesIcon,
   title: "AI that builds blocks you can change",
   description:
     "Connect Claude or ChatGPT to Voidlink and describe what a command should do. It adds and connects the blocks. You see every step it built and can change any block yourself.",

@@ -1,5 +1,5 @@
 import "@/styles/globals.css";
-import "@/styles/shadow.css";
+import "@/styles/site.css";
 import "@/styles/message-preview.css";
 import "@/styles/modal-preview.css";
 import type { NextPage } from "next";
