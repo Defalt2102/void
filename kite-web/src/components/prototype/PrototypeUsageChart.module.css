@@ -144,6 +144,7 @@
   position: absolute;
   left: 0;
   top: 0;
+  z-index: 2;
   width: 132px;
   pointer-events: none;
   transform: translateX(
@@ -159,6 +160,9 @@
   white-space: nowrap;
 }
 @media (max-width: 640px) {
+  .label {
+    top: -12px;
+  }
   .day[data-minor] {
     display: none;
   }
