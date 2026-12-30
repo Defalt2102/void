@@ -141,7 +141,7 @@ func (s *APIServer) RegisterRoutes(
 	})
 
 	// Public totals for the website
-	statsHandler := stats.NewStatsHandler(statsStore)
+	statsHandler := stats.NewStatsHandler(statsStore, sessionManager.OnlineUsers)
 	v1Group.Get("/stats", handler.Typed(statsHandler.HandleStatsGet))
 
 	// The website's /prototype page, which has its own login instead of Discord's

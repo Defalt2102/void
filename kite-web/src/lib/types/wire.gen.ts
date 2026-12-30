@@ -2043,6 +2043,10 @@ export interface StatsGetResponse {
    * Flow executions in the last 30 days.
    */
   executions_last_month: number /* int */;
+  /**
+   * Users who used the website while logged in within the last 5 minutes.
+   */
+  online: number /* int */;
 }
 
 //////////
