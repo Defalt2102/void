@@ -216,7 +216,8 @@ export default function PrivacyPolicyPage() {
       <h2 id="ai">8. AI features</h2>
       <p>
         Some features send data to AI models: the flow AI that edits flows, AI
-        blocks in flows, and the support bot in our Discord server.
+        blocks in flows, the support bot in our Discord server, and our AI
+        chatbot.
       </p>
       <ul>
         <li>
@@ -237,6 +238,17 @@ export default function PrivacyPolicyPage() {
           The support bot sends your question, and the earlier questions and
           answers of the conversation, to OpenAI. We don&apos;t store them.
         </li>
+        <li id="chatbot">
+          The AI chatbot answers in the Discord servers we turned it on for. It
+          sends messages of the conversation, the names of the people in it and
+          what it remembers about them to Runpod, which runs the model. Once it
+          took part in a channel, it stores the channel&apos;s messages for 30
+          days, and it can remember facts people say about themselves. You can
+          see these with <code>/ai memories</code>, delete them with{" "}
+          <code>/ai forget</code>, and opt out with{" "}
+          <code>/ai memories privacy:Opt out</code>. Messages you then send to
+          the chatbot still go to Runpod for the answer.
+        </li>
       </ul>
       <p>
         We tell OpenAI not to store these requests, and we&apos;ve set up OpenAI
@@ -247,7 +259,8 @@ export default function PrivacyPolicyPage() {
         legal basis is Art. 6(1)(b) GDPR. For AI blocks, it is the instruction
         of the bot&apos;s owner (see <a href="#bot-data">section 6</a>), and on
         the Voidlink bot Art. 6(1)(f) GDPR (see{" "}
-        <a href="#kite-bot">section 7</a>).
+        <a href="#kite-bot">section 7</a>). For the AI chatbot, it is our
+        interest in offering it to these servers (Art. 6(1)(f) GDPR).
       </p>
 
       <h2 id="support">9. Support</h2>
@@ -270,6 +283,7 @@ export default function PrivacyPolicyPage() {
       </p>
       <ul>
         <li>OpenAI, USA: flow AI, AI blocks and the support bot.</li>
+        <li>Runpod, USA: the AI chatbot.</li>
         <li>
           OpenRouter, USA, and the providers of the models it routes to: the
           Search the Web, AI Choice, Check and Score blocks.
