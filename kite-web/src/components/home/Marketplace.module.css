@@ -1,0 +1,89 @@
+/* Gives the template cards and pages, which the dashboard has too, the look of
+   the public site. Only the marketplace and shared templates use it. */
+
+/* TemplateList draws its title and search in a band across the page. */
+.market > section {
+  border: 0;
+  background: none;
+}
+.market > section > div,
+.market > div {
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
+.market > section > div {
+  padding-top: 2.5rem;
+}
+@media (min-width: 640px) {
+  .market > section > div,
+  .market > div {
+    padding-inline: 2rem;
+  }
+}
+
+.market h2 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.details h1 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.details h2 {
+  font-size: 1.25rem;
+}
+
+/* Cards. The template cards are a card in a link, the categories the link
+   itself. */
+.market :global(a.group) > div,
+.market :global(a.rounded-xl),
+.details :global(a.group) > div {
+  border-radius: 18px;
+  transition: transform 0.5s var(--spring), border-color 0.25s;
+}
+.market :global(a.rounded-xl:not(.border-dashed)) {
+  background: hsl(var(--card));
+}
+.market :global(a.group) > div:hover,
+.details :global(a.group) > div:hover {
+  background-color: hsl(var(--card));
+}
+@media (hover: hover) {
+  /* Not in the rows phones swipe, which would cut them off. */
+  .market :global(a.group):hover > div,
+  .market :global(a.rounded-xl):hover,
+  .details :global(a.group):hover > div {
+    transform: translateY(-4px);
+  }
+}
+.market :global(a.group):active > div,
+.market :global(a.rounded-xl):active,
+.details :global(a.group):active > div {
+  transform: scale(0.985);
+}
+.market :global(a:focus-visible),
+.details :global(a:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+
+/* One accent instead of a color for every category. Their icons keep theirs. */
+.market :global(a.group .bg-gradient-to-br),
+.details :global(.bg-gradient-to-br) {
+  background-image: linear-gradient(hsl(var(--primary) / 0.16), transparent);
+}
+
+.details :global(section.rounded-xl) {
+  border-radius: 18px;
+}
+/* Below the navbar, which the dashboard doesn't have. */
+.details :global(.lg\:sticky) {
+  top: 6rem;
+}

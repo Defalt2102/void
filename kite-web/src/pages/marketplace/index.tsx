@@ -7,7 +7,11 @@ import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
 import MarketplaceBar from "@/components/home/MarketplaceBar";
 import { noCodeFaq } from "@/components/landing/copy";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import FlowDemo from "@/components/site/FlowDemo";
+import Reveal from "@/components/site/Reveal";
+import { Section, SectionHeading } from "@/components/site/Section";
+import { welcomeDemo } from "@/components/site/demos";
+import styles from "@/components/home/Marketplace.module.css";
 import {
   categoryPath,
   templateFromBundle,
@@ -19,24 +23,29 @@ import { faqJsonLd } from "@/lib/seo";
 import { fetchBundles, withApiData } from "@/lib/apiData";
 import { GetStaticProps } from "next";
 import { useMemo } from "react";
+import { HashIcon, LayersIcon, ListChecksIcon, PencilIcon } from "lucide-react";
 
 const points = [
   {
+    icon: PencilIcon,
     title: "Change every block",
     description:
       "A template is copied into your bot as normal commands and event listeners. Open them in the editor and change the replies, permissions, or anything else.",
   },
   {
+    icon: ListChecksIcon,
     title: "Add only what you need",
     description:
       "Pick the commands and listeners you want from a template. Commands your bot already has are left alone.",
   },
   {
+    icon: LayersIcon,
     title: "Combine templates",
     description:
       "Add several templates to the same bot, like Moderation, Welcomer, and Verification, and build your own commands next to them.",
   },
   {
+    icon: HashIcon,
     title: "Pick channels and roles",
     description:
       "Choose the channels and roles a template uses from your server when you add it, instead of copying IDs.",
@@ -128,67 +137,72 @@ export default function MarketplacePage({ bundles, featuredDay }: Props) {
       jsonLd={[faqJsonLd(faqs)]}
     >
       <MarketplaceBar category={null} search={false} />
-      <TemplateList
-        templates={templates}
-        href={(t) => templatePath(t.id)}
-        buildHref="/apps"
-        categoryHref={categoryPath}
-        featuredDay={featuredDay}
-        hero={
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold">
-              Discord bot templates
-            </h1>
-            <p className="text-lg text-muted-foreground mt-2">
-              {count} templates from Voidlink and the community. Add one to your bot
-              and change anything in the editor.
-            </p>
-          </div>
-        }
-      />
+      <div className={styles.market}>
+        <TemplateList
+          templates={templates}
+          href={(t) => templatePath(t.id)}
+          buildHref="/apps"
+          categoryHref={categoryPath}
+          featuredDay={featuredDay}
+          hero={
+            <div>
+              <h1 className="site-title text-4xl md:text-[3.4rem]">
+                Discord bot templates
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg text-muted-foreground text-pretty md:text-xl">
+                {count} templates from Voidlink and the community. Add one to
+                your bot and change anything in the editor.
+              </p>
+            </div>
+          }
+        />
+      </div>
 
-      <section className="container max-w-5xl py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center">
-          What you can do with templates
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto text-center">
+      <Section>
+        <SectionHeading title="What you can do with templates">
           Templates save you building the common parts of a bot, so you can
           spend your time on what makes your server different.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+        </SectionHeading>
+        <Reveal stagger className="grid gap-4 sm:grid-cols-2">
           {points.map((point) => (
-            <Card key={point.title} className="bg-muted/50">
-              <CardHeader>
-                <CardTitle className="text-xl">{point.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-muted-foreground">
+            <div key={point.title} className="site-card p-6">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
+                <point.icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold">{point.title}</h3>
+              <p className="mt-1.5 text-muted-foreground">
                 {point.description}
-              </CardContent>
-            </Card>
+              </p>
+            </div>
           ))}
+        </Reveal>
+      </Section>
+
+      <Section>
+        <SectionHeading title="How to add a template" />
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal as="ol" stagger className="space-y-8">
+            {steps.map((step, i) => (
+              <li key={step.title} className="flex gap-5">
+                <span className="site-title grid h-11 w-11 flex-none place-items-center rounded-xl border bg-card text-lg text-primary">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-xl font-semibold">{step.title}</h3>
+                  <p className="mt-1.5 text-muted-foreground">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+          <Reveal>
+            <FlowDemo demo={welcomeDemo} />
+          </Reveal>
         </div>
-      </section>
+      </Section>
 
-      <section className="container max-w-5xl py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center">
-          How to add a template
-        </h2>
-        <ol className="relative grid md:grid-cols-3 gap-8 mt-12">
-          {/* Connects the numbers of the steps. */}
-          <div className="hidden md:block absolute top-6 left-[16.7%] right-[16.7%] border-t-2 border-dashed" />
-          {steps.map((step, i) => (
-            <li key={step.title} className="text-center">
-              <div className="relative w-12 h-12 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-bold">
-                {i + 1}
-              </div>
-              <h3 className="text-xl font-semibold mt-4">{step.title}</h3>
-              <p className="text-muted-foreground mt-2">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <HomeFAQSection faqs={faqs} className="max-w-5xl" />
+      <HomeFAQSection faqs={faqs} />
       <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>

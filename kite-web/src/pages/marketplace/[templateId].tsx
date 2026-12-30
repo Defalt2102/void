@@ -3,9 +3,11 @@ import { templateIconSvgs } from "@/lib/flow/templateIconSvgs";
 import { TemplateDetails } from "@/components/app/TemplateDetails";
 import TemplateAppPickerCard from "@/components/app/TemplateAppPickerCard";
 import HomeCTASection from "@/components/home/HomeCTASection";
+import styles from "@/components/home/Marketplace.module.css";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
 import MarketplaceBar from "@/components/home/MarketplaceBar";
+import { siteWidth } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { fetchBundle, loginUrlTo } from "@/lib/api/client";
@@ -23,6 +25,7 @@ import { ogImagePath, templateImageVersion } from "@/lib/og/path";
 import { faqJsonLd } from "@/lib/seo";
 import { fetchBundles } from "@/lib/apiData";
 import { Bundle, BundleGetResponse } from "@/lib/types/wire.gen";
+import { cn } from "@/lib/utils";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -98,7 +101,7 @@ export default function TemplatePage({ bundle, related }: Props) {
       ]}
     >
       <MarketplaceBar category={template.category ?? null} />
-      <div className="container max-w-5xl py-12">
+      <div className={cn(siteWidth, styles.details, "py-10 md:py-14")}>
         <TemplateDetails
           template={template}
           aside={
@@ -141,14 +144,14 @@ function TemplateGetStartedCard({ template }: { template: Template }) {
 
   return (
     // The button of the Discord preview links here.
-    <Card id="use" className="p-5 scroll-mt-20">
+    <Card id="use" className="scroll-mt-24 rounded-[18px] p-5">
       <div className="font-semibold mb-1">Use this template</div>
       <p className="text-sm text-muted-foreground mb-4">
-        Create your bot in Voidlink for free, then add {template.name} from the
+        Create your bot in Voidlink, then add {template.name} from the
         Marketplace in your app and change anything you like in the editor.
       </p>
       <Button className="w-full" asChild>
-        <a href={loginUrlTo(templatePath(template.id))}>Get started</a>
+        <a href={loginUrlTo(templatePath(template.id))}>Start building</a>
       </Button>
     </Card>
   );
@@ -170,7 +173,7 @@ function TemplateStaffPickCard({ template }: { template: Template }) {
   }
 
   return (
-    <Card className="p-5">
+    <Card className="rounded-[18px] p-5">
       <div className="font-semibold mb-1">Staff pick</div>
       <p className="text-sm text-muted-foreground mb-4">
         {picked

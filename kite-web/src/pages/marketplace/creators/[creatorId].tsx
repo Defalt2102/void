@@ -9,7 +9,9 @@ import { UserBadges } from "@/components/badges/Badges";
 import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
+import styles from "@/components/home/Marketplace.module.css";
 import MarketplaceBar from "@/components/home/MarketplaceBar";
+import { siteWidth } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { fetchBundles } from "@/lib/apiData";
 import { isExport } from "@/lib/env/client";
@@ -109,8 +111,8 @@ export default function CreatorPage({ creatorId, listed }: Props) {
       ]}
     >
       <MarketplaceBar />
-      <section className="border-b bg-muted/30">
-        <div className="container max-w-5xl pt-12 pb-10 md:pt-16">
+      <section className={cn(siteWidth, "pt-8 md:pt-12")}>
+        <div className="site-card p-6 md:p-10">
           <div className="flex flex-col md:flex-row md:items-center gap-6">
             <div className="relative h-24 w-24 md:h-28 md:w-28 flex-none">
               {/* A glow in the colors of their avatar. */}
@@ -122,11 +124,11 @@ export default function CreatorPage({ creatorId, listed }: Props) {
               <img
                 src={avatar}
                 alt=""
-                className="relative h-full w-full rounded-full ring-4 ring-background"
+                className="relative h-full w-full rounded-full ring-4 ring-card"
               />
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="text-3xl md:text-4xl font-bold truncate">
+              <h1 className="site-title truncate pb-1 text-3xl md:text-[2.6rem]">
                 {owner.display_name}
               </h1>
               <div className="text-muted-foreground mt-1">
@@ -189,14 +191,20 @@ export default function CreatorPage({ creatorId, listed }: Props) {
         </div>
       </section>
 
-      <div className="container max-w-5xl pt-10 pb-16 space-y-12">
+      <div
+        className={cn(
+          siteWidth,
+          styles.details,
+          "space-y-12 pb-16 pt-10 md:pt-14"
+        )}
+      >
         <section>
-          <h2 className="text-xl font-semibold">
+          <h2 className="site-title">
             {more.length ? "Most added" : "Templates"}
           </h2>
           <p className="text-sm text-muted-foreground mt-1 mb-4">
-            Made by a user of Voidlink, who is responsible for them. Voidlink reviews
-            them before they&apos;re listed.
+            Made by a user of Voidlink, who is responsible for them. Voidlink
+            reviews them before they&apos;re listed.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {top.map((template) => (
@@ -210,7 +218,7 @@ export default function CreatorPage({ creatorId, listed }: Props) {
         </section>
         {!!more.length && (
           <section>
-            <h2 className="text-xl font-semibold mb-4">More templates</h2>
+            <h2 className="site-title mb-4">More templates</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {more.map((template) => (
                 <TemplateListEntry
@@ -241,7 +249,7 @@ function Stat({
 }) {
   return (
     <div title={title}>
-      <div className="text-2xl font-bold">{formatNumber(value)}</div>
+      <div className="site-title text-2xl">{formatNumber(value)}</div>
       <div className="text-sm text-muted-foreground">{label}</div>
     </div>
   );
@@ -273,7 +281,7 @@ function CopyLinkButton() {
   return (
     <Button
       variant="outline"
-      className="self-start md:self-center bg-background/60"
+      className="self-start md:self-center"
       onClick={() => {
         navigator.clipboard.writeText(window.location.href);
         setCopied(true);

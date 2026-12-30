@@ -2,8 +2,10 @@ import { TemplateIconSvgs } from "@/components/app/TemplateIcon";
 import { templateIconSvgs } from "@/lib/flow/templateIconSvgs";
 import { TemplateDetails } from "@/components/app/TemplateDetails";
 import TemplateAppPickerCard from "@/components/app/TemplateAppPickerCard";
+import styles from "@/components/home/Marketplace.module.css";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
+import { siteWidth } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { fetchBundle, loginUrlTo } from "@/lib/api/client";
@@ -14,6 +16,7 @@ import { useTemplate } from "@/lib/hooks/templates";
 import { isExport } from "@/lib/env/client";
 import { ogImagePath, templateImageVersion } from "@/lib/og/path";
 import { BundleGetResponse } from "@/lib/types/wire.gen";
+import { cn } from "@/lib/utils";
 import { GetStaticPaths, GetStaticProps } from "next";
 
 type Props = {
@@ -75,7 +78,7 @@ export default function BundlePage({ bundle }: Partial<Props>) {
       ]}
       noindex
     >
-      <div className="container max-w-5xl py-12">
+      <div className={cn(siteWidth, styles.details, "py-10 md:py-14")}>
         {template ? (
           <TemplateDetails
             template={template}
@@ -100,7 +103,7 @@ function AddBundleCard({ template }: { template: Template }) {
 
   if (user && !user.success) {
     return (
-      <Card id="use" className="p-5 scroll-mt-20">
+      <Card id="use" className="scroll-mt-24 rounded-[18px] p-5">
         <div className="font-semibold mb-1">Add to your app</div>
         <p className="text-sm text-muted-foreground mb-4">
           Log in with Discord to add {template.name} to one of your apps.
