@@ -19,3 +19,13 @@ export function readProfileImage(file: File) {
     reader.readAsDataURL(file);
   });
 }
+
+// isAnimatedImage is whether cropping the data URI on a canvas would lose its
+// animation. Any GIF counts, a WebP has an ANIM chunk near its start.
+export function isAnimatedImage(image: string) {
+  if (image.startsWith("data:image/gif")) return true;
+  if (!image.startsWith("data:image/webp")) return false;
+  return atob(image.slice(image.indexOf(",") + 1, 4200).slice(0, 4096)).includes(
+    "ANIM"
+  );
+}

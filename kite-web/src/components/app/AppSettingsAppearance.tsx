@@ -25,7 +25,13 @@ import { profileImageTypes, readProfileImage } from "@/lib/profileImage";
 import { StateUserUpdateRequest } from "@/lib/types/wire.gen";
 import { ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
-import { ChangeEvent, useCallback, useEffect, useRef } from "react";
+import {
+  ChangeEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -38,6 +44,7 @@ import {
 } from "../ui/form";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
+import AvatarCropDialog from "./AvatarCropDialog";
 import BotProfilePreview from "./BotProfilePreview";
 
 interface FormFields {
@@ -186,6 +193,9 @@ function BotImages() {
   const pull = useAppStateUserPullMutation(appId);
   const pending = mutation.isPending || pull.isPending;
 
+  // The picked avatar, while it's being cropped.
+  const [cropping, setCropping] = useState<string | null>(null);
+
   async function pullFromDiscord() {
     try {
       const res = await pull.mutateAsync();
@@ -220,7 +230,9 @@ function BotImages() {
   function onUpload(field: "avatar" | "banner") {
     return async (file: File) => {
       const image = await readProfileImage(file);
-      if (image) update({ [field]: image });
+      if (!image) return;
+      if (field === "avatar") setCropping(image);
+      else update({ [field]: image });
     };
   }
 
@@ -259,6 +271,14 @@ function BotImages() {
           Pull from Developer Portal
         </Button>
       </div>
+      <AvatarCropDialog
+        image={cropping}
+        onCancel={() => setCropping(null)}
+        onApply={(avatar) => {
+          setCropping(null);
+          update({ avatar });
+        }}
+      />
       <p className="text-sm text-muted-foreground">
         PNG, JPEG, GIF or WebP up to 5 MB.{" "}
         {animated ? (

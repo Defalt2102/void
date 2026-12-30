@@ -17,6 +17,11 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-30",
+    title: "Crop and zoom your bot's new avatar before it's saved",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/managing-your-app`,
+  },
+  {
+    date: "2026-12-30",
     title:
       "Pull your bot's avatar and banner from the Developer Portal in the app settings",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/managing-your-app`,
