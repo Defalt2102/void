@@ -95,7 +95,7 @@ The page also lists what the blocks can do, like banning members, deleting messa
 
 ### Listing in the Marketplace
 
-Click on `List in Marketplace` on its page, choose an icon and category, and write `How it works`. Read [Publishing a template](../guides/publishing-templates.md) first. Voidlink reviews the newest version and the page before listing it. The page shows whether it's in review, or why it wasn't approved. If you're on the [Voidlink Discord server](https://discord.gg/rNd9jWHnXh), the Voidlink bot also sends you a direct message when it's approved, rejected or taken down.
+Click on `List in Marketplace` on its page, choose an icon and category, and write `How it works`. Read [Publishing a template](../guides/publishing-templates.md) first. Voidlink reviews the newest version and the page before listing it. The page shows whether it's in review, or why it wasn't approved. If you're on the [Voidlink Discord server](https://discord.gg/nuggetguild), the Voidlink bot also sends you a direct message when it's approved, rejected or taken down.
 
 Once it's listed, its link leads to its page in the Marketplace. New versions and changes to its page are reviewed too. Until they're approved, apps keep getting the last approved version and the Marketplace shows the last approved page.
 
@@ -107,7 +107,7 @@ Your name on the page of a listed template leads to your creator page. It shows 
 
 ### What Voidlink Approves
 
-Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://nuggetguild.com/terms#moderation). [Publishing a template](../guides/publishing-templates.md#what-voidlink-approves) explains what gets rejected, and how to build a template that works in any server.
+Voidlink approves templates that work, are useful to other servers and follow the [template rules](../guides/publishing-templates.md#template-rules). [Publishing a template](../guides/publishing-templates.md#what-voidlink-approves) explains what gets rejected, and how to build a template that works in any server.
 
 ### Templates made by others
 

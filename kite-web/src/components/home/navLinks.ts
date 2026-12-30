@@ -195,9 +195,7 @@ export const footerGroups: LinkGroup[] = [
 ];
 
 export const legalLinks: LinkGroup["links"] = [
-  { title: "Terms of Service", href: "/terms" },
   { title: "Privacy Policy", href: "/privacy" },
-  { title: "Refund Policy", href: "/refund" },
   { title: "Legal Notice", href: "/imprint", keywords: "imprint" },
 ];
 

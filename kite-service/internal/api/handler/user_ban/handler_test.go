@@ -25,7 +25,7 @@ func (s *memoryUserStore) User(ctx context.Context, id string) (*model.User, err
 	if id == "unknown" {
 		return nil, store.ErrNotFound
 	}
-	return &model.User{ID: id, DisplayName: "Merlin", DiscordID: "123", DiscordUsername: "merlin"}, nil
+	return &model.User{ID: id, DisplayName: "Alex", DiscordID: "123", DiscordUsername: "alex"}, nil
 }
 
 // The user someone has the Discord ID 456, and bot-owner owns the bot 999.

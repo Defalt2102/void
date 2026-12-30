@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import env from "@/lib/env/client";
 import { useUser } from "@/lib/hooks/api";
 import { formatLegalDate, legalUpdatedAt } from "@/lib/legal";
 import { useLegalUpdateStore } from "@/lib/state/legalUpdate";
@@ -16,8 +17,8 @@ import { useEffect, useState } from "react";
 // How long after the update users who haven't seen it yet are told about it.
 const showForMs = 30 * 24 * 60 * 60 * 1000;
 
-// Tells users who signed up before the last change to the terms or privacy
-// policy about it, once per browser.
+// Tells users who signed up before the last change to the privacy policy
+// about it, once per browser.
 export default function LegalUpdateDialog() {
   const user = useUser();
   const dismissedAt = useLegalUpdateStore((s) => s.dismissedAt);
@@ -40,33 +41,25 @@ export default function LegalUpdateDialog() {
     <Dialog open={open} onOpenChange={(open) => !open && dismiss(updatedAt)}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>We updated our terms</DialogTitle>
+          <DialogTitle>We updated our privacy policy</DialogTitle>
           <DialogDescription>
             Our{" "}
-            <Link href="/terms" target="_blank" className="underline">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
             <Link href="/privacy" target="_blank" className="underline">
               Privacy Policy
             </Link>{" "}
-            were updated on {formatLegalDate(legalUpdatedAt)} and apply from
+            was updated on {formatLegalDate(legalUpdatedAt)} and applies from
             then on.
           </DialogDescription>
         </DialogHeader>
         <ul className="list-disc space-y-1.5 pl-5 text-sm">
+          <li>It names NuggetStudio Inc. as the company behind Voidlink.</li>
           <li>
-            They cover Quick setup, where apps run on the Voidlink bot instead of a
-            bot of your own.
+            You can reach us at a new address, {env.NEXT_PUBLIC_CONTACT_EMAIL}.
           </li>
           <li>
-            The privacy policy says what the Voidlink bot does with the data of
-            servers and their members.
+            It has no section about payments anymore, because Voidlink is free.
           </li>
-          <li>
-            The privacy policy also covers badges, API tokens and AI apps you
-            connect to Voidlink.
-          </li>
+          <li>We removed the terms of service and refund policy.</li>
         </ul>
         <DialogFooter>
           <Button onClick={() => dismiss(updatedAt)}>Got it</Button>

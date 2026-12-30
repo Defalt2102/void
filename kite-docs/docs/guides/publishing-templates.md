@@ -45,7 +45,7 @@ Add your template to a test server, or ask someone to add it, and use every comm
 
 ## What Voidlink Approves
 
-Voidlink approves templates that work, are useful to other servers and follow the [template rules](https://nuggetguild.com/terms#moderation). They don't need to be polished. Voidlink rejects a template when:
+Voidlink approves templates that work, are useful to other servers and follow the [template rules](#template-rules). They don't need to be polished. Voidlink rejects a template when:
 
 - It does something its page doesn't mention, like banning members or sending data to other websites.
 - It's broken, for example because of empty blocks or commands that never answer.
@@ -54,7 +54,16 @@ Voidlink approves templates that work, are useful to other servers and follow th
 - Its name, description or `How it works` are hard to follow.
 - Its name and description don't tell it apart from similar templates.
 
-An automatic check looks at every submission first. It rejects what's clearly not meant for the Marketplace, like tests, templates that do nothing and scams, and a person decides on everything else. A rejection says what to change. Fix it and submit it again, or publish an update, which submits it again too. If you think a rejection is wrong, ask on the [Voidlink Discord server](https://discord.gg/rNd9jWHnXh).
+An automatic check looks at every submission first. It rejects what's clearly not meant for the Marketplace, like tests, templates that do nothing and scams, and a person decides on everything else. A rejection says what to change. Fix it and submit it again, or publish an update, which submits it again too. If you think a rejection is wrong, ask on the [Voidlink Discord server](https://discord.gg/nuggetguild).
+
+### Template rules
+
+A template must not:
+
+- Harm the servers that add it, for example by deleting channels, banning members or giving anyone permissions the server didn't expect.
+- Send data about the server or its members to you or to other services without saying so in its description.
+- Mislead about what it does, or copy other people's templates.
+- Contain illegal, hateful, sexual or violent content, advertising or spam.
 
 ## After it's listed
 

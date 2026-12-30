@@ -9,18 +9,15 @@ function textOf(node: ReactNode): string {
   return Array.isArray(node) ? node.map(textOf).join("") : "";
 }
 
-// The layout of the terms, the policies, and the legal notice. Headings that
+// The layout of the privacy policy. Headings that
 // are direct children and have an id are listed next to the text.
 export default function LegalPage({
   title,
-  heading,
   updated,
   noindex,
   children,
 }: {
   title: string;
-  // The title on the page, if it's not the same.
-  heading?: string;
   updated?: string;
   noindex?: boolean;
   children: ReactNode;
@@ -49,10 +46,7 @@ export default function LegalPage({
 
   return (
     <HomeLayout title={title} noindex={noindex}>
-      <PageHero
-        title={heading ?? title}
-        intro={updated && `Last updated: ${updated}`}
-      />
+      <PageHero title={title} intro={updated && `Last updated: ${updated}`} />
       <div
         className={cn(
           siteWidth,

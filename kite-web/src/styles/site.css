@@ -445,6 +445,20 @@
   }
 }
 
+/* The legal notice: the hammer next to the logo knocks three times. */
+.site-hammer {
+  transform-origin: 110px 90px;
+  animation: site-hammer 0.7s var(--ease) 0.5s 3;
+}
+@keyframes site-hammer {
+  40% {
+    transform: rotate(14deg);
+  }
+  65% {
+    transform: rotate(-14deg);
+  }
+}
+
 /* FlowDemo: the run travels down the line to the next block. */
 .flow-line {
   position: relative;

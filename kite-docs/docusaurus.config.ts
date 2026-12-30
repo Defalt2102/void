@@ -48,12 +48,7 @@ const config: Config = {
           routeBasePath: "/",
           editUrl: "https://github.com/Defalt2102/void/tree/main/kite-docs/",
         },
-        blog: {
-          showReadingTime: true,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl: "https://github.com/Defalt2102/void/tree/main/kite-docs/",
-        },
+        blog: false,
         theme: {
           customCss: "./src/css/custom.css",
         },
@@ -83,14 +78,13 @@ const config: Config = {
           position: "left",
           label: "Documentation",
         },
-        { to: "/blog", label: "Blog", position: "left" },
         {
           href: "https://github.com/Defalt2102/void",
           label: "GitHub",
           position: "right",
         },
         {
-          href: "https://discord.gg/rNd9jWHnXh",
+          href: "https://discord.gg/nuggetguild",
           label: "Discord",
           position: "right",
         },
@@ -117,7 +111,7 @@ const config: Config = {
           items: [
             {
               label: "Discord",
-              href: "https://discord.gg/rNd9jWHnXh",
+              href: "https://discord.gg/nuggetguild",
             },
             {
               label: "GitHub",
@@ -129,17 +123,13 @@ const config: Config = {
           title: "Legal",
           items: [
             {
-              label: "Terms of Service",
-              href: "https://nuggetguild.com/terms",
-            },
-            {
               label: "Privacy Policy",
               href: "https://nuggetguild.com/privacy",
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} made by Merlin Fuchs`,
+      copyright: `Copyright © ${new Date().getFullYear()} NuggetStudio Inc. and <a href="https://github.com/merlinfuchs/kite/graphs/contributors?all=1" target="_blank" rel="noopener noreferrer">contributors</a>`,
     },
     prism: {
       theme: prismThemes.github,

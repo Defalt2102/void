@@ -8,8 +8,10 @@ export const clientEnvSchema = z.object({
   NEXT_PUBLIC_GITHUB_LINK: z
     .string()
     .default("https://github.com/Defalt2102/void"),
-  NEXT_PUBLIC_DISCORD_LINK: z.string().default("https://discord.gg"),
-  NEXT_PUBLIC_CONTACT_EMAIL: z.string().default("contact@nuggetguild.com"),
+  NEXT_PUBLIC_DISCORD_LINK: z
+    .string()
+    .default("https://discord.gg/nuggetguild"),
+  NEXT_PUBLIC_CONTACT_EMAIL: z.string().default("ticketsystemnugget@gmail.com"),
   // VoidSync, the sister project the site links to. Set it to an empty string
   // to hide the links.
   NEXT_PUBLIC_VOIDSYNC_LINK: z

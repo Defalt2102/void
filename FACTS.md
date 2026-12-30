@@ -62,9 +62,7 @@ Free plan (called Basic in the API and on the plan cards):
 There are no paid plans, extra credits, or sales on nuggetguild.com. Basic is the only plan. The code for paid plans is still there, and whoever hosts Voidlink sets plans in `[[billing.plans]]` of kite.toml. The limits above were read from https://nuggetguild.com/v1/billing/plans on 2026-12-29, which is the source of truth. The plans in default.toml are only the defaults for self-hosting.
 Trial, refunds, cancellation:
 - No trial. The free plan has no time limit.
-- Full refund of the first payment of a subscription within 14 days, once per app, by email to contact@nuggetguild.com. No refunds of renewals or plan changes. Payments charged by mistake, like twice, are always refunded.
-- Cancel any time. The app keeps its plan until the end of the paid period.
-- Source: kite-web/src/pages/refund.tsx and section 7 of kite-web/src/pages/terms.tsx.
+- There is no refund policy or terms page. Both were removed on 2026-12-30, because Voidlink is free.
 
 Credits:
 - Most actions, like sending a message or banning a member, cost 1 credit.
@@ -74,7 +72,7 @@ Credits:
 - Out of credits: the bot stays online, its commands and events pause, and members who use it are told why. It warns at 80%, DMs the owner at 80% and 100%, and runs again when the month ends.
 
 Stats (number | what it counts | source | date checked):
-- Don't show how many bots were made. Live numbers are at https://nuggetguild.com/v1/stats.
+- The homepage shows the exact live numbers of bot builders, bots, commands and events, and flow runs, from https://nuggetguild.com/v1/stats. Don't type them into any text.
 - 15+ | Marketplace templates, all by Voidlink. Exact count at https://nuggetguild.com/v1/bundles | 2026-12-29
 - 334 | GitHub stars | github.com/merlinfuchs/kite | 2026-11-02
 - 2024 | year Voidlink started | first commit 2024-01-10 | 2026-11-02
@@ -92,7 +90,7 @@ Exact names of things users see:
 - The two ways to set up an app: Quick setup and Custom setup. Quick setup adds the Voidlink bot and turns on templates, without a bot of your own. Custom setup uses a custom bot and has the editor. Use these names wherever people choose between the two, like the create dialog and marketing pages, so a page doesn't have to explain them each time.
 - The two bots an app can run on: the Voidlink bot and a custom bot. The Voidlink bot is Voidlink's own bot, which runs official templates in one server without a bot of your own. A custom bot is the user's own bot from the Discord Developer Portal, with its own name, avatar, and the editor. Apps on the Voidlink bot can give it their own name, avatar, banner, and About Me in their server for free. Name styles aren't on the free plan. Apps on the Voidlink bot can't be used with MCP or API tokens. They can switch to Custom setup in their settings and keep their templates, stored variables, logs, and plan, the Voidlink bot stays in the server. Whoever switches becomes the app's owner, and others need to be added as collaborators again, except whoever pays for its plan. Adding the Voidlink bot is off on nuggetguild.com until it launches.
 - The plan page in the dashboard is titled Plans, and its sidebar link says Plan, or Upgrade if there's a paid plan to upgrade to. There's no Premium page.
-- Pages: /pricing, /marketplace, /alternatives, /guides, /tools, /refund. Docs at nuggetguild.com/docs. The dashboard is nuggetguild.com/apps.
+- Pages: /pricing, /marketplace, /alternatives, /guides, /tools. Docs at nuggetguild.com/docs. The dashboard is nuggetguild.com/apps.
 - Discord permissions by Discord's names: Administrator, Manage Server, Manage Roles, Manage Webhooks, Ban Members.
 
 Words users use, from Google Search Console queries for 2026-10-03 to 2026-11-01:

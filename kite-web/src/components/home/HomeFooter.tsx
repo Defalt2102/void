@@ -54,16 +54,7 @@ export default function HomeFooter() {
         </div>
 
         <p className="pb-8 text-muted-foreground">
-          Copyright &copy; {new Date().getFullYear()} made by{" "}
-          <a
-            target="_blank"
-            rel="noopener"
-            href="https://merlinfuchs.com"
-            className="text-primary hover:underline"
-          >
-            Merlin Fuchs
-          </a>{" "}
-          and{" "}
+          Copyright &copy; {new Date().getFullYear()} NuggetStudio Inc. and{" "}
           <a
             target="_blank"
             rel="noreferrer noopener"

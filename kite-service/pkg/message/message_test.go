@@ -64,15 +64,15 @@ func TestEachStringReplacesNestedComponents(t *testing.T) {
 	data := componentsV2Message.Copy()
 
 	err := data.EachString(func(s *string) error {
-		*s = strings.ReplaceAll(*s, "{{user}}", "merlin")
+		*s = strings.ReplaceAll(*s, "{{user}}", "alex")
 		return nil
 	})
 	require.NoError(t, err)
 
 	section := data.Components[0].Components[0]
-	assert.Equal(t, "Hello merlin", section.Components[0].Content)
-	assert.Equal(t, "Click merlin", section.Accessory.Label)
-	assert.Equal(t, "https://example.com/merlin.png", data.Components[0].Components[2].Items[0].Media.URL)
+	assert.Equal(t, "Hello alex", section.Components[0].Content)
+	assert.Equal(t, "Click alex", section.Accessory.Label)
+	assert.Equal(t, "https://example.com/alex.png", data.Components[0].Components[2].Items[0].Media.URL)
 
 	// The original must be untouched, which also covers Copy being deep.
 	assert.Equal(t, "Hello {{user}}", componentsV2Message.Components[0].Components[0].Components[0].Content)
