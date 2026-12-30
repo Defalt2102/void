@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/kitecloud/kite/kite-service/internal/api/handler"
@@ -23,6 +24,8 @@ const (
 	// APITokenLastUsedInterval is how often the last use of a token is saved,
 	// so requests in a row don't each write it.
 	APITokenLastUsedInterval = time.Minute
+	// OnlineWindow is how long someone counts as online after their last request.
+	OnlineWindow = 5 * time.Minute
 )
 
 type SessionManagerConfig struct {
@@ -34,6 +37,11 @@ type SessionManager struct {
 	config        SessionManagerConfig
 	sessionStore  store.SessionStore
 	apiTokenStore store.APITokenStore
+
+	seenMu sync.Mutex
+	// seen has when each logged in user last made a request. Only in memory,
+	// it's about right now.
+	seen map[string]time.Time
 }
 
 func NewSessionManager(
@@ -45,7 +53,29 @@ func NewSessionManager(
 		config:        config,
 		sessionStore:  sessionStore,
 		apiTokenStore: apiTokenStore,
+		seen:          map[string]time.Time{},
 	}
+}
+
+func (s *SessionManager) markSeen(userID string, now time.Time) {
+	s.seenMu.Lock()
+	defer s.seenMu.Unlock()
+	s.seen[userID] = now
+}
+
+// OnlineUsers is how many logged in users made a request within OnlineWindow.
+// Requests with an API token don't count, those come from programs.
+func (s *SessionManager) OnlineUsers() int {
+	oldest := time.Now().UTC().Add(-OnlineWindow)
+
+	s.seenMu.Lock()
+	defer s.seenMu.Unlock()
+	for userID, at := range s.seen {
+		if at.Before(oldest) {
+			delete(s.seen, userID)
+		}
+	}
+	return len(s.seen)
 }
 
 func (s *SessionManager) CreateSessionCookie(c *handler.Context, userID string) (string, *model.Session, error) {
@@ -146,6 +176,7 @@ func (s *SessionManager) Session(c *handler.Context) (*model.Session, error) {
 	if session.KiteBanReason.Valid {
 		return nil, errKiteBanned(session.KiteBanReason.String)
 	}
+	s.markSeen(session.UserID, now)
 
 	expiresAt := now.Add(SessionExpiry)
 	if expiresAt.Sub(session.ExpiresAt) < SessionRefreshInterval {
