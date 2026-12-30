@@ -5,7 +5,6 @@ import {
   MenuIcon,
   PlayIcon,
   StoreIcon,
-  TagIcon,
 } from "lucide-react";
 import logo from "@/assets/logo/purple@scalable.svg";
 import env from "@/lib/env/client";
@@ -33,7 +32,6 @@ const rowClass =
 const topLinks = [
   { ...mainLinks.showcase, icon: PlayIcon },
   { ...mainLinks.marketplace, icon: StoreIcon },
-  { ...mainLinks.pricing, icon: TagIcon },
 ];
 
 export default function HomeNavbarMobile({

@@ -127,7 +127,6 @@ export default function HomeNavbarMenu({ className }: { className?: string }) {
           </NavigationMenuContent>
         </NavigationMenuItem>
 
-        <MainLink {...mainLinks.pricing} />
         <MainLink {...mainLinks.docs} external />
       </NavigationMenuList>
     </NavigationMenu>

@@ -20,12 +20,12 @@ export default function HomeCTASection({ light }: { light?: boolean }) {
               Make your own Discord bot with Voidlink
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Add templates or build commands with blocks. Free to start, hosted
+              Add templates or build commands with blocks. Free, and hosted
               24/7.
             </p>
           </div>
           <Button asChild className="flex-none">
-            <Link href="/apps">Get started for free</Link>
+            <Link href="/apps">Start building</Link>
           </Button>
         </div>
       </section>
@@ -42,11 +42,12 @@ export default function HomeCTASection({ light }: { light?: boolean }) {
             Make your own Discord bot
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-            Free to start, no credit card. Your bot is online in a few minutes.
+            Voidlink is free and open source. Your bot is online in a few
+            minutes.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link href="/apps">Get started for free</Link>
+              <Link href="/apps">Start building</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <a

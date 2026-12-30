@@ -79,7 +79,7 @@ Stats (number | what it counts | source | date checked):
 - 334 | GitHub stars | github.com/merlinfuchs/kite | 2026-11-02
 - 2024 | year Voidlink started | first commit 2024-01-10 | 2026-11-02
 
-Main page action: "Get started for free", to /apps. Marketplace pages lead with adding a template. /pricing leads with the plan cards.
+Main page action: "Start building", to /apps. Marketplace pages lead with adding a template. /pricing is called "Limits and credits" in the menus. The site presents a free project, not something to sell, so it explains and shows instead of persuading.
 
 Exact names of things users see:
 - Dashboard sidebar: Dashboard, Plan, Settings, Logs, Servers, Emojis, Commands, Event listeners, Scheduled tasks, Webhooks, Message templates, Marketplace, Your templates, Stored variables, Secrets, Integrations.

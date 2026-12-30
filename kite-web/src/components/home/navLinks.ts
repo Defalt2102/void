@@ -1,9 +1,9 @@
 import {
   BookOpenIcon,
   CircleHelpIcon,
+  GaugeIcon,
   HistoryIcon,
   LucideIcon,
-  ScaleIcon,
   SparklesIcon,
   WorkflowIcon,
 } from "lucide-react";
@@ -21,7 +21,7 @@ export interface NavLink {
 export const productLinks: NavLink[] = [
   {
     title: "Features",
-    description: "Every block, template, and plan feature of Voidlink.",
+    description: "Everything your bot can do, with every block.",
     href: "/features",
     icon: SparklesIcon,
   },
@@ -39,10 +39,10 @@ export const productLinks: NavLink[] = [
     icon: BookOpenIcon,
   },
   {
-    title: "Compare",
-    description: "How Voidlink stacks up against other bot makers.",
-    href: "/alternatives",
-    icon: ScaleIcon,
+    title: "Limits and credits",
+    description: "Voidlink is free. See how much your bot can do each month.",
+    href: "/pricing",
+    icon: GaugeIcon,
   },
   {
     title: "What's new",
@@ -62,7 +62,6 @@ export const productLinks: NavLink[] = [
 export const mainLinks = {
   showcase: { title: "Showcase", href: "/showcase" },
   marketplace: { title: "Marketplace", href: "/marketplace" },
-  pricing: { title: "Pricing", href: "/pricing" },
   docs: { title: "Docs", href: env.NEXT_PUBLIC_DOCS_LINK },
 };
 
@@ -90,16 +89,16 @@ export const footerGroups: LinkGroup[] = [
         href: "/marketplace",
         keywords: "templates ready-made",
       },
-      {
-        title: "Pricing",
-        href: "/pricing",
-        keywords: "free plan credits cost",
-      },
       { title: "Discord tools", href: "/tools" },
       {
         title: "What's new",
         href: "/changelog",
         keywords: "changelog updates",
+      },
+      {
+        title: "Limits and credits",
+        href: "/pricing",
+        keywords: "pricing free plan cost",
       },
     ],
   },
