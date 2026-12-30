@@ -2,20 +2,22 @@ import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFAQSection, { FAQProps } from "@/components/home/HomeFAQSections";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
-import { Button } from "@/components/ui/button";
+import { moderationDemo } from "@/components/site/demos";
+import FlowDemo from "@/components/site/FlowDemo";
+import Reveal from "@/components/site/Reveal";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  ArrowLink,
+  PageHero,
+  Section,
+  SectionHeading,
+  siteWidth,
+} from "@/components/site/Section";
 import { faqJsonLd } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { CheckIcon } from "lucide-react";
-import Link from "next/link";
-import { banFlow } from "./flows";
-import ShowcaseVisual from "./ShowcaseVisual";
+import HeroActions, { BackLink } from "./HeroActions";
+import Points from "./Points";
+import { StepCards } from "./Steps";
 
 export interface ComparisonPageContent {
   title: string;
@@ -46,112 +48,75 @@ export default function ComparisonPage({
       description={content.description}
       jsonLd={[faqJsonLd(content.faqs)]}
     >
-      <section className="container py-16 md:py-24">
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="text-sm font-semibold uppercase tracking-wide text-primary">
-            Voidlink vs. {competitor}
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mt-3">
-            {content.heading}
-          </h1>
-          <p className="text-xl text-muted-foreground mt-6">{content.intro}</p>
-          <Button className="mt-8 md:w-48" asChild>
-            <Link href="/apps">Get started for free</Link>
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14 max-w-4xl mx-auto">
-          <Verdict
-            title="Choose Voidlink if"
-            items={content.chooseKite}
-            highlight
+      <PageHero
+        center
+        above={<BackLink href="/alternatives">All bot makers</BackLink>}
+        title={content.heading}
+        intro={content.intro}
+        actions={
+          <HeroActions
+            secondary={{ label: "See the comparison", href: "#comparison" }}
           />
-          <Verdict
-            title={`Choose ${competitor} if`}
-            items={content.chooseCompetitor}
-          />
-        </div>
-      </section>
+        }
+      />
 
-      <section className="container py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-10">
-          Voidlink and {competitor} compared
-        </h2>
-        <div className="max-w-4xl mx-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead></TableHead>
-                <TableHead>Voidlink</TableHead>
-                <TableHead>{competitor}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {content.rows.map((row) => (
-                <TableRow key={row.feature}>
-                  <TableCell className="font-medium">{row.feature}</TableCell>
-                  <TableCell>{row.kite}</TableCell>
-                  <TableCell>{row.competitor}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <p className="text-sm text-muted-foreground mt-4">
-            Last checked: {content.lastChecked}. {competitor}&apos;s plans can
-            change, so check their website for the current limits.
-          </p>
-        </div>
-      </section>
-
-      <section className="container py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center">
-          Why use Voidlink instead of {competitor}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 mt-10 max-w-5xl mx-auto">
-          {content.reasons.map((reason) => (
-            <div key={reason.title} className="flex gap-4">
-              <CheckIcon className="flex-none w-6 h-6 text-primary mt-1" />
-              <div>
-                <h3 className="text-xl font-semibold">{reason.title}</h3>
-                <p className="text-muted-foreground mt-1">
-                  {reason.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12 md:py-16">
-        <div>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Build commands by connecting blocks
-          </h2>
-          <p className="text-lg text-muted-foreground mt-4">
-            This is the /ban command from the moderation template. Each block is
-            one step, and the lines between them set the order. You can add it
-            with one click and change it however you like.
-          </p>
-        </div>
-        <ShowcaseVisual
-          showcase={{
-            flow: banFlow,
-            command: "ban",
-            reply: "Banned the user.",
-          }}
+      <div className={cn(siteWidth, "grid gap-4 pb-14 md:grid-cols-2")}>
+        <Verdict
+          title="Choose Voidlink if"
+          items={content.chooseKite}
+          highlight
         />
-      </section>
+        <Verdict
+          title={`Choose ${competitor} if`}
+          items={content.chooseCompetitor}
+        />
+      </div>
 
-      <section className="container py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center">
-          How to switch from {competitor}
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto text-center">
+      <Section id="comparison">
+        <SectionHeading title={`Voidlink and ${competitor} compared`} />
+        <ComparisonTable rows={content.rows} competitor={competitor} />
+        <p className="mt-4 text-sm text-muted-foreground">
+          Last checked: {content.lastChecked}. {competitor}&apos;s plans can
+          change, so check their website for the current limits.
+        </p>
+      </Section>
+
+      <Section>
+        <SectionHeading title={`Why use Voidlink instead of ${competitor}`} />
+        {/* Without icons, which only the shared reasons have. */}
+        <Points
+          points={content.reasons.map(({ title, description }) => ({
+            title,
+            description,
+          }))}
+        />
+      </Section>
+
+      <Section>
+        <SectionHeading
+          title="Build commands by connecting blocks"
+          action={
+            <ArrowLink href="/marketplace/moderation">
+              See the template
+            </ArrowLink>
+          }
+        >
+          This is the /ban command from the moderation template. Each block is
+          one step, and the lines between them set the order. You can add it
+          with one click and change it however you like.
+        </SectionHeading>
+        <Reveal>
+          <FlowDemo demo={moderationDemo} wide />
+        </Reveal>
+      </Section>
+
+      <Section>
+        <SectionHeading title={`How to switch from ${competitor}`}>
           You keep your Discord application, so your bot keeps its name, avatar,
           and servers.
-        </p>
-        <ol className="grid md:grid-cols-3 gap-8 mt-10 max-w-5xl mx-auto">
-          {[
+        </SectionHeading>
+        <StepCards
+          steps={[
             {
               title: "Stop your bot",
               description: `Turn your bot off in ${competitor}, so the two don't answer at the same time.`,
@@ -166,22 +131,81 @@ export default function ComparisonPage({
               description:
                 "Add a template, build commands from blocks, or describe them to Claude or ChatGPT. They show up in Discord when you save them.",
             },
-          ].map((step, i) => (
-            <li key={step.title} className="text-center">
-              <div className="w-10 h-10 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                {i + 1}
-              </div>
-              <h3 className="text-xl font-semibold mt-4">{step.title}</h3>
-              <p className="text-muted-foreground mt-2">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+          ]}
+        />
+      </Section>
 
       <HomeFAQSection faqs={content.faqs} />
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
+  );
+}
+
+// On phones, each feature gets a line of its own above the two answers. The
+// roles are there because display: grid takes them from the elements.
+function ComparisonTable({
+  rows,
+  competitor,
+}: {
+  rows: ComparisonPageContent["rows"];
+  competitor: string;
+}) {
+  const columns =
+    "grid grid-cols-2 md:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)]";
+  const cell = "px-4 py-3 md:px-6 md:py-4";
+  const own = "bg-primary/10";
+
+  return (
+    <div className="site-card overflow-hidden">
+      <table role="table" className="block w-full text-left">
+        <thead role="rowgroup" className="block">
+          <tr role="row" className={columns}>
+            <td role="cell" className="hidden md:block" />
+            <th
+              role="columnheader"
+              scope="col"
+              className={cn(cell, own, "font-semibold text-primary")}
+            >
+              Voidlink
+            </th>
+            <th
+              role="columnheader"
+              scope="col"
+              className={cn(cell, "font-semibold")}
+            >
+              {competitor}
+            </th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block">
+          {rows.map((row) => (
+            <tr
+              key={row.feature}
+              role="row"
+              className={cn(columns, "border-t")}
+            >
+              <th
+                role="rowheader"
+                scope="row"
+                className={cn(
+                  cell,
+                  "col-span-2 pb-0 font-semibold max-md:text-sm md:col-span-1 md:pb-4"
+                )}
+              >
+                {row.feature}
+              </th>
+              <td role="cell" className={cn(cell, "md:bg-primary/10")}>
+                {row.kite}
+              </td>
+              <td role="cell" className={cn(cell, "text-muted-foreground")}>
+                {row.competitor}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -195,23 +219,16 @@ function Verdict({
   highlight?: boolean;
 }) {
   return (
-    <div
-      className={
-        highlight
-          ? "rounded-lg border-2 border-primary bg-primary/5 p-6"
-          : "rounded-lg border bg-muted/50 p-6"
-      }
-    >
+    <div className={cn("site-card p-6 md:p-8", highlight && "border-primary")}>
       <h2 className="text-xl font-semibold">{title}</h2>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-5 space-y-3">
         {items.map((item) => (
           <li key={item} className="flex gap-3">
             <CheckIcon
-              className={
-                highlight
-                  ? "flex-none w-5 h-5 mt-0.5 text-primary"
-                  : "flex-none w-5 h-5 mt-0.5 text-muted-foreground"
-              }
+              className={cn(
+                "mt-0.5 h-5 w-5 flex-none",
+                highlight ? "text-primary" : "text-muted-foreground"
+              )}
             />
             <span>{item}</span>
           </li>

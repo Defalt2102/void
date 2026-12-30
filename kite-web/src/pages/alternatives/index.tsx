@@ -1,9 +1,10 @@
 import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
+import Reveal from "@/components/site/Reveal";
+import { ArrowLink, PageHero, siteWidth } from "@/components/site/Section";
 import env from "@/lib/env/client";
-import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 // The free limits are typed by hand here and on each comparison page. Change
 // both when a bot maker changes its plans.
@@ -126,6 +127,10 @@ const botMakers: {
   },
 ];
 
+// Where the links at the top of the page go, like "botghost".
+const anchor = (b: (typeof botMakers)[number]) =>
+  b.href.split("/").pop() || "voidlink";
+
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -147,26 +152,40 @@ export default function AlternativesPage() {
       description="Nine Discord bot builders compared, including Voidlink, BotGhost, MEE6 Bot Maker, and BDFD. See which ones are free, what each free plan includes, and when each one is the better choice."
       jsonLd={jsonLd}
     >
-      <section className="container py-16 md:py-24 text-center max-w-3xl">
-        <h1 className="text-4xl md:text-5xl font-bold">
-          The best free Discord bot makers in 2026
-        </h1>
-        <p className="text-xl text-muted-foreground mt-6">
-          See what each free plan includes and when each bot maker is the better
-          choice. We checked every plan in December 2026.
-        </p>
-      </section>
+      <PageHero
+        title="The best free Discord bot makers in 2026"
+        intro="See what each free plan includes and when each bot maker is the better choice. We checked every plan in December 2026."
+      />
 
-      <section className="container pb-12 md:pb-16">
-        <div className="max-w-3xl mx-auto space-y-6">
+      <div className={cn(siteWidth, "pb-14")}>
+        <nav aria-label="Bot makers" className="mb-6 flex flex-wrap gap-2">
           {botMakers.map((b) => (
-            <div
+            <a
               key={b.name}
-              className="rounded-lg border bg-muted/50 p-6 md:p-8"
+              href={`#${anchor(b)}`}
+              className="rounded-xl border bg-card px-3 py-1.5 text-sm font-medium outline-none transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {b.name}
+            </a>
+          ))}
+        </nav>
+        <Reveal stagger className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {botMakers.map((b, i) => (
+            <article
+              key={b.name}
+              id={anchor(b)}
+              className={cn(
+                "site-card flex scroll-mt-24 flex-col p-6 md:p-8",
+                i === 0 && "md:col-span-2"
+              )}
             >
               <h2 className="text-2xl font-semibold">{b.name}</h2>
-              <p className="text-muted-foreground mt-2">{b.summary}</p>
-              <dl className="mt-5 space-y-3">
+              <p className="mt-2 text-muted-foreground">{b.summary}</p>
+              <dl className="mb-6 mt-5 space-y-3">
+                <div>
+                  <dt className="font-medium">Best for</dt>
+                  <dd className="text-muted-foreground">{b.bestFor}</dd>
+                </div>
                 <div>
                   <dt className="font-medium">Free plan</dt>
                   <dd className="text-muted-foreground">{b.freePlan}</dd>
@@ -177,31 +196,21 @@ export default function AlternativesPage() {
                     <dd className="text-muted-foreground">{b.paidPlans}</dd>
                   </div>
                 )}
-                <div>
-                  <dt className="font-medium">Best for</dt>
-                  <dd className="text-muted-foreground">{b.bestFor}</dd>
-                </div>
               </dl>
-              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mt-6">
-                <Link
-                  href={b.href}
-                  className="group flex items-center gap-2 font-medium text-primary"
-                >
-                  {b.linkLabel}
-                  <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-5">
+                <ArrowLink href={b.href}>{b.linkLabel}</ArrowLink>
                 {b.lastChecked && (
                   <span className="text-sm text-muted-foreground">
                     Checked {b.lastChecked}
                   </span>
                 )}
               </div>
-            </div>
+            </article>
           ))}
-        </div>
-      </section>
+        </Reveal>
+      </div>
 
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );

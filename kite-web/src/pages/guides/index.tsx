@@ -1,12 +1,29 @@
 import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
+import Reveal from "@/components/site/Reveal";
+import {
+  ArrowLink,
+  PageHero,
+  Section,
+  SectionHeading,
+  siteWidth,
+} from "@/components/site/Section";
 import env from "@/lib/env/client";
+import { cn } from "@/lib/utils";
 import {
   ArrowRightIcon,
   BlocksIcon,
   BotIcon,
+  Gamepad2Icon,
+  MessageCircleIcon,
+  PlugIcon,
+  ShieldIcon,
   SparklesIcon,
+  TrophyIcon,
+  UserPlusIcon,
+  UserSearchIcon,
+  WandSparklesIcon,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -35,14 +52,26 @@ const guides = [
 ];
 
 const bots = [
-  { title: "Moderation bot", href: "/discord-moderation-bot" },
-  { title: "Welcome bot", href: "/discord-welcome-bot" },
-  { title: "Leveling bot", href: "/discord-leveling-bot" },
-  { title: "AI bot", href: "/ai-discord-bot" },
-  { title: "AI bot maker", href: "/ai-discord-bot-maker" },
-  { title: "ER:LC bot", href: "/erlc-discord-bot" },
-  { title: "Roblox ranking bot", href: "/roblox-ranking-bot" },
-  { title: "Discord MCP server", href: "/discord-mcp-server" },
+  {
+    title: "Moderation bot",
+    href: "/discord-moderation-bot",
+    icon: ShieldIcon,
+  },
+  { title: "Welcome bot", href: "/discord-welcome-bot", icon: UserPlusIcon },
+  { title: "Leveling bot", href: "/discord-leveling-bot", icon: TrophyIcon },
+  { title: "AI bot", href: "/ai-discord-bot", icon: MessageCircleIcon },
+  {
+    title: "AI bot maker",
+    href: "/ai-discord-bot-maker",
+    icon: WandSparklesIcon,
+  },
+  { title: "ER:LC bot", href: "/erlc-discord-bot", icon: Gamepad2Icon },
+  {
+    title: "Roblox ranking bot",
+    href: "/roblox-ranking-bot",
+    icon: UserSearchIcon,
+  },
+  { title: "Discord MCP server", href: "/discord-mcp-server", icon: PlugIcon },
 ];
 
 export default function GuidesPage() {
@@ -51,67 +80,65 @@ export default function GuidesPage() {
       title="Discord bot guides"
       description="Step-by-step guides for making your own Discord bot for free. Build it without code, or let Claude or ChatGPT build it."
     >
-      <section className="container max-w-5xl pt-20 md:pt-32 pb-16">
-        <h1 className="text-4xl md:text-5xl font-bold">Discord bot guides</h1>
-        <p className="text-xl text-muted-foreground mt-6 max-w-3xl">
-          Make your own Discord bot for free, step by step. Build it in
-          Voidlink&apos;s editor, or let Claude or ChatGPT build it for you.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-          {guides.map((guide) => (
+      <PageHero
+        title="Discord bot guides"
+        intro="Make your own Discord bot, step by step. Build it in Voidlink's editor, or let Claude or ChatGPT build it for you."
+      />
+
+      <ul className={cn(siteWidth, "grid gap-4 pb-14 md:grid-cols-3")}>
+        {guides.map((guide) => (
+          <li key={guide.href}>
             <Link
-              key={guide.href}
               href={guide.href}
-              className="group flex flex-col rounded-lg border bg-muted/50 p-6 hover:border-primary transition-colors"
+              className="site-card site-card-link group flex h-full flex-col p-6 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                <guide.icon className="size-5" />
-              </div>
-              <div className="text-xl font-semibold mt-4">{guide.title}</div>
-              <div className="text-muted-foreground mt-2 flex-auto">
+              <guide.icon className="h-7 w-7 text-primary" />
+              <h2 className="mt-5 text-xl font-semibold">{guide.title}</h2>
+              <p className="mt-2 flex-auto text-muted-foreground">
                 {guide.description}
-              </div>
-              <div className="flex items-center gap-1 text-primary font-medium mt-4">
+              </p>
+              <span className="mt-6 flex items-center gap-1.5 font-medium text-primary">
                 Read the guide
-                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </div>
+                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
             </Link>
-          ))}
-        </div>
-      </section>
+          </li>
+        ))}
+      </ul>
 
-      <section className="container max-w-5xl pb-20 md:pb-32">
-        <h2 className="text-2xl md:text-3xl font-bold">
-          What you can build next
-        </h2>
-        <p className="text-lg text-muted-foreground mt-3 max-w-3xl">
-          Each page shows the templates and blocks for one kind of bot.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 mt-8">
+      <Section>
+        <SectionHeading
+          title="What you can build next"
+          action={
+            <ArrowLink href={env.NEXT_PUBLIC_DOCS_LINK}>
+              Read the documentation
+            </ArrowLink>
+          }
+        >
+          Each page shows the templates and blocks for one kind of bot. The
+          documentation covers how every block and feature works.
+        </SectionHeading>
+        <Reveal
+          as="ul"
+          stagger
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {bots.map((bot) => (
-            <Link
-              key={bot.href}
-              href={bot.href}
-              className="group flex items-center justify-between gap-2 rounded-md border px-4 py-3 hover:border-primary transition-colors"
-            >
-              <span className="font-medium">{bot.title}</span>
-              <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-            </Link>
+            <li key={bot.href}>
+              <Link
+                href={bot.href}
+                className="site-card site-card-link group flex items-center gap-3 px-4 py-4 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <bot.icon className="h-5 w-5 flex-none text-primary" />
+                {bot.title}
+                <ArrowRightIcon className="ml-auto h-4 w-4 flex-none text-muted-foreground transition-transform group-hover:translate-x-1" />
+              </Link>
+            </li>
           ))}
-        </div>
-        <p className="text-muted-foreground mt-10">
-          Looking for how a block or feature works? The{" "}
-          <a
-            href={env.NEXT_PUBLIC_DOCS_LINK}
-            className="text-primary hover:underline"
-          >
-            documentation
-          </a>{" "}
-          covers everything in Voidlink.
-        </p>
-      </section>
+        </Reveal>
+      </Section>
 
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );

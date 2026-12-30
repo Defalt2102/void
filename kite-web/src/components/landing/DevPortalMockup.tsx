@@ -7,11 +7,9 @@ const intents = [
 // A simplified version of the Bot page in the Discord Developer Portal.
 export default function DevPortalMockup() {
   return (
-    <div className="rounded-lg border bg-[#313338] text-white p-6 space-y-6 not-prose">
+    <div className="not-prose space-y-6 rounded-[18px] border bg-[#313338] p-6 text-white [box-shadow:var(--site-shadow)]">
       <div>
-        <div className="text-xs font-bold uppercase text-gray-400 mb-2">
-          Token
-        </div>
+        <div className="text-sm font-semibold text-gray-300 mb-2">Token</div>
         <div className="flex items-center gap-3">
           <div className="flex-auto rounded bg-[#1e1f22] px-3 py-2 text-gray-500 text-sm truncate">
             ••••••••••••••••••••••••••••••••
@@ -22,7 +20,7 @@ export default function DevPortalMockup() {
         </div>
       </div>
       <div>
-        <div className="text-xs font-bold uppercase text-gray-400 mb-3">
+        <div className="text-sm font-semibold text-gray-300 mb-3">
           Privileged Gateway Intents
         </div>
         <div className="space-y-3">
