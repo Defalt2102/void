@@ -10,7 +10,7 @@ On the [free plan](./premium.md), your app has **999,999 credits per month**, wh
 
 To see if that's enough before you build anything, use the calculator on the [pricing page](https://nuggetguild.com/pricing). Pick the templates your bot would use and the size of your server, and it estimates the credits for a month.
 
-You can track your credit usage on the dashboard in the Monthly Usage section. After three full days of use in a month, it also shows how many credits your app will have used by the end of the month at its rate of the last week, or the day it runs out of them if that comes first.
+You can track your credit usage on the dashboard under `Monthly usage`. The days of the month run around a black hole, and the further out a day glows, the more credits it used. A warm star marks the busiest day. Hover or tap a day to see its credits, or use the arrow keys. After three full days of use in a month, it also shows how many credits your app will have used by the end of the month at its rate of the last week, or the day it runs out of them if that comes first.
 ![Credit System](./img/example-usage.webp)
 
 Once your app has used 80% of its credits, the dashboard warns you and your bot sends you a direct message. When it has used all of them, its commands and event listeners pause and your bot sends you another one. It stays online, and anyone who uses a command, button or form gets a reply that says it's paused and until when, and that it's made with Voidlink. It runs again by itself within a few minutes after the next month begins, which is the 1st at midnight UTC.
