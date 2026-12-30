@@ -3,6 +3,7 @@ package api
 import (
 	"log/slog"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/kitecloud/kite/kite-service/internal/api/access"
@@ -30,6 +31,7 @@ import (
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/message"
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/oauth"
 	pluginhandler "github.com/kitecloud/kite/kite-service/internal/api/handler/plugin"
+	"github.com/kitecloud/kite/kite-service/internal/api/handler/prototype"
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/sharecode"
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/stats"
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/usage"
@@ -39,6 +41,7 @@ import (
 	userpopup "github.com/kitecloud/kite/kite-service/internal/api/handler/user_popup"
 	"github.com/kitecloud/kite/kite-service/internal/api/handler/variable"
 	"github.com/kitecloud/kite/kite-service/internal/api/session"
+	"github.com/kitecloud/kite/kite-service/internal/config"
 	corebilling "github.com/kitecloud/kite/kite-service/internal/core/billing"
 	"github.com/kitecloud/kite/kite-service/internal/core/command"
 	"github.com/kitecloud/kite/kite-service/internal/core/flowai"
@@ -140,6 +143,16 @@ func (s *APIServer) RegisterRoutes(
 	// Public totals for the website
 	statsHandler := stats.NewStatsHandler(statsStore)
 	v1Group.Get("/stats", handler.Typed(statsHandler.HandleStatsGet))
+
+	// The website's /prototype page, which has its own login instead of Discord's
+	prototypeHandler := prototype.NewPrototypeHandler(
+		func() (config.PrototypeConfig, error) { return config.LoadPrototypeConfig(".") },
+		s.config.SecureCookies || strings.HasPrefix(s.config.APIPublicBaseURL, "https://"),
+	)
+	prototypeGroup := v1Group.Group("/prototype")
+	prototypeGroup.Get("/", handler.Typed(prototypeHandler.HandleGet), prototypeHandler.RequireLogin)
+	prototypeGroup.Post("/login", handler.TypedWithBody(prototypeHandler.HandleLogin), prototype.LimitLoginBody)
+	prototypeGroup.Post("/logout", handler.Typed(prototypeHandler.HandleLogout))
 
 	// Bundles are public, like the templates on the website. A token gets the
 	// user's own ones too, so the MCP server can add them.

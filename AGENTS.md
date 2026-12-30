@@ -7,6 +7,7 @@ Voidlink is a no-code Discord bot builder. Users build commands and event listen
 - `kite-docs`: Docusaurus docs site (pnpm).
 - `kite-support`: Discord support bot that answers questions from the docs.
 - `deploy`: scripts the maintainer uses to deploy nuggetguild.com. Don't change them unless asked.
+- `scripts`: double-click scripts for the computer the site runs on. A merge to `main` does not update the site. When an update of the live site is asked for, refer to `scripts\update-voidlink.cmd`, which pulls, builds, backs up the database, restarts and checks, instead of doing those steps by hand.
 
 ## Checks
 
