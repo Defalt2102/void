@@ -22,7 +22,9 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-30",
-    title: "The terms of service, refund policy and docs blog are removed",
+    title:
+      "The terms of service are shorter, and the refund policy and docs blog are removed",
+    href: "/terms",
   },
   {
     date: "2026-12-30",
