@@ -15,12 +15,14 @@ export default function LegalPage({
   title,
   heading,
   updated,
+  noindex,
   children,
 }: {
   title: string;
   // The title on the page, if it's not the same.
   heading?: string;
   updated?: string;
+  noindex?: boolean;
   children: ReactNode;
 }) {
   const contents = Children.toArray(children).flatMap((child) =>
@@ -46,7 +48,7 @@ export default function LegalPage({
   );
 
   return (
-    <HomeLayout title={title} noindex>
+    <HomeLayout title={title} noindex={noindex}>
       <PageHero
         title={heading ?? title}
         intro={updated && `Last updated: ${updated}`}

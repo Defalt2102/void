@@ -3,7 +3,7 @@ import env from "@/lib/env/client";
 
 export default function ImprintPage() {
   return (
-    <LegalPage title="Legal Notice" heading="Legal Notice (Impressum)">
+    <LegalPage title="Legal Notice" heading="Legal Notice (Impressum)" noindex>
       <p>Information according to &sect; 5 DDG:</p>
       <p>
         Merlin Fuchs

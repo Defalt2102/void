@@ -4,7 +4,11 @@ import Link from "next/link";
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated={formatLegalDate(legalUpdatedAt)}>
+    <LegalPage
+      noindex
+      title="Privacy Policy"
+      updated={formatLegalDate(legalUpdatedAt)}
+    >
       <p>
         Voidlink is a no-code Discord bot builder. This policy explains which
         personal data we process when you use nuggetguild.com and when Voidlink

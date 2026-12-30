@@ -4,7 +4,11 @@ import Link from "next/link";
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund Policy" updated={formatLegalDate(legalUpdatedAt)}>
+    <LegalPage
+      noindex
+      title="Refund Policy"
+      updated={formatLegalDate(legalUpdatedAt)}
+    >
       <p>
         Voidlink&apos;s paid plans are sold by Paddle.com or Lemon Squeezy as
         merchant of record, as described in our{" "}

@@ -14,7 +14,7 @@ import {
 const content: LandingPageContent = {
   title: "Free 24/7 Discord bot hosting",
   description:
-    "Host your Discord bot 24/7 for free with Voidlink. Build the bot in a visual editor and Voidlink runs it for you. No server, no code and no credit card needed.",
+    "Host your Discord bot 24/7 for free with Voidlink. Build the bot in a visual editor and Voidlink runs it for you. No server and no code needed.",
   heading: "Free 24/7 Discord bot hosting",
   intro:
     "Voidlink runs your Discord bot on its servers 24/7, for free. You build the bot in Voidlink's editor and add your bot token. You don't need a VPS or a computer that stays on.",

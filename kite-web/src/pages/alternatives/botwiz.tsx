@@ -6,7 +6,7 @@ import { freeFaq, openSourcePoint } from "@/components/landing/copy";
 const content: ComparisonPageContent = {
   title: "Free BotWiz alternative",
   description:
-    "Looking for a BotWiz alternative? Voidlink is a free, open source Discord bot maker with a visual editor and 24/7 hosting. No trial and no credit card.",
+    "Looking for a BotWiz alternative? Voidlink is a free, open source Discord bot maker with a visual editor and 24/7 hosting.",
   competitor: "BotWiz",
   lastChecked: "December 2026",
   heading: "A free BotWiz alternative",

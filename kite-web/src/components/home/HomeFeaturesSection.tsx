@@ -249,9 +249,15 @@ export default function HomeFeaturesSection() {
         ))}
       </Reveal>
 
-      <Reveal stagger className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Reveal
+        stagger
+        className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      >
         {extras.map((extra) => (
-          <div key={extra.title} className="site-card p-5">
+          <div
+            key={extra.title}
+            className="site-card overflow-hidden p-4 sm:p-5"
+          >
             <div className="mb-4 flex h-7 items-center">{extra.visual}</div>
             <FeatureTitle title={extra.title} href={extra.href} />
             <p className="mt-1 text-sm text-muted-foreground">

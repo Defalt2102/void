@@ -5,6 +5,7 @@ import Link from "next/link";
 export default function TermsOfServicePage() {
   return (
     <LegalPage
+      noindex
       title="Terms of Service"
       updated={formatLegalDate(legalUpdatedAt)}
     >
