@@ -12,9 +12,17 @@ import { usePublicPlans } from "./HomePricingSection";
 // Every limit of every plan, with its own billing interval so it can be
 // anywhere on the page.
 export default function PlanCompareSection({ initial }: { initial: Plans }) {
-  const { plans } = usePublicPlans(initial);
+  const { plans, loading } = usePublicPlans(initial);
   const [interval, setBillingInterval] = useState<BillingInterval>("monthly");
 
+  if (loading) {
+    // Keeps the height while loading, so the page doesn't jump.
+    return (
+      <Section id="compare" className="pt-0 sm:pt-0">
+        <div className="site-card h-[600px] sm:h-[436px]" />
+      </Section>
+    );
+  }
   if (!plans) return null;
   const several = plans.length > 1;
 

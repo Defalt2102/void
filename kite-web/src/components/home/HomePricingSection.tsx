@@ -18,7 +18,7 @@ export function usePublicPlans(initial: Plans) {
   const plans = (useResponseData(query) ?? initial)?.filter(
     (plan): plan is BillingPlan => !!plan && !plan.hidden
   );
-  return { plans };
+  return { plans, loading: !plans && query.isPending };
 }
 
 // The cards of the plans, for self-hosted sites that sell some. With only a

@@ -24,8 +24,8 @@ import {
 import { CalculatorTemplate } from "@/lib/creditCalculator";
 import { getCalculatorTemplates } from "@/lib/creditCalculatorTemplates";
 import { faqJsonLd } from "@/lib/seo";
-import { fetchBundles, fetchPlans, Plans, withApiData } from "@/lib/apiData";
-import { templateFromBundle } from "@/lib/flow/templates";
+import { fetchPlans, Plans, withApiData } from "@/lib/apiData";
+import { getTemplates } from "@/lib/flow/templateFiles";
 import { cn } from "@/lib/utils";
 import { CalculatorIcon, ChevronDownIcon } from "lucide-react";
 import { GetStaticProps } from "next";
@@ -39,8 +39,7 @@ interface Props {
 // The credit costs come from the block definitions on the server, which keeps
 // them out of the page's bundle.
 export const getStaticProps: GetStaticProps<Props> = async () => {
-  const [bundles, plans] = await Promise.all([fetchBundles(), fetchPlans()]);
-  const official = (bundles ?? []).filter((b) => b.official);
+  const plans = await fetchPlans();
   const tierCredits = (kind: "chat" | "search") =>
     aiModelTiers.map((t) => `${t.credits[kind]} (${t.label})`).join(", ");
 
@@ -77,9 +76,8 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
         credits: tierCredits("chat"),
       },
     ],
-    calculatorTemplates: getCalculatorTemplates(
-      official.flatMap((b) => templateFromBundle(b) ?? [])
-    ),
+    // From the files, as the API doesn't have how often templates are used.
+    calculatorTemplates: getCalculatorTemplates(getTemplates()),
     plans,
   });
 };
