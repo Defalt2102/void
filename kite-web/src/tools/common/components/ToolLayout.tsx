@@ -1,12 +1,21 @@
 import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
+import Reveal from "@/components/site/Reveal";
+import {
+  ArrowLink,
+  PageHero,
+  Section,
+  SectionHeading,
+  siteWidth,
+} from "@/components/site/Section";
+import SiteBlock from "@/components/site/SiteBlock";
 import { toolJsonLd } from "@/lib/seo";
 import { kiteTools } from "@/tools/registry";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
-import ToolCard, { ToolIcon } from "./ToolCard";
+import ToolCard from "./ToolCard";
 
 export default function ToolLayout({
   toolId,
@@ -34,44 +43,47 @@ export default function ToolLayout({
       description={description}
       jsonLd={[...toolJsonLd(title, tool.href, description), ...(jsonLd ?? [])]}
     >
-      <section className="border-b bg-muted/30">
-        <div className="container max-w-5xl py-10 md:py-14">
-          <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-6">
+      <PageHero
+        title={title}
+        intro={description}
+        above={
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1 text-sm text-muted-foreground"
+          >
             <Link href="/tools" className="hover:text-foreground">
               Tools
             </Link>
-            <ChevronRightIcon className="w-4 h-4" />
-            <span className="text-foreground">{title}</span>
+            <ChevronRightIcon className="h-4 w-4" />
+            <span className="text-foreground">{tool.title}</span>
           </nav>
-          <div className="flex gap-5 items-start">
-            <ToolIcon tool={tool} className="w-14 h-14 hidden sm:flex" />
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold">{title}</h1>
-              <p className="text-lg text-muted-foreground mt-2 max-w-2xl">
-                {description}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+      />
 
-      <div className="container max-w-5xl py-10">
-        <div className="rounded-xl border bg-card shadow-sm p-5 md:p-8">
+      <div className={siteWidth}>
+        <SiteBlock
+          title={tool.title}
+          icon={tool.icon}
+          bodyClassName="p-5 md:p-8"
+        >
           {children}
-        </div>
-
-        {article && <div className="max-w-3xl">{article}</div>}
-
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold mb-6">More Discord tools</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {otherTools.map((t) => (
-              <ToolCard key={t.id} tool={t} />
-            ))}
-          </div>
-        </section>
+        </SiteBlock>
       </div>
-      <HomeCTASection />
+
+      {article && <Section className="pb-0 sm:pb-0">{article}</Section>}
+
+      <Section>
+        <SectionHeading
+          title="More Discord tools"
+          action={<ArrowLink href="/tools">All tools</ArrowLink>}
+        />
+        <Reveal stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {otherTools.map((t) => (
+            <ToolCard key={t.id} tool={t} />
+          ))}
+        </Reveal>
+      </Section>
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );
