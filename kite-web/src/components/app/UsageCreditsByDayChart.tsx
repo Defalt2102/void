@@ -103,7 +103,8 @@ export default function UsageCreditsByDayChart() {
               </p>
               {ranOut ? (
                 <p className="mt-2 text-sm font-medium text-ember">
-                  All credits are used up, so your app pauses until then.
+                  All credits are used up, so commands and events pause until
+                  then.
                 </p>
               ) : (
                 forecast && (
