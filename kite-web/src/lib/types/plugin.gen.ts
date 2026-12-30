@@ -32,6 +32,11 @@ export const ConfigFieldTypeArray: ConfigFieldType = "array";
 
 export type Plugin = any;
 export type PluginInstance = any;
+/**
+ * Sleeper is implemented by instances with a character that sleeps, so flows
+ * can run when it falls asleep or wakes up.
+ */
+export type Sleeper = any;
 export interface Metadata {
   name: string;
   description: string;
