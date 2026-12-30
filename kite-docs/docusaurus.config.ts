@@ -123,10 +123,6 @@ const config: Config = {
           title: "Legal",
           items: [
             {
-              label: "Terms of Service",
-              href: "https://nuggetguild.com/terms",
-            },
-            {
               label: "Privacy Policy",
               href: "https://nuggetguild.com/privacy",
             },

@@ -9,7 +9,7 @@ function textOf(node: ReactNode): string {
   return Array.isArray(node) ? node.map(textOf).join("") : "";
 }
 
-// The layout of the terms and the policies. Headings that
+// The layout of the privacy policy. Headings that
 // are direct children and have an id are listed next to the text.
 export default function LegalPage({
   title,

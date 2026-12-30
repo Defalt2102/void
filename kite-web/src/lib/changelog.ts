@@ -22,6 +22,10 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: "2026-12-30",
+    title: "The terms of service, refund policy and docs blog are removed",
+  },
+  {
+    date: "2026-12-30",
     title: "A new look for the website",
     description:
       "The website now looks like VoidSync, our sister project, and links to it. The new showcase runs example bots block by block, and the search in the menu, or Ctrl K, finds every page and tool.",

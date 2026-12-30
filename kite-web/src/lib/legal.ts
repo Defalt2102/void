@@ -1,4 +1,4 @@
-// Date of the current Terms of Service and Privacy Policy. Users who signed up
+// Date of the current Privacy Policy. Users who signed up
 // before it are told about the update in the dashboard.
 export const legalUpdatedAt = new Date("2026-12-30T00:00:00Z");
 

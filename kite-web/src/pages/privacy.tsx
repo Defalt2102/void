@@ -1,6 +1,5 @@
 import LegalPage from "@/components/home/LegalPage";
 import { formatLegalDate, legalUpdatedAt } from "@/lib/legal";
-import Link from "next/link";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -170,9 +169,7 @@ export default function PrivacyPolicyPage() {
         run the flows their owner built. They may store this data in variables
         and logs or send it to other services, depending on how the bot is
         built. Voidlink processes this data only on behalf of the bot&apos;s
-        owner, who decides what it is used for (Art. 28 GDPR). Our{" "}
-        <Link href="/terms#data-processing">Terms of Service</Link> contain the
-        data processing agreement with bot owners.
+        owner, who decides what it is used for (Art. 28 GDPR).
       </p>
       <p>
         If you have questions about how a bot uses your data, or want it
