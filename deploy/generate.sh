@@ -368,7 +368,7 @@ www.@WEB_DOMAIN@ {
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
 
 	# Docusaurus writes pages as page.html, with trailingSlash: false.
-	# page.html comes before page/, since /blog has both.
+	# page.html comes before page/, in case a page has both.
 	try_files {path} {path}.html {path}/
 	file_server
 

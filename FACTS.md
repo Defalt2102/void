@@ -62,7 +62,7 @@ Free plan (called Basic in the API and on the plan cards):
 There are no paid plans, extra credits, or sales on nuggetguild.com. Basic is the only plan. The code for paid plans is still there, and whoever hosts Voidlink sets plans in `[[billing.plans]]` of kite.toml. The limits above were read from https://nuggetguild.com/v1/billing/plans on 2026-12-29, which is the source of truth. The plans in default.toml are only the defaults for self-hosting.
 Trial, refunds, cancellation:
 - No trial. The free plan has no time limit.
-- Full refund of the first payment of a subscription within 14 days, once per app, by email to contact@nuggetguild.com. No refunds of renewals or plan changes. Payments charged by mistake, like twice, are always refunded.
+- Full refund of the first payment of a subscription within 14 days, once per app, by email to ticketsystemnugget@gmail.com. No refunds of renewals or plan changes. Payments charged by mistake, like twice, are always refunded.
 - Cancel any time. The app keeps its plan until the end of the paid period.
 - Source: kite-web/src/pages/refund.tsx and section 7 of kite-web/src/pages/terms.tsx.
 
@@ -74,7 +74,7 @@ Credits:
 - Out of credits: the bot stays online, its commands and events pause, and members who use it are told why. It warns at 80%, DMs the owner at 80% and 100%, and runs again when the month ends.
 
 Stats (number | what it counts | source | date checked):
-- Don't show how many bots were made. Live numbers are at https://nuggetguild.com/v1/stats.
+- The homepage shows the exact live numbers of bot builders, bots, commands and events, and flow runs, from https://nuggetguild.com/v1/stats. Don't type them into any text.
 - 15+ | Marketplace templates, all by Voidlink. Exact count at https://nuggetguild.com/v1/bundles | 2026-12-29
 - 334 | GitHub stars | github.com/merlinfuchs/kite | 2026-11-02
 - 2024 | year Voidlink started | first commit 2024-01-10 | 2026-11-02

@@ -4,14 +4,6 @@ import { Stats } from "@/lib/apiData";
 import Reveal from "../site/Reveal";
 import { Section } from "../site/Section";
 
-// Rounds down, so the numbers never claim more than is true.
-function formatCount(value: number) {
-  if (value >= 1_000_000) {
-    return `${Math.floor(value / 100_000) / 10} million`;
-  }
-  return `${(Math.floor(value / 1000) * 1000).toLocaleString("en-US")}+`;
-}
-
 // The stats come with the page on nuggetguild.com. The export for self-hosting, or a
 // page built without the API, loads them in the browser.
 export default function HomeStatsSection({ initial }: { initial: Stats }) {
@@ -23,20 +15,21 @@ export default function HomeStatsSection({ initial }: { initial: Stats }) {
 
   const items = stats && [
     { value: stats.users, label: "bot builders" },
+    { value: stats.apps, label: "bots" },
     {
       value: stats.commands + stats.event_listeners,
       label: "commands and events",
     },
     {
       value: stats.executions_last_month,
-      label: "flow runs last month",
+      label: "flow runs in the last 30 days",
     },
   ];
 
   return (
     <Section className="py-6 sm:py-8">
-      <Reveal className="site-card grid grid-cols-1 divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {(items ?? Array(3).fill(undefined)).map((item, i) => (
+      <Reveal className="site-card grid grid-cols-2 lg:grid-cols-4 lg:divide-x">
+        {(items ?? Array(4).fill(undefined)).map((item, i) => (
           <div key={i} className="px-5 py-6 text-center sm:py-8">
             {item ? (
               <>
@@ -45,7 +38,7 @@ export default function HomeStatsSection({ initial }: { initial: Stats }) {
                   className="site-title text-3xl md:text-4xl"
                   data-indexnow-ignore
                 >
-                  {formatCount(item.value)}
+                  {item.value.toLocaleString("en-US")}
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground md:text-base">
                   {item.label}

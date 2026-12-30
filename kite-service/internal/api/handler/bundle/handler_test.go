@@ -66,7 +66,7 @@ func (s *memoryBundleStore) Bundle(ctx context.Context, id string) (*model.Bundl
 type memoryUserStore struct{ store.UserStore }
 
 func (s *memoryUserStore) User(ctx context.Context, id string) (*model.User, error) {
-	return &model.User{ID: id, DisplayName: "Merlin", Email: "secret@example.com", DiscordID: "123", DiscordUsername: "merlin", DiscordAvatar: null.StringFrom("abc")}, nil
+	return &model.User{ID: id, DisplayName: "Alex", Email: "secret@example.com", DiscordID: "123", DiscordUsername: "alex", DiscordAvatar: null.StringFrom("abc")}, nil
 }
 
 func get(t *testing.T, h *BundleHandler, bundleID, userID string) (int, map[string]any) {
@@ -108,9 +108,9 @@ func TestBundleGet(t *testing.T) {
 	require.Equal(t, http.StatusOK, code, res)
 	assert.Equal(t, false, res["data"].(map[string]any)["yours"])
 	assert.Equal(t, map[string]any{
-		"display_name":     "Merlin",
+		"display_name":     "Alex",
 		"discord_id":       "123",
-		"discord_username": "merlin",
+		"discord_username": "alex",
 		"discord_avatar":   "abc",
 	}, res["data"].(map[string]any)["owner"])
 	notes := res["data"].(map[string]any)["version_notes"].([]any)

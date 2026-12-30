@@ -10,10 +10,10 @@ export default function TermsOfServicePage() {
       updated={formatLegalDate(legalUpdatedAt)}
     >
       <p>
-        These terms are an agreement between you and Merlin Fuchs, Alte Str. 5,
-        04229 Leipzig, Germany (&quot;Voidlink&quot;, &quot;we&quot;,
-        &quot;us&quot;). They cover nuggetguild.com, the dashboard, the API and
-        the bots Voidlink runs for you (together, the &quot;Service&quot;). The{" "}
+        These terms are an agreement between you and NuggetStudio Inc.
+        (&quot;Voidlink&quot;, &quot;we&quot;, &quot;us&quot;). They cover
+        nuggetguild.com, the dashboard, the API and the bots Voidlink runs for
+        you (together, the &quot;Service&quot;). The{" "}
         <Link href="/privacy">Privacy Policy</Link> explains which data we
         process and why.
       </p>
@@ -330,8 +330,10 @@ export default function TermsOfServicePage() {
         You can report a template on its page when you are logged in. Anyone can
         also report a template, or other content on Voidlink they believe is
         illegal, by email to{" "}
-        <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>,
-        with the link and the reason. We look at every report by hand. If you
+        <a href="mailto:ticketsystemnugget@gmail.com">
+          ticketsystemnugget@gmail.com
+        </a>
+        , with the link and the reason. We look at every report by hand. If you
         report by email, we&apos;ll tell you what we decided.
       </p>
       <p>
@@ -345,8 +347,10 @@ export default function TermsOfServicePage() {
       <p>
         Authorities, the European Commission and users can reach us about
         content on Voidlink at{" "}
-        <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>, in
-        English or German.
+        <a href="mailto:ticketsystemnugget@gmail.com">
+          ticketsystemnugget@gmail.com
+        </a>
+        , in English or German.
       </p>
 
       <h2 id="availability">10. Availability and changes</h2>
@@ -388,7 +392,10 @@ export default function TermsOfServicePage() {
       <p>
         You can stop using Voidlink at any time. You can delete an app in its
         settings. To delete your account, email us at{" "}
-        <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>.
+        <a href="mailto:ticketsystemnugget@gmail.com">
+          ticketsystemnugget@gmail.com
+        </a>
+        .
       </p>
       <p>
         We can end the agreement with two weeks&apos; notice. If you have a paid
@@ -428,8 +435,10 @@ export default function TermsOfServicePage() {
       <h2 id="contact">15. Contact</h2>
       <p>
         Questions about these terms? Email us at{" "}
-        <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>.
-        More details are in the <Link href="/imprint">legal notice</Link>.
+        <a href="mailto:ticketsystemnugget@gmail.com">
+          ticketsystemnugget@gmail.com
+        </a>
+        . More details are in the <Link href="/imprint">legal notice</Link>.
       </p>
     </LegalPage>
   );

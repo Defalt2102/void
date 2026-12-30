@@ -42,7 +42,7 @@ func pendingReview(r *model.BundleReview, content json.RawMessage) *model.Pendin
 			ID:          r.BundleID,
 			OwnerUserID: null.StringFrom("owner"),
 			Content:     content,
-			Owner:       &model.User{ID: "owner", DisplayName: "Merlin", Email: "secret@example.com", DiscordUsername: "merlin"},
+			Owner:       &model.User{ID: "owner", DisplayName: "Alex", Email: "secret@example.com", DiscordUsername: "alex"},
 		},
 	}
 }
@@ -79,7 +79,7 @@ func (s *memoryBundleStore) DecideBundleReview(ctx context.Context, decision *mo
 type memoryUserStore struct{ store.UserStore }
 
 func (s *memoryUserStore) User(ctx context.Context, id string) (*model.User, error) {
-	return &model.User{ID: id, DisplayName: "Merlin", Email: "secret@example.com", DiscordID: "123", DiscordUsername: "merlin"}, nil
+	return &model.User{ID: id, DisplayName: "Alex", Email: "secret@example.com", DiscordID: "123", DiscordUsername: "alex"}, nil
 }
 
 func call(t *testing.T, h handler.HandlerFunc, reviewID string, req any) (int, map[string]any) {
@@ -125,7 +125,7 @@ func TestBundleReviewDecide(t *testing.T) {
 	require.Len(t, list, 2)
 	// Admins see who made it, but not their email.
 	owner := list[0].(map[string]any)["bundle"].(map[string]any)["owner"].(map[string]any)
-	assert.Equal(t, "merlin", owner["discord_username"])
+	assert.Equal(t, "alex", owner["discord_username"])
 	assert.NotContains(t, owner, "email")
 	// The list has no content, the review of one has.
 	assert.Nil(t, list[0].(map[string]any)["bundle"].(map[string]any)["content"])

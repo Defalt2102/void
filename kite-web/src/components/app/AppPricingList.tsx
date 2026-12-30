@@ -1,3 +1,4 @@
+import env from "@/lib/env/client";
 import PlanCards from "../common/PlanCards";
 import Link from "next/link";
 import { Button } from "../ui/button";
@@ -96,10 +97,10 @@ export default function AppPricingList() {
                 {" "}
                 On a monthly plan? Switch to yearly, then email{" "}
                 <a
-                  href="mailto:contact@nuggetguild.com"
+                  href={`mailto:${env.NEXT_PUBLIC_CONTACT_EMAIL}`}
                   className="text-foreground underline"
                 >
-                  contact@nuggetguild.com
+                  {env.NEXT_PUBLIC_CONTACT_EMAIL}
                 </a>{" "}
                 and we&apos;ll refund {sale.percent}% of the yearly price.
               </>

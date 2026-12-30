@@ -35,7 +35,7 @@ Other templates need no privileged intent. Leveling, Sticky Message, AFK and Hon
 | Message text isn't stored or logged | Flow logs are errors without block inputs (`model.LogEntry`, `flow.ErrorDetails`). The AI log line in `engine/providers.go` only has token counts |
 | Removing a template deletes what it stored | `HandleBundleInstallDelete` deletes the install with its variables |
 | Server admins delete everything by deleting the app | App settings, `HandleAppDelete` |
-| Anyone can ask for deletion | contact@nuggetguild.com, privacy policy section 7 and "Your rights" |
+| Anyone can ask for deletion | ticketsystemnugget@gmail.com, privacy policy section 7 and "Your rights" |
 | Not used to train models, and not kept by the AI provider | Privacy policy section 8. AI Automod's checks go through OpenRouter's decisions API to `typesafe/jev-1.14`. OpenRouter's account has zero data retention on and every training toggle off, and TypeSafe's endpoint is on its zero data retention list |
 | The AI provider is bound in writing, as section 12(a) of the Developer Terms asks | OpenRouter's terms (section 10.2) incorporate its data processing agreement, under which it processes only on our instructions (section 2.3). Its model providers are bound by their own no-retention, no-training policies, which OpenRouter checks for the list but doesn't guarantee |
 | Encrypted at rest, in Germany | Encrypted disks at Hetzner and netcup, privacy policy section 4 |
@@ -126,7 +126,7 @@ Why do you need it:
 
 Deletion:
 
-> Email contact@nuggetguild.com and we delete what the Voidlink bot stores about you. Server admins can also delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on nuggetguild.com. Welcomer itself stores nothing about members. Other features keep only what they need, like XP in Leveling or entries in a giveaway. Logs are deleted after 30 days.
+> Email ticketsystemnugget@gmail.com and we delete what the Voidlink bot stores about you. Server admins can also delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on nuggetguild.com. Welcomer itself stores nothing about members. Other features keep only what they need, like XP in Leveling or entries in a giveaway. Logs are deleted after 30 days.
 
 ### Message Content
 
@@ -149,7 +149,7 @@ Why do you need it:
 
 Deletion:
 
-> Email contact@nuggetguild.com and we delete what the Voidlink bot stores about you. Server admins can delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on nuggetguild.com. The only message content stored is the current number of a counting game, which is kept until the server removes the feature.
+> Email ticketsystemnugget@gmail.com and we delete what the Voidlink bot stores about you. Server admins can delete everything the bot stores for their server at any time, by removing a feature or deleting their server's setup on nuggetguild.com. The only message content stored is the current number of a counting game, which is kept until the server removes the feature.
 
 ## While the review runs
 

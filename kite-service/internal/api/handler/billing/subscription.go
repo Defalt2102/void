@@ -102,7 +102,7 @@ func (h *BillingHandler) HandleSubscriptionPlanUpdate(c *handler.Context, req wi
 	var movedErr *corebilling.MovedPeriodError
 	if errors.As(err, &movedErr) {
 		return nil, handler.ErrBadRequest("moved_subscription", fmt.Sprintf(
-			"You can switch plans after your next payment on %s. To switch sooner, contact us at contact@nuggetguild.com.",
+			"You can switch plans after your next payment on %s. To switch sooner, contact us at ticketsystemnugget@gmail.com.",
 			movedErr.Until.Format("January 2, 2006"),
 		))
 	}

@@ -8,7 +8,7 @@ Voidlink can connect your Discord bot to your [Emergency Response: Liberty Count
 
 If you don't have a bot yet, create one first with the [getting started guide](./getting-started.md).
 
-Voidlink is a third-party app and isn't affiliated with ER:LC or Police Roleplay Community. For help with your Voidlink bot, ask in [Voidlink's Discord server](https://discord.gg/rNd9jWHnXh).
+Voidlink is a third-party app and isn't affiliated with ER:LC or Police Roleplay Community. For help with your Voidlink bot, ask in [Voidlink's Discord server](https://discord.gg/nuggetguild).
 
 ## Connecting your server
 

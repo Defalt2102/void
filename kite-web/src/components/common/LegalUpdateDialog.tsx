@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import env from "@/lib/env/client";
 import { useUser } from "@/lib/hooks/api";
 import { formatLegalDate, legalUpdatedAt } from "@/lib/legal";
 import { useLegalUpdateStore } from "@/lib/state/legalUpdate";
@@ -55,17 +56,13 @@ export default function LegalUpdateDialog() {
           </DialogDescription>
         </DialogHeader>
         <ul className="list-disc space-y-1.5 pl-5 text-sm">
+          <li>They name NuggetStudio Inc. as the company behind Voidlink.</li>
           <li>
-            They cover Quick setup, where apps run on the Voidlink bot instead of a
-            bot of your own.
+            You can reach us at a new address, {env.NEXT_PUBLIC_CONTACT_EMAIL}.
           </li>
           <li>
-            The privacy policy says what the Voidlink bot does with the data of
-            servers and their members.
-          </li>
-          <li>
-            The privacy policy also covers badges, API tokens and AI apps you
-            connect to Voidlink.
+            The privacy policy has no section about payments anymore, because
+            Voidlink is free.
           </li>
         </ul>
         <DialogFooter>

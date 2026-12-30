@@ -9,7 +9,7 @@ const logoPath = path.join(__dirname, "../../static/img/logo.svg");
 
 const brand = "#8b5cf6";
 const muted = "#a8a29e";
-const discordInvite = "https://discord.gg/rNd9jWHnXh";
+const discordInvite = "https://discord.gg/nuggetguild";
 const kiteEmoji = "<:kite:1266749020676821053>";
 
 function labelOf(pathname) {
@@ -18,7 +18,6 @@ function labelOf(pathname) {
     reference: "reference",
     guides: "guide",
     examples: "example",
-    blog: "blog",
   };
   return labels[pathname.split("/")[1]] ?? "docs";
 }

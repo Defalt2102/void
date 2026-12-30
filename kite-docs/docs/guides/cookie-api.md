@@ -8,7 +8,7 @@ Voidlink can connect your Discord bot to [Cookie API](https://cookie-api.com). Y
 
 If you don't have a bot yet, create one first with the [getting started guide](./getting-started.md).
 
-For help with your Voidlink bot, ask in [Voidlink's Discord server](https://discord.gg/rNd9jWHnXh). For your Cookie API account and key, ask in [Cookie API's Discord server](https://discord.cookie-api.com).
+For help with your Voidlink bot, ask in [Voidlink's Discord server](https://discord.gg/nuggetguild). For your Cookie API account and key, ask in [Cookie API's Discord server](https://discord.cookie-api.com).
 
 ## Connecting Cookie API
 

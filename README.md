@@ -5,7 +5,7 @@
 
 [![Release](https://img.shields.io/github/v/release/merlinfuchs/kite)](https://github.com/merlinfuchs/kite/releases/latest)
 [![MIT License](https://img.shields.io/github/license/merlinfuchs/kite)](LICENSE)
-[![Discord Server](https://img.shields.io/discord/845800518458540083)](https://discord.gg/rNd9jWHnXh)
+[![Discord Server](https://img.shields.io/badge/Discord-Join-5865F2)](https://discord.gg/nuggetguild)
 
 Make your own Discord Bot with Voidlink for free without a single line of code. With support for slash commands, buttons, select menus, events, and more.
 
@@ -21,7 +21,7 @@ Commands and event listeners are built as flows of blocks in a visual editor.
 - An MCP server to build your bot from Claude or ChatGPT
 - A [Marketplace](https://nuggetguild.com/marketplace) with 15+ templates by Voidlink, like moderation, modmail and a welcomer
 
-Voidlink is actively developed and new blocks and integrations are added regularly. If something you need is missing, open an issue or ask on [Discord](https://discord.gg/rNd9jWHnXh).
+Voidlink is actively developed and new blocks and integrations are added regularly. If something you need is missing, open an issue or ask on [Discord](https://discord.gg/nuggetguild).
 
 ## Self Hosting
 

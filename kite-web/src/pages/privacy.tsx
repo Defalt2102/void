@@ -17,11 +17,11 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="controller">1. Who is responsible</h2>
       <p>
-        Merlin Fuchs
+        NuggetStudio Inc.
         <br />
-        Alte Str. 5, 04229 Leipzig, Germany
-        <br />
-        <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>
+        <a href="mailto:ticketsystemnugget@gmail.com">
+          ticketsystemnugget@gmail.com
+        </a>
       </p>
       <p>
         For the data of your Voidlink account and your use of nuggetguild.com,
@@ -144,9 +144,8 @@ export default function PrivacyPolicyPage() {
       </p>
       <p>
         Your creator page and the pages of your templates show your badges.
-        Creator shows how many people added your templates, and Subscriber shows
-        the plan you pay for. We show them so people can see who makes a
-        template (Art. 6(1)(f) GDPR).
+        Creator shows how many people added your templates. We show them so
+        people can see who makes a template (Art. 6(1)(f) GDPR).
       </p>
       <p>
         When you submit a template, we keep the submitted version and our
@@ -263,35 +262,7 @@ export default function PrivacyPolicyPage() {
         <a href="#kite-bot">section 7</a>).
       </p>
 
-      <h2 id="payments">9. Payments</h2>
-      <p>
-        Subscriptions are sold by Paddle.com or Lemon Squeezy as merchant of
-        record, depending on the checkout you used. The one that sold your
-        subscription processes your payment and billing details as its own
-        controller, under the privacy policy of{" "}
-        <a
-          href="https://www.paddle.com/legal/privacy"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Paddle
-        </a>{" "}
-        or{" "}
-        <a
-          href="https://www.lemonsqueezy.com/privacy"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Lemon Squeezy
-        </a>
-        . We never see your payment details. We send it your user ID and the app
-        the subscription is for, and receive the status and plan of your
-        subscription, to give your app the features it paid for (Art. 6(1)(b)
-        GDPR). If you are in our Discord server, your Discord account gets a
-        role for your plan there.
-      </p>
-
-      <h2 id="support">10. Support</h2>
+      <h2 id="support">9. Support</h2>
       <p>
         When you email us, we use your email address and message to answer you
         (Art. 6(1)(b) or (f) GDPR) and delete them when they are no longer
@@ -302,7 +273,7 @@ export default function PrivacyPolicyPage() {
         .
       </p>
 
-      <h2 id="recipients">11. Who we share data with</h2>
+      <h2 id="recipients">10. Who we share data with</h2>
       <p>
         We don&apos;t sell personal data or use it for advertising. We only
         share it with these providers, who process it for us:
@@ -322,10 +293,9 @@ export default function PrivacyPolicyPage() {
         </li>
       </ul>
       <p>
-        Paddle.com (UK) and Lemon Squeezy (USA) process payment data as their
-        own controllers, see <a href="#payments">section 9</a>. Bots built with
-        Voidlink also send data to Discord and to the services their owner
-        chooses. We disclose data to authorities only when the law requires it.
+        Bots built with Voidlink also send data to Discord and to the services
+        their owner chooses. We disclose data to authorities only when the law
+        requires it.
       </p>
       <p>
         Transfers to the USA are based on the EU-US Data Privacy Framework where
@@ -333,7 +303,7 @@ export default function PrivacyPolicyPage() {
         Commission&apos;s Standard Contractual Clauses (Art. 46(2)(c) GDPR).
       </p>
 
-      <h2 id="rights">12. Your rights</h2>
+      <h2 id="rights">11. Your rights</h2>
       <p>Under the GDPR, you have the right to:</p>
       <ul>
         <li>get a copy of the data we have about you (Art. 15);</li>
@@ -355,11 +325,13 @@ export default function PrivacyPolicyPage() {
         You can delete apps yourself in their settings, which deletes their
         data, including the bot token. For everything else, including deleting
         your account, email us at{" "}
-        <a href="mailto:contact@nuggetguild.com">contact@nuggetguild.com</a>. We
-        answer within one month.
+        <a href="mailto:ticketsystemnugget@gmail.com">
+          ticketsystemnugget@gmail.com
+        </a>
+        . We answer within one month.
       </p>
 
-      <h2 id="other">13. Other information</h2>
+      <h2 id="other">12. Other information</h2>
       <p>
         Voidlink is only for people who are at least 18 years old. We don&apos;t
         make decisions about you based solely on automated processing. Providing

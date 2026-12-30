@@ -54,7 +54,7 @@ Voidlink approves templates that work, are useful to other servers and follow th
 - Its name, description or `How it works` are hard to follow.
 - Its name and description don't tell it apart from similar templates.
 
-An automatic check looks at every submission first. It rejects what's clearly not meant for the Marketplace, like tests, templates that do nothing and scams, and a person decides on everything else. A rejection says what to change. Fix it and submit it again, or publish an update, which submits it again too. If you think a rejection is wrong, ask on the [Voidlink Discord server](https://discord.gg/rNd9jWHnXh).
+An automatic check looks at every submission first. It rejects what's clearly not meant for the Marketplace, like tests, templates that do nothing and scams, and a person decides on everything else. A rejection says what to change. Fix it and submit it again, or publish an update, which submits it again too. If you think a rejection is wrong, ask on the [Voidlink Discord server](https://discord.gg/nuggetguild).
 
 ## After it's listed
 
