@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, RefObject, useEffect, useRef, useState } from "react";
 import { nameStyleFontFamily } from "@/components/app/nameStyleFonts";
+import { prefersReducedMotion, useOnScreen } from "@/components/site/motion";
 
 // Simplified Discord UI for the status and profile features, drawn with the
 // site's colors like the Ask AI panel on the homepage.
@@ -18,7 +19,7 @@ export const rotatingStatuses = [
 
 function AppTag() {
   return (
-    <span className="shrink-0 rounded bg-indigo-500 px-1 text-[10px] font-semibold leading-4 text-white">
+    <span className="shrink-0 rounded bg-[#5865f2] px-1 text-[10px] font-semibold leading-4 text-white">
       APP
     </span>
   );
@@ -64,28 +65,32 @@ function Avatar({
 }
 
 // useRotating returns the item that's shown now, moving to the next one every
-// few seconds like a rotating status does every minute.
-function useRotating<T>(items: T[]) {
+// few seconds like a rotating status does every minute, while it's on screen.
+function useRotating<T>(items: T[], ref: RefObject<Element | null>) {
+  const onScreen = useOnScreen(ref);
   const [index, setIndex] = useState(0);
   useEffect(() => {
-    if (items.length < 2) return;
+    if (!onScreen || items.length < 2) return;
     const interval = setInterval(
       () => setIndex((i) => (i + 1) % items.length),
       2500
     );
     return () => clearInterval(interval);
-  }, [items.length]);
+  }, [onScreen, items.length]);
   return items[index];
 }
 
 function Status({ statuses }: { statuses: string[] }) {
-  const status = useRotating(statuses);
+  const ref = useRef<HTMLDivElement>(null);
+  const status = useRotating(statuses, ref);
   return (
-    <div
-      key={status}
-      className="truncate text-xs text-muted-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-500"
-    >
-      {status}
+    <div ref={ref} className="truncate text-xs text-muted-foreground">
+      <div
+        key={status}
+        className="truncate motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-500"
+      >
+        {status}
+      </div>
     </div>
   );
 }
@@ -124,7 +129,7 @@ function MemberRow({
 // rotates when there are several.
 export function StatusMockup({ statuses }: { statuses: string[] }) {
   return (
-    <div className="space-y-1 rounded-xl border bg-card p-3 shadow-sm">
+    <div className="space-y-1 rounded-xl border bg-card p-3">
       <div className="px-2 pb-1 text-xs font-semibold uppercase text-muted-foreground">
         Online — 3
       </div>
@@ -135,13 +140,51 @@ export function StatusMockup({ statuses }: { statuses: string[] }) {
   );
 }
 
+// A pond with lily pads that drift by, like an animated banner. Only a
+// transform moves, and only while it's on screen.
+function Banner({ moving }: { moving: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!moving || prefersReducedMotion()) return;
+    const drift = ref.current?.animate(
+      { transform: ["translateX(0)", "translateX(-50%)"] },
+      { duration: 24000, iterations: Infinity }
+    );
+    return () => drift?.cancel();
+  }, [moving]);
+  return (
+    <div aria-hidden className="h-20 overflow-hidden bg-emerald-600">
+      <div ref={ref} className="flex h-full w-[200%]">
+        {[0, 1].map((half) => (
+          <div
+            key={half}
+            className="flex h-full w-1/2 items-center justify-around text-2xl"
+          >
+            <span className="translate-y-3">🪷</span>
+            <span className="-translate-y-4">🌿</span>
+            <span className="translate-y-1">🪷</span>
+            <span className="-translate-y-3">🫧</span>
+            <span className="translate-y-4">🌿</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ProfileMockup is the bot's profile with an animated banner and avatar.
 export function ProfileMockup({ statuses }: { statuses?: string[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const onScreen = useOnScreen(ref);
   return (
-    <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
-      <div className="h-20 bg-gradient-to-r from-emerald-400 via-lime-300 to-teal-500 bg-[length:200%_200%] motion-safe:animate-banner-shift" />
+    <div ref={ref} className="overflow-hidden rounded-xl border bg-card">
+      <Banner moving={onScreen} />
       <div className="px-4 pb-4">
-        <Avatar animated online className="-mt-9 h-16 w-16 p-[5px] text-3xl" />
+        <Avatar
+          animated={onScreen}
+          online
+          className="-mt-9 h-16 w-16 p-[5px] text-3xl"
+        />
         <div className="mt-2 flex items-center gap-1.5 font-semibold">
           {botName}
           <AppTag />
@@ -208,7 +251,7 @@ export function ServerProfileMockup() {
   return (
     <div className="space-y-3">
       {serverProfiles.map((p) => (
-        <div key={p.server} className="rounded-xl border bg-card p-3 shadow-sm">
+        <div key={p.server} className="rounded-xl border bg-card p-3">
           <div className="mb-2 text-xs font-semibold text-muted-foreground">
             {p.server}
           </div>
@@ -225,7 +268,7 @@ export function ServerProfileMockup() {
 // avatar of a user.
 export function PersonaMockup() {
   return (
-    <div className="space-y-4 rounded-xl border bg-card p-4 shadow-sm">
+    <div className="space-y-4 rounded-xl border bg-card p-4">
       <ChatMessage name={botName}>Welcome to the server, Alex!</ChatMessage>
       <div>
         <ChatMessage name="Alex" emoji="🦊">
