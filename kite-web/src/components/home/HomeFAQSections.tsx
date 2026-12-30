@@ -72,7 +72,7 @@ export default function HomeFAQSection({
           </SectionHeading>
         </div>
 
-        <div className="site-card divide-y">
+        <div className="site-card divide-y self-start">
           {faqs.map(({ question, answer }) => (
             <FAQItem key={question} question={question} answer={answer} />
           ))}
