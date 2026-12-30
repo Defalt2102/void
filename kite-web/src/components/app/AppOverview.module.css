@@ -1,0 +1,27 @@
+/* The sidebar opens and closes, so the page follows its own width instead of
+   the screen's. */
+.page {
+  container-type: inline-size;
+}
+.blocks {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 700px) {
+  .blocks {
+    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blocks > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 1040px) {
+  .blocks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .blocks > :last-child {
+    grid-column: auto;
+  }
+}
