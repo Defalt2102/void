@@ -666,6 +666,7 @@ func (s *APIServer) RegisterRoutes(
 	stateGroup := appGroup.Group("/state")
 	stateGroup.AllowAPIToken().Get("/", handler.Typed(stateHandler.HandleStateStatusGet))
 	stateGroup.AllowAPIToken().Get("/user", handler.Typed(stateHandler.HandleStateUserGet))
+	stateGroup.Post("/user/pull", handler.Typed(stateHandler.HandleStateUserPull))
 	stateGroup.Patch("/user",
 		handler.TypedWithBody(stateHandler.HandleStateUserUpdate),
 		handler.RateLimitByUser(10, time.Minute),

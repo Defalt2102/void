@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
+  useAppStateUserPullMutation,
   useAppStateUserUpdateMutation,
   useAppUpdateMutation,
 } from "@/lib/api/mutations";
@@ -182,14 +183,37 @@ function BotImages() {
   const plan = useFeaturePlan("animated_profile");
   const mutation = useAppStateUserUpdateMutation(appId);
 
+  const pull = useAppStateUserPullMutation(appId);
+  const pending = mutation.isPending || pull.isPending;
+
+  async function pullFromDiscord() {
+    try {
+      const res = await pull.mutateAsync();
+      if (res.success) {
+        toast.success("Pulled avatar and banner from Discord");
+      } else {
+        toast.error(
+          `Failed to pull profile: ${res.error.message} (${res.error.code})`
+        );
+      }
+    } catch (err) {
+      toast.error(`Failed to pull profile: ${err}`);
+    }
+  }
+
   async function update(req: StateUserUpdateRequest) {
-    const res = await mutation.mutateAsync(req);
-    if (res.success) {
-      toast.success("Profile updated");
-    } else {
-      toast.error(
-        `Failed to update profile: ${res.error.message} (${res.error.code})`
-      );
+    try {
+      const res = await mutation.mutateAsync(req);
+      if (res.success) {
+        toast.success("Profile updated");
+      } else {
+        toast.error(
+          `Failed to update profile: ${res.error.message} (${res.error.code})`
+        );
+      }
+    } catch (err) {
+      // Like a response that isn't from the API, which was silent before.
+      toast.error(`Failed to update profile: ${err}`);
     }
   }
 
@@ -206,12 +230,12 @@ function BotImages() {
       <div className="flex flex-wrap gap-2">
         <ImageButton
           label="Change avatar"
-          disabled={mutation.isPending}
+          disabled={pending}
           onUpload={onUpload("avatar")}
         />
         <ImageButton
           label="Change banner"
-          disabled={mutation.isPending}
+          disabled={pending}
           onUpload={onUpload("banner")}
         />
         {user?.banner_url && (
@@ -219,12 +243,21 @@ function BotImages() {
             type="button"
             variant="ghost"
             size="sm"
-            disabled={mutation.isPending}
+            disabled={pending}
             onClick={() => update({ banner: "" })}
           >
             Remove banner
           </Button>
         )}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={pending}
+          onClick={pullFromDiscord}
+        >
+          Pull from Developer Portal
+        </Button>
       </div>
       <p className="text-sm text-muted-foreground">
         PNG, JPEG, GIF or WebP up to 5 MB.{" "}

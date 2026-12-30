@@ -342,6 +342,7 @@ export interface StateUserUpdateRequest {
   banner?: string;
 }
 export type StateUserUpdateResponse = StateUser;
+export type StateUserPullResponse = StateUser;
 export interface Guild {
   id: string;
   name: string;
