@@ -15,14 +15,15 @@ const cacheDuration = time.Hour
 
 type StatsHandler struct {
 	statsStore store.StatsStore
+	online     func() int
 
 	mu       sync.Mutex
 	cached   *wire.StatsGetResponse
 	cachedAt time.Time
 }
 
-func NewStatsHandler(statsStore store.StatsStore) *StatsHandler {
-	return &StatsHandler{statsStore: statsStore}
+func NewStatsHandler(statsStore store.StatsStore, online func() int) *StatsHandler {
+	return &StatsHandler{statsStore: statsStore, online: online}
 }
 
 func (h *StatsHandler) HandleStatsGet(c *handler.Context) (*wire.StatsGetResponse, error) {
@@ -32,7 +33,7 @@ func (h *StatsHandler) HandleStatsGet(c *handler.Context) (*wire.StatsGetRespons
 	defer h.mu.Unlock()
 
 	if h.cached != nil && time.Since(h.cachedAt) < cacheDuration {
-		return h.cached, nil
+		return h.withOnline(), nil
 	}
 
 	stats, err := h.statsStore.Stats(c.Context(), time.Now().UTC().AddDate(0, 0, -30))
@@ -48,5 +49,13 @@ func (h *StatsHandler) HandleStatsGet(c *handler.Context) (*wire.StatsGetRespons
 		ExecutionsLastMonth: stats.Executions,
 	}
 	h.cachedAt = time.Now()
-	return h.cached, nil
+	return h.withOnline(), nil
+}
+
+// withOnline is a copy of the cached totals with who's online right now, which
+// is only a count in memory.
+func (h *StatsHandler) withOnline() *wire.StatsGetResponse {
+	res := *h.cached
+	res.Online = h.online()
+	return &res
 }
