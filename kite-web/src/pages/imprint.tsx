@@ -86,7 +86,16 @@ export default function ImprintPage() {
         center
         above={<LogoAtWork />}
         title="Legal notice"
-        intro="Work in progress. We're still building this page. Until it's ready, you can reach us by email or on Discord."
+        intro={
+          <>
+            <span className="font-semibold text-foreground">
+              NuggetStudio Inc., Germany
+            </span>
+            <br />
+            The rest of this page is a work in progress. Until it&apos;s ready,
+            you can reach us by email or on Discord.
+          </>
+        }
         actions={
           <>
             <Button size="lg" asChild>
