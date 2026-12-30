@@ -39,7 +39,12 @@ import FlowTestMockDialog, {
 import FlowTestVariables from "./FlowTestVariables";
 
 // The events test runs can't fake yet.
-const unsupportedEvents = ["voice_state_update", "guild_boost_remove"];
+const unsupportedEvents = [
+  "voice_state_update",
+  "guild_boost_remove",
+  "chatbot_sleep",
+  "chatbot_wake",
+];
 
 type FlowNode = Node<NodeData>;
 

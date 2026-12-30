@@ -40,6 +40,9 @@ const (
 	// bot can view the audit log.
 	EventListenerTypeDiscordGuildAuditLogEntryCreate EventListenerType = "guild_audit_log_entry_create"
 	EventListenerTypeDiscordVoiceStateUpdate         EventListenerType = "voice_state_update"
+	// Not from Discord: the chatbot fell asleep or woke up.
+	EventListenerTypeChatbotSleep EventListenerType = "chatbot_sleep"
+	EventListenerTypeChatbotWake  EventListenerType = "chatbot_wake"
 
 	EventListenerTypeScheduleCron EventListenerType = EventListenerType(flow.EventTypeScheduleCron)
 	EventListenerTypeWebhook      EventListenerType = EventListenerType(flow.EventTypeWebhook)

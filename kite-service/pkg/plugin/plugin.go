@@ -28,6 +28,12 @@ type PluginInstance interface {
 	Close() error
 }
 
+// Sleeper is implemented by instances with a character that sleeps, so flows
+// can run when it falls asleep or wakes up.
+type Sleeper interface {
+	Asleep(ctx context.Context) (bool, error)
+}
+
 type Metadata struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`

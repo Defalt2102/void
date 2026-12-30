@@ -188,6 +188,26 @@ func TestGetsTired(t *testing.T) {
 	})
 }
 
+func TestAsleep(t *testing.T) {
+	cfg := sleepConfig()
+	cfg.Limits.DailyCostUSD = 1
+	testBotWith(t, "at night and when a limit is used up", cfg, func(t *testing.T, b *bot) {
+		check := func(clock string, want bool) {
+			t.Helper()
+			b.until(clock)
+			asleep, err := b.i.Asleep(t.Context())
+			require.NoError(t, err)
+			assert.Equal(t, want, asleep, clock)
+		}
+		check("2026-12-29 22:35", false)
+		check("2026-12-30 02:00", true)
+		check("2026-12-30 08:05", false)
+		b.store.usage = []Usage{{Status: usageOK, CostUSD: 1, CreatedAt: b.i.p.now()}}
+		check("2026-12-30 15:00", true)
+		check("2026-12-31 08:05", false)
+	})
+}
+
 func TestDirectLimit(t *testing.T) {
 	cfg := sleepConfig()
 	cfg.Limits.DailyDirect = 10

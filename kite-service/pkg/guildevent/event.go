@@ -3,6 +3,8 @@
 // contained. They're worked out from the cache from before Discord's event
 // updated it.
 //
+// ChatbotSleep and ChatbotWake come from the chatbot instead.
+//
 // They're gateway events, so they go through the same execution path as the
 // Discord events they come from. MessageEdit only decides which updates run
 // listeners, which get Discord's event inside it.
@@ -22,6 +24,12 @@ const VoiceStateUpdateType ws.EventType = "VOICE_STATE_UPDATE"
 // BoostRemoveType isn't a Discord event, Discord has none for a member who
 // stops boosting.
 const BoostRemoveType ws.EventType = "GUILD_BOOST_REMOVE"
+
+// The types of ChatbotSleep and ChatbotWake, which aren't Discord events.
+const (
+	ChatbotSleepType ws.EventType = "CHATBOT_SLEEP"
+	ChatbotWakeType  ws.EventType = "CHATBOT_WAKE"
+)
 
 // Event is implemented by every event of this package.
 type Event interface {
@@ -79,6 +87,22 @@ func (e *VoiceStateUpdate) Op() ws.OpCode           { return 0 }
 func (e *VoiceStateUpdate) EventType() ws.EventType { return VoiceStateUpdateType }
 func (e *VoiceStateUpdate) derived()                {}
 
+// ChatbotSleep is sent when the chatbot of an app falls asleep, and again if
+// it's asleep when the app connects to Discord.
+type ChatbotSleep struct{}
+
+func (e *ChatbotSleep) Op() ws.OpCode           { return 0 }
+func (e *ChatbotSleep) EventType() ws.EventType { return ChatbotSleepType }
+func (e *ChatbotSleep) derived()                {}
+
+// ChatbotWake is sent when the chatbot of an app wakes up, and again if it's
+// awake when the app connects to Discord.
+type ChatbotWake struct{}
+
+func (e *ChatbotWake) Op() ws.OpCode           { return 0 }
+func (e *ChatbotWake) EventType() ws.EventType { return ChatbotWakeType }
+func (e *ChatbotWake) derived()                {}
+
 // New returns an empty event of a type of this package, nil for other types.
 // Used to decode stored events. Discord's MESSAGE_DELETE never runs a flow, so
 // a stored one is always a MessageDelete.
@@ -90,6 +114,10 @@ func New(t ws.EventType) Event {
 		return new(VoiceStateUpdate)
 	case BoostRemoveType:
 		return new(BoostRemove)
+	case ChatbotSleepType:
+		return new(ChatbotSleep)
+	case ChatbotWakeType:
+		return new(ChatbotWake)
 	}
 	return nil
 }

@@ -16,6 +16,13 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-30",
+    title: "Run a flow when the AI chatbot falls asleep or wakes up",
+    description:
+      "Two new events run a flow when the chatbot goes to sleep and when it's up again, like to change your bot's status while it sleeps.",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/reference/event#chatbot-sleep`,
+  },
+  {
     date: "2026-12-29",
     title: "Counting and Starboard are removed",
     description:

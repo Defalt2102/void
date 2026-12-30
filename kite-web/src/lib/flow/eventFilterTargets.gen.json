@@ -1,5 +1,7 @@
 {
   "events": {
+    "chatbot_sleep": [],
+    "chatbot_wake": [],
     "direct_message_create": [
       "message_content",
       "user_id",
