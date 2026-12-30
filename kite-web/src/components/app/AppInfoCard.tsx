@@ -1,122 +1,85 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { useAppStateStatusQuery, useUserQuery } from "@/lib/api/queries";
-import {
-  useApp,
-  useAppPlan,
-  useResponseData,
-  useUsageCredits,
-} from "@/lib/hooks/api";
-import { formatDate, formatNumber } from "@/lib/utils";
-import { CopyIcon } from "lucide-react";
-import { useCallback } from "react";
-import { Badge } from "../ui/badge";
-import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
-import AppInviteButton from "./AppInviteButton";
-import BotAvatar from "./BotAvatar";
+import { useUserQuery } from "@/lib/api/queries";
+import { useApp, useAppPlan } from "@/lib/hooks/api";
+import { formatDate } from "@/lib/utils";
+import { CheckIcon, CopyIcon } from "lucide-react";
+import { ReactNode, useEffect, useState } from "react";
+import { OverviewBlock, Placeholder } from "./AppOverviewBlock";
 
 export default function AppInfoCard() {
   const app = useApp();
   const plan = useAppPlan();
-
-  const ownerUser = useResponseData(useUserQuery(app?.owner_user_id));
-
-  const appStatus = useResponseData(useAppStateStatusQuery(app?.id));
-
-  const copyAppId = useCallback(() => {
-    navigator.clipboard.writeText(app?.id || "");
-  }, [app?.id]);
+  const owner = useUserQuery(app?.owner_user_id);
 
   return (
-    <Card className="overflow-hidden">
-      <CardHeader className="flex flex-row items-start bg-muted/50">
-        <div className="grid gap-0.5">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <BotAvatar className="size-8" />
-            {app?.name || "Unknown app"}
-          </CardTitle>
-          <CardDescription className="group flex items-center gap-2">
-            {app?.id}
-
-            <Button
-              size="icon"
-              variant="outline"
-              className="h-6 w-6 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
-              onClick={copyAppId}
-            >
-              <CopyIcon className="h-3 w-3" />
-              <span className="sr-only">Copy app ID</span>
-            </Button>
-          </CardDescription>
-        </div>
-        <div className="ml-auto flex items-center gap-1">
-          <AppInviteButton />
-        </div>
-      </CardHeader>
-      <CardContent className="p-6 text-sm">
-        <div className="grid gap-3">
-          <div className="font-semibold">App details</div>
-          <ul className="grid gap-3">
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground">Created at</span>
-              <span>{app ? formatDate(new Date(app.created_at)) : null}</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground">Last updated at</span>
-              <span>{app ? formatDate(new Date(app.updated_at)) : null}</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground">Owned by</span>
-              <span>
-                {ownerUser ? ownerUser.display_name : app?.owner_user_id}
-              </span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground">Discord app ID</span>
-              <span>{app?.discord_id}</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground">App status</span>
-              <span>
-                {appStatus === undefined
-                  ? "-"
-                  : appStatus.online
-                  ? "Online"
-                  : "Offline"}
-              </span>
-            </li>
-            <li
-              className="flex items-center justify-between"
-              title="Approximate count from Discord, updated daily"
-            >
-              <span className="text-muted-foreground">Servers</span>
-              <span>{formatInstallCount(app?.discord_guild_count)}</span>
-            </li>
-            <li
-              className="flex items-center justify-between"
-              title="Approximate count from Discord, updated daily"
-            >
-              <span className="text-muted-foreground">User installs</span>
-              <span>{formatInstallCount(app?.discord_user_install_count)}</span>
-            </li>
-          </ul>
-        </div>
-        <Separator className="my-4" />
-        <div className="flex items-center justify-between gap-3">
-          <div className="font-semibold">Subscription plan</div>
-          <Badge className="px-3 py-1">{plan?.title ?? "-"}</Badge>
-        </div>
-      </CardContent>
-    </Card>
+    <OverviewBlock title="App details" busy={!app}>
+      <dl className="grid gap-3 text-sm">
+        <Detail name="App ID">
+          {app && (
+            <span className="flex items-center justify-end gap-1.5">
+              {app.id}
+              <CopyButton text={app.id} />
+            </span>
+          )}
+        </Detail>
+        <Detail name="Discord app ID">{app && (app.discord_id || "-")}</Detail>
+        <Detail name="Created">
+          {app && formatDate(new Date(app.created_at))}
+        </Detail>
+        <Detail name="Last updated">
+          {app && formatDate(new Date(app.updated_at))}
+        </Detail>
+        <Detail name="Owner">
+          {app &&
+            !owner.isPending &&
+            (owner.data?.success
+              ? owner.data.data.display_name
+              : app.owner_user_id)}
+        </Detail>
+        <Detail name="Plan">{plan?.title ?? "-"}</Detail>
+      </dl>
+    </OverviewBlock>
   );
 }
 
-function formatInstallCount(count: number | null | undefined) {
-  return count == null ? "-" : formatNumber(count);
+// Without children, the value is still loading.
+function Detail({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div className="flex min-h-6 items-center justify-between gap-4">
+      <dt className="flex-none text-muted-foreground">{name}</dt>
+      <dd className="min-w-0 text-right tabular-nums [overflow-wrap:anywhere]">
+        {children || <Placeholder className="h-3 w-24" />}
+      </dd>
+    </div>
+  );
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const Icon = copied ? CheckIcon : CopyIcon;
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        navigator.clipboard.writeText(text).then(
+          () => setCopied(true),
+          () => {}
+        )
+      }
+      title="Copy app ID"
+      className="ui-btn -my-1 grid size-7 flex-none place-items-center rounded-[9px] text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <Icon className="size-3.5" />
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Copied" : "Copy app ID"}
+      </span>
+    </button>
+  );
 }

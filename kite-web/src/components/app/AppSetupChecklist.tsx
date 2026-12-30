@@ -12,7 +12,6 @@ import Link from "next/link";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Button } from "../ui/button";
-import { Card } from "../ui/card";
 import TemplateDialog from "./TemplateDialog";
 import { TemplateListEntry } from "./TemplateListEntry";
 
@@ -90,16 +89,18 @@ function Checklist({ app }: { app: App }) {
     return (
       <>
         {dialog}
-        <Card className="mb-4 md:mb-8 p-5 flex items-center gap-4">
+        <section className="site-card flex items-center gap-4 p-5 sm:px-6">
           <PartyPopperIcon className="h-6 w-6 flex-none text-primary" />
           <div className="flex-auto">
-            <div className="font-semibold">Your bot is up and running</div>
+            <h2 className="text-[15px] font-semibold">
+              Your bot is up and running
+            </h2>
             <div className="text-sm text-muted-foreground">
               It ran for the first time in Discord.
             </div>
           </div>
           <DismissButton onClick={() => hide(app.id)} />
-        </Card>
+        </section>
       </>
     );
   }
@@ -107,10 +108,10 @@ function Checklist({ app }: { app: App }) {
   return (
     <>
       {dialog}
-      <Card className="mb-4 md:mb-8 overflow-hidden">
-        <div className="px-5 pt-5 flex items-center gap-4">
+      <section className="site-card overflow-hidden">
+        <div className="flex items-center gap-4 px-5 pt-5 sm:px-6">
           <div className="flex-auto">
-            <div className="font-semibold">Get your bot running</div>
+            <h2 className="text-[15px] font-semibold">Get your bot running</h2>
             <div className="text-sm text-muted-foreground">
               {doneCount} of {steps.length} done
             </div>
@@ -122,13 +123,13 @@ function Checklist({ app }: { app: App }) {
             }}
           />
         </div>
-        <div className="mx-5 mt-3 h-1.5 rounded-full bg-muted overflow-hidden">
+        <div className="mx-5 mt-3 h-1.5 overflow-hidden rounded-full bg-muted sm:mx-6">
           <div
-            className="h-full bg-primary transition-all duration-500"
-            style={{ width: `${(doneCount / steps.length) * 100}%` }}
+            className="h-full origin-left rounded-full bg-primary transition-transform duration-500 ease-[var(--ease)]"
+            style={{ transform: `scaleX(${doneCount / steps.length})` }}
           />
         </div>
-        <ol className="p-2 pt-3">
+        <ol className="p-2 pt-3 sm:px-3 sm:pb-3">
           <Step
             index={0}
             current={current}
@@ -136,7 +137,7 @@ function Checklist({ app }: { app: App }) {
             title="Add your bot to a server"
             description="Pick a server where you can test it."
           >
-            <Button size="sm" asChild>
+            <Button size="sm" variant="outline" asChild>
               <a
                 href={getAppInviteUrl(app.discord_id)}
                 target="_blank"
@@ -187,7 +188,7 @@ function Checklist({ app }: { app: App }) {
             title="Try it in Discord"
             description="Use what you added, like typing / and picking a command. Welcome messages and other event listeners wait for their event, like someone joining. This ticks off after the first run."
           >
-            <Button size="sm" asChild>
+            <Button size="sm" variant="outline" asChild>
               <a
                 href="https://discord.com/channels/@me"
                 target="_blank"
@@ -198,7 +199,7 @@ function Checklist({ app }: { app: App }) {
             </Button>
           </Step>
         </ol>
-      </Card>
+      </section>
     </>
   );
 }
@@ -256,7 +257,7 @@ function Step({
   return (
     <li
       className={cn(
-        "flex gap-3 rounded-md px-3 py-2.5",
+        "flex gap-3 rounded-xl px-3 py-2.5",
         isCurrent && "bg-muted/60"
       )}
     >
