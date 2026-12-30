@@ -128,8 +128,9 @@ function LandingSection({ section }: { section: LandingSectionContent }) {
 // Three other kinds of bots, the ones after this page's own.
 function MoreBots() {
   const { pathname } = useRouter();
-  const own = demos.findIndex((d) => d.page === pathname);
-  const others = [...demos.slice(own + 1), ...demos.slice(0, Math.max(own, 0))];
+  const bots = demos.filter((d) => d.page);
+  const own = bots.findIndex((d) => d.page === pathname);
+  const others = [...bots.slice(own + 1), ...bots.slice(0, Math.max(own, 0))];
 
   return (
     <Section>

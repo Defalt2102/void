@@ -1,4 +1,5 @@
 import type { Demo, DemoStep } from "@/components/site/demos";
+import { Mention } from "@/components/site/discord";
 import {
   BadgeCheckIcon,
   ExternalLinkIcon,
@@ -64,12 +65,6 @@ const send = (detail: string): DemoStep => ({
   kind: "action",
 });
 
-const Mention = ({ name }: { name: string }) => (
-  <span className="rounded bg-[#5865f2]/15 px-0.5 font-medium text-[#4752c4] dark:bg-[#5865f2]/30 dark:text-[#c9cdfb]">
-    @{name}
-  </span>
-);
-
 const OnlyYou = () => (
   <div className="mt-1.5 flex items-center gap-1 text-xs text-[#5c5e66] dark:text-[#949ba4]">
     <EyeIcon className="h-3.5 w-3.5" />
@@ -101,7 +96,7 @@ export const spamDemo: Demo = {
   ],
   reply: (
     <>
-      Deleted a message from <Mention name="Sam" /> that looked like spam.
+      Deleted a message from <Mention>@Sam</Mention> that looked like spam.
     </>
   ),
 };
@@ -168,8 +163,8 @@ export const aiChoiceDemo: Demo = {
   ],
   reply: (
     <>
-      <Mention name="Billing" /> <Mention name="Alex" /> has a question about a
-      refund.
+      <Mention>@Billing</Mention> <Mention>@Alex</Mention> has a question about
+      a refund.
     </>
   ),
 };
@@ -281,7 +276,7 @@ export const cookieApiDemos: Demo[] = [
     ],
     reply: (
       <>
-        Welcome to the server, <Mention name="Sam" />!
+        Welcome to the server, <Mention>@Sam</Mention>!
         <WelcomeCard
           name="Sam"
           color="#8b5cf6"
