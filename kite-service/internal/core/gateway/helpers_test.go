@@ -112,6 +112,17 @@ func TestIntentsForRequirements(t *testing.T) {
 			want:  gateway.IntentGuilds,
 		},
 		{
+			name: "chatbot sleep listeners need guilds only",
+			reqs: model.AppGatewayRequirements{
+				EventListenerTypes: []model.EventListenerType{
+					model.EventListenerTypeChatbotSleep,
+					model.EventListenerTypeChatbotWake,
+				},
+			},
+			flags: allPrivilegedFlags,
+			want:  gateway.IntentGuilds,
+		},
+		{
 			name: "direct message listeners need direct messages intent",
 			reqs: model.AppGatewayRequirements{
 				EventListenerTypes: []model.EventListenerType{

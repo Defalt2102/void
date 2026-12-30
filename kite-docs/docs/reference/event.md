@@ -20,6 +20,8 @@ With event listeners you can listen for events inside the Discord servers that y
 - Server boost remove
 - Audit log entry
 - Voice state update
+- Chatbot falls asleep
+- Chatbot wakes up
 
 ## Restrictions
 
@@ -123,6 +125,21 @@ These are the actions the Event Filter can pick, and the value `{{audit_log.acti
 | `auto_moderation_rule_delete`                 | AutoMod Rule Deleted           | ID                    |
 
 Rarer actions, like onboarding or soundboard changes, also run the event. Their `{{audit_log.action}}` is Discord's name of the action in lowercase, like `soundboard_sound_create`. Actions Discord added after Voidlink are given as their number.
+
+## Chatbot falls asleep and wakes up {#chatbot-sleep}
+
+These run for apps with the [AI chatbot](../guides/chatbot.md), when it goes to sleep at night or because a limit is used up, and when it's up again. That can take up to 15 seconds. Use them to show in your bot's status that it's asleep.
+
+- They also run each time your app connects to Discord, like after a restart, for what the chatbot is doing then. Discord forgets the status at that point, so the flow sets it again. Don't send messages from these events, or they're sent again too.
+- They don't happen in a server, so there's no `{{user}}`, `{{guild}}` or `{{channel}}`.
+
+If a scheduled task changes the status too, it would replace the sleeping one. To prevent that:
+
+1. In **Chatbot falls asleep**, store `yes` in a stored variable, then set the status.
+2. In **Chatbot wakes up**, store `no` in it, then set the normal status.
+3. In the scheduled task, get the variable first, and only go on if it isn't `yes`.
+
+Turn off the rotating status in the app settings, as it doesn't check if the chatbot is asleep. Bots can't have an emoji in front of a custom status, so put it in the text, like `💤 Sleeping`.
 
 ## Placeholders
 

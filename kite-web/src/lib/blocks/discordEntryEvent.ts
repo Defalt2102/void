@@ -32,11 +32,13 @@ export const discordEntryEvent: BlockDefinition = {
           "guild_boost_remove",
           "guild_audit_log_entry_create",
           "voice_state_update",
+          "chatbot_sleep",
+          "chatbot_wake",
           "cron",
           "webhook",
         ])
         .describe(
-          "Discord event that triggers the flow, cron for a scheduled flow, or webhook for a flow that runs when a request is sent to its webhook URL. guild_audit_log_entry_create runs for every audit log entry, so pick the actions with an Event Filter on audit_log_action. Its placeholders are {{audit_log.action}}, {{audit_log.reason}}, {{audit_log.target}} and more, and {{user}} is whoever did it."
+          "Discord event that triggers the flow, cron for a scheduled flow, or webhook for a flow that runs when a request is sent to its webhook URL. guild_audit_log_entry_create runs for every audit log entry, so pick the actions with an Event Filter on audit_log_action. Its placeholders are {{audit_log.action}}, {{audit_log.reason}}, {{audit_log.target}} and more, and {{user}} is whoever did it. chatbot_sleep and chatbot_wake run when the AI chatbot falls asleep or wakes up, and again when the app connects to Discord. They have no user, server or channel."
         ),
     },
     {

@@ -53,6 +53,8 @@ func TestDispatchedEventsHaveNonEmptyEventType(t *testing.T) {
 		&gateway.ReadyEvent{},
 		&guildevent.MessageDelete{},
 		&guildevent.BoostRemove{},
+		&guildevent.ChatbotSleep{},
+		&guildevent.ChatbotWake{},
 		&gateway.GuildAuditLogEntryCreateEvent{},
 		&gateway.VoiceStateUpdateEvent{},
 	}
@@ -82,6 +84,8 @@ func TestNoEventListenerTypeIsEmpty(t *testing.T) {
 		model.EventListenerTypeDiscordGuildBoostRemove,
 		model.EventListenerTypeDiscordGuildAuditLogEntryCreate,
 		model.EventListenerTypeDiscordVoiceStateUpdate,
+		model.EventListenerTypeChatbotSleep,
+		model.EventListenerTypeChatbotWake,
 	}
 
 	for _, tp := range types {
@@ -98,6 +102,12 @@ func TestDerivedEventsMatchListenerTypes(t *testing.T) {
 	}
 	if got := model.EventTypeFromDiscordEventType((&guildevent.BoostRemove{}).EventType()); got != model.EventListenerTypeDiscordGuildBoostRemove {
 		t.Errorf("BoostRemove maps to %q, want %q", got, model.EventListenerTypeDiscordGuildBoostRemove)
+	}
+	if got := model.EventTypeFromDiscordEventType((&guildevent.ChatbotSleep{}).EventType()); got != model.EventListenerTypeChatbotSleep {
+		t.Errorf("ChatbotSleep maps to %q, want %q", got, model.EventListenerTypeChatbotSleep)
+	}
+	if got := model.EventTypeFromDiscordEventType((&guildevent.ChatbotWake{}).EventType()); got != model.EventListenerTypeChatbotWake {
+		t.Errorf("ChatbotWake maps to %q, want %q", got, model.EventListenerTypeChatbotWake)
 	}
 }
 

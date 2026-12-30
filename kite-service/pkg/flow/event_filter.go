@@ -79,6 +79,9 @@ var eventFilterTargets = map[string][]EventFilterTarget{
 		EventFilterTypeVoiceStateAction, EventFilterTypeUserID, EventFilterTypeGuildID,
 		EventFilterTypeChannelID, EventFilterTypeRoleID, EventFilterTypeUserIsBot,
 	},
+	// They have no data to filter on.
+	"chatbot_sleep": {},
+	"chatbot_wake":  {},
 }
 
 // EventFilterTargets returns what event filters can check for an event type.

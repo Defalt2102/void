@@ -83,6 +83,8 @@ The limits are its energy. It gets more and more tired from 60% of a limit on, a
 
 While it sleeps, it doesn't use the model, so nothing costs money. It answers with a random line of someone sleeping or dreaming. If someone writes 4 times in 10 minutes, they get an embed that says when it's up again. It needs the `Embed Links` permission for that. To messages that sound like someone needs help, it answers with where to find it.
 
+To show in your bot's status that it's asleep, use the [Chatbot falls asleep and Chatbot wakes up](../reference/event.md#chatbot-sleep) events.
+
 In direct messages, each member gets `KITE_CHATBOT__LIMITS__DAILY_DIRECT` answers a day, 10 by default.
 
 ## Commands

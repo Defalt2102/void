@@ -7,6 +7,7 @@ import (
 	"maps"
 	"slices"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/diamondburned/arikawa/v3/gateway"
@@ -33,6 +34,9 @@ type Engine struct {
 	// scheduled listeners are all gone are pruned by the scheduler.
 	scheduledAppsMu sync.Mutex
 	scheduledApps   map[string]*App
+
+	// populated is set once everything was loaded for the first time.
+	populated atomic.Bool
 
 	// schedulers are the goroutines of RunScheduler.
 	schedulers sync.WaitGroup
@@ -178,6 +182,7 @@ func (e *Engine) populate(ctx context.Context) {
 	// during the query itself, are still picked up. Populating is idempotent,
 	// so re-reading a few rows costs nothing.
 	e.lastUpdate = tickStart.Add(-e.env.Config.PopulateOverlap)
+	e.populated.Store(true)
 }
 
 func (e *Engine) removeDangling(ctx context.Context) {

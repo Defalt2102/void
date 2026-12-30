@@ -166,8 +166,8 @@ func (s *listenerSchedule) due(now time.Time, minInterval time.Duration) (time.T
 	return occurrence, true
 }
 
-// RunScheduler runs scheduled event listeners and resumes flows after durable
-// sleeps until ctx is done. Sessions come from the gateway manager, which is
+// RunScheduler runs scheduled event listeners, resumes flows after durable
+// sleeps and watches when chatbots sleep until ctx is done. Sessions come from the gateway manager, which is
 // created after the engine.
 func (e *Engine) RunScheduler(ctx context.Context, sessions SessionProvider) {
 	s := &scheduler{
@@ -184,6 +184,7 @@ func (e *Engine) RunScheduler(ctx context.Context, sessions SessionProvider) {
 	// Database work runs separately, so a slow database doesn't delay runs.
 	e.schedulers.Go(func() { s.runFlush(ctx, runDone) })
 	e.schedulers.Go(func() { s.runTimers(ctx) })
+	e.schedulers.Go(func() { newSleepWatcher(e, sessions).run(ctx) })
 }
 
 type scheduler struct {

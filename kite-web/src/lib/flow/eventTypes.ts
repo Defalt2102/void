@@ -6,6 +6,7 @@ import {
   LucideIcon,
   MailIcon,
   MicIcon,
+  MoonIcon,
   MessageSquareDiffIcon,
   MessageSquareIcon,
   MessageSquareXIcon,
@@ -15,6 +16,7 @@ import {
   SmilePlusIcon,
   SmileIcon,
   SatelliteDishIcon,
+  SunIcon,
   TimerIcon,
   WebhookIcon,
 } from "lucide-react";
@@ -52,6 +54,9 @@ export interface DiscordEventType {
 }
 
 const membersIntent = "Needs the Server Members Intent.";
+
+const chatbotNote =
+  "Only runs for apps with the AI chatbot. Also runs each time your bot connects to Discord, to set its status again, so don't send messages from it.";
 
 // discordEventTypes lists the Discord events an event listener can run for,
 // grouped by category in the order of the event picker.
@@ -183,6 +188,24 @@ export const discordEventTypes: DiscordEventType[] = [
     category: "Bot",
     // The bot isn't in the server anymore, so only its ID is known.
     placeholders: ["server_id"],
+  },
+  {
+    value: "chatbot_sleep",
+    label: "Chatbot falls asleep",
+    description: "The AI chatbot falls asleep",
+    icon: MoonIcon,
+    category: "AI chatbot",
+    placeholders: [],
+    note: chatbotNote,
+  },
+  {
+    value: "chatbot_wake",
+    label: "Chatbot wakes up",
+    description: "The AI chatbot wakes up",
+    icon: SunIcon,
+    category: "AI chatbot",
+    placeholders: [],
+    note: chatbotNote,
   },
 ];
 

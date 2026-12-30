@@ -189,6 +189,15 @@ func (p *Plugin) rest(ctx context.Context) (rest, error) {
 	return res, nil
 }
 
+// Asleep implements plugin.Sleeper.
+func (i *instance) Asleep(ctx context.Context) (bool, error) {
+	if !i.p.cfg.allowsApp(i.appID) {
+		return false, nil
+	}
+	rest, err := i.p.rest(ctx)
+	return rest.asleep, err
+}
+
 func (r *rest) sleepUntil(t time.Time) {
 	r.asleep = true
 	if t.After(r.wakeAt) {
