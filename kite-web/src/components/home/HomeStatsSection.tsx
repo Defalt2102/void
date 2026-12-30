@@ -1,6 +1,8 @@
 import { useStatsQuery } from "@/lib/api/queries";
 import { useResponseData } from "@/lib/hooks/api";
 import { Stats } from "@/lib/apiData";
+import Reveal from "../site/Reveal";
+import { Section } from "../site/Section";
 
 // Rounds down, so the numbers never claim more than is true.
 function formatCount(value: number) {
@@ -32,30 +34,30 @@ export default function HomeStatsSection({ initial }: { initial: Stats }) {
   ];
 
   return (
-    <section className="border-y bg-muted/30">
-      <div className="container grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8 py-10">
+    <Section className="py-6 sm:py-8">
+      <Reveal className="site-card grid grid-cols-1 divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {(items ?? Array(3).fill(undefined)).map((item, i) => (
-          <div key={i} className="text-center">
+          <div key={i} className="px-5 py-6 text-center sm:py-8">
             {item ? (
               <>
                 {/* deploy/indexnow.mjs doesn't count new numbers as a change */}
                 <div
-                  className="text-2xl sm:text-3xl md:text-4xl font-bold"
+                  className="site-title text-3xl md:text-4xl"
                   data-indexnow-ignore
                 >
                   {formatCount(item.value)}
                 </div>
-                <div className="text-sm md:text-base text-muted-foreground mt-1">
+                <div className="mt-2 text-sm text-muted-foreground md:text-base">
                   {item.label}
                 </div>
               </>
             ) : (
               // Keeps the height while loading, so the page doesn't jump.
-              <div className="h-14 md:h-[4.5rem]" />
+              <div className="h-[3.75rem] md:h-[4.5rem]" />
             )}
           </div>
         ))}
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
 }
