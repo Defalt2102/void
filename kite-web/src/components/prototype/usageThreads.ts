@@ -23,13 +23,14 @@ export function dayX(index: number, days: number) {
 
 // curveAt reads a smooth curve through the values, at a position in days. It
 // goes exactly through each value and never above or below its neighbors. Past
-// both ends it goes on in the same direction.
+// both ends it goes on in the same direction and soon levels out.
 export function curveAt(values: number[], position: number) {
   const last = values.length - 1;
   if (last > 0 && (position < 0 || position > last)) {
     const [end, before] = position < 0 ? [0, 1] : [last, last - 1];
     const beyond = Math.abs(position - end);
-    const value = values[end] + (values[end] - values[before]) * beyond;
+    const level = 1 - Math.exp(-beyond / 0.35);
+    const value = values[end] + (values[end] - values[before]) * 0.35 * level;
     return Math.min(Math.max(...values), Math.max(0, value));
   }
   const p = Math.min(last, Math.max(0, position));
