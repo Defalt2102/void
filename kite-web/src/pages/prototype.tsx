@@ -1,12 +1,17 @@
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
 import PrototypeLogin from "@/components/prototype/PrototypeLogin";
-import PrototypeUsageChart from "@/components/prototype/PrototypeUsageChart";
 import { PageHero, siteWidth } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { usePrototypeLogoutMutation } from "@/lib/api/mutations";
 import { usePrototypeQuery } from "@/lib/api/queries";
 import { cn } from "@/lib/utils";
+import dynamic from "next/dynamic";
+
+const PrototypeUsageChart = dynamic(
+  () => import("@/components/prototype/PrototypeUsageChart"),
+  { ssr: false }
+);
 
 // Not linked anywhere. This file is part of the public website, so anything
 // secret has to come from the API, which checks the login.
