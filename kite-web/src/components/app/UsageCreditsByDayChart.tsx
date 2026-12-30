@@ -1,26 +1,11 @@
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  XAxis,
-} from "recharts";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  useUsageCreditsByDayQuery,
+  useUsageCreditsQuery,
+} from "@/lib/api/queries";
 import env from "@/lib/env/client";
-import {
-  useAppFeature,
-  useMoreCreditsPlan,
-  useUsageCredits,
-  useUsageCreditsByDay,
-} from "@/lib/hooks/api";
-import { dayMs, forecastUsage } from "@/lib/usageForecast";
+import { useAppFeature, useMoreCreditsPlan } from "@/lib/hooks/api";
+import { useAppId } from "@/lib/hooks/params";
+import { forecastUsage } from "@/lib/usageForecast";
 import {
   cn,
   formatMonthlyResetDate,
@@ -28,181 +13,209 @@ import {
   formatUTCDay,
 } from "@/lib/utils";
 import { ArrowRightIcon, CircleHelpIcon } from "lucide-react";
-import { PlansLink } from "./PlanLimit";
 import Link from "next/link";
 import { useMemo } from "react";
+import { PlansLink } from "./PlanLimit";
 import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "../ui/chart";
-
-const chartConfig = {
-  credits_used: {
-    label: "Credits used",
-    color: "hsl(var(--primary))",
-  },
-  projected: {
-    label: "Projected",
-    color: "hsl(var(--primary))",
-  },
-} satisfies ChartConfig;
+  dayLabel,
+  highlights,
+  projectDays,
+  scaleMax,
+} from "./usage-galaxy/geometry";
+import UsageGalaxy from "./usage-galaxy/UsageGalaxy";
+import styles from "./usage-galaxy/UsageGalaxy.module.css";
 
 export default function UsageCreditsByDayChart() {
-  const credits = useUsageCredits();
+  const appId = useAppId();
+  const credits = useUsageCreditsQuery(appId);
+  const byDay = useUsageCreditsByDayQuery(appId);
+  const failed = [credits, byDay].some(
+    (query) => query.isError || query.data?.success === false
+  );
+  const used = credits.data?.success
+    ? credits.data.data.credits_used
+    : undefined;
+  const usedByDay = byDay.data?.success ? byDay.data.data : undefined;
 
-  const creditsPerMonth = useAppFeature((f) => f.usage_credits_per_month || 0);
+  // 0 is without a limit.
+  const limit = useAppFeature((f) => f.usage_credits_per_month || 0);
   const morePlan = useMoreCreditsPlan();
 
-  const creditsByDay = useUsageCreditsByDay();
+  const { days, forecast } = useMemo(() => {
+    if (!usedByDay) return { days: undefined, forecast: null };
+    const known = usedByDay.map((day) => day!);
+    const forecast =
+      used !== undefined && limit !== undefined
+        ? forecastUsage(known, used, limit)
+        : null;
+    return { days: projectDays(known, forecast), forecast };
+  }, [usedByDay, used, limit]);
 
-  const forecast = useMemo(
-    () =>
-      creditsByDay && credits && creditsPerMonth !== undefined
-        ? forecastUsage(
-            creditsByDay.map((c) => c!),
-            credits.credits_used,
-            creditsPerMonth
-          )
-        : null,
-    [creditsByDay, credits, creditsPerMonth]
-  );
-
-  const chartData = useMemo(() => {
-    const now = new Date();
-
-    return (
-      creditsByDay?.map((c) => {
-        const date = new Date(c!.date);
-        return {
-          date: date.toLocaleDateString(undefined, {
-            month: "short",
-            day: "numeric",
-            timeZone: "UTC",
-          }),
-          credits_used: c!.credits_used,
-          // Today only gets the hours that are left, and the bot stops once
-          // its credits run out.
-          projected:
-            forecast &&
-            dayLeft(date, now) > 0 &&
-            !(forecast.runsOutAt && date > forecast.runsOutAt)
-              ? Math.round(forecast.dailyRate * dayLeft(date, now))
-              : undefined,
-        };
-      }) || []
-    );
-  }, [creditsByDay, forecast]);
+  const ready = !failed && days && used !== undefined && limit !== undefined;
+  const { busiest, quietest } = highlights(days ?? []);
+  const ranOut = ready && limit > 0 && used >= limit;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardDescription className="flex items-center gap-2">
-          <div>Monthly usage</div>
-          <Link
-            href={`${env.NEXT_PUBLIC_DOCS_LINK}/reference/credit-system`}
-            target="_blank"
+    <section
+      id="usage"
+      aria-labelledby="usage-title"
+      className={cn("site-card overflow-hidden", styles.block)}
+    >
+      <div className={styles.layout}>
+        <div className="min-w-0">
+          <h2
+            id="usage-title"
+            className="flex items-center gap-2 text-[15px] font-semibold"
           >
-            <CircleHelpIcon className="w-5 h-5 hover:text-foreground" />
-          </Link>
-        </CardDescription>
-        <div className="flex items-end gap-2">
-          <CardTitle className="text-4xl">
-            {formatNumber(credits?.credits_used)}
-          </CardTitle>
-          <p className="text-sm text-muted-foreground pb-1">
-            of{" "}
-            <span className="text-foreground">
-              {formatNumber(creditsPerMonth)}
-            </span>{" "}
-            credits used
-          </p>
-        </div>
-        <p className="text-sm text-muted-foreground">
-          Resets on {formatMonthlyResetDate()}
-          {forecast && (
+            Monthly usage
+            <Link
+              href={`${env.NEXT_PUBLIC_DOCS_LINK}/reference/credit-system`}
+              target="_blank"
+              aria-label="How credits work"
+              className="text-muted-foreground hover:text-foreground"
+            >
+              <CircleHelpIcon className="size-4" />
+            </Link>
+          </h2>
+
+          {failed ? (
+            <p className="mt-3 text-sm text-muted-foreground" role="status">
+              Usage can&apos;t be loaded right now.
+            </p>
+          ) : !ready ? (
+            // As high as the numbers, so nothing jumps.
+            <div aria-busy className="h-[104px]" />
+          ) : (
             <>
-              {" · "}
-              <span
-                className={cn(
-                  forecast.runsOutAt &&
-                    "text-yellow-600 dark:text-yellow-500 font-medium"
-                )}
-              >
-                {forecast.runsOutAt
-                  ? `At this rate, credits run out around ${formatUTCDay(
+              <p className="site-title mt-3 text-5xl">{formatNumber(used)}</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                {limit > 0 ? (
+                  <>
+                    <span className="font-semibold text-foreground">
+                      {percent(used / limit)}
+                    </span>{" "}
+                    of {formatNumber(limit)} credits used.
+                  </>
+                ) : (
+                  "Credits used."
+                )}{" "}
+                Resets on {formatMonthlyResetDate()}.
+              </p>
+              {ranOut ? (
+                <p className="mt-2 text-sm font-medium text-ember">
+                  All credits are used up, so your app pauses until then.
+                </p>
+              ) : (
+                forecast && (
+                  <p
+                    className={cn(
+                      "mt-2 text-sm",
                       forecast.runsOutAt
-                    )}`
-                  : `At this rate, about ${formatNumber(
-                      forecast.projected
-                    )} by the end of the month`}
-              </span>
-              {forecast.runsOutAt && morePlan && (
-                <>
-                  {" · "}
-                  <PlansLink
-                    from="usage_forecast"
-                    className="inline-flex items-center gap-0.5 text-primary hover:underline"
+                        ? "font-medium text-ember"
+                        : "text-muted-foreground"
+                    )}
                   >
-                    {formatNumber(morePlan.feature_usage_credits_per_month)}{" "}
-                    with Voidlink {morePlan.title}
-                    <ArrowRightIcon className="size-3" />
-                  </PlansLink>
+                    {forecast.runsOutAt
+                      ? `At this rate, credits run out around ${formatUTCDay(
+                          forecast.runsOutAt
+                        )}.`
+                      : `At this rate, about ${formatNumber(
+                          forecast.projected
+                        )} by the end of the month.`}
+                  </p>
+                )
+              )}
+              {(ranOut || forecast?.runsOutAt) && morePlan && (
+                <PlansLink
+                  from="usage_forecast"
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                >
+                  {formatNumber(morePlan.feature_usage_credits_per_month)} with
+                  Voidlink {morePlan.title}
+                  <ArrowRightIcon className="size-3.5" />
+                </PlansLink>
+              )}
+
+              {busiest === null ? (
+                <p className="mt-6 max-w-xs text-sm text-muted-foreground">
+                  No credits used yet this month. Days light up once your bot
+                  runs.
+                </p>
+              ) : (
+                <>
+                  <dl className="mt-6 max-w-sm text-sm">
+                    <Fact name="Busiest day" day={days[busiest]} star />
+                    {quietest !== null && (
+                      <Fact name="Quietest day" day={days[quietest]} />
+                    )}
+                  </dl>
+                  <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+                    The further out a day glows, the more credits it used. The
+                    outer ring is {formatNumber(scaleMax(days))}, the inner one{" "}
+                    {formatNumber(scaleMax(days) / 2)}.
+                    {forecast && " Faint dots are what's expected."}
+                  </p>
                 </>
               )}
             </>
           )}
-        </p>
-      </CardHeader>
-      <CardContent>
-        <div className="h-[150px] sm:h-[225px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <ChartContainer config={chartConfig}>
-              <BarChart accessibilityLayer data={chartData}>
-                <ChartTooltip
-                  cursor={false}
-                  content={<ChartTooltipContent indicator="dashed" />}
-                />
-                <CartesianGrid vertical={false} />
-                <XAxis
-                  dataKey="date"
-                  tickLine={false}
-                  tickMargin={10}
-                  axisLine={false}
-                />
-                <Bar
-                  dataKey="credits_used"
-                  stackId="usage"
-                  radius={[4, 4, 0, 0]}
-                  style={
-                    {
-                      fill: "hsl(var(--primary))",
-                      opacity: 1,
-                    } as React.CSSProperties
-                  }
-                />
-                <Bar
-                  dataKey="projected"
-                  stackId="usage"
-                  radius={[4, 4, 0, 0]}
-                  style={
-                    {
-                      fill: "hsl(var(--primary))",
-                      opacity: 0.25,
-                    } as React.CSSProperties
-                  }
-                />
-              </BarChart>
-            </ChartContainer>
-          </ResponsiveContainer>
         </div>
-      </CardContent>
-    </Card>
+        <UsageGalaxy days={failed ? undefined : days} className={styles.dial} />
+      </div>
+
+      {ready && (
+        <table className="sr-only">
+          <caption>Credits used per day</caption>
+          <tbody>
+            {days.map((day) => (
+              <tr key={day.date}>
+                <th scope="row">{dayLabel(day.date)}</th>
+                <td>
+                  {formatNumber(day.credits_used)}
+                  {!!day.projected &&
+                    `, about ${formatNumber(day.projected)} more expected`}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }
 
-// dayLeft is the share of the UTC day starting at date that's still ahead.
-function dayLeft(date: Date, now: Date) {
-  return Math.min(1, (date.getTime() + dayMs - now.getTime()) / dayMs);
+function Fact({
+  name,
+  day,
+  star,
+}: {
+  name: string;
+  day: { date: string; credits_used: number };
+  star?: boolean;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4 border-t py-2.5">
+      <dt className="flex items-center gap-2 text-muted-foreground">
+        {name}
+        {star && (
+          <i
+            aria-hidden
+            className="size-2 rounded-full bg-[hsl(var(--ember))]"
+          />
+        )}
+      </dt>
+      <dd>
+        <span className="text-muted-foreground">{dayLabel(day.date)}</span>
+        <span className="ml-3 font-semibold">
+          {formatNumber(day.credits_used)}
+        </span>
+      </dd>
+    </div>
+  );
+}
+
+// A little usage isn't 0%, and 100% is only when everything is used.
+function percent(share: number) {
+  if (share > 0 && share < 0.01) return "Under 1%";
+  return `${Math.min(100, Math.floor(share * 100))}%`;
 }
