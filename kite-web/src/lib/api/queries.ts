@@ -63,6 +63,7 @@ import {
   AppIntegrationListResponse,
   ItemVersionGetResponse,
   ItemVersionListResponse,
+  PrototypeGetResponse,
   StatsGetResponse,
   APITokenListResponse,
 } from "../types/wire.gen";
@@ -82,6 +83,13 @@ export function useStatsQuery(enabled = true) {
     enabled,
     // The API only updates them once an hour.
     staleTime: 60 * 60 * 1000,
+  });
+}
+
+export function usePrototypeQuery() {
+  return useQuery({
+    queryKey: ["prototype"],
+    queryFn: () => apiRequest<PrototypeGetResponse>(`/v1/prototype`),
   });
 }
 

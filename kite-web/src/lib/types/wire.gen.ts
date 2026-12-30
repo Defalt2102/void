@@ -2000,6 +2000,21 @@ export type PluginInstanceUpdateEnabledResponse = PluginInstance;
 export type PluginInstanceDeleteResponse = Empty;
 
 //////////
+// source: prototype.go
+
+export interface PrototypeLoginRequest {
+  username: string;
+  password: string;
+}
+export type PrototypeLoginResponse = Empty;
+export type PrototypeLogoutResponse = Empty;
+export interface PrototypeGetResponse {
+  credits_used: number /* int */;
+  credits_per_month: number /* int */;
+  days: (UsageByDayEntry | undefined)[];
+}
+
+//////////
 // source: share_code.go
 
 export interface ShareCode {
