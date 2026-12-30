@@ -1,8 +1,9 @@
-import Link from "next/link";
-import { Button } from "../ui/button";
-import { ChevronDownIcon, ExternalLinkIcon } from "lucide-react";
-import { useApp } from "@/lib/hooks/api";
 import { getAppInviteUrl } from "@/lib/discord/invite";
+import { useApp } from "@/lib/hooks/api";
+import { cn } from "@/lib/utils";
+import { ChevronDownIcon, ServerIcon, UserIcon } from "lucide-react";
+import { siteClasses } from "../site/fonts";
+import { Button } from "../ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,37 +14,44 @@ import {
 export default function AppInviteButton() {
   const app = useApp();
 
-  if (!app) return null;
+  // Apps on the Voidlink bot have no bot of their own to invite.
+  if (!app?.discord_id) return null;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="sm" variant="default" className="h-8 gap-2">
-          <ChevronDownIcon className="h-3.5 w-3.5" />
-
-          <span className="xl:whitespace-nowrap">Invite app</span>
+        <Button className="w-full flex-none gap-2 sm:w-auto">
+          Invite app
+          <ChevronDownIcon className="size-4" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuItem>
-          <Link
+      {/* Rendered in <body>, outside the page's look. */}
+      <DropdownMenuContent
+        align="end"
+        className={cn(
+          siteClasses,
+          "min-w-[max(12rem,var(--radix-dropdown-menu-trigger-width))] rounded-xl p-1.5"
+        )}
+      >
+        <DropdownMenuItem asChild className="cursor-pointer gap-2 py-2">
+          <a
             href={getAppInviteUrl(app.discord_id)}
             target="_blank"
-            className="w-full flex items-center gap-2"
+            rel="noreferrer"
           >
-            <ExternalLinkIcon className="h-3.5 w-3.5" />
-            <span className="xl:whitespace-nowrap">Add app to server</span>
-          </Link>
+            <ServerIcon className="size-4 text-muted-foreground" />
+            Add app to server
+          </a>
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Link
+        <DropdownMenuItem asChild className="cursor-pointer gap-2 py-2">
+          <a
             href={getAppInviteUrl(app.discord_id, "user")}
             target="_blank"
-            className="w-full flex items-center gap-2"
+            rel="noreferrer"
           >
-            <ExternalLinkIcon className="h-3.5 w-3.5" />
-            <span className="xl:whitespace-nowrap">Add app to account</span>
-          </Link>
+            <UserIcon className="size-4 text-muted-foreground" />
+            Add app to account
+          </a>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

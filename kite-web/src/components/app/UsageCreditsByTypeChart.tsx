@@ -1,130 +1,82 @@
-import { Pie, PieChart, ResponsiveContainer } from "recharts";
+import { useUsageCreditsByTypeQuery } from "@/lib/api/queries";
+import { useAppId } from "@/lib/hooks/params";
+import { formatNumber } from "@/lib/utils";
+import { OverviewBar, OverviewBlock } from "./AppOverviewBlock";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-} from "@/components/ui/card";
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart";
-import { useUsageCreditsByType } from "@/lib/hooks/api";
-import { useMemo } from "react";
+// The hues are the series of the Voidsuite style, in its order.
+const types: Record<string, { label: string; hue: number }> = {
+  command_flow_execution: { label: "Commands", hue: 300 },
+  event_listener_flow_execution: { label: "Event listeners", hue: 210 },
+  message_flow_execution: { label: "Messages", hue: 150 },
+  webhook_flow_execution: { label: "Webhooks", hue: 60 },
+  schedule_flow_execution: { label: "Scheduled tasks", hue: 12 },
+};
 
-const chartConfig = {
-  credits_used: {
-    label: "Credits used",
-  },
-  command_flow_execution: {
-    label: "Commands",
-    color: "hsl(var(--chart-3))",
-  },
-  event_listener_flow_execution: {
-    label: "Event listeners",
-    color: "hsl(var(--chart-4))",
-  },
-  message_flow_execution: {
-    label: "Messages",
-    color: "hsl(var(--chart-5))",
-  },
-  webhook_flow_execution: {
-    label: "Webhooks",
-    color: "hsl(var(--chart-6))",
-  },
-  schedule_flow_execution: {
-    label: "Scheduled tasks",
-    color: "hsl(var(--chart-7))",
-  },
-} satisfies ChartConfig;
+const seriesColor = (hue: number) => `oklch(0.62 0.17 ${hue})`;
 
-function formatPercent(value: number, total: number) {
-  if (total <= 0 || value <= 0) return "0%";
-  const pct = (value / total) * 100;
-  return pct < 1 ? "<1%" : `${Math.round(pct)}%`;
+function formatPercent(share: number) {
+  const percent = share * 100;
+  return percent > 0 && percent < 1 ? "<1%" : `${Math.round(percent)}%`;
 }
 
 export default function UsageCreditsByTypeChart() {
-  const creditsByType = useUsageCreditsByType();
-
-  const chartData = useMemo(
-    () =>
-      creditsByType?.map((credit) => ({
-        type: credit!.type,
-        credits_used: credit!.credits_used,
-        fill: `var(--color-${credit!.type})`,
-      })) || [],
-    [creditsByType]
-  );
-
-  const total = useMemo(
-    () => chartData.reduce((sum, d) => sum + d.credits_used, 0),
-    [chartData]
-  );
+  const { data, isPending } = useUsageCreditsByTypeQuery(useAppId());
 
   return (
-    <Card>
-      <CardHeader>
-        <CardDescription>Usage by type</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
-          <div className="h-[150px] w-full sm:h-[200px] sm:w-1/2">
-            <ResponsiveContainer width="100%" height="100%">
-              <ChartContainer config={chartConfig}>
-                <PieChart>
-                  <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        nameKey="type"
-                        hideLabel
-                        className="min-w-0"
-                      />
-                    }
-                  />
-                  <Pie
-                    data={chartData}
-                    dataKey="credits_used"
-                    nameKey="type"
-                    outerRadius="95%"
-                    strokeWidth={0}
-                  />
-                </PieChart>
-              </ChartContainer>
-            </ResponsiveContainer>
-          </div>
-          <ul className="flex w-full flex-col gap-2 text-sm sm:w-1/2">
-            {chartData.map((d) => (
-              <li key={d.type} className="flex items-center gap-2">
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{
-                    backgroundColor:
-                      chartConfig[d.type as keyof typeof chartConfig] &&
-                      "color" in chartConfig[d.type as keyof typeof chartConfig]
-                        ? (
-                            chartConfig[d.type as keyof typeof chartConfig] as {
-                              color: string;
-                            }
-                          ).color
-                        : undefined,
-                  }}
-                />
-                <span className="truncate">
-                  {chartConfig[d.type as keyof typeof chartConfig]?.label ??
-                    d.type}
+    <OverviewBlock title="Usage by type" busy={isPending}>
+      {isPending ? (
+        <ul className="grid gap-4">
+          {Object.entries(types).map(([type, { label, hue }]) => (
+            <OverviewBar key={type} label={label} color={seriesColor(hue)} />
+          ))}
+        </ul>
+      ) : data?.success ? (
+        <Types credits={data.data.map((c) => c!)} />
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          Usage by type can&apos;t be loaded right now.
+        </p>
+      )}
+    </OverviewBlock>
+  );
+}
+
+function Types({
+  credits,
+}: {
+  credits: { type: string; credits_used: number }[];
+}) {
+  const total = credits.reduce((sum, c) => sum + c.credits_used, 0);
+
+  if (total <= 0) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        Nothing used yet this month.
+      </p>
+    );
+  }
+
+  return (
+    <ul className="grid gap-4">
+      {[...credits]
+        .sort((a, b) => b.credits_used - a.credits_used)
+        .map(({ type, credits_used }) => (
+          <OverviewBar
+            key={type}
+            label={types[type]?.label ?? type}
+            color={seriesColor(types[type]?.hue ?? 335)}
+            share={credits_used / total}
+            value={
+              <>
+                <span className="mr-2 text-muted-foreground">
+                  {formatNumber(credits_used)}{" "}
+                  <span className="sr-only">credits</span>
                 </span>
-                <span className="ml-auto tabular-nums text-muted-foreground">
-                  {formatPercent(d.credits_used, total)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </CardContent>
-    </Card>
+                {formatPercent(credits_used / total)}
+              </>
+            }
+          />
+        ))}
+    </ul>
   );
 }

@@ -17,6 +17,13 @@ export interface ChangelogEntry {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-30",
+    title: "The dashboard of your app has a new design",
+    description:
+      "Your month is a galaxy now: the further out a day glows, the more credits it used. The status of your bot and the button to invite it are at the top.",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/reference/credit-system`,
+  },
+  {
+    date: "2026-12-30",
     title:
       "The homepage shows exact live numbers, and support has a new Discord server and email address",
   },
