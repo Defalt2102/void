@@ -1,6 +1,6 @@
 import { useLogSummaryQuery } from "@/lib/api/queries";
 import { useAppId } from "@/lib/hooks/params";
-import { formatNumber } from "@/lib/utils";
+import { cn, formatNumber } from "@/lib/utils";
 import {
   ArrowRightIcon,
   BugIcon,
@@ -65,13 +65,18 @@ export default function LogSummaryCard() {
         </p>
       ) : (
         <>
-          <p className="mb-4 flex min-h-9 flex-wrap items-baseline gap-x-2 text-sm text-muted-foreground">
+          <p
+            className={cn(
+              "mb-4 flex min-h-9 flex-wrap gap-x-2 text-sm text-muted-foreground",
+              summary ? "items-baseline" : "items-center"
+            )}
+          >
             {summary ? (
               <span className="site-title text-3xl text-foreground">
                 {formatNumber(summary.total_entries)}
               </span>
             ) : (
-              <Placeholder className="h-6 w-16 self-center" />
+              <Placeholder className="h-6 w-16" />
             )}
             in the last 24 hours
           </p>

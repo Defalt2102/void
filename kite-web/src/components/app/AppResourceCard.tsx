@@ -36,7 +36,7 @@ export default function AppResourceCard({
             </span>
           )}
           {count !== undefined && !!limit && (
-            <span className="text-xs text-muted-foreground [@container_(min-width:200px)]:text-base">
+            <span className="text-xs leading-none text-muted-foreground [@container_(min-width:200px)]:text-base [@container_(min-width:200px)]:leading-none">
               / {formatNumber(limit)}
             </span>
           )}
