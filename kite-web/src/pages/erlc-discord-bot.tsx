@@ -2,8 +2,17 @@ import LandingPage, {
   LandingPageContent,
 } from "@/components/landing/LandingPage";
 import { noCodeFaq } from "@/components/landing/copy";
-import { erlcStatusFlow } from "@/components/landing/flows";
+import { erlcCommandDemo } from "@/components/landing/landingDemos";
+import { erlcDemo } from "@/components/site/demos";
 import env from "@/lib/env/client";
+import {
+  ActivityIcon,
+  Gamepad2Icon,
+  ScrollTextIcon,
+  ShieldIcon,
+  SparklesIcon,
+  UserRoundIcon,
+} from "lucide-react";
 
 const content: LandingPageContent = {
   title: "Make a free ER:LC Discord bot",
@@ -16,11 +25,7 @@ const content: LandingPageContent = {
     label: "Read the guide",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/erlc`,
   },
-  showcase: {
-    flow: erlcStatusFlow,
-    command: "status",
-    reply: "32 players are in the server. Join with libertyrp!",
-  },
+  showcase: erlcDemo,
   sections: [
     {
       heading: "Start with the ER:LC template",
@@ -45,33 +50,40 @@ const content: LandingPageContent = {
     },
     {
       heading: "Build the bot your server needs",
+      demo: erlcCommandDemo,
       points: [
         {
+          icon: ShieldIcon,
           title: "Staff commands",
           description:
             "Kick players, send hints or run any other in-game command from Discord, only for your staff.",
         },
         {
+          icon: ActivityIcon,
           title: "Live server info",
           description:
             "Count the police online, show the queue or list the staff in the server.",
         },
         {
+          icon: ScrollTextIcon,
           title: "Logs in Discord",
           description:
             "Post join logs, kill logs, command logs and mod calls to your staff channels.",
         },
         {
+          icon: Gamepad2Icon,
           title: "In-game commands",
           description:
             "React to emergency calls and to chat messages starting with ; in the game, through ER:LC's event webhooks.",
         },
         {
+          icon: UserRoundIcon,
           title: "Your server's name and avatar",
           description:
-            "Give the bot your server's name and avatar, and send replies as embeds in your colors. You can replace Voidlink's default status with your own for free.",
+            "Give the bot your server's name and avatar, and send replies as embeds in your colors. You can replace Voidlink's default status with your own.",
         },
         {
+          icon: SparklesIcon,
           title: "Let AI build it",
           description:
             "Describe the command you want, like a /police command that lists the officers on duty, and Claude or ChatGPT builds it when you connect them to Voidlink.",

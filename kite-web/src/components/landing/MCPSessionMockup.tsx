@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
-import { CSSProperties } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
+import { useOnScreen } from "@/components/site/motion";
 
 export interface MCPSession {
   prompt: string;
@@ -19,17 +20,29 @@ export default function MCPSessionMockup({
   title?: string;
   className?: string;
 }) {
-  // The lines show up one after the other, like the client is working.
+  const ref = useRef<HTMLDivElement>(null);
+  const onScreen = useOnScreen(ref);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (onScreen) setSeen(true);
+  }, [onScreen]);
+
+  // The lines show up one after the other, like the client is working, once
+  // it's scrolled to.
   const line = (i: number): { className: string; style: CSSProperties } => ({
     className:
       "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:fill-mode-both motion-safe:duration-500",
-    style: { animationDelay: `${300 + i * 450}ms` },
+    style: {
+      animationDelay: `${300 + i * 450}ms`,
+      animationPlayState: seen ? "running" : "paused",
+    },
   });
 
   return (
     <div
+      ref={ref}
       className={cn(
-        "overflow-hidden rounded-xl border border-white/10 bg-[#0f0f10] font-mono text-[13px] leading-relaxed text-zinc-200 shadow-2xl",
+        "overflow-hidden rounded-[18px] border border-white/10 bg-[#0d0917] font-mono text-[13px] leading-relaxed text-zinc-200 [box-shadow:var(--site-shadow)]",
         className
       )}
     >
@@ -42,7 +55,7 @@ export default function MCPSessionMockup({
       </div>
       <div className="space-y-4 p-5">
         <div className="flex gap-2 rounded-md bg-white/5 px-3 py-2 text-zinc-100">
-          <span className="text-primary">&gt;</span>
+          <span className="text-violet-400">&gt;</span>
           <span>{session.prompt}</span>
         </div>
         {session.calls.map((call, i) => (

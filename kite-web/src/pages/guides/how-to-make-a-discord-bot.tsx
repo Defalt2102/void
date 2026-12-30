@@ -6,18 +6,18 @@ import HomeLayout from "@/components/home/HomeLayout";
 import CreateAppMockup from "@/components/landing/CreateAppMockup";
 import DevPortalMockup from "@/components/landing/DevPortalMockup";
 import DiscordReplyMockup from "@/components/landing/DiscordReplyMockup";
-import GuideStep, { GuideContents } from "@/components/landing/GuideStep";
-import { helloFlow } from "@/components/landing/flows";
+import { GuideProse } from "@/components/landing/AIClientGuide";
+import GuideHero from "@/components/landing/GuideHero";
+import GuideStep from "@/components/landing/GuideStep";
+import Points from "@/components/landing/Points";
+import { helloDemo } from "@/components/site/demos";
+import FlowDemo from "@/components/site/FlowDemo";
+import { Section, SectionHeading } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import env from "@/lib/env/client";
 import { faqJsonLd } from "@/lib/seo";
-import dynamic from "next/dynamic";
-import { BadgeCheckIcon, BlocksIcon, ClockIcon } from "lucide-react";
+import { ShieldIcon, SparklesIcon, UserPlusIcon } from "lucide-react";
 import Link from "next/link";
-
-const FlowExample = dynamic(() => import("@/components/flow/FlowExample"), {
-  ssr: false,
-});
 
 const steps = [
   "Create a Discord application",
@@ -70,43 +70,13 @@ export default function HowToMakeADiscordBotPage() {
       description="Learn how to make your own Discord bot for free without coding. Create a Discord application, add it to Voidlink, and build your first slash command in about 10 minutes."
       jsonLd={[faqJsonLd(faqs), videoJsonLd]}
     >
-      <section className="container max-w-5xl pt-16 md:pt-24 pb-8">
-        <div className="text-sm font-semibold uppercase tracking-wide text-primary">
-          <Link href="/guides" className="hover:underline">
-            Guide
-          </Link>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold mt-3 max-w-3xl">
-          How to make a Discord bot without coding
-        </h1>
-        <p className="text-xl text-muted-foreground mt-6 max-w-3xl">
-          You can make your own Discord bot for free without writing any code.
-          This guide shows you how to create the bot in Discord, add it to Voidlink,
-          and build your first slash command.
-        </p>
-        <div className="flex flex-wrap gap-2 mt-6">
-          {[
-            { icon: ClockIcon, label: "About 10 minutes" },
-            { icon: BadgeCheckIcon, label: "Free" },
-            { icon: BlocksIcon, label: "No code" },
-          ].map((tag) => (
-            <div
-              key={tag.label}
-              className="flex items-center gap-2 rounded-full border px-3 py-1 text-sm text-muted-foreground"
-            >
-              <tag.icon className="w-4 h-4" />
-              {tag.label}
-            </div>
-          ))}
-        </div>
-        <Button className="mt-8 md:w-48" asChild>
-          <Link href="/apps">Get started for free</Link>
-        </Button>
+      <GuideHero
+        title="How to make a Discord bot without coding"
+        intro="You can make your own Discord bot for free without writing any code. This guide shows you how to create the bot in Discord, add it to Voidlink, and build your first slash command."
+        steps={steps}
+      />
 
-        <GuideContents steps={steps} />
-      </section>
-
-      <div className="container max-w-5xl py-8">
+      <Section>
         <GuideStep number={1} title={steps[0]} visual={<DevPortalMockup />}>
           <p>
             Every Discord bot belongs to an application. The application holds
@@ -145,7 +115,8 @@ export default function HowToMakeADiscordBotPage() {
 
         <GuideStep number={2} title={steps[1]} visual={<CreateAppMockup />}>
           <p>
-            Voidlink hosts your bot and gives you an editor to build its commands.
+            Voidlink hosts your bot and gives you an editor to build its
+            commands.
           </p>
           <ol>
             <li>Open Voidlink and sign in with Discord.</li>
@@ -169,16 +140,12 @@ export default function HowToMakeADiscordBotPage() {
         <GuideStep
           number={3}
           title={steps[2]}
-          visual={
-            <div className="h-[340px] rounded-lg border bg-muted/50">
-              <FlowExample nodes={helloFlow.nodes} edges={helloFlow.edges} />
-            </div>
-          }
+          visual={<FlowDemo demo={helloDemo} />}
         >
           <p>
             A slash command is what members type to use your bot, like{" "}
-            <code>/hello</code>. In Voidlink you build each command by connecting
-            blocks.
+            <code>/hello</code>. In Voidlink you build each command by
+            connecting blocks.
           </p>
           <ol>
             <li>
@@ -194,13 +161,14 @@ export default function HowToMakeADiscordBotPage() {
               <code>Hello {"{{user.mention}}"}!</code>
             </li>
             <li>
-              Click <strong>Save changes</strong>. Voidlink updates the command in
-              Discord a few seconds later.
+              Click <strong>Save changes</strong>. Voidlink updates the command
+              in Discord a few seconds later.
             </li>
           </ol>
           <p>
-            Stuck? Connect <Link href="/discord-mcp-server">Claude or ChatGPT</Link>{" "}
-            to Voidlink and describe what the command should do.
+            Stuck? Connect{" "}
+            <Link href="/discord-mcp-server">Claude or ChatGPT</Link> to
+            Voidlink and describe what the command should do.
           </p>
         </GuideStep>
 
@@ -219,70 +187,49 @@ export default function HowToMakeADiscordBotPage() {
             you don&apos;t see it.
           </p>
         </GuideStep>
-      </div>
+      </Section>
 
-      <section className="container max-w-5xl pb-12 md:pb-16">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          Watch the video tutorial
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 max-w-3xl">
+      <Section>
+        <SectionHeading title="Watch the video tutorial">
           Prefer to follow along? TroubleChute shows how to create a bot with
           Voidlink, from the Developer Portal to your first commands.
-        </p>
-        <div className="mt-8 aspect-video overflow-hidden rounded-lg border">
+        </SectionHeading>
+        <div className="site-card aspect-video overflow-hidden">
           <YouTubeEmbed
             videoId="2-y-6Tf7xDA"
             title="Free Discord Bot Creator (No Code) + AI | Voidlink Crash Course"
           />
         </div>
-      </section>
+      </Section>
 
-      <section className="container py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center">
-          What to build next
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto text-center">
+      <Section>
+        <SectionHeading title="What to build next">
           Templates add finished commands to your app in a few clicks. You can
           change them afterwards.
-        </p>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {nextSteps.map((next) => (
-            <Link
-              key={next.href}
-              href={next.href}
-              className="rounded-lg border bg-muted/50 p-6 hover:border-primary transition-colors"
-            >
-              <div className="text-xl font-semibold">{next.title}</div>
-              <div className="text-muted-foreground mt-2">
-                {next.description}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+        </SectionHeading>
+        <Points points={nextSteps} />
+      </Section>
 
-      <section className="container py-12 md:py-16">
-        <div className="prose dark:prose-invert text-foreground max-w-3xl mx-auto">
-          <h2>Making a Discord bot with code</h2>
-          <p>
-            You can also write a bot yourself with a library like discord.js for
-            JavaScript or discord.py for Python. This gives you full control,
-            but you need to know the language, handle errors and keep a server
-            running so the bot stays online. For most community servers, a bot
-            maker is faster to set up and easier to change.
-          </p>
-          <p>
-            For more details on Voidlink, read the{" "}
-            <a href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/getting-started`}>
-              getting started guide
-            </a>{" "}
-            in the documentation.
-          </p>
-        </div>
-      </section>
+      <GuideProse>
+        <h2>Making a Discord bot with code</h2>
+        <p>
+          You can also write a bot yourself with a library like discord.js for
+          JavaScript or discord.py for Python. This gives you full control, but
+          you need to know the language, handle errors and keep a server running
+          so the bot stays online. For most community servers, a bot maker is
+          faster to set up and easier to change.
+        </p>
+        <p>
+          For more details on Voidlink, read the{" "}
+          <a href={`${env.NEXT_PUBLIC_DOCS_LINK}/guides/getting-started`}>
+            getting started guide
+          </a>{" "}
+          in the documentation.
+        </p>
+      </GuideProse>
 
       <HomeFAQSection faqs={faqs} />
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );
@@ -290,16 +237,19 @@ export default function HowToMakeADiscordBotPage() {
 
 const nextSteps = [
   {
+    icon: ShieldIcon,
     title: "Moderation bot",
     description: "Add /ban, /kick and /mute commands from a template.",
     href: "/discord-moderation-bot",
   },
   {
+    icon: UserPlusIcon,
     title: "Welcome bot",
     description: "Greet new members and give them a role.",
     href: "/discord-welcome-bot",
   },
   {
+    icon: SparklesIcon,
     title: "AI bot",
     description: "Answer questions with an /ask command.",
     href: "/ai-discord-bot",

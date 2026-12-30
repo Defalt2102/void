@@ -2,8 +2,17 @@ import LandingPage, {
   LandingPageContent,
 } from "@/components/landing/LandingPage";
 import { noCodeFaq } from "@/components/landing/copy";
-import { robloxRankFlow } from "@/components/landing/flows";
+import { robloxJoinDemo } from "@/components/landing/landingDemos";
+import { robloxDemo } from "@/components/site/demos";
 import env from "@/lib/env/client";
+import {
+  LayersIcon,
+  MilestoneIcon,
+  ScrollTextIcon,
+  SparklesIcon,
+  UserRoundIcon,
+  UsersIcon,
+} from "lucide-react";
 
 const content: LandingPageContent = {
   title: "Make a free Roblox ranking bot for Discord",
@@ -16,11 +25,7 @@ const content: LandingPageContent = {
     label: "Read the guide",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/roblox-ranking`,
   },
-  showcase: {
-    flow: robloxRankFlow,
-    command: "setrank",
-    reply: "Changed the role of builderman to Moderator.",
-  },
+  showcase: robloxDemo,
   sections: [
     {
       heading: "Start with the Roblox Ranking template",
@@ -48,33 +53,40 @@ const content: LandingPageContent = {
     },
     {
       heading: "Build the bot your group needs",
+      demo: robloxJoinDemo,
       points: [
         {
+          icon: MilestoneIcon,
           title: "Ranks for milestones",
           description:
             "Rank members when they reach a goal you track in Voidlink, like a number of messages or events attended.",
         },
         {
+          icon: UsersIcon,
           title: "Discord roles from ranks",
           description:
             "Give members the Discord role that matches their rank in the group.",
         },
         {
+          icon: LayersIcon,
           title: "Several roles per member",
           description:
             "Give or take single roles and keep the others, for groups that use more than one role per member.",
         },
         {
+          icon: ScrollTextIcon,
           title: "Rank logs",
           description:
             "Post every rank change with who made it to a staff channel.",
         },
         {
+          icon: UserRoundIcon,
           title: "Your group's name and avatar",
           description:
             "Give the bot your group's name and avatar, and send replies as embeds in your colors.",
         },
         {
+          icon: SparklesIcon,
           title: "Let AI build it",
           description:
             "Describe the command you want, like a /verify command that gives verified members the Member role in the group, and Claude or ChatGPT builds it when you connect them to Voidlink.",

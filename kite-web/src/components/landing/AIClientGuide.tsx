@@ -2,13 +2,16 @@ import HomeCTASection from "@/components/home/HomeCTASection";
 import HomeFAQSection, { FAQProps } from "@/components/home/HomeFAQSections";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeLayout from "@/components/home/HomeLayout";
-import { Button } from "@/components/ui/button";
+import Reveal from "@/components/site/Reveal";
+import { Section, SectionHeading } from "@/components/site/Section";
 import { faqJsonLd } from "@/lib/seo";
-import { BadgeCheckIcon, BlocksIcon, ClockIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
 import CreateAppMockup from "./CreateAppMockup";
-import GuideStep, { GuideContents } from "./GuideStep";
+import GuideHero from "./GuideHero";
+import GuideStep, { guideProse } from "./GuideStep";
 
 export interface AIClientGuideContent {
   client: string;
@@ -43,45 +46,14 @@ export default function AIClientGuide({
       description={content.description}
       jsonLd={[faqJsonLd(content.faqs)]}
     >
-      <section className="container max-w-5xl pt-16 md:pt-24 pb-8">
-        <div className="text-sm font-semibold uppercase tracking-wide text-primary">
-          <Link href="/guides" className="hover:underline">
-            Guide
-          </Link>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold mt-3 max-w-3xl">
-          {content.heading}
-        </h1>
-        <p className="text-xl text-muted-foreground mt-6 max-w-3xl">
-          {content.intro}
-        </p>
-        <div className="flex flex-wrap gap-2 mt-6">
-          {[
-            { icon: ClockIcon, label: "About 10 minutes" },
-            { icon: BadgeCheckIcon, label: "Free" },
-            { icon: BlocksIcon, label: "No code" },
-          ].map((tag) => (
-            <div
-              key={tag.label}
-              className="flex items-center gap-2 rounded-full border px-3 py-1 text-sm text-muted-foreground"
-            >
-              <tag.icon className="w-4 h-4" />
-              {tag.label}
-            </div>
-          ))}
-        </div>
-        <Button className="mt-8 md:w-48" asChild>
-          <Link href="/apps">Get started for free</Link>
-        </Button>
+      <GuideHero title={content.heading} intro={content.intro} steps={steps} />
 
-        <GuideContents steps={steps} />
-      </section>
-
-      <div className="container max-w-5xl py-8">
+      <Section>
         <GuideStep number={1} title={steps[0]} visual={<CreateAppMockup />}>
           <p>
-            {content.client} builds your bot in Voidlink, and Voidlink hosts it. So you
-            need a Discord application for the bot and a Voidlink app for it first.
+            {content.client} builds your bot in Voidlink, and Voidlink hosts it.
+            So you need a Discord application for the bot and a Voidlink app for
+            it first.
           </p>
           <ol>
             <li>
@@ -97,7 +69,8 @@ export default function AIClientGuide({
               <strong>Bot</strong> page, and copy the token.
             </li>
             <li>
-              Open Voidlink, click <strong>Create app</strong>, and paste the token.
+              Open Voidlink, click <strong>Create app</strong>, and paste the
+              token.
             </li>
             <li>
               Click <strong>Invite app</strong> and add the bot to your server.
@@ -123,32 +96,31 @@ export default function AIClientGuide({
             {step.body}
           </GuideStep>
         ))}
-      </div>
+      </Section>
 
-      <section className="container max-w-5xl py-12 md:py-16">
-        <h2 className="text-3xl md:text-4xl font-bold">
-          What to ask {content.client} for
-        </h2>
-        <p className="text-lg text-muted-foreground mt-4 max-w-3xl">
+      <Section>
+        <SectionHeading title={`What to ask ${content.client} for`}>
           {content.client} sees your commands, logs, channels, and roles, so you
           can describe things the way you&apos;d tell a person.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+        </SectionHeading>
+        <Reveal
+          as="ul"
+          stagger
+          className="grid grid-cols-1 gap-4 md:grid-cols-2"
+        >
           {content.prompts.map((prompt) => (
-            <div
-              key={prompt}
-              className="rounded-lg rounded-tl-sm bg-muted px-4 py-3 font-medium"
-            >
+            <li key={prompt} className="site-card flex gap-3 p-5 font-medium">
+              <MessageCircleIcon className="mt-0.5 h-5 w-5 flex-none text-primary" />
               {prompt}
-            </div>
+            </li>
           ))}
-        </div>
-      </section>
+        </Reveal>
+      </Section>
 
       {content.children}
 
       <HomeFAQSection faqs={content.faqs} />
-      <HomeCTASection />
+      <HomeCTASection light />
       <HomeFooter />
     </HomeLayout>
   );
@@ -157,10 +129,15 @@ export default function AIClientGuide({
 // A section of a guide with plain text, like a short explanation.
 export function GuideProse({ children }: { children: ReactNode }) {
   return (
-    <section className="container py-12 md:py-16">
-      <div className="prose dark:prose-invert text-foreground max-w-3xl mx-auto prose-code:before:content-none prose-code:after:content-none">
+    <Section>
+      <div
+        className={cn(
+          guideProse,
+          "site-card p-6 md:p-10 [&>*]:max-w-3xl [&>h2:first-child]:mt-0 [&>:last-child]:mb-0"
+        )}
+      >
         {children}
       </div>
-    </section>
+    </Section>
   );
 }

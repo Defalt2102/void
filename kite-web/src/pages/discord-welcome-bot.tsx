@@ -2,7 +2,16 @@ import LandingPage, {
   LandingPageContent,
 } from "@/components/landing/LandingPage";
 import { noCodeFaq } from "@/components/landing/copy";
-import { welcomeFlow } from "@/components/landing/flows";
+import { verifyDemo } from "@/components/landing/landingDemos";
+import { welcomeDemo } from "@/components/site/demos";
+import {
+  BadgeCheckIcon,
+  DoorOpenIcon,
+  LayoutTemplateIcon,
+  MailIcon,
+  MessageSquareHeartIcon,
+  UsersIcon,
+} from "lucide-react";
 
 const content: LandingPageContent = {
   title: "Make a free Discord welcome bot",
@@ -15,40 +24,43 @@ const content: LandingPageContent = {
     label: "View the template",
     href: "/marketplace/welcomer",
   },
-  showcase: {
-    flow: welcomeFlow,
-    event: "Alex joined the server.",
-    reply: "Welcome to the server, @Alex!",
-  },
+  showcase: welcomeDemo,
   sections: [
     {
       heading: "What your welcome bot can do",
+      demo: verifyDemo,
       points: [
         {
+          icon: MessageSquareHeartIcon,
           title: "Welcome messages",
           description:
             "Post a message in a channel when someone joins. Mention the new member and show the member count of your server.",
         },
         {
+          icon: LayoutTemplateIcon,
           title: "Embeds and buttons",
           description:
             "Design the welcome message in the message editor, with embeds, images and buttons.",
         },
         {
+          icon: UsersIcon,
           title: "Auto roles",
           description:
             "Give new members a role as soon as they join, for example a Member or Unverified role.",
         },
         {
+          icon: MailIcon,
           title: "Direct messages",
           description:
             "Send new members a private message with your rules or links, if they allow messages from the server.",
         },
         {
+          icon: DoorOpenIcon,
           title: "Goodbye messages",
           description: "Post a message when a member leaves the server.",
         },
         {
+          icon: BadgeCheckIcon,
           title: "Verification",
           description:
             "Add a button that gives members access to the server when they click it.",

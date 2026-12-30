@@ -2,8 +2,19 @@ import LandingPage, {
   LandingPageContent,
 } from "@/components/landing/LandingPage";
 import { aiBuilderPoint, noCodeFaq } from "@/components/landing/copy";
-import { askAiFlow } from "@/components/landing/flows";
+import { aiChoiceDemo } from "@/components/landing/landingDemos";
+import { askAiDemo } from "@/components/site/demos";
 import env from "@/lib/env/client";
+import {
+  AtSignIcon,
+  DramaIcon,
+  GaugeIcon,
+  GlobeIcon,
+  ScanSearchIcon,
+  SlidersHorizontalIcon,
+  SplitIcon,
+  WorkflowIcon,
+} from "lucide-react";
 
 const content: LandingPageContent = {
   title: "Make a free AI Discord bot",
@@ -16,12 +27,7 @@ const content: LandingPageContent = {
     label: "Read the AI guide",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/mcp`,
   },
-  showcase: {
-    flow: askAiFlow,
-    command: "ask",
-    reply:
-      "A Discord bot is an app that runs in your server. It can answer commands, post messages and manage roles.",
-  },
+  showcase: askAiDemo,
   sections: [
     {
       heading: "Start with the Ask AI template",
@@ -34,11 +40,13 @@ const content: LandingPageContent = {
             "Members ask a question with the /ask command and the bot answers.",
         },
         {
+          icon: AtSignIcon,
           title: "Reply when mentioned",
           description:
             "When someone mentions your bot in a message, it answers in the channel.",
         },
         {
+          icon: DramaIcon,
           title: "Your own personality",
           description:
             "Tell the AI how to answer, for example as a helpful support agent or as a character from your community.",
@@ -47,19 +55,23 @@ const content: LandingPageContent = {
     },
     {
       heading: "Let AI make decisions",
+      demo: aiChoiceDemo,
       body: "These blocks don't write text. They decide what your bot does next. They run on Jev, a model by TypeSafe that answers with how likely each option is instead of generating text, so each decision costs only 1 credit.",
       points: [
         {
+          icon: ScanSearchIcon,
           title: "AI Check",
           description:
             "Answer a yes or no question, like whether a message is spam, and run the Yes, No, or Unsure branch. You set how sure the AI has to be.",
         },
         {
+          icon: SplitIcon,
           title: "AI Choice",
           description:
             "Pick one of the options you add, like the team a support question goes to, and run that option's actions.",
         },
         {
+          icon: GaugeIcon,
           title: "AI Score",
           description:
             "Rate something on a scale you describe, like how urgent a ticket is, and ping a moderator when it's high.",
@@ -70,16 +82,19 @@ const content: LandingPageContent = {
       heading: "More you can build with AI",
       points: [
         {
+          icon: GlobeIcon,
           title: "Search the Web",
           description:
             "The Search the Web block finds current information, so your bot can answer questions about recent events.",
         },
         {
+          icon: SlidersHorizontalIcon,
           title: "Choose the model",
           description:
             "Pick Fast for quick and cheap answers, or Balanced and Smartest for harder questions.",
         },
         {
+          icon: WorkflowIcon,
           title: "Combine AI with actions",
           description:
             "Use the AI's answer in other blocks, for example to post it in another channel or save it in a variable.",
