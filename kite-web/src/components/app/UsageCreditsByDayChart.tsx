@@ -83,8 +83,8 @@ export default function UsageCreditsByDayChart() {
               Usage can&apos;t be loaded right now.
             </p>
           ) : !ready ? (
-            // As high as the numbers, so nothing jumps.
-            <div aria-busy className="h-[104px]" />
+            // About as high as the numbers, so little jumps.
+            <div aria-busy className="h-[270px]" />
           ) : (
             <>
               <p className="site-title mt-3 text-5xl">{formatNumber(used)}</p>
@@ -216,6 +216,6 @@ function Fact({
 
 // A little usage isn't 0%, and 100% is only when everything is used.
 function percent(share: number) {
-  if (share > 0 && share < 0.01) return "Under 1%";
+  if (share > 0 && share < 0.01) return "Less than 1%";
   return `${Math.min(100, Math.floor(share * 100))}%`;
 }
