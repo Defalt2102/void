@@ -1,5 +1,6 @@
 import LegalPage from "@/components/home/LegalPage";
 import { formatLegalDate, legalUpdatedAt } from "@/lib/legal";
+import Link from "next/link";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -47,17 +48,6 @@ export default function PrivacyPolicyPage() {
         video from YouTube (youtube-nocookie.com). It only loads when you click
         play, and YouTube then receives your IP address.
       </p>
-      <p>
-        We measure how nuggetguild.com and the dashboard are used with
-        OpenPanel, which we run ourselves on a server in Germany. It records
-        page views and actions like creating a command or using the flow AI,
-        together with your browser, device type and the country derived from
-        your IP address. It doesn&apos;t use cookies, and it doesn&apos;t keep
-        your IP address. When you are logged in, we link these events to your
-        account and send OpenPanel your user ID, Discord username and display
-        name, so we can see where people get stuck and improve Voidlink (Art.
-        6(1)(f) GDPR). You can object at any time by emailing us.
-      </p>
 
       <h2 id="storage">3. Cookies and local storage</h2>
       <p>
@@ -81,10 +71,9 @@ export default function PrivacyPolicyPage() {
         For your apps, we store what you create in Voidlink: the bot token,
         name, description and avatar of the bot, your commands, event listeners,
         messages, variables, images, secrets, integration settings and the
-        collaborators you invite. Everything is stored on encrypted disks in
-        Germany, and bot tokens and secrets are encrypted once more. Images are
-        stored encrypted with an object storage provider in Germany. This data
-        is kept until you delete the app.
+        collaborators you invite. Everything, including images, is stored on our
+        own servers in Germany, and bot tokens and secrets are stored encrypted.
+        This data is kept until you delete the app.
       </p>
       <p>While an app runs, we also keep records with shorter lifetimes:</p>
       <ul>
@@ -107,8 +96,8 @@ export default function PrivacyPolicyPage() {
       </p>
       <p>
         We process this data to provide Voidlink to you (Art. 6(1)(b) GDPR).
-        Encrypted backups of the database are stored with an object storage
-        provider in Germany and overwritten within five weeks.
+        Backups are also stored on our own servers in Germany. Deleted data can
+        stay in them until they are replaced.
       </p>
       <p>
         Apps with Quick setup run on the Voidlink bot instead of a bot of your
@@ -169,7 +158,9 @@ export default function PrivacyPolicyPage() {
         run the flows their owner built. They may store this data in variables
         and logs or send it to other services, depending on how the bot is
         built. Voidlink processes this data only on behalf of the bot&apos;s
-        owner, who decides what it is used for (Art. 28 GDPR).
+        owner, who decides what it is used for (Art. 28 GDPR). Our{" "}
+        <Link href="/terms#data-processing">Terms of Service</Link> contain the
+        data processing agreement with bot owners.
       </p>
       <p>
         If you have questions about how a bot uses your data, or want it
@@ -178,8 +169,8 @@ export default function PrivacyPolicyPage() {
         deletes the app in Voidlink, we delete its data.
       </p>
       <p>
-        Flows can send HTTP requests to services their owner chooses. These
-        requests go through a proxy server we run ourselves in Germany.
+        Flows can send HTTP requests to services their owner chooses. Those
+        services receive the data the flow sends them.
       </p>
 
       <h2 id="kite-bot">7. The Voidlink bot</h2>
@@ -272,14 +263,12 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="recipients">10. Who we share data with</h2>
       <p>
-        We don&apos;t sell personal data or use it for advertising. We only
-        share it with these providers, who process it for us:
+        We don&apos;t sell personal data or use it for advertising. The servers,
+        database, images and backups of Voidlink are our own and in Germany, so
+        no hosting provider stores them for us. We only share data with these
+        providers, who process it for us:
       </p>
       <ul>
-        <li>
-          Hosting providers in Germany, currently Hetzner Online GmbH and netcup
-          GmbH: servers, database and storage.
-        </li>
         <li>OpenAI, USA: flow AI, AI blocks and the support bot.</li>
         <li>
           OpenRouter, USA, and the providers of the models it routes to: the
@@ -313,9 +302,8 @@ export default function PrivacyPolicyPage() {
           arise from your situation (Art. 21);
         </li>
         <li>
-          complain to a data protection authority (Art. 77), for example ours:
-          Sächsische Datenschutz- und Transparenzbeauftragte, Devrientstraße 5,
-          01067 Dresden, Germany.
+          complain to a data protection authority (Art. 77), for example the one
+          where you live or the one of the German state we are based in.
         </li>
       </ul>
       <p>

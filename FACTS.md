@@ -62,7 +62,7 @@ Free plan (called Basic in the API and on the plan cards):
 There are no paid plans, extra credits, or sales on nuggetguild.com. Basic is the only plan. The code for paid plans is still there, and whoever hosts Voidlink sets plans in `[[billing.plans]]` of kite.toml. The limits above were read from https://nuggetguild.com/v1/billing/plans on 2026-12-29, which is the source of truth. The plans in default.toml are only the defaults for self-hosting.
 Trial, refunds, cancellation:
 - No trial. The free plan has no time limit.
-- There is no refund policy or terms page. Both were removed on 2026-12-30, because Voidlink is free.
+- There is no refund policy, because Voidlink is free. The terms at /terms are for a free service.
 
 Credits:
 - Most actions, like sending a message or banning a member, cost 1 credit.
