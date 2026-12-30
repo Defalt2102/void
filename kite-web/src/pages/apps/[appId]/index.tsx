@@ -1,12 +1,17 @@
-import { AppChartCards } from "@/components/app/AppChartCards";
 import AppInfoCard from "@/components/app/AppInfoCard";
 import AppLayout from "@/components/app/AppLayout";
+import styles from "@/components/app/AppOverview.module.css";
+import AppOverviewFrame from "@/components/app/AppOverviewFrame";
+import AppOverviewHead from "@/components/app/AppOverviewHead";
 import { getAppShellLayout } from "@/components/app/AppShell";
 import AppResourceCard from "@/components/app/AppResourceCard";
 import AppSetupChecklist from "@/components/app/AppSetupChecklist";
 import KiteBotHome from "@/components/app/KiteBotHome";
+import LogSummaryCard from "@/components/app/LogSummaryCard";
 import UsageCreditsByDayChart from "@/components/app/UsageCreditsByDayChart";
+import UsageCreditsByTypeChart from "@/components/app/UsageCreditsByTypeChart";
 import { useApp, useAppEntities, useAppFeatures } from "@/lib/hooks/api";
+import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 
 export default function AppPage() {
@@ -14,13 +19,16 @@ export default function AppPage() {
 
   // Apps on the Voidlink bot only add templates, so they have a dashboard of
   // their own. Which one is only known once the app is loaded.
-  if (!app) return <AppLayout>{null}</AppLayout>;
-  return app.bot_type === "shared" ? (
-    <AppLayout>
-      <KiteBotHome />
-    </AppLayout>
-  ) : (
-    <CustomBotDashboard />
+  return (
+    <AppOverviewFrame>
+      <AppLayout>
+        {!app ? null : app.bot_type === "shared" ? (
+          <KiteBotHome />
+        ) : (
+          <CustomBotDashboard />
+        )}
+      </AppLayout>
+    </AppOverviewFrame>
   );
 }
 
@@ -40,49 +48,47 @@ function CustomBotDashboard() {
   }, [entities]);
 
   return (
-    <AppLayout>
+    <div className={cn(styles.page, "space-y-4 md:space-y-6")}>
       <AppSetupChecklist />
-      <main className="grid flex-1 items-start gap-4 sm:py-0 md:gap-8 lg:grid-cols-3">
-        <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2 order-2 lg:order-1">
-          <div className="grid gap-4 grid-cols-1 lg:grid-cols-3">
-            <AppResourceCard
-              title="Commands"
-              count={entityCounts?.command || 0}
-              limit={features?.max_commands}
-              actionTitle="Manage commands"
-              actionHref={{
-                pathname: "/apps/[appId]/commands",
-                query: { appId: app?.id },
-              }}
-            />
-            <AppResourceCard
-              title="Event listeners"
-              count={entityCounts?.event_listener || 0}
-              actionTitle="Manage events"
-              actionHref={{
-                pathname: "/apps/[appId]/events",
-                query: { appId: app?.id },
-              }}
-            />
-            <AppResourceCard
-              title="Messages"
-              count={entityCounts?.message || 0}
-              limit={features?.max_messages}
-              actionTitle="Manage messages"
-              actionHref={{
-                pathname: "/apps/[appId]/messages",
-                query: { appId: app?.id },
-              }}
-            />
-          </div>
-          <UsageCreditsByDayChart />
-          <AppChartCards />
-        </div>
-        <div className="order-1 lg:order-2">
-          <AppInfoCard />
-        </div>
-      </main>
-    </AppLayout>
+      <AppOverviewHead />
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
+        <AppResourceCard
+          title="Commands"
+          count={entityCounts?.command || 0}
+          limit={features?.max_commands}
+          actionTitle="Manage commands"
+          actionHref={{
+            pathname: "/apps/[appId]/commands",
+            query: { appId: app?.id },
+          }}
+        />
+        <AppResourceCard
+          title="Event listeners"
+          count={entityCounts?.event_listener || 0}
+          actionTitle="Manage events"
+          actionHref={{
+            pathname: "/apps/[appId]/events",
+            query: { appId: app?.id },
+          }}
+        />
+        <AppResourceCard
+          title="Messages"
+          count={entityCounts?.message || 0}
+          limit={features?.max_messages}
+          actionTitle="Manage messages"
+          actionHref={{
+            pathname: "/apps/[appId]/messages",
+            query: { appId: app?.id },
+          }}
+        />
+      </div>
+      <UsageCreditsByDayChart />
+      <div className={styles.blocks}>
+        <UsageCreditsByTypeChart />
+        <LogSummaryCard />
+        <AppInfoCard />
+      </div>
+    </div>
   );
 }
 
