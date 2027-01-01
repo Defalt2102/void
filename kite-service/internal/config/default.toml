@@ -250,6 +250,19 @@ stream = false
 input_price = -1
 output_price = -1
 
+# GLM-5.3 on Runpod always thinks before it answers.
+[chatbot.models.glm]
+provider = "openai"
+base_url = "https://api.runpod.ai/v2/b1dd8hy2hqo1nb/openai/v1"
+model = "glm-5.3"
+api_key_env = "RUNPOD_API_KEY"
+# Room for the thoughts, on top of max_tokens. Without it, a model that always
+# thinks can use up all its tokens before it answers.
+thinking_tokens = 3000
+# From https://docs.runpod.io/model-apis/models/glm-5-3
+input_price = 0.77
+output_price = 2.42
+
 # [chatbot.models.ollama]
 # provider = "ollama"
 # base_url = "http://localhost:11434"

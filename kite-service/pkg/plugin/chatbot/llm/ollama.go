@@ -61,5 +61,5 @@ func (p *ollamaProvider) Generate(ctx context.Context, req Request) (*Response, 
 		res.OutputTokens = max(res.OutputTokens, out.EvalCount)
 		return out.Done, nil
 	})
-	return finish(&res, streamError(ctx, p.t, err))
+	return finish(&res, streamError(ctx, p.t, err), false)
 }

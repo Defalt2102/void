@@ -232,6 +232,7 @@ func TestChatbotFromEnv(t *testing.T) {
 	t.Setenv("KITE_CHATBOT__ENABLED", "true")
 	t.Setenv("KITE_CHATBOT__APP_IDS", "a,b")
 	t.Setenv("KITE_CHATBOT__MODELS__COGITO__INPUT_PRICE", "0.5")
+	t.Setenv("KITE_CHATBOT__MODELS__GLM__INPUT_PRICE", "0.6")
 	t.Setenv("KITE_CHATBOT__LIMITS__DAILY_COST_USD", "2.5")
 	k, err := loadBase(t.TempDir())
 	if err != nil {
@@ -247,5 +248,8 @@ func TestChatbotFromEnv(t *testing.T) {
 	}
 	if m := c.Models["cogito"]; m.InputPrice != 0.5 || m.OutputPrice != -1 || m.Provider != "runpod" {
 		t.Errorf("unexpected model: %+v", m)
+	}
+	if m := c.Models["glm"]; m.InputPrice != 0.6 || m.ThinkingTokens != 3000 {
+		t.Errorf("the environment replaces the rest of the model: %+v", m)
 	}
 }

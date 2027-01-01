@@ -56,6 +56,9 @@ type ModelConfig struct {
 	Mode        string   `toml:"mode"`
 	Stream      bool     `toml:"stream"`
 	Parameters  []string `toml:"parameters"`
+	// ThinkingTokens is the room for the thoughts of a model that always
+	// thinks and counts that toward max_tokens. It's added to every request.
+	ThinkingTokens int `toml:"thinking_tokens"`
 
 	// Prices in USD per million tokens. Negative means they aren't known yet,
 	// and the model isn't used until they're set.
@@ -166,6 +169,9 @@ func (c Config) Validate() error {
 
 	_, ok := c.Models[c.Model]
 	check(ok, "model %q isn't in chatbot.models", c.Model)
+	for name, m := range c.Models {
+		check(m.ThinkingTokens >= 0, "models.%s.thinking_tokens can't be negative", name)
+	}
 
 	x := c.Context
 	for _, n := range []int{x.System, x.ServerLore, x.PersonalMemory, x.Summary, x.RecentMessages, x.CurrentMessage, x.OutputReserve, x.Formatting} {
