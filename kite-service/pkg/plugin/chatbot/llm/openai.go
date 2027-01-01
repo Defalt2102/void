@@ -24,6 +24,7 @@ type openAIResponse struct {
 		Delta struct {
 			Content string `json:"content"`
 		} `json:"delta"`
+		FinishReason string `json:"finish_reason"`
 	} `json:"choices"`
 	Usage struct {
 		PromptTokens     int     `json:"prompt_tokens"`
@@ -40,13 +41,14 @@ func (p *openAIProvider) Generate(ctx context.Context, req Request) (*Response, 
 	url := p.cfg.BaseURL + "/chat/completions"
 
 	var res Response
+	cut := false
 	if !p.cfg.Stream {
 		var out openAIResponse
 		if err := p.t.doJSON(ctx, http.MethodPost, url, body, &out); err != nil {
 			return nil, err
 		}
 		res.add(out)
-		return finish(&res, nil)
+		return finish(&res, nil, out.cut())
 	}
 
 	resp, err := p.t.do(ctx, http.MethodPost, url, body)
@@ -68,9 +70,15 @@ func (p *openAIProvider) Generate(ctx context.Context, req Request) (*Response, 
 			return false, &Error{Kind: ErrorResponse, Message: "the stream isn't valid"}
 		}
 		res.add(out)
+		cut = cut || out.cut()
 		return false, nil
 	})
-	return finish(&res, streamError(ctx, p.t, err))
+	return finish(&res, streamError(ctx, p.t, err), cut)
+}
+
+// cut is whether the answer ended because it reached max_tokens.
+func (r openAIResponse) cut() bool {
+	return len(r.Choices) > 0 && r.Choices[0].FinishReason == "length"
 }
 
 func (r *Response) add(out openAIResponse) {
@@ -83,7 +91,8 @@ func (r *Response) add(out openAIResponse) {
 }
 
 // finish cleans the text up. If the stream broke off, what came before counts.
-func finish(res *Response, err error) (*Response, error) {
+// cut is whether the answer reached max_tokens.
+func finish(res *Response, err error, cut bool) (*Response, error) {
 	res.Text = cleanText(res.Text)
 	switch {
 	case res.Text != "":
@@ -91,6 +100,8 @@ func finish(res *Response, err error) (*Response, error) {
 		return res, nil
 	case err != nil:
 		return nil, err
+	case cut:
+		return nil, &Error{Kind: ErrorResponse, Message: "the model used up its tokens before it answered, most likely by thinking. Raise its thinking_tokens"}
 	default:
 		return nil, errEmpty()
 	}

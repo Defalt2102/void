@@ -16,6 +16,12 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2027-01-01",
+    title:
+      "The AI chatbot no longer stays silent when its model thinks too long before it answers",
+    href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/chatbot`,
+  },
+  {
     date: "2026-12-30",
     title: "Crop and zoom your bot's new avatar before it's saved",
     href: `${env.NEXT_PUBLIC_DOCS_LINK}/guides/managing-your-app`,

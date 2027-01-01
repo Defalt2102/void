@@ -31,6 +31,8 @@ Nothing is sent to a model until all of this is set:
 - `KITE_CHATBOT__MODELS__COGITO__INPUT_PRICE` and `KITE_CHATBOT__MODELS__COGITO__OUTPUT_PRICE`: what the model costs in USD per million tokens. Look it up in your Runpod account, as the prices Runpod publishes for this model contradict each other. The cost limits are only as good as these numbers.
 - `KITE_CHATBOT__LIVE_REQUESTS=true`
 
+GLM-5.3 on Runpod is set up too, with its prices and room to think. It only needs the key, `KITE_CHATBOT__MODEL=glm` and `KITE_CHATBOT__LIVE_REQUESTS=true`.
+
 Then run `/ai status` to see if anything is missing.
 
 :::caution
@@ -165,6 +167,8 @@ output_price = 1.5
 `api_key_env` is the name of the environment variable with the key, not the key itself. Memories and settings stay the same when you switch.
 
 Services don't support the same parameters. By default, only the ones known to work are sent: Runpod gets everything but `repetition_penalty`, services like OpenAI get `temperature`, `top_p` and `max_tokens`, and Ollama gets all of them. If yours supports more, list them, like `parameters = ["temperature", "top_p", "top_k", "max_tokens"]`.
+
+Some models always think before they answer, and their thoughts count toward `max_tokens`. Give them room with `thinking_tokens = 3000`, which is added to every request. Without it, `/ai status` can say that the answer is empty, or that the model used up its tokens. Thoughts cost as much as the answer, but only the tokens it really uses are billed.
 
 For Runpod, `input_format` is how the conversation is sent:
 

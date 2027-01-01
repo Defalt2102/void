@@ -231,6 +231,17 @@ func TestOpenAI(t *testing.T) {
 	assert.NotContains(t, s.calls[1].body, "temperature")
 }
 
+func TestOpenAIOnlyThought(t *testing.T) {
+	for stream, body := range map[bool]string{
+		false: `{"choices":[{"message":{"content":null,"reasoning_content":"Hmm"},"finish_reason":"length"}]}`,
+		true:  `data: {"choices":[{"delta":{"reasoning_content":"Hmm"},"finish_reason":"length"}]}` + "\n\ndata: [DONE]\n\n",
+	} {
+		s := newService(t, func(w http.ResponseWriter, _ string, _ int) { fmt.Fprint(w, body) })
+		_, err := s.provider(t, Config{Kind: KindOpenAI, Stream: stream}).Generate(context.Background(), testRequest)
+		assert.ErrorContains(t, err, "thinking_tokens")
+	}
+}
+
 func TestOpenAIStream(t *testing.T) {
 	const chunk = `data: {"choices":[{"delta":{"content":"%s"}}]}` + "\n\n"
 	for end, partial := range map[string]bool{"data: [DONE]\n\n": false, "": true} {

@@ -281,6 +281,16 @@ func TestUsage(t *testing.T) {
 		assert.InDelta(t, 0.0012, u.CostUSD, 1e-9)
 		assert.Equal(t, time.Second, u.Latency)
 		assert.Equal(t, timo, u.UserID)
+		assert.Equal(t, 300, b.model.requests[0].Sampling.MaxTokens)
+	})
+
+	cfg = testConfig()
+	cfg.Models["test"] = ModelConfig{Provider: llm.KindMock, ThinkingTokens: 3000}
+	testBotWith(t, "leaves room to think", cfg, func(t *testing.T, b *bot) {
+		b.send(mention(b.message(general, timo, "hi")))
+		b.wait()
+		require.Len(t, b.model.requests, 1)
+		assert.Equal(t, 3300, b.model.requests[0].Sampling.MaxTokens)
 	})
 }
 

@@ -161,6 +161,7 @@ func (p *Plugin) generate(ctx context.Context, appID string, usage Usage, messag
 	if model.problem != "" {
 		return nil, &errNotReady{reason: model.problem}
 	}
+	maxTokens += model.cfg.ThinkingTokens
 
 	select {
 	case p.slots <- struct{}{}:
